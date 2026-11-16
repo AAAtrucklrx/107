@@ -9,7 +9,7 @@ import sys
 import httpx
 
 
-EXPECTED_VERSION = "0.9.2"
+EXPECTED_VERSION = "0.9.5"
 UPSTREAM = os.environ.get("CRAWL4AI_UPSTREAM_URL", "http://crawl4ai-upstream:11235").rstrip("/")
 TOKEN = os.environ.get("CRAWL4AI_UPSTREAM_TOKEN", "").strip()
 REDIS_PASSWORD_CONFIGURED = os.environ.get(
@@ -22,7 +22,7 @@ def _request(url: str) -> dict:
         "urls": [url],
         "browser_config": {
             "type": "BrowserConfig",
-            "params": {"headless": True, "text_mode": True},
+            "params": {"headless": True, "text_mode": False, "user_agent": "XiaowaAssistant/1.0", "java_script_enabled": False, "enable_stealth": False},
         },
         "crawler_config": {
             "type": "CrawlerRunConfig",
@@ -54,8 +54,8 @@ async def main() -> int:
         health = await client.get("/health")
         health.raise_for_status()
         payload = health.json()
-        if payload.get("status") != "ok" or payload.get("version") != EXPECTED_VERSION:
-            print(f"unexpected Crawl4AI health: {payload}", file=sys.stderr)
+        if payload.get("status") != "ok" or payload.get("version") != EXPECTED_VERSION or payload.get("xiaowa_public_policy") != "xiaowa-public-text-v1":
+            print("unexpected Crawl4AI health or public policy revision", file=sys.stderr)
             return 3
 
         blocked = await client.post("/crawl", json=_request("http://169.254.169.254/latest/meta-data/"))
@@ -69,8 +69,12 @@ async def main() -> int:
         if len(results) != 1 or results[0].get("success") is not True:
             print("public crawl probe did not return one successful result", file=sys.stderr)
             return 5
+        proof = {str(k).casefold(): str(v) for k, v in (results[0].get("response_headers") or {}).items()}
+        if results[0].get("status_code") != 200 or proof.get("x-xiaowa-public-policy") != "xiaowa-public-text-v1" or proof.get("x-xiaowa-redirect-count") != "0":
+            print("public crawl lacks verified final response and navigation proof", file=sys.stderr)
+            return 6
 
-    print("Crawl4AI v0.9.2 runtime probes passed.")
+    print("Crawl4AI v0.9.5 runtime probes passed.")
     print("Set XIAOWO_CRAWL4AI_RUNTIME_ATTESTED=true and restart only for this verified deployment.")
     return 0
 

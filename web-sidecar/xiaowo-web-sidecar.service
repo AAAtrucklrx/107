@@ -1,0 +1,37 @@
+[Unit]
+Description=Xiaowa public web search and HTTP evidence sidecar
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=xiaowa-sidecar
+Group=xiaowa-sidecar
+WorkingDirectory=/opt/xiaowo-web-sidecar
+EnvironmentFile=/etc/xiaowo-web-sidecar.env
+Environment=PORT=11300
+ExecStart=/opt/node-v22.23.4-linux-x64/bin/node /opt/xiaowo-web-sidecar/server.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=384M
+TasksMax=48
+LimitNOFILE=512
+
+[Install]
+WantedBy=multi-user.target

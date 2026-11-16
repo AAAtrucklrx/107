@@ -1,4 +1,4 @@
-"""Fail-closed adapter from Xiaowo's crawl contract to Crawl4AI v0.9.2."""
+"""Fail-closed adapter from Xiaowo's crawl contract to Crawl4AI v0.9.5."""
 
 from __future__ import annotations
 
@@ -19,8 +19,9 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 
-SUPPORTED_VERSION = "0.9.2"
-SUPPORTED_SOURCE_REF = "v0.9.2@51e23a0da5ae2ee5f1ada1fc233759340a7790af"
+SUPPORTED_VERSION = "0.9.5"
+PUBLIC_POLICY_REVISION = "xiaowa-public-text-v1"
+SUPPORTED_SOURCE_REF = "v0.9.5@838869bdda93f25e6d50b3f50ae9577d9b19a586"
 DEFAULT_PROFILE_PATH = Path("/security-profile/crawl4ai-config.yml")
 _BLOCKED_HOSTS = frozenset({
     "localhost",
@@ -151,6 +152,8 @@ def _profile_is_hardened(path: Path, *, redis_password_configured: bool = False)
         and security.get("enabled") is True
         and security.get("cors_allow_origins") == []
         and limits.get("wall_clock_s") == 8
+        and "--no-sandbox" not in extra_args
+        and "--disable-setuid-sandbox" not in extra_args
         and "--ignore-certificate-errors" not in extra_args
         and "--allow-insecure-localhost" not in extra_args
         and "--disable-web-security" not in extra_args
@@ -232,7 +235,10 @@ class Crawl4AiAdapter:
             response.raise_for_status()
             payload = response.json()
             upstream_version = str(payload.get("version") or "").strip()
-            upstream_ok = payload.get("status") == "ok"
+            upstream_ok = (
+                payload.get("status") == "ok"
+                and payload.get("xiaowa_public_policy") == PUBLIC_POLICY_REVISION
+            )
         except (httpx.HTTPError, ValueError, AttributeError):
             upstream_ok = False
         profile_ok = _profile_is_hardened(
@@ -274,7 +280,7 @@ class Crawl4AiAdapter:
             "urls": [seed_url],
             "browser_config": {
                 "type": "BrowserConfig",
-                "params": {"headless": True, "text_mode": True},
+                "params": {"headless": True, "text_mode": False, "user_agent": "XiaowaAssistant/1.0", "java_script_enabled": False, "enable_stealth": False},
             },
             "crawler_config": {
                 "type": "CrawlerRunConfig",
@@ -290,7 +296,7 @@ class Crawl4AiAdapter:
             response = await self.client.post(
                 "/crawl",
                 json=upstream_request,
-                headers=self._auth_headers,
+                headers={**self._auth_headers, "X-Xiaowa-Max-Redirects": str(request.max_redirects)},
             )
             if response.status_code == 400:
                 raise HTTPException(status_code=422, detail="crawl target was blocked")
@@ -310,6 +316,14 @@ class Crawl4AiAdapter:
             raise HTTPException(status_code=422, detail="Crawl4AI returned no usable public text")
 
         headers = result.get("response_headers") or {}
+        if _header(headers, "x-xiaowa-public-policy") != PUBLIC_POLICY_REVISION:
+            raise HTTPException(status_code=502, detail="public navigation was not verified")
+        try:
+            redirect_count = int(_header(headers, "x-xiaowa-redirect-count"))
+        except (TypeError, ValueError):
+            raise HTTPException(status_code=502, detail="redirect count was not verified") from None
+        if not 0 <= redirect_count <= request.max_redirects:
+            raise HTTPException(status_code=502, detail="redirect budget was exceeded")
         content_type = _header(headers, "content-type").split(";", 1)[0].strip().casefold()
         content_type = content_type or "text/html"
         raw_html = result.get("html")

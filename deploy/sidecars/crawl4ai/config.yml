@@ -33,13 +33,13 @@ redis:
 
 limits:
   max_body_bytes: 1048576
-  max_pages: 3
+  max_pages: 1
   max_depth: 0
   wall_clock_s: 8
   queue:
     maxsize: 20
-    workers: 3
-    per_principal: 3
+    workers: 1
+    per_principal: 1
 
 rate_limiting:
   enabled: true
@@ -72,14 +72,17 @@ crawler:
     stream_init: 8.0
     batch_process: 15.0
   pool:
-    max_pages: 3
+    max_pages: 1
     idle_ttl_sec: 120
   browser:
     kwargs:
       headless: true
-      text_mode: true
+      # The CDP policy handles resource blocking; do not install competing routes.
+      text_mode: false
+      user_agent: "XiaowaAssistant/1.0"
+      java_script_enabled: false
+      enable_stealth: false
     extra_args:
-      - "--no-sandbox"
       - "--disable-dev-shm-usage"
       - "--disable-gpu"
       - "--disable-software-rasterizer"

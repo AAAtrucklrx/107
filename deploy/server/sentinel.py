@@ -41,6 +41,22 @@ def _search_once() -> tuple[bool, int]:
         return False, -1
     if not settings.web_search_enabled:
         return False, -1
+    if settings.web_sidecar_enabled:
+        # Node health contains actual startup / last-use probe state. Do not
+        # purchase a model search turn on each five-minute monitoring tick.
+        import asyncio
+        from xiaowo_web.evidence.sidecar_client import NodeSearchClient
+
+        async def _node_probe() -> tuple[bool, int]:
+            client = NodeSearchClient(settings.web_sidecar_url, timeout=4.0)
+            try:
+                return await client.health(), -1  # count is not sampled here
+            finally:
+                await client.close()
+        try:
+            return asyncio.run(_node_probe())
+        except Exception:
+            return False, -1
     if settings.search_provider in ("bocha", "baidu"):
         import asyncio
 

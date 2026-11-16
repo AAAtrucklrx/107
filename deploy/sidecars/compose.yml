@@ -29,7 +29,11 @@ services:
       start_period: 20s
 
   crawl4ai-upstream:
-    image: ${CRAWL4AI_IMAGE:-unclecode/crawl4ai:0.9.2}
+    image: ${CRAWL4AI_IMAGE:-xiaowo-crawl4ai:0.9.5-policy1}
+    build:
+      context: ./crawl4ai_runtime
+      args:
+        CRAWL4AI_BASE_IMAGE: ${CRAWL4AI_BASE_IMAGE:-unclecode/crawl4ai@sha256:636a6f9e5127f54771f14f709bf1b95693aacc30512426b26d09768b0269f1f4}
     restart: unless-stopped
     environment:
       CRAWL4AI_API_TOKEN: ${CRAWL4AI_API_TOKEN:?set CRAWL4AI_API_TOKEN in deploy/sidecars/.env}
@@ -76,7 +80,7 @@ services:
       CRAWL4AI_UPSTREAM_URL: http://crawl4ai-upstream:11235
       CRAWL4AI_UPSTREAM_TOKEN: ${CRAWL4AI_API_TOKEN:?set CRAWL4AI_API_TOKEN in deploy/sidecars/.env}
       CRAWL4AI_REDIS_PASSWORD_CONFIGURED: "true"
-      CRAWL4AI_EXPECTED_VERSION: "0.9.2"
+      CRAWL4AI_EXPECTED_VERSION: "0.9.5"
       XIAOWO_CRAWL4AI_PROFILE_PATH: /security-profile/crawl4ai-config.yml
       XIAOWO_CRAWL4AI_RUNTIME_ATTESTED: ${XIAOWO_CRAWL4AI_RUNTIME_ATTESTED:-false}
     volumes:

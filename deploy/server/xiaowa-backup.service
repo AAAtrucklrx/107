@@ -1,0 +1,17 @@
+[Unit]
+Description=Xiaowa encrypted database backups
+After=xiaowo-web.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/xiaowo
+EnvironmentFile=/etc/xiaowa-backup.env
+ExecStart=/opt/xiaowo/.venv/bin/python /opt/xiaowo/deploy/server/backup_current.py
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/xiaowo/database /opt/xiaowo/data /var/backups/xiaowa-encrypted

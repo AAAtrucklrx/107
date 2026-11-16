@@ -78,4 +78,5 @@ sleep 3
 echo "--- 健康检查 ---"
 curl -s -m 5 http://127.0.0.1:8000/api/v1/health/live; echo
 curl -s -m 5 http://127.0.0.1:8000/api/v1/health/ready; echo
-curl -s -m 5 -o /dev/null -w "SPA / -> %{http_code}\n" http://127.0.0.1:8000/
+# Production only serves the APK API; no SPA root health check.
+curl -s -m 5 -o /dev/null -w "API config -> %{http_code}\n" http://127.0.0.1:8000/api/v1/config/public

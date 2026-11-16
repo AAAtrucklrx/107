@@ -1,0 +1,14 @@
+# Overlay for the 2-core / 4-GiB server; start only the two crawl services.
+services:
+  crawl4ai-upstream:
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    cpus: 1.0
+    shm_size: 256m
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=./crawl4ai/seccomp-chromium.json
+  crawl4ai-adapter:
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.5

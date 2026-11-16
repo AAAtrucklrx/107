@@ -1,9 +1,9 @@
 name: Android mobile
 on:
   push:
-    paths: ['mobile/**', 'frontend/**', 'xiaowo_web/**', 'services/**', 'agents/**', 'tools/**', 'utils/**', 'knowledge/**', 'database/**', 'tests/**', 'config.py', 'requirements*.txt', '.github/workflows/mobile.yml']
+    paths: ['mobile/**', 'frontend/**', 'xiaowo_web/**', 'services/**', 'agents/**', 'tools/**', 'utils/**', 'knowledge/**', 'database/**', 'tests/**', 'deploy/sidecars/**', 'config.py', 'requirements*.txt', 'scripts/restore_runtime_assets.py', 'docs/assets/**', '.github/workflows/mobile.yml']
   pull_request:
-    paths: ['mobile/**', 'frontend/**', 'xiaowo_web/**', 'services/**', 'agents/**', 'tools/**', 'utils/**', 'knowledge/**', 'database/**', 'tests/**', 'config.py', 'requirements*.txt', '.github/workflows/mobile.yml']
+    paths: ['mobile/**', 'frontend/**', 'xiaowo_web/**', 'services/**', 'agents/**', 'tools/**', 'utils/**', 'knowledge/**', 'database/**', 'tests/**', 'deploy/sidecars/**', 'config.py', 'requirements*.txt', 'scripts/restore_runtime_assets.py', 'docs/assets/**', '.github/workflows/mobile.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,6 +16,16 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Restore separately managed runtime assets
+        env:
+          XIAOWO_RUNTIME_ASSETS_URL: ${{ secrets.XIAOWO_RUNTIME_ASSETS_URL }}
+        run: |
+          if [ -z "$XIAOWO_RUNTIME_ASSETS_URL" ]; then
+            echo '::error::Configure XIAOWO_RUNTIME_ASSETS_URL with the asset bundle URL. See docs/外置素材恢复.md.'
+            exit 1
+          fi
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location "$XIAOWO_RUNTIME_ASSETS_URL" --output "$RUNNER_TEMP/xiaowo-assets.tar.gz"
+          python3 scripts/restore_runtime_assets.py "$RUNNER_TEMP/xiaowo-assets.tar.gz"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -35,6 +45,8 @@ jobs:
       - run: npm test --prefix frontend
       - run: node --test mobile/scripts/build-config.test.mjs
       - run: npm run build:debug --prefix mobile
+        env:
+          XIAOWO_MOBILE_API_BASE: https://xn--fiqy8y78zk5k.com/api/v1
       - name: Native unit tests
         working-directory: mobile/android
         run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug
@@ -62,4 +74,5 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - run: python -m pytest tests/web mobile/scripts/test_dev_server.py -q -rs
+      - run: python -m pip install --no-deps --require-hashes -r deploy/sidecars/crawl4ai_runtime/requirements.txt
+      - run: python -m pytest tests mobile/scripts/test_dev_server.py -q -rs

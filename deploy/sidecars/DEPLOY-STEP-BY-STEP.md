@@ -1,5 +1,7 @@
 # 小蜗联网 Sidecar 部署教程（宿主机逐步操作 · 2026-09-01）
 
+> 历史部署记录；新服务器优先使用 `README.md` 中的 2 核 / 4 GiB 配置和已核验的官方镜像摘要。不得直接复用下文的第三方镜像加速配置，也不要打印含密钥的 `.env` 或展开的 Compose 配置。
+
 > 适用：Ubuntu 24.04 云主机（192.167.103.3 / 114.214.241.119），仓库在 `/root/Desktop/小蜗`。
 > 你在**宿主机终端**（非 DSH 沙箱）执行以下步骤；每步都有预期结果。全部完成后把 Step 9 的清单发给 AI，AI 负责查验与后续启用。
 > 已由 AI 完成的准备工作：`deploy/sidecars/searxng/settings.yml` 引擎已换成本机可达组合（baidu/bing/sogou/360search/mojeek——原 brave/duckduckgo/wikipedia 本机不可达）。
@@ -68,13 +70,13 @@ openssl rand -base64 32     # 第 3 个 → SEARXNG_SECRET
 nano .env                   #（或用 vi）把三个值填进去；其余保持默认
 ```
 
-填好后 `cat .env` 检查：三个值都不是 `replace-with-...`；`XIAOWO_CRAWL4AI_RUNTIME_ATTESTED=false`（先保持 false，Step 7 后才改）。
+在本机编辑器内检查三个值都不是 `replace-with-...`；不要把 `.env` 输出到终端或日志。`XIAOWO_CRAWL4AI_RUNTIME_ATTESTED=false`（先保持 false，完成当前 README 的全部探针后才改）。
 
 ## Step 4 · 校验配置并启动
 
 ```bash
 cd /root/Desktop/小蜗/deploy/sidecars
-sudo docker compose --env-file .env -f compose.yml config     # 无报错、展开正常即通过
+sudo docker compose --env-file .env -f compose.yml config --quiet # 无报错即通过；不输出密钥
 sudo docker compose --env-file .env -f compose.yml build      # 构建 adapter（首次拉 python:3.13-slim）
 sudo docker compose --env-file .env -f compose.yml up -d
 ```
@@ -110,7 +112,7 @@ done
 ```bash
 curl -s http://127.0.0.1:11235/health | python3 -m json.tool
 ```
-预期：包含 `robots=true`、`egress_protection=true`、`allow_internal_urls=false`、`peer_ip_verification=true`、`llm_disabled=true`、`upstream_version=0.9.2`；`runtime_attested` 为 false（正常，下一步才核验）。
+预期：包含 `robots=true`、`egress_protection=true`、`allow_internal_urls=false`、`peer_ip_verification=true`、`llm_disabled=true`、`upstream_version=0.9.5`；`runtime_attested` 为 false（正常，下一步才核验）。
 
 ## Step 7 · 运行 attestation 探针
 
@@ -150,6 +152,6 @@ curl -s http://127.0.0.1:11235/health | python3 -m json.tool
 | `docker compose config` 报 `${...:?set ...}` | `.env` 没填好，回到 Step 3 |
 | 拉镜像 429 / 超时 | 换加速源顺序或改 1ms.run 或 rat.dev；再不行用 Watt Toolkit 加速（Steam++ 支持 Docker Hub） |
 | searxng 起来后 curl 返回 403 | 把 `formats: [html, json]` 保留（模板已显式配置），确认访问的是 JSON API 路径 |
-| adapter degraded 且显示 `upstream_version` 不是 0.9.2 | 镜像被替换了：`CRAWL4AI_IMAGE` 固定回 `unclecode/crawl4ai:0.9.2` 并重启 |
+| adapter degraded 且显示 `upstream_version` 不是 0.9.5 | 镜像被替换了：`CRAWL4AI_IMAGE` 固定回 `unclecode/crawl4ai:0.9.5` 并重启 |
 | crawl4ai-upstream 反复重启 | `docker compose logs crawl4ai-upstream` 看了发我（多半是 redis 密码/内存限制） |
-| 想固定镜像 digest（推荐生产） | `sudo docker image inspect --format '{{index .RepoDigests 0}}' unclecode/crawl4ai:0.9.2` 把结果填入 .env 的 `CRAWL4AI_IMAGE=unclecode/crawl4ai@sha256:...` 再 `up -d`（digest 变了须重跑 Step 7） |
+| 想固定镜像 digest（推荐生产） | `sudo docker image inspect --format '{{index .RepoDigests 0}}' unclecode/crawl4ai:0.9.5` 把结果填入 .env 的 `CRAWL4AI_IMAGE=unclecode/crawl4ai@sha256:...` 再 `up -d`（digest 变了须重跑 Step 7） |
