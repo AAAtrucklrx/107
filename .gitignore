@@ -78,6 +78,11 @@ docs/选课测试_轮*_Q*.png
 .pytest_tmp/
 .impeccable/
 data/
+# TypeScript source in this frontend directory is not runtime personal data.
+!frontend/src/data/
+frontend/src/data/*
+!frontend/src/data/*.ts
+!frontend/src/data/*.tsx
 database/*.db-wal
 database/*.db-shm
 scripts/qa60_run.py
@@ -155,3 +160,13 @@ deploy/server/get-pip.py
 *.jpeg
 *.gif
 *.webp
+
+# 2026-11-16：工作区残留；根目录没有 Node 应用
+/node_modules/
+/C:*xiaowo_kb*chroma_db/
+
+# 运行素材按用户决定外置；清单、CSS、说明仍随源码管理
+frontend/src/appearance/fonts/*.woff2
+frontend/public/naiwa/audio/*.wav
+frontend/public/naiwa/audio/*.mp3
+frontend/public/naiwa/audio/*.ogg

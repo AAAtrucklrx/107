@@ -14,3 +14,6 @@
 *.db   binary
 *.pyc  binary
 *.bin  binary
+
+# Historical unified diffs retain required context-line spaces.
+*.patch -whitespace
