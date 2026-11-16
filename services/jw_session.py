@@ -29,6 +29,14 @@ _access_guard: contextvars.ContextVar[Callable[[], None] | None] = contextvars.C
 )
 
 
+def mark_connection(client: Any, service: str, status: str) -> None:
+    states = getattr(client, '_xiaowo_connection_statuses', None)
+    if states is None:
+        states = {}
+        client._xiaowo_connection_statuses = states
+    states[service] = status
+
+
 def set_access_guard(guard: Callable[[], None]) -> contextvars.Token:
     """Carry live authorization into copied contexts, not just a login snapshot."""
     return _access_guard.set(guard)
@@ -93,6 +101,7 @@ def client_from_verified_payload(payload: dict) -> Any:
         return None
     client._logged_in = True
     client._student_data_id = data_id
+    client._xiaowo_connection_generation = payload.get('connection_generation') or ''
     return bind_verified_identity(client, payload["profile"])
 
 
@@ -106,6 +115,9 @@ def in_thread_context(call):
     identity = {"id": parent.student_id, **copy.deepcopy(getattr(parent, "_student_profile", {}))} if parent is not None else {}
     logged_in = bool(parent.is_logged_in) if parent is not None else False
     data_id = getattr(parent, "student_data_id", None)
+    connection_generation = getattr(parent, '_xiaowo_connection_generation', '')
+    reporter = getattr(parent, '_xiaowo_connection_report', None)
+    connection_revision = getattr(parent, '_xiaowo_connection_revision', None)
 
     def run(*args, **kwargs):
         def invoke():
@@ -121,6 +133,12 @@ def in_thread_context(call):
                     client.session.cookies.update(copy.deepcopy(jar))
                     client._logged_in = logged_in
                     client._student_data_id = data_id
+                    client._xiaowo_connection_generation = connection_generation
+                    client._xiaowo_connection_report = reporter
+                    if reporter is not None:
+                        from xiaowo_web.auth.mobile_connections import essential_cookies
+                        client._xiaowo_connection_revision = connection_revision
+                        client._xiaowo_connection_initial_cookies = essential_cookies(client)
                     bind_verified_identity(client, identity)
                 token = set_client(client)
             try:
@@ -129,6 +147,8 @@ def in_thread_context(call):
                 if token is not None:
                     reset_client(token)
                 if client is not None:
+                    if reporter is not None:
+                        reporter(client)
                     client.session.close()
         return context.run(invoke)
     return run
@@ -193,6 +213,8 @@ def client_from_cookie_blob(blob: str | None, *, settings: Any, probe: bool = Fa
     """cookie → CASClient（不触网，除非 probe=True）。"""
     if not blob:
         return None
+    if getattr(settings, 'environment', None) == 'production' and not getattr(settings, 'school_sso_enabled', False):
+        return None
     vault = SessionVault(settings.session_vault_key, ttl_seconds=settings.session_vault_ttl_seconds)
     if not vault.enabled:
         return None
@@ -205,6 +227,9 @@ def client_from_cookie_blob(blob: str | None, *, settings: Any, probe: bool = Fa
     if apply_cookies(client.session, cookies) == 0:
         return None
     client._logged_in = True if not probe else client.probe_jw_session()
+    # A stable opaque generation isolates different browser school connections.
+    import hashlib
+    client._xiaowo_connection_generation = hashlib.sha256(blob.encode()).hexdigest()
     return client
 
 

@@ -6,12 +6,16 @@ import asyncio
 import hashlib
 import json
 import secrets
+import time
 from dataclasses import dataclass, field
 from typing import Any
 
 from xiaowo_web.auth.models import Principal
 from xiaowo_web.chat.models import AnswerBundle, QaRunRequest
+from xiaowo_web.chat.diagnostics import run_diagnostics
+from xiaowo_web.chat.history_context import history_for_question, normalize_table
 from xiaowo_web.chat.privacy import is_personal_query
+from agents.qa.domain import young_tasks
 from xiaowo_web.chat.runner import QaRunner
 from xiaowo_web.errors import ApiError
 from xiaowo_web.settings import WebSettings
@@ -21,6 +25,7 @@ from utils.logger import get_logger
 
 
 log = get_logger(__name__)
+diagnostic_log = get_logger("xiaowo.chat.diagnostics")
 
 
 def _table_key(table: dict[str, Any]) -> str:
@@ -41,6 +46,8 @@ class _Job:
     initial_limitations: list[str]
     # compose 增量流式正文累积（超时部分收尾用；emit_delta 闭包写入）
     streamed: dict[str, str] = field(default_factory=dict)
+    tables: dict[str, dict] = field(default_factory=dict)
+    started_at: float = field(default_factory=time.monotonic)
 
 
 class ChatManager:
@@ -81,8 +88,14 @@ class ChatManager:
         effective_mode = mode
         limitations: list[str] = []
         if personal and mode != "local":
-            effective_mode = "local"
-            limitations.append("个人数据问题已按隐私规则限制为本地处理，未发送到互联网。")
+            # Only a deterministic public rules subtask may be supplemented.
+            # EvidenceAwareRunner constructs the public query itself; this
+            # never sends the original personal question to its pipeline.
+            if "rules" in young_tasks(question):
+                effective_mode = "auto"
+            else:
+                effective_mode = "local"
+                limitations.append("本题使用校内数据，未进行公开网络搜索。")
 
         history_owner = principal.history_owner_key
         if conversation_id and history_owner is None:
@@ -94,26 +107,40 @@ class ChatManager:
             conversation_id = conversation["conversation_id"]
 
         history: list[dict[str, str]] = []
+        history_context_private = False
         if conversation_id and history_owner:
             conversation = self.store.get_conversation(conversation_id, history_owner)
             if conversation:
-                history = [
-                    {"role": item["role"], "content": item["content"]}
-                    for item in conversation["messages"][-12:]
-                ]
+                history, history_context_private = history_for_question(conversation["messages"], question)
 
-        run = self.store.create_run(principal.session_key, mode)
+        run = self.store.create_run(principal.session_key, mode, history_owner=history_owner, conversation_id=conversation_id)
         streamed: dict[str, str] = {"text": ""}
+        tables: dict[str, dict] = {}
         emitted_keys = self._emitted_table_keys.setdefault(run.run_id, set())
 
         def _emit_table(table: dict) -> None:
+            if self._cancel_requested(run.run_id):
+                return
             # 记录内容指纹后实时推卡；run 结束时的重推会跳过已推过的卡
-            emitted_keys.add(_table_key(table))
-            self.store.append_event(run.run_id, "data.table", table)
+            table = normalize_table(table)
+            key = _table_key(table)
+            if key in emitted_keys:
+                return
+            tables[key] = table
+            emitted_keys.add(key)
+            try:
+                self.store.append_event(run.run_id, "data.table", table)
+            except KeyError:
+                return  # A cancelled/timed-out worker may finish after the run.
 
         def _emit_delta(delta: str) -> None:
+            if self._cancel_requested(run.run_id):
+                return
             streamed["text"] += delta
-            self.store.append_event(run.run_id, "answer.delta", {"delta": delta})
+            try:
+                self.store.append_event(run.run_id, "answer.delta", {"delta": delta})
+            except KeyError:
+                return
 
         request = QaRunRequest(
             run_id=run.run_id,
@@ -123,6 +150,7 @@ class ChatManager:
             principal=principal,
             conversation_id=conversation_id,
             chat_history=history,
+            history_context_private=history_context_private,
             emit_stage=lambda stage, message: self._stage(run.run_id, stage, message),
             emit_table=_emit_table,
             emit_delta=_emit_delta,
@@ -139,7 +167,7 @@ class ChatManager:
             },
         )
         task = asyncio.create_task(
-            self._execute(_Job(request=request, initial_limitations=limitations, streamed=streamed)),
+            self._execute(_Job(request=request, initial_limitations=limitations, streamed=streamed, tables=tables)),
             name=f"chat-run:{run.run_id}",
         )
         self._tasks[run.run_id] = task
@@ -167,10 +195,10 @@ class ChatManager:
                         self._stage(request.run_id, "web_search", "正在联网搜索")
                     else:
                         self._stage(request.run_id, "local_retrieval", "正在检索本地资料")
-                    # 2026-09-04 占位流式：答案生成前先出字（前端 completed 时用最终 claims 替换）
+                    # 占位段先给出进度；completed.markdown 是唯一最终正文。
                     self.store.append_event(request.run_id, "answer.segment", {
                         "segment_id": "__placeholder__",
-                        "markdown": "小蜗正在为你整理答案，请稍候…",
+                        "markdown": "小蛙助手正在为你整理答案，请稍候…",
                         "claim_ids": [],
                         "placeholder": True,
                     })
@@ -200,31 +228,21 @@ class ChatManager:
                         return
                     await self._complete(job, bundle)
         except TimeoutError:
-            if (job.streamed.get("text") or "").strip():
+            if (job.streamed.get("text") or "").strip() or job.tables:
                 # 2026-09-05 流式部分收尾：正文已在逐段推出时，超时不再整体失败，
                 # 以已生成内容收尾（truncated），前端保留已流出的文本
                 log.warning(
                     "chat run %s 生成超时，已有 %d 字流式正文，部分收尾",
                     request.run_id, len(job.streamed["text"]),
                 )
-                self._stage(request.run_id, "answering", "生成超时，展示已生成内容")
-                finished = self.store.finish_run(
-                    request.run_id,
-                    "completed",
-                    "answer.completed",
-                    {
-                        "answer_id": secrets.token_urlsafe(18),
-                        "claims": [],
-                        "sources": [],
-                        "limitations": ["生成超时，以上为已生成的部分内容；重新提问可获取完整回答。"],
-                        "terminal_reason": "GENERATION_TIMEOUT_PARTIAL",
-                        "truncated": True,
-                        "stage": "completed",
-                        "conversation_id": request.conversation_id,
-                    },
-                )
-                if finished is None:
-                    self._fail(request.run_id, "UPSTREAM_TIMEOUT", "回答超过时间预算，请重试。")
+                # Use the normal completion path so partial text and delivered
+                # tool cards survive reload and can ground a follow-up.
+                await self._complete(job, AnswerBundle(
+                    markdown=(job.streamed.get("text") or "").strip() or "已取得部分查询数据，但回答尚未整理完成。可展开下方数据查看。",
+                    structured=list(job.tables.values()),
+                    limitations=["生成超时，已保留部分内容；可继续提问获取完整回答。"],
+                    terminal_reason="GENERATION_TIMEOUT_PARTIAL", truncated=True,
+                ))
             else:
                 self._fail(request.run_id, "UPSTREAM_TIMEOUT", "回答超过时间预算，请重试。")
         except asyncio.CancelledError:
@@ -235,6 +253,9 @@ class ChatManager:
             self._fail(request.run_id, "INTERNAL_ERROR", "处理请求时发生错误，请重试。")
 
     async def _complete(self, job: _Job, bundle: AnswerBundle) -> None:
+        if self._cancel_requested(job.request.run_id):
+            self._finish_cancelled(job.request.run_id)
+            return
         # 意图埋点（2026-09-29）：本地嵌入分类结果写进 web_chat_runs，零 LLM 调用；
         # 埋点失败绝不影响答题。
         try:
@@ -256,6 +277,13 @@ class ChatManager:
             pass
 
         request = job.request
+        # A tool may have streamed its card before compose failed or returned a
+        # text-only bundle. Persist exactly what the user has already received.
+        final_tables = dict(job.tables)
+        for raw_table in bundle.structured:
+            table = normalize_table(raw_table)
+            final_tables[_table_key(table)] = table
+        bundle.structured = list(final_tables.values())
         self._stage(request.run_id, "answering", "正在生成回答")
         # B2: think 决策过程逐条推送(回答之前), 前端折叠卡展示
         for thought in bundle.thoughts:
@@ -269,10 +297,11 @@ class ChatManager:
                     for key in (
                         "source_id", "title", "display_url", "institution", "domain",
                         "published_at", "fetched_at", "level", "validity", "citation", "tags",
+                        "excerpt", "excerpt_kind", "excerpt_truncated",
                     )
                 },
             )
-        # 阶段1 结构化数据卡：工具表格以独立事件先于正文推流（前端先渲染卡片）。
+        # 数据卡可以先于正文送达；前端保留正文在前、数据预览在后的顺序。
         # act 节点已实时推过的卡在此跳过——旧实现两处都推，导致同一张卡发两条事件
         # （前端虽按 key 覆盖不可见，但浪费 SSE 带宽并在 web_chat_events 里多存一行）。
         emitted_keys = self._emitted_table_keys.get(request.run_id) or set()
@@ -308,17 +337,26 @@ class ChatManager:
                         "claims": bundle.claims,
                         "sources": bundle.sources,
                         "limitations": limitations,
+                        "structured": bundle.structured,
+                        "terminal_reason": bundle.terminal_reason,
+                        "truncated": bundle.truncated,
                     },
                 )
             except (KeyError, ValueError):
                 limitations.append("本次回答未能写入服务端历史。")
 
+        diagnostics = run_diagnostics(bundle, (time.monotonic() - job.started_at) * 1000)
         finished = self.store.finish_run(
             request.run_id,
             "completed",
             "answer.completed",
             {
                 "answer_id": answer_id,
+                "diagnostics": diagnostics,
+                # Canonical final prose; claims are verification metadata and
+                # can contain rejected statements, never a replacement answer.
+                "markdown": bundle.markdown,
+                "structured": bundle.structured,
                 "claims": bundle.claims,
                 "sources": bundle.sources,
                 "limitations": limitations,
@@ -328,6 +366,8 @@ class ChatManager:
                 "conversation_id": request.conversation_id,
             },
         )
+        if finished is not None:
+            diagnostic_log.info("run_diagnostics %s", json.dumps({"run_id": request.run_id, **diagnostics}, ensure_ascii=False, allow_nan=False))
         if finished is not None and bundle.ingestion_candidates and self.ingestion_sink is not None:
             namespace = "demo" if request.principal.auth_mode == "demo" else "production"
             task = asyncio.create_task(
@@ -403,6 +443,18 @@ class ChatManager:
             if run is not None and run.owner_key == principal.session_key:
                 task.cancel()
 
+    def cancel_history(self, principal: Principal, conversation_id: str | None = None) -> None:
+        owner = principal.history_owner_key
+        if owner is None:
+            return
+        for run_id in self.store.history_run_ids(owner, conversation_id):
+            run = self.store.get_run(run_id)
+            if run is not None:
+                self.store.request_cancel(run_id, run.owner_key)
+            task = self._tasks.get(run_id)
+            if task is not None:
+                task.cancel()
+
     def _task_done(self, run_id: str, task: asyncio.Task[None]) -> None:
         self._tasks.pop(run_id, None)
         self._emitted_table_keys.pop(run_id, None)  # 去重账本随 run 结束释放，避免泄漏
@@ -410,11 +462,16 @@ class ChatManager:
             self._finish_cancelled(run_id)
 
     def _stage(self, run_id: str, stage: str, message: str) -> None:
-        self.store.append_event(run_id, "stage.changed", {"stage": stage, "message": message})
+        if self._cancel_requested(run_id):
+            return
+        try:
+            self.store.append_event(run_id, "stage.changed", {"stage": stage, "message": message})
+        except KeyError:
+            return
 
     def _cancel_requested(self, run_id: str) -> bool:
         run = self.store.get_run(run_id)
-        return run is None or run.cancel_requested
+        return run is None or run.cancel_requested or run.status in {"completed", "failed", "cancelled"}
 
     def _finish_cancelled(self, run_id: str) -> None:
         self.store.finish_run(

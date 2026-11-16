@@ -93,6 +93,9 @@ class WebStore:
                 ("rewritten_query", "ALTER TABLE web_chat_runs ADD COLUMN rewritten_query TEXT"),
                 ("rewrite_ms", "ALTER TABLE web_chat_runs ADD COLUMN rewrite_ms REAL"),
                 ("rewrite_fallback", "ALTER TABLE web_chat_runs ADD COLUMN rewrite_fallback INTEGER"),
+                ("history_owner", "ALTER TABLE web_chat_runs ADD COLUMN history_owner TEXT"),
+                ("conversation_id", "ALTER TABLE web_chat_runs ADD COLUMN conversation_id TEXT"),
+                ("history_generation", "ALTER TABLE web_chat_runs ADD COLUMN history_generation INTEGER NOT NULL DEFAULT 0"),
             ):
                 if column not in run_columns:
                     conn.execute(ddl)
@@ -108,7 +111,15 @@ class WebStore:
         conn.execute("PRAGMA foreign_keys = ON")
         conn.execute("PRAGMA journal_mode = WAL")
         conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA secure_delete = ON")
         return conn
+
+    def _open_text(self, value: str) -> str:
+        """Read old rows until the reviewed, explicit migration seals them."""
+        return self._cipher.open(value) if value.startswith(("gcm:", "plain:")) else value
+
+    def _open_json(self, value: str) -> Any:
+        return json.loads(self._open_text(value or "{}"))
 
     def healthcheck(self) -> bool:
         try:
@@ -151,7 +162,7 @@ class WebStore:
                     token_hash,
                     principal_id,
                     auth_mode,
-                    json.dumps(profile, ensure_ascii=False, separators=(",", ":")),
+                    self._cipher.seal(json.dumps(profile, ensure_ascii=False, separators=(",", ":"))),
                     int(is_admin),
                     _secret_hash(raw_csrf),
                     timestamp,
@@ -206,7 +217,7 @@ class WebStore:
         return Principal(
             principal_id=row["principal_id"],
             auth_mode=row["auth_mode"],
-            profile=json.loads(row["profile_json"] or "{}"),
+            profile=self._open_json(row["profile_json"]),
             is_admin=bool(row["is_admin"]),
             session_key=token_hash,
         )
@@ -254,7 +265,8 @@ class WebStore:
             )
             conn.commit()
 
-    def create_run(self, owner_key: str, mode: str, *, now: float | None = None) -> RunRecord:
+    def create_run(self, owner_key: str, mode: str, *, now: float | None = None,
+                   history_owner: str | None = None, conversation_id: str | None = None) -> RunRecord:
         timestamp = time.time() if now is None else now
         run = RunRecord(
             run_id=secrets.token_urlsafe(18),
@@ -263,7 +275,7 @@ class WebStore:
             status="queued",
             created_at=timestamp,
             updated_at=timestamp,
-            expires_at=timestamp + self.settings.run_event_retention_seconds,
+            expires_at=timestamp + min(self.settings.run_event_retention_seconds, 3600),
             cancel_requested=False,
             error_code=None,
         )
@@ -272,8 +284,10 @@ class WebStore:
                 """
                 INSERT INTO web_chat_runs(
                     run_id, owner_key, mode, status, created_at, updated_at,
-                    expires_at, cancel_requested, error_code
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, 0, NULL)
+                    expires_at, cancel_requested, error_code, history_owner, conversation_id,
+                    history_generation
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, 0, NULL, ?, ?,
+                    COALESCE((SELECT generation FROM web_history_epochs WHERE owner_key=?),0))
                 """,
                 (
                     run.run_id,
@@ -283,6 +297,9 @@ class WebStore:
                     run.created_at,
                     run.updated_at,
                     run.expires_at,
+                    history_owner,
+                    conversation_id,
+                    history_owner,
                 ),
             )
             conn.commit()
@@ -485,8 +502,8 @@ class WebStore:
         ).fetchone()
         return int(row["next_sequence"])
 
-    @staticmethod
     def _insert_event(
+        self,
         conn: sqlite3.Connection,
         run_id: str,
         sequence: int,
@@ -503,7 +520,7 @@ class WebStore:
                 run_id,
                 sequence,
                 event_type,
-                json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+                self._cipher.seal(json.dumps(payload, ensure_ascii=False, separators=(",", ":"))),
                 timestamp,
             ),
         )
@@ -549,7 +566,7 @@ class WebStore:
                 run_id,
                 int(item["sequence"]),
                 item["event_type"],
-                json.loads(item["payload_json"] or "{}"),
+                self._open_json(item["payload_json"]),
                 float(item["created_at"]),
             )
             for item in rows
@@ -572,7 +589,7 @@ class WebStore:
                 run_id,
                 int(row["sequence"]),
                 row["event_type"],
-                json.loads(row["payload_json"] or "{}"),
+                self._open_json(row["payload_json"]),
                 float(row["created_at"]),
             )
             for row in rows
@@ -617,7 +634,7 @@ class WebStore:
                 (
                     conversation_id,
                     owner_key,
-                    normalized_title,
+                    self._cipher.seal(normalized_title),
                     timestamp,
                     timestamp,
                     timestamp + HISTORY_RETENTION_SECONDS,
@@ -673,7 +690,7 @@ class WebStore:
                         run_id,
                         role,
                         self._cipher.seal(content),
-                        json.dumps(metadata if role == "assistant" else {}, ensure_ascii=False),
+                        self._cipher.seal(json.dumps(metadata if role == "assistant" else {}, ensure_ascii=False)),
                         timestamp + offset * 0.000001,
                     ),
                 )
@@ -713,7 +730,7 @@ class WebStore:
         items = [
             {
                 "conversation_id": row["conversation_id"],
-                "title": row["title"],
+                "title": self._open_text(row["title"]),
                 "created_at": _utc_iso(row["created_at"]),
                 "updated_at": _utc_iso(row["updated_at"]),
             }
@@ -751,7 +768,7 @@ class WebStore:
             ).fetchall()
         return {
             "conversation_id": conversation["conversation_id"],
-            "title": conversation["title"],
+            "title": self._open_text(conversation["title"]),
             "created_at": _utc_iso(conversation["created_at"]),
             "updated_at": _utc_iso(conversation["updated_at"]),
             "messages": [
@@ -760,7 +777,7 @@ class WebStore:
                     "run_id": row["run_id"],
                     "role": row["role"],
                     "content": self._cipher.open(row["content_value"]),
-                    "metadata": json.loads(row["metadata_json"] or "{}"),
+                    "metadata": self._open_json(row["metadata_json"]),
                     "created_at": _utc_iso(row["created_at"]),
                 }
                 for row in messages
@@ -769,6 +786,10 @@ class WebStore:
 
     def delete_conversation(self, conversation_id: str, owner_key: str) -> bool:
         with self._write_lock, self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            if conn.execute("SELECT 1 FROM web_conversations WHERE conversation_id=? AND owner_key=?", (conversation_id, owner_key)).fetchone() is None:
+                return False
+            self._delete_history_runs(conn, owner_key, conversation_id)
             changed = conn.execute(
                 "DELETE FROM web_conversations WHERE conversation_id = ? AND owner_key = ?",
                 (conversation_id, owner_key),
@@ -778,12 +799,41 @@ class WebStore:
 
     def delete_all_conversations(self, owner_key: str) -> int:
         with self._write_lock, self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute("INSERT INTO web_history_epochs VALUES (?,1) ON CONFLICT(owner_key) DO UPDATE SET generation=generation+1", (owner_key,))
+            self._delete_history_runs(conn, owner_key)
             changed = conn.execute(
                 "DELETE FROM web_conversations WHERE owner_key = ?",
                 (owner_key,),
             ).rowcount
             conn.commit()
         return int(changed)
+
+    def history_run_ids(self, owner_key: str, conversation_id: str | None = None) -> list[str]:
+        with self._connect() as conn:
+            return self._history_run_ids(conn, owner_key, conversation_id)
+
+    @staticmethod
+    def _history_run_ids(conn, owner_key: str, conversation_id: str | None = None) -> list[str]:
+        if conversation_id:
+            rows = conn.execute("""SELECT run_id FROM web_chat_runs WHERE history_owner=? AND conversation_id=?
+                UNION SELECT m.run_id FROM web_messages m JOIN web_conversations c USING(conversation_id)
+                WHERE c.owner_key=? AND c.conversation_id=? AND m.run_id IS NOT NULL""",
+                (owner_key, conversation_id, owner_key, conversation_id)).fetchall()
+        else:
+            rows = conn.execute("""SELECT run_id FROM web_chat_runs WHERE history_owner=?
+                UNION SELECT m.run_id FROM web_messages m JOIN web_conversations c USING(conversation_id)
+                WHERE c.owner_key=? AND m.run_id IS NOT NULL
+                UNION SELECT r.run_id FROM web_chat_runs r JOIN web_sessions s ON r.owner_key=s.token_hash
+                WHERE ?='cas:' || s.principal_id AND s.auth_mode='cas'""", (owner_key, owner_key, owner_key)).fetchall()
+        return [str(row[0]) for row in rows]
+
+    def _delete_history_runs(self, conn, owner_key: str, conversation_id: str | None = None) -> None:
+        for run_id in self._history_run_ids(conn, owner_key, conversation_id):
+            conn.execute("DELETE FROM answer_feedback WHERE run_id=?", (run_id,))
+            conn.execute("DELETE FROM web_chat_runs WHERE run_id=?", (run_id,))
+            conn.execute("DELETE FROM web_run_tombstones WHERE run_id=?", (run_id,))
+            self._event_sequences.pop(run_id, None)
 
     def reset_demo_owner(self, principal: Principal) -> dict[str, int]:
         """Clear mutable data owned by one demo session, never another namespace."""
@@ -836,7 +886,7 @@ class WebStore:
                 (run_id,),
             ).fetchall()
         return any(
-            str(json.loads(row["payload_json"] or "{}").get("answer_id") or "") == answer_id
+            str(self._open_json(row["payload_json"]).get("answer_id") or "") == answer_id
             for row in rows
         )
 
@@ -857,7 +907,7 @@ class WebStore:
             ).fetchall()
         for row in rows:
             try:
-                payload = json.loads(row["payload_json"] or "{}")
+                payload = self._open_json(row["payload_json"])
             except (TypeError, ValueError):
                 continue
             if str(payload.get("answer_id") or "") != answer_id:
@@ -901,7 +951,7 @@ class WebStore:
             if row["role"] != "assistant":
                 continue
             try:
-                meta = json.loads(row["metadata_json"] or "{}")
+                meta = self._open_json(row["metadata_json"])
             except (TypeError, ValueError):
                 meta = {}
             if not first_answer:
@@ -932,12 +982,11 @@ class WebStore:
             ).fetchone()
         return None if row is None else self._feedback_row(row)
 
-    @staticmethod
-    def _feedback_row(row: sqlite3.Row) -> dict[str, Any]:
+    def _feedback_row(self, row: sqlite3.Row) -> dict[str, Any]:
         keys = set(row.keys())
         raw_sources = row["sources_json"] if "sources_json" in keys else None
         try:
-            sources = json.loads(raw_sources) if raw_sources else []
+            sources = self._open_json(raw_sources) if raw_sources else []
         except (TypeError, ValueError):
             sources = []
         return {
@@ -1090,7 +1139,7 @@ class WebStore:
                     sealed_detail,
                     timestamp,
                     timestamp + 30 * 24 * 60 * 60,
-                    json.dumps(sources or [], ensure_ascii=False)[:20000],
+                    self._cipher.seal(json.dumps(sources or [], ensure_ascii=False)[:20000]),
                 ),
             )
             conn.commit()

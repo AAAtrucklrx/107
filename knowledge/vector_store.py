@@ -38,14 +38,16 @@ def shared_embedder() -> tuple[Any, str]:
 
 
 _PREWARMED: set[str] = set()
+_PREWARM_LOCK = threading.Lock()
 
 
 def prewarm_embedder() -> None:
     """后台预热共享 embedder（服务启动时调用，不阻塞）：
     本地模型首次加载 ~20s，预热后首问 1s 生效；重复调用幂等。"""
-    if _EMBEDDER_CACHE.get("shared") is not None or "embedder" in _PREWARMED:
-        return
-    _PREWARMED.add("embedder")
+    with _PREWARM_LOCK:
+        if _EMBEDDER_CACHE.get("shared") is not None or "embedder" in _PREWARMED:
+            return
+        _PREWARMED.add("embedder")
 
     def _load() -> None:
         # 不加外层锁：_init_embedding 内部已持锁并做二次检查（防重入死锁+防双载）
@@ -53,7 +55,10 @@ def prewarm_embedder() -> None:
             shared_embedder()
             log.info("embedder 已预热")
         except Exception as e:  # noqa: BLE001
-            log.warning(f"embedder 预热失败: {e}")
+            log.warning("embedder 预热失败: %s", type(e).__name__)
+        finally:
+            with _PREWARM_LOCK:
+                _PREWARMED.discard("embedder")
 
     threading.Thread(target=_load, name="embedder-prewarm", daemon=True).start()
 
@@ -108,7 +113,11 @@ class FAQVectorStore:
             if cached is not None:
                 self._embed_method = cached[1]
                 return cached[0]
+            # Keep construction inside the lock: otherwise concurrent first
+            # requests can each probe and publish a different shared embedder.
+            return self._load_embedding()
 
+    def _load_embedding(self):
         from utils.llm_client import llm_circuit_open
 
         def _cache(model, method):
@@ -127,12 +136,7 @@ class FAQVectorStore:
         else:
             _use_api = not llm_circuit_open() and self._probe_embedding_api()
         if _use_api:
-            from chromadb.utils.embedding_functions import OpenAIEmbeddingFunction
-            ef = OpenAIEmbeddingFunction(
-                api_key=EMBEDDING_CONFIG["api_key"],
-                api_base=EMBEDDING_CONFIG["api_base"],
-                model_name=EMBEDDING_CONFIG["api_model"],
-            )
+            ef = _OpenAIEmbeddingBatch()
             log.info("Embedding: API 模式")
             return _cache(_APIEmbedder(ef), "api")
 
@@ -150,19 +154,16 @@ class FAQVectorStore:
         的 embedding 模式选择，不殃及后续 LLM 调用。
         """
         try:
-            import openai
-            client = openai.OpenAI(
-                base_url=EMBEDDING_CONFIG["api_base"],
-                api_key=EMBEDDING_CONFIG["api_key"],
-                timeout=timeout,
-                max_retries=0,
-            )
-            client.embeddings.create(model=EMBEDDING_CONFIG["api_model"], input=["test"])
+            ef = _OpenAIEmbeddingBatch(timeout=timeout, max_retries=0)
+            try:
+                _APIEmbedder(ef).encode(["test"])
+            finally:
+                ef.client.close()
             return True
         except Exception as e:
             from utils.llm_client import mark_llm_down_if_unreachable
             mark_llm_down_if_unreachable(e)
-            log.warning(f"Embedding API 不可用（{timeout}s 探测失败）: {e}")
+            log.warning("Embedding API 不可用（%ss 探测失败）: %s", timeout, type(e).__name__)
             return False
 
     def _collection_dim(self) -> int | None:
@@ -493,17 +494,107 @@ def _nuke_chroma_db(persist_dir: str, keep=None) -> list:
     return skipped
 
 
+def _validated_vectors(value, count: int, dimension: int | None = None):
+    """Reject incomplete/non-numeric vectors before callers can cache or insert."""
+    import numpy as np
+    try:
+        vectors = np.asarray(value)
+        if (vectors.ndim != 2 or vectors.shape[0] != count or vectors.shape[1] == 0
+                or vectors.dtype.kind not in "iuf"):
+            raise ValueError
+        with np.errstate(over="ignore", invalid="ignore"):
+            vectors = vectors.astype(np.float32)
+        if not np.isfinite(vectors).all() or not np.any(vectors != 0, axis=1).all():
+            raise ValueError
+        if dimension is not None and vectors.shape[1] != dimension:
+            raise ValueError
+    except (TypeError, ValueError, OverflowError):
+        # No response values or input text in diagnostics.
+        raise ValueError("Invalid embedding response: count, dimension or numeric values") from None
+    return vectors
+
+
+class EmbeddingAPIError(RuntimeError):
+    """Safe provider diagnostics: never retain the response body or input."""
+
+    def __init__(self, error_type: str, status_code: int | None):
+        self.status_code = status_code
+        super().__init__(f"Embedding API request failed ({error_type}, status={status_code})")
+
+
+class _OpenAIEmbeddingBatch:
+    """One bounded SDK request, restoring the API's documented index ordering."""
+
+    def __init__(self, *, timeout: float = 10.0, max_retries: int = 1):
+        import openai
+        self.model = EMBEDDING_CONFIG["api_model"]
+        self.client = openai.OpenAI(
+            api_key=EMBEDDING_CONFIG["api_key"], base_url=EMBEDDING_CONFIG["api_base"],
+            timeout=timeout, max_retries=max_retries,
+        )
+
+    def __call__(self, texts):
+        import openai
+        try:
+            response = self.client.embeddings.create(
+                model=self.model, input=texts, encoding_format="float")
+        except openai.APIError as exc:
+            # SDK errors may echo input/credentials in provider response bodies.
+            status = getattr(exc, "status_code", None)
+            raise EmbeddingAPIError(type(exc).__name__, status) from None
+        data = response.data
+        if not isinstance(data, list) or len(data) != len(texts):
+            raise ValueError("Invalid embedding response: result count")
+        by_index = {}
+        for item in data:
+            index = item.index
+            if type(index) is not int or index not in range(len(texts)) or index in by_index:
+                raise ValueError("Invalid embedding response: result indices")
+            by_index[index] = item.embedding
+        return [by_index[index] for index in range(len(texts))]
+
+
 class _APIEmbedder:
     """OpenAI 兼容 API embedding 适配器：统一 encode() 接口，兼容本地模型与关键词 fallback"""
 
     def __init__(self, ef):
         self._ef = ef
+        self._dimension = None
+        self._dimension_lock = threading.Lock()
 
     def encode(self, texts):
         import numpy as np
         if isinstance(texts, str):
             texts = [texts]
-        return np.array(self._ef(texts), dtype=np.float32)
+        texts = list(texts)
+        if any(not isinstance(text, str) or not text.strip() for text in texts):
+            raise ValueError("Embedding inputs must be nonempty strings")
+        with self._dimension_lock:
+            dimension = self._dimension
+        if not texts:
+            return np.empty((0, dimension or 0), dtype=np.float32)
+        batches = []
+        # Bailian text-embedding-v3/v4: at most 10 strings/request. Keep the
+        # common adapter conservative for all OpenAI-compatible providers.
+        # https://help.aliyun.com/zh/model-studio/text-embedding-synchronous-api
+        for offset in range(0, len(texts), 10):
+            batch = texts[offset:offset + 10]
+            try:
+                vectors = _validated_vectors(self._ef(batch), len(batch), dimension)
+            except Exception as exc:
+                log.warning("Embedding batch failed: offset=%d size=%d error=%s status=%s",
+                            offset, len(batch), type(exc).__name__, getattr(exc, "status_code", None))
+                raise
+            dimension = vectors.shape[1]
+            batches.append(vectors)
+        result = np.concatenate(batches, axis=0)
+        # Publish only after every batch has succeeded, including concurrent
+        # first calls; a partial request must never establish a vector space.
+        with self._dimension_lock:
+            if self._dimension is not None and self._dimension != dimension:
+                raise ValueError("Invalid embedding response: dimension changed")
+            self._dimension = dimension
+        return result
 
 
 class _KeywordEmbedder:

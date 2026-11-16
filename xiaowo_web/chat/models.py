@@ -23,6 +23,9 @@ class QaRunRequest:
     emit_table: Callable[[dict], None] | None = None
     # compose 增量流式：正文 token 推流（answer.delta 事件，前端拼接显示）
     emit_delta: Callable[[str], None] | None = None
+    # True only when this turn's bounded history reference uses an account
+    # table. Evidence routing must not send such follow-up references to search.
+    history_context_private: bool = False
 
 
 @dataclass(slots=True)

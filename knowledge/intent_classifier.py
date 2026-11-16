@@ -5,6 +5,7 @@
 意图定义见 agents/qa/intents.py（单一事实来源）
 """
 
+import threading
 import numpy as np
 from utils.logger import get_logger
 
@@ -12,7 +13,6 @@ from agents.qa.intents import INTENTS
 
 log = get_logger("xiaowo.intent")
 
-_TOP3_SCORE_FLOOR = 1e-9
 # 域外判据（2026-09-29）：最高相似度低于此阈值且句中没有校园词 → 判为「世界知识」，
 # 而不是硬塞进最接近的校内意图（线上实测 20.2% 的低置信度多为此类）。
 _OUT_OF_SCOPE_FLOOR = 0.35
@@ -36,22 +36,41 @@ class IntentClassifier:
         # embedder 需提供 encode(texts) -> np.ndarray；None 时复用 FAQVectorStore 的嵌入模型
         self._embedder = embedder
         self._example_vectors = None
+        self._embedder_lock = threading.Lock()
+        self._examples_lock = threading.Lock()
+        self._diagnostics_lock = threading.Lock()
+        self._last_failure_type = None
+        self._last_failure_status = None
+
+    def diagnostics(self) -> dict:
+        """Non-blocking health snapshot; never initializes or reveals text/vectors."""
+        with self._diagnostics_lock:
+            vectors = self._example_vectors
+            return {"initialized": vectors is not None,
+                    "example_count": int(vectors.shape[0]) if vectors is not None else 0,
+                    "dimensions": int(vectors.shape[1]) if vectors is not None else None,
+                    "last_failure_type": self._last_failure_type,
+                    "last_failure_status": self._last_failure_status}
 
     def _get_embedder(self):
-        if self._embedder is None:
-            from knowledge.vector_store import FAQVectorStore
-            self._embedder = FAQVectorStore().embedding_model
-        return self._embedder
+        with self._embedder_lock:
+            if self._embedder is None:
+                from knowledge.vector_store import shared_embedder
+                self._embedder = shared_embedder()[0]
+            return self._embedder
 
     def _cached_example_vectors(self) -> np.ndarray:
-        if self._example_vectors is None:
-            examples = [ex for exs in INTENTS.values() for ex in exs]
-            self._example_vectors = np.asarray(
-                self._get_embedder().encode(examples), dtype=np.float32
-            )
-            norms = np.linalg.norm(self._example_vectors, axis=1, keepdims=True)
-            self._example_vectors = self._example_vectors / (norms + _TOP3_SCORE_FLOOR)
-        return self._example_vectors
+        from knowledge.vector_store import _validated_vectors
+        with self._examples_lock:
+            if self._example_vectors is None:
+                examples = [ex for exs in INTENTS.values() for ex in exs]
+                vectors = _validated_vectors(self._get_embedder().encode(examples), len(examples))
+                norms = np.linalg.norm(vectors.astype(np.float64), axis=1, keepdims=True)
+                normalized = (vectors / norms).astype(np.float32)
+                normalized.setflags(write=False)
+                with self._diagnostics_lock:
+                    self._example_vectors = normalized
+            return self._example_vectors
 
     def classify(self, text: str, top_n: int = 3) -> dict:
         text = (text or "").strip()
@@ -60,13 +79,22 @@ class IntentClassifier:
         try:
             return self._classify_by_embedding(text, top_n)
         except Exception as e:
-            log.warning(f"意图嵌入分类失败，降级为关键词匹配: {e}")
+            with self._diagnostics_lock:
+                self._last_failure_type = type(e).__name__
+                self._last_failure_status = getattr(e, "status_code", None)
+            log.warning("意图嵌入分类失败，降级为关键词匹配: %s status=%s",
+                        type(e).__name__, getattr(e, "status_code", None))
             return self._classify_by_keyword(text, top_n)
 
     def _classify_by_embedding(self, text: str, top_n: int) -> dict:
-        query_vec = np.asarray(self._get_embedder().encode([text]), dtype=np.float32)[0]
-        query_vec = query_vec / (np.linalg.norm(query_vec) + _TOP3_SCORE_FLOOR)
-        sims = self._cached_example_vectors() @ query_vec
+        from knowledge.vector_store import _validated_vectors, _KeywordEmbedder
+        embedder = self._get_embedder()
+        if isinstance(embedder, _KeywordEmbedder):
+            return self._classify_by_keyword(text, top_n)
+        examples = self._cached_example_vectors()
+        query_vec = _validated_vectors(embedder.encode([text]), 1, examples.shape[1])[0]
+        query_vec = query_vec / np.linalg.norm(query_vec.astype(np.float64))
+        sims = examples @ query_vec
 
         scores: dict[str, float] = {}
         offset = 0
@@ -95,7 +123,7 @@ class IntentClassifier:
         ranked = sorted(scores.items(), key=lambda kv: -kv[1])
         top3 = [{"intent": k, "score": round(v, 4)} for k, v in ranked[:top_n]]
         if ranked[0][1] < _OUT_OF_SCOPE_FLOOR and not _looks_campus(text):
-            return {"intent": "世界知识", "top3": top3, "method": "embedding+out_of_scope"}
+            return {"intent": "世界知识", "top3": top3, "method": "keyword+out_of_scope"}
         return {
             "intent": ranked[0][0],
             "top3": [{"intent": k, "score": v} for k, v in ranked[:top_n]],
@@ -104,13 +132,25 @@ class IntentClassifier:
 
 
 _default_classifier: IntentClassifier | None = None
+_default_classifier_lock = threading.Lock()
+
+
+def classifier_diagnostics() -> dict:
+    """Read process-local classifier status without triggering a provider call."""
+    with _default_classifier_lock:
+        classifier = _default_classifier
+    if classifier is None:
+        return {"initialized": False, "example_count": 0, "dimensions": None,
+                "last_failure_type": None, "last_failure_status": None}
+    return classifier.diagnostics()
 
 
 def classify(text: str, top_n: int = 3) -> dict:
     """模块级便捷入口：复用共享实例（复用知识库嵌入模型，示例向量只算一次）"""
     global _default_classifier
-    if _default_classifier is None:
-        _default_classifier = IntentClassifier()
+    with _default_classifier_lock:
+        if _default_classifier is None:
+            _default_classifier = IntentClassifier()
     return _default_classifier.classify(text, top_n)
 
 

@@ -2,10 +2,28 @@
 
 from __future__ import annotations
 
+import re
+
 from xiaowo_web.evidence.models import ClaimAssessment, EvidenceSource
 
 
 _RELIABLE_LEVELS = frozenset({"official_primary", "reliable_independent"})
+
+
+def claim_requires_confirmation(text: str) -> bool:
+    """Operational facts need the existing reliable-source confirmation gate."""
+    return bool(re.search(
+        r"截止|截至|最晚|报名时间|开始时间|结束时间|学分|学时|费用|金额|缴费|分数线|名额|资格|必须|不得|"
+        r"\d+(?:元|分|人|日|号|时)|[一二三四五六七八九十廿]+月[一二三四五六七八九十廿]+[日号]|"
+        r"(?:报名|选课|申请|提交|材料).{0,20}(?:关闭|开始|结束|开放|前提交|前交齐|周[一二三四五六日天])", text))
+
+
+def can_attribute_single_source(sources: list[EvidenceSource], text: str) -> bool:
+    """The sidecar may quote a noncritical reference without claiming confirmation."""
+    usable = [source for source in sources if source.usable and not source.expired]
+    return (not claim_requires_confirmation(text)
+            and any(source.relation == "supports" and source.level != "unverified" for source in usable)
+            and not any(source.relation == "contradicts" for source in usable))
 
 
 def _same_family(left: EvidenceSource, right: EvidenceSource) -> bool:

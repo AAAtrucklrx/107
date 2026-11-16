@@ -63,15 +63,9 @@ class CampusService:
                 student_id=student_id,
             )
         else:
-            from tools.activity_tools import query_activities
-
-            result = query_activities.invoke({
-                "keyword": query,
-                "category": category,
-                "time_window": time_window,
-                "limit": limit,
-                "student_id": student_id,
-            })
+            from tools.activity_tools import browse_activities
+            result = browse_activities(keyword=query, category=category, time_window=time_window,
+                                       limit=limit, student_id=student_id)
         if result.get("error"):
             return {
                 "items": [],
@@ -89,7 +83,9 @@ class CampusService:
                 "title": a.get("name") or "",
                 "name": a.get("name") or "",
                 "category": a.get("category") or "",
-                "description": a.get("description") or "",
+                # Five-education module comes from Young, independently of project type.
+                "module": a.get("module"),
+                "description": str(a.get("description") or "")[:600],
                 "location": a.get("place") or "",
                 "start_time": a.get("start") or None,
                 "end_time": a.get("end") or None,
@@ -99,6 +95,11 @@ class CampusService:
                 "form": a.get("form") or "",
             })
         return {
+            "schema_version": 1,
+            "scope": "account",
+            "owner": result.get("owner") or {"student_id": student_id},
+            # Filtered/today/top-N lists cannot replace the full account snapshot.
+            "complete": not (query or category or time_window) and limit == 0 and len(items) == int(result.get("total_enrolment", len(items))),
             "items": items,
             "count": len(items),
             # 平台报名中活动总数（本次返回可能是其子集，limit=0 时为全量）
@@ -111,6 +112,42 @@ class CampusService:
             },
             "limitations": (["活动来自历史快照，请在报名前前往官方页面核验。"] if stale else []),
         }
+
+    def activity_detail(self, activity_id: str, student_id: str) -> dict[str, Any]:
+        from datetime import datetime, timezone
+        from services.personal_resource_cache import current_cache, connection_generation
+        from services.young_session import YoungSessionError
+        from tools.activity_tools import _fetch_enrolment_cached, _young_service, _plain_text
+        from xiaowo_web.errors import ApiError
+        try:
+            service = _young_service()
+            if service is None or service.student_id != student_id:
+                raise ApiError(409, "YOUNG_AUTH_REQUIRED", "请先连接学校账号。")
+            rows, _ = _fetch_enrolment_cached()
+            if not any(str(row.id) == activity_id for row in rows):
+                raise ApiError(404, "ACTIVITY_NOT_FOUND", "该活动已不在当前可报名列表中，请刷新后再试。")
+            def load():
+                raw = service.fetch_item_detail(activity_id)
+                service.check_access()
+                if not isinstance(raw, dict):
+                    raise YoungSessionError("YOUNG_UNAVAILABLE", "活动详情暂不可用。")
+                values = {"location": raw.get("placeInfo"), "description": raw.get("baseContent") or raw.get("conceive"),
+                          "form": raw.get("formName") or raw.get("form_dictText"),
+                          "organizer": raw.get("businessDeptName"),
+                          "contact": " ".join(str(raw.get(key) or "").strip() for key in ("linkMan", "tel")).strip()}
+                return {key: _plain_text(value)[:12000] for key, value in values.items() if isinstance(value, (str, int)) and str(value).strip()}
+            cache = current_cache()
+            value = cache.fetch(student_id, connection_generation(service.client), "young_activity_detail", activity_id,
+                                load, freshness=900, source="young", fallback_on_error=lambda exc: isinstance(exc, YoungSessionError)
+                                and exc.code not in {"YOUNG_AUTH_REQUIRED", "YOUNG_IDENTITY_MISMATCH"}) if cache else None
+            item = value["data"] if value else load()
+            service.check_access()
+            stamp = datetime.fromtimestamp(value["fetched_at"], timezone.utc) if value else datetime.now(timezone.utc)
+            return {"item": {"id": activity_id, **item}, "owner": {"student_id": student_id},
+                    "fetched_at": stamp.isoformat().replace("+00:00", "Z"), "stale": bool(value and value["stale"])}
+        except YoungSessionError as exc:
+            raise ApiError(409 if exc.code in {"YOUNG_AUTH_REQUIRED", "YOUNG_IDENTITY_MISMATCH"} else 503,
+                           exc.code, exc.message) from None
 
     def _load_links(self) -> list[dict[str, Any]]:
         if self._links is None:

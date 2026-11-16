@@ -3,9 +3,9 @@
 数据源: data/course_data.db（icourse.club 真实评课, 8 表结构见 database/schema_course.sql）
 
 推荐原则:
-- 培养方案先约束候选：必修缺口优先，方案内选修优先于方向补充课
+- 公开课程发现从全校评课池筛选；只有方案规划才以培养方案约束候选
 - 用户明确需求参与排序：兴趣、课程范围、工作量、给分、挑战性、教师和目标学期
-- 自动画像只在用户没有明确需求时作为缺省信号，不能覆盖用户本轮表达
+- 公开发现不自动使用 GPA 或专业画像；旧参数调用保留兼容行为
 - 评分采用小样本收缩，避免少量满分评论压过稳定课程
 - 无个人成绩、个人方案或实时排课时明确降级，不伪造匹配结论
 """
@@ -929,6 +929,12 @@ def _merge_candidate_rows(*pools: list) -> list[dict]:
 def _candidate_pool(conn: sqlite3.Connection, profile: dict,
                     hard_keywords: list[str]) -> tuple[list[dict], bool]:
     """构造候选池：keywords 保持硬限定，其余兴趣只负责聚焦和排序。"""
+    if profile.get("_request") is not None:
+        from tools.recommendation_catalog import load_discovery_candidates
+        rows = load_discovery_candidates(conn, profile["_request"])
+        allowed = profile.get("_request_allowed_ids")
+        return [r for r in rows if (allowed is None or r["id"] in allowed) and
+                (not hard_keywords or bool(_match_need_terms(r, hard_keywords)[0]))], False
     if hard_keywords:
         return [_row_dict(r) for r in _pool_rows(conn, hard_keywords, limit=400)], False
     interests = _as_list(profile.get("interests"))
@@ -1427,11 +1433,11 @@ def _recommend_flat(conn: sqlite3.Connection, profile: dict, keywords: list[str]
                     max_results: int, taken: set[str]) -> dict:
     """无方案命中：按用户需求 + 可靠度排序，并明确标记为无方案降级。"""
     scope = profile.get("course_scope") or "all"
-    if scope in {"required", "elective"}:
+    if scope in {"required", "elective"} or (profile.get("_request") or {}).get("program_only"):
         return {
             "recommendations": [], "groups": None, "progress": None,
             "total_candidates": 0, "filtered_count": 0, "keyword_fallback": False,
-            "need_fallback": False, "scope_unavailable": scope,
+            "need_fallback": False, "scope_unavailable": "program_only" if (profile.get("_request") or {}).get("program_only") else scope,
             "program_context": {
                 "matched": False, "source": "unavailable", "name": None,
                 "taken_courses_known": bool(profile.get("_taken_known")),
@@ -1472,7 +1478,8 @@ def _recommend_grouped(conn: sqlite3.Connection, profile: dict, keywords: list[s
     scope = profile.get("course_scope") or "all"
 
     def _hard_match(row: dict) -> bool:
-        return not keywords or bool(_match_need_terms(row, keywords)[0])
+        allowed = profile.get("_request_allowed_ids")
+        return (allowed is None or row["id"] in allowed) and (not keywords or bool(_match_need_terms(row, keywords)[0]))
 
     available = [row for row in program_rows
                  if _norm_course_name(row.get("name") or "") not in taken and _hard_match(row)]
@@ -1484,7 +1491,7 @@ def _recommend_grouped(conn: sqlite3.Connection, profile: dict, keywords: list[s
     ranked_elective = _rank_rows(conn, elec_rows, profile, current_yi, "elective")
 
     program_names = {_norm_course_name(row.get("name") or "") for row in program_rows}
-    allow_exploratory = bool(profile.get("_explicit_interests")) and scope in {"all", "general"}
+    allow_exploratory = bool(profile.get("_explicit_interests")) and scope in {"all", "general"} and not (profile.get("_request") or {}).get("program_only")
     pool, need_fallback = _candidate_pool(conn, profile, keywords) if allow_exploratory else ([], False)
     outside_rows = []
     for raw in pool:
@@ -1589,6 +1596,94 @@ def collect_preferences() -> dict:
     }
 
 
+def _recommend_discovery_request(request: dict, profile: dict, max_results: int,
+                                 personal_tree=None) -> dict:
+    from tools.recommendation_catalog import load_discovery_candidates, rank_discovery_candidates, _matches_domain
+    from tools.recommendation_evidence import get_evidence_index
+    conn = _cdb()
+    try:
+        names = _as_list(request.get("course_names"))
+        if names:
+            exact = _recommend_exact_course(conn, names, max_results)
+            if exact is not None:
+                exact.update(mode="discovery", source_label="评课社区历史评价")
+                return exact
+            return {"mode": "discovery", "recommendations": [], "groups": None,
+                    "total_candidates": 0, "limitations": ["指定课程未命中，未放宽课程范围。"]}
+        rows = load_discovery_candidates(conn, request)
+        total = len(rows)
+        taken = {_norm_course_name(x) for x in profile.get("taken_courses") or []}
+        rows = [r for r in rows if _norm_course_name(r["name"]) not in taken]
+        program_rows = []
+        known_program = False
+        if personal_tree is not None:
+            program_rows, count, _ = _load_personal_program_rows(conn, personal_tree)
+            known_program = bool(count)
+        elif request.get("program_only") or request.get("required_status") == "required":
+            pid, pname = _resolve_program(conn, profile.get("major"), profile.get("grade"))
+            if pid is not None:
+                program_rows, count, _ = _load_local_program_rows(conn, pid, pname)
+                known_program = bool(count)
+        program = {_norm_course_name(r["name"]): r for r in program_rows}
+        filtered = []
+        for row in rows:
+            pr = program.get(_norm_course_name(row['name']))
+            status = request.get('required_status')
+            if (request.get('program_only') or status == 'required') and not pr:
+                continue
+            if status == 'elective' and not pr and not request.get('program_only'):
+                categories = row['classification']['categories']
+                if not any(x in categories for x in ('general', 'extension', 'arts', 'culture', 'humanities', 'social_science')) or 'foundation' in categories or 'professional' in categories:
+                    continue
+            if status in ('required', 'elective') and pr:
+                required = str((pr or {}).get('program_required') or (pr or {}).get('required') or '')
+                if ('必修' in required) != (status == 'required'):
+                    continue
+            row['program_relation'] = 'in_program' if pr else ('outside_program' if known_program else 'unknown')
+            filtered.append(row)
+        evidence = get_evidence_index(conn)
+        for row in filtered:
+            row['evidence_summary'] = evidence.get(row['id'], {})
+        ranked = rank_discovery_candidates(filtered, request, profile)
+        items = []
+        for row in ranked[:max_results]:
+            item = _build_item(conn, row, {'preference_type': 'balanced'})
+            item.update({k: row[k] for k in ('selected_page_id', 'alternative_pages', 'evidence_summary', 'availability_status', 'program_relation', 'classification')})
+            reasons = []
+            preferences = request.get('preferences') or {}
+            for field, label in (('workload', '作业负担'), ('difficulty', '难度'), ('grading', '给分')):
+                e = row['evidence_summary'].get(field) or {}
+                if preferences.get(field) not in (None, '', 'any') and e.get('mean') is not None:
+                    reasons.append(f"该教师页历史{label}维度 {e['mean']:.1f}/10（{e.get('sample_count', 0)} 条；高分分别表示作业较少、较易或给分较好）。")
+            matched_domains = [x for x in request.get('domains', []) if _matches_domain(row, x)]
+            if matched_domains:
+                reasons.append('课程名或开课单位的领域线索：' + '、'.join(matched_domains) + '；不等同官方通识学分认定。')
+            if not reasons:
+                reasons.append(f"该页历史评分 {row['rating_avg']:.1f}/10（{row['rating_count']} 条），按样本可靠度调整后排序。")
+            reasons.extend(row['_rank'].get('uncertainty_notes') or [])
+            item['reasons'] = reasons
+            item['source_label'] = '评课社区历史评价'
+            item['eligibility_status'] = 'unknown'
+            if row['classification']['eligibility'] == 'graduate_only_historical':
+                item['eligibility_note'] = '来源元数据标为研究生课程，不能确认本科生可选。'
+                item['reasons'].append(item['eligibility_note'])
+            items.append(item)
+        limitations = ['历史评课不能确认本学期开课、选课资格或个人毕业学分认定。']
+        if len(ranked) < len(filtered) and request.get('hard_fields'):
+            limitations.append('部分页面缺少硬条件的可核验证据或不符合条件，未放宽这些条件。')
+        if request.get('program_only') and not known_program:
+            limitations.append('未取得可用培养方案，无法核验方案内范围；本次未扩大到全校候选。')
+        return {'mode': 'discovery', 'recommendations': items, 'groups': None,
+                'progress': None, 'total_candidates': total, 'filtered_count': len(filtered),
+                'scope_unavailable': 'program_only' if request.get('program_only') and not known_program else None,
+                'source_label': '评课社区历史评价', 'range_label': '全校公开评课范围',
+                'program_context': {'matched': known_program}, 'limitations': limitations,
+                'profile_note': {'source': 'explicit', 'auto': False, 'needs': request},
+                'keyword_fallback': False}
+    finally:
+        conn.close()
+
+
 @tool
 def recommend_courses(profile: dict | None = None, major: str | None = None,
                       grade: str | None = None, interests: list[str] | str | None = None,
@@ -1602,16 +1697,23 @@ def recommend_courses(profile: dict | None = None, major: str | None = None,
                       course_scope: str | None = None,
                       preferred_teachers: list[str] | str | None = None,
                       target_term: str | None = None,
-                      personal_tree: dict | list | None = None) -> dict:
+                      personal_tree: dict | list | None = None,
+                      request: dict | None = None) -> dict:
     """
-    根据培养方案和用户本轮需求推荐课程。先排除已修课并按方案分为必修、方案内选修，
-    再综合兴趣、负担、给分、挑战、教师、目标学期与小样本收缩评分排序；方案外课程
-    只作为透明标注的方向补充。无方案或个人数据时明确降级。
+    按 request 区分公开课程发现与培养方案规划。discovery 从全部公开有评分教师页
+    按本轮偏好和证据排序，再聚合同课；专业身份不会自动缩小公开候选范围，默认5门。
+    program_plan 保留培养方案必修/选修规划；明确 program_only 且方案不可用时返回空结果。
+    具体 course_names 仍进入完整班级对比。历史评价不能证明当前开课、资格或学分认定。
+    未传 request 的旧调用保留原 profile、范围参数与方案分组兼容行为。
 
     评分口径（rating_label 随每门课返回）：≥8 好评，6~8 中评，5~6 中下，<5 差评；
     每门课附 3 条代表性评论；用户追问更多评论时调用 get_course_reviews（可取 6~20 条）。
 
     Args:
+        request: 可选结构化需求：mode=discovery|program_plan|unspecified、program_only、
+            categories/excluded_categories、domains/excluded_domains、required_status、course_names、
+            preferences、hard_fields、explicit_fields。硬偏好路径可为 preferences.teachers 等；
+            未知硬证据不视为满足，软偏好未知保留并标注。无任务偏好时由调用层先澄清。
         profile: 用户画像, 格式: {"major": "计算机科学", "grade": "大二",
             "interests": ["人工智能", "数学"], "preference_type": "easy_grade|learn_hard|balanced",
             "max_results": 10, "taken_courses": [...], "current_year_index": 3}；
@@ -1646,6 +1748,26 @@ def recommend_courses(profile: dict | None = None, major: str | None = None,
                  terms, top_reviews, program_hint, reasons}
         recommendations = 必修 + 方案内选修 + 方向补充拼接；无方案时 groups 为 None。
     """
+    if request is not None:
+        request = dict(request)
+        request_profile = dict(profile or {})
+        for key, value in (("major", major), ("grade", grade), ("taken_courses", taken_courses)):
+            if value is not None:
+                request_profile[key] = value
+        if request.get("mode") != "program_plan":
+            return _recommend_discovery_request(request, request_profile,
+                min(max(int(request_profile.get("max_results") or (5 if max_results == 10 else max_results)), 1), 20), personal_tree)
+        if max_results == 10:
+            max_results = 5
+        status = request.get("required_status")
+        if status in ("required", "elective"):
+            course_scope = status
+        preferences = request.get("preferences") or {}
+        workload_preference = preferences.get("workload", workload_preference)
+        preferred_teachers = preferences.get("teachers", preferred_teachers)
+        target_term = preferences.get("target_term", target_term)
+        if request.get("course_names"):
+            keywords = request["course_names"]
     # 宽容参数：顶层显式参数覆盖 profile 中的缺省值，避免旧画像盖过用户本轮表达。
     p = dict(profile or {})
     if major is not None:
@@ -1738,6 +1860,18 @@ def recommend_courses(profile: dict | None = None, major: str | None = None,
         return {"recommendations": [], "groups": None, "progress": None,
                 "total_candidates": 0, "filtered_count": 0, "error": "课程数据库不可用"}
 
+    if request is not None:
+        from tools.recommendation_catalog import load_discovery_candidates, rank_discovery_candidates
+        from tools.recommendation_evidence import get_evidence_index
+        profile["_request"] = request
+        public_rows = load_discovery_candidates(conn, request)
+        index = get_evidence_index(conn)
+        for row in public_rows:
+            row["evidence_summary"] = index.get(row["id"], {})
+        allowed_rows = rank_discovery_candidates(public_rows, request, profile)
+        profile["_request_allowed_ids"] = {r["id"] for r in allowed_rows}
+        for row in allowed_rows:
+            profile["_request_allowed_ids"].update(p["id"] for p in row["alternative_pages"])
     hard_keywords = profile.get("keywords") or []
     max_results = profile["max_results"]
 
@@ -1858,7 +1992,9 @@ def recommend_courses(profile: dict | None = None, major: str | None = None,
         limitations.append(
             "未提供专业或未定位到对应培养方案，本次仅按用户需求与评课数据排序。"
         )
-        if result.get("scope_unavailable") == "required":
+        if result.get("scope_unavailable") == "program_only":
+            limitations.append("未取得可用培养方案，无法核验方案内范围；本次未扩大到全校候选。")
+        elif result.get("scope_unavailable") == "required":
             limitations.append("没有培养方案时无法判断哪些课程属于你的必修要求，因此未生成必修推荐。")
         elif result.get("scope_unavailable") == "elective":
             limitations.append("没有培养方案时无法确认哪些课程属于你的方案内选修，因此未放宽课程范围。")
@@ -1902,6 +2038,11 @@ def recommend_courses(profile: dict | None = None, major: str | None = None,
             )
 
     result["limitations"] = limitations
+    if request is not None:
+        result["mode"] = "program_plan"
+        for item in result.get("recommendations", []):
+            item.setdefault("availability_status", "historical")
+            item.setdefault("program_relation", "in_program" if item.get("program_hint") else "unknown")
     return result
 
 

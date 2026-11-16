@@ -9,12 +9,19 @@ from typing import Callable, TypedDict
 class QaState(TypedDict):
     """统一问答流程状态"""
 
+    recommendation_request: dict  # 当前会话的显式推荐条件
+    effective_query: str  # 已确认上下文与别名归一后的任务问句
+    public_query: str  # 仅公共岗位/学院范围，不含个人标识
+    conversation_complete: bool  # Deterministic pure dialogue was actually answered
+    clarification_needed: bool  # 缺必要条件，不能由联网兜底代答
     query: str  # 用户原始问题
     module_signal: str  # 侧边栏模块信号（"自动判断" 或模块名，仅作软提示）
     intent: str  # embedding 意图分类结果（参考信号）
     rewritten_query: str
+    parse_ms: float
     rewrite_ms: float
     rewrite_fallback: bool
+    young_tasks: list[str]  # Resolved Young subtasks; contains no personal contents
     intent_top3: list[dict]  # 意图 Top3（含分数）
     candidates: list[dict]  # 知识库候选召回片段（embedding_parse 与 retrieve 填充）
     candidates_found: bool  # 候选召回是否达到阈值

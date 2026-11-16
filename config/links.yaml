@@ -96,7 +96,7 @@ links:
     category: 生活服务
     featured: true
     priority: 5
-    scene: [活动, 第二课堂, 报名活动, 讲座报名]
+    scene: [活动, 第二课堂, 青春科大, 报名活动, 讲座报名]
 
   - name: 就业指导中心
     url: https://career.ustc.edu.cn
@@ -167,4 +167,3 @@ links:
     description: 新生入学指南、报到流程与入学服务
     category: 交流升学
     scene: [迎新, 新生, 入学, 报到]
-

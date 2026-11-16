@@ -118,7 +118,7 @@ def test_personal_demo_question_forces_local_mode(tmp_path) -> None:
         assert created.json()["effective_mode"] == "local"
         events = parse_sse(client.get("/api/v1" + created.json()["events_url"]).text)
         completed = next(event for event in events if event["type"] == "answer.completed")
-        assert any("未发送到互联网" in item for item in completed["data"]["limitations"])
+        assert any("未进行公开网络搜索" in item for item in completed["data"]["limitations"])
 
 
 def test_cancel_and_last_event_id_resume(tmp_path) -> None:

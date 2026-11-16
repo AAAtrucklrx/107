@@ -25,6 +25,7 @@ _REWRITE_PROMPT = """把用户「当前问句」改写成一句**自洽、可独
 最近对话：
 {history}
 
+展示数据引用仅用于补全明确指代；序号不在范围、多表指代不清时保留原问句，不猜课程或个人事实。
 当前问句：{query}
 改写后："""
 
@@ -59,6 +60,19 @@ def _clean(text: str, original: str) -> str:
     if not value or len(value) > _MAX_QUERY_CHARS or len(value) < 2:
         return original
     return value
+
+
+def bounded_history_content(content: object, body_limit: int) -> str:
+    """Keep the manager's bounded entity references outside the prose budget.
+
+    Full structured tables are never passed here. The history adapter emits at
+    most 4,000 JSON characters, normally one selected row or three name columns.
+    """
+    text = str(content or "")
+    marker = "\n\n[上轮已展示数据引用："
+    body, separator, reference = text.partition(marker)
+    suffix = separator + reference if separator and len(reference) <= 4400 else ""
+    return body[:body_limit] + suffix
 
 
 class RewriteWorker:
@@ -103,7 +117,7 @@ class RewriteWorker:
         if deadline is not None and t0 >= deadline:
             return original, 0.0, True  # 预算已经用完，直接不试
         recent = [
-            f"{'用户' if item.get('role') == 'user' else '小蜗'}：{str(item.get('content'))[:80]}"
+            f"{'用户' if item.get('role') == 'user' else '小蜗'}：{bounded_history_content(item.get('content'), 80)}"
             for item in (history or [])[-4:]
             if isinstance(item, dict) and item.get("content")
         ]
@@ -111,10 +125,10 @@ class RewriteWorker:
         try:
             raw = self._call(prompt)
         except Exception as exc:  # noqa: BLE001 — 改写失败不影响答题
-            log.info("查询改写失败，回退原问句: %s: %s", type(exc).__name__, str(exc)[:120])
+            log.info("查询改写失败，回退原问句 (%s)", type(exc).__name__)
             return original, round((time.time() - t0) * 1000, 1), True
         value = _clean(raw, original)
         fallback = value == original
         if not fallback:
-            log.info("查询改写: %r → %r", original[:24], value[:24])
+            log.info("查询改写完成")
         return value, round((time.time() - t0) * 1000, 1), fallback

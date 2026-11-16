@@ -104,12 +104,20 @@ class SessionVault:
 
 def apply_cookies(session, cookies: list[dict[str, Any]]) -> int:
     """把解包出来的 cookie 灌进 requests.Session（复用 CASClient 的会话）。"""
+    from requests.cookies import create_cookie
     loaded = 0
     for c in cookies or []:
         try:
-            session.cookies.set(str(c["name"]), str(c["value"]),
-                                domain=str(c.get("domain") or "").lstrip(".") or None,
-                                path=str(c.get("path") or "/"))
+            domain = str(c.get('domain') or '')
+            if not domain:
+                continue  # requests treats an empty domain as a supercookie.
+            cookie = create_cookie(str(c['name']), str(c['value']), domain=domain,
+                                   path=str(c.get('path') or '/'),
+                                   expires=c.get('expires'), secure=bool(c.get('secure', False)))
+            # Legacy payloads lack scope metadata; retain the exact host as the
+            # conservative default rather than widening it to subdomains.
+            cookie.domain_specified = not c.get('host_only', not domain.startswith('.'))
+            session.cookies.set_cookie(cookie)
             loaded += 1
         except Exception:  # noqa: BLE001
             continue

@@ -28,6 +28,8 @@ def optional_principal(request: Request) -> Principal | None:
             raise ApiError(401, "AUTH_REQUIRED", "登录凭据已失效，请重新登录。")
         return principal
     settings: WebSettings = request.app.state.settings
+    if settings.api_only:
+        return None
     raw_token = request.cookies.get(settings.cookie_name, "")
     return request.app.state.auth_service.resolve(raw_token)
 
@@ -87,8 +89,7 @@ def _promote_with_jw_identity(request: Request, principal: Principal) -> Princip
         "grade": str(jw.get("grade") or ""),
         "college": str(jw.get("college") or ""),
     }
-    admins = str(getattr(settings, "admin_ids", "") or "")
-    is_admin = student_id in {a.strip() for a in admins.split(",") if a.strip()}
+    is_admin = student_id in settings.admin_ids
     return Principal(
         principal_id=student_id,
         auth_mode="cas",
@@ -103,6 +104,8 @@ def ensure_principal(request: Request, response: Response) -> Principal:
     principal = optional_principal(request)
     if principal is not None:
         return _promote_with_jw_identity(request, principal)
+    if request.app.state.settings.api_only:
+        raise ApiError(401, "AUTH_REQUIRED", "请通过 App 建立会话。")
     raw_token, principal = request.app.state.auth_service.create_anonymous()
     set_session_cookies(response, raw_token, principal, request.app.state.settings)
     return _promote_with_jw_identity(request, principal)

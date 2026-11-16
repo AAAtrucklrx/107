@@ -7,7 +7,7 @@ young_client.py — 青春科大智慧团学（young.ustc.edu.cn）活动数据�
 - 未来学校开放官方接口后，实现 BaseYoungProvider 即可无缝替换（架构预留）
 
 关键协议要点（已用真实账号实测验证）：
-- 认证：请求头仅需 X-Access-Token；额外 Origin/Referer/自定义 UA 会导致 token 不被识别
+- 认证：请求头 X-Access-Token；使用诚实的应用 UA，不伪造浏览器请求头
 - 加密：AES-128-CBC + ZeroPadding，key = token[-32:][16:32]，iv = token[-32:][0:16]
 - GET 请求：URL 带 _t(毫秒) + requestParams(百分号编码的 base64 密文)
 - 分页：明文 {"_t":..., "pageNo":1, "pageSize":50}
@@ -138,12 +138,22 @@ class EncryptedHttpProvider(BaseYoungProvider):
         plain["_t"] = _t
         enc = self._encrypt(json.dumps(plain, ensure_ascii=False))
         url = f"{YOUNG_BASE}{path}?_t={_t}&requestParams={urllib.parse.quote(enc, safe='')}"
-        resp = requests.get(
-            url, headers={"X-Access-Token": self.token}, timeout=self.timeout)
-        resp.raise_for_status()
-        data = resp.json()
-        if not data.get("success"):
-            raise RuntimeError(f"Young API 失败: {data.get('message')}")
+        deadline = getattr(self, "_request_deadline", None)
+        self._request_deadline = None
+        remaining = min(self.timeout, deadline - time.monotonic()) if deadline is not None else self.timeout
+        if remaining <= 0:
+            raise RuntimeError("青春科大查询超时")
+        try:
+            resp = requests.get(
+                url, headers={"X-Access-Token": self.token, "User-Agent": "XiaowaAssistant/1.0"},
+                timeout=remaining, allow_redirects=False)
+            if resp.status_code != 200:
+                raise RuntimeError("青春科大接口暂不可用")
+            data = resp.json()
+        except (requests.RequestException, ValueError):
+            raise RuntimeError("青春科大接口暂不可用") from None
+        if not isinstance(data, dict) or data.get("success") is not True:
+            raise RuntimeError("青春科大登录态不可用，请重新登录")
         return data
 
     def fetch_enrolment_activities(self, page_size: int = 50) -> list[YoungActivity]:
@@ -156,10 +166,37 @@ class EncryptedHttpProvider(BaseYoungProvider):
 
     def _fetch_item_list(self, path: str, page_size: int) -> list[YoungActivity]:
         activities: list[YoungActivity] = []
+        if type(page_size) is not int or not 1 <= page_size <= 100:
+            raise RuntimeError("青春科大查询分页参数无效")
+        deadline = time.monotonic() + 30
+        expected_total = None
+        seen = set()
         for page_no in range(1, self.MAX_PAGES + 1):
+            if time.monotonic() >= deadline:
+                raise RuntimeError("青春科大查询超时")
+            self._request_deadline = deadline
             data = self._get(path, {"pageNo": page_no, "pageSize": page_size})
-            records = (data.get("result") or {}).get("records") or []
+            if time.monotonic() >= deadline:
+                raise RuntimeError("青春科大查询超时")
+            result = data.get("result") if isinstance(data, dict) else None
+            records = result.get("records") if isinstance(result, dict) else None
+            total = result.get("total") if isinstance(result, dict) else None
+            if (not isinstance(records, list) or type(total) is not int or total < 0
+                    or total > page_size * self.MAX_PAGES
+                    or any(not isinstance(row, dict) or not row.get("id") for row in records)
+                    or len(records) != min(page_size, max(0, total - len(activities)))):
+                raise RuntimeError("青春科大返回的活动分页不完整")
+            if expected_total is None:
+                expected_total = total
+            elif expected_total != total:
+                raise RuntimeError("青春科大活动总数发生变化，请重试")
+            # 2026-10-28 实测：pageNo/pageSize 确实改变 records，但响应的
+            # current/size/pages 固定使用默认 1/10，不能拿这些陈旧字段判漏页。
+            # 以稳定 total、每页实际条数、跨页唯一 ID 和最终总数验证完整性。
             for r in records:
+                if str(r["id"]) in seen:
+                    raise RuntimeError("青春科大活动分页重复，请重试")
+                seen.add(str(r["id"]))
                 activities.append(YoungActivity(
                     id=r.get("id", ""),
                     name=r.get("itemName", ""),
@@ -182,24 +219,35 @@ class EncryptedHttpProvider(BaseYoungProvider):
                     form=(r.get("form_dictText") or ""),
                     raw=r,
                 ))
-            if len(records) < page_size:
-                break
-        return activities
+            if len(activities) == expected_total:
+                return activities
+        raise RuntimeError("青春科大活动超过查询上限，未返回完整列表")
 
     # ── 个人数据接口（2026-08-22 用真实账号实打通；token 需有效） ──────────
 
     def fetch_my_profile(self) -> dict:
         """个人档案：五维成绩（德智体美劳）、工时、社团/组织树、班级等。"""
         data = self._get("/paramdesign/scMyInfo/info")
-        return data.get("result") or {}
+        profile = data.get("result")
+        if not isinstance(profile, dict):
+            raise RuntimeError("青春科大个人档案格式不完整")
+        return profile
 
     def fetch_my_labels(self) -> list[dict]:
         """个人兴趣标签（用户在平台自选，推荐画像的官方偏好信号）。
 
         返回 [{"id", "name", "chosen_at"}]；标签名由平台标签字典解码。
         """
-        chosen = self._get("/paramdesign/scMyLabel/allLabel").get("result") or []
-        catalog = self._get("/paramdesign/scLabel/queryListLabel").get("result") or []
+        chosen = self._get("/paramdesign/scMyLabel/allLabel").get("result")
+        catalog = self._get("/paramdesign/scLabel/queryListLabel").get("result")
+        if (not isinstance(chosen, list) or not isinstance(catalog, list)
+                or len(chosen) > 1000 or len(catalog) > 10000
+                or any(not isinstance(row, dict) or not isinstance(row.get("labelId"), (str, int))
+                       or isinstance(row.get("labelId"), bool) or not str(row["labelId"]).strip()
+                       for row in chosen)
+                or any(not isinstance(row, dict) or not isinstance(row.get("id"), (str, int))
+                       or isinstance(row.get("id"), bool) for row in catalog)):
+            raise RuntimeError("青春科大兴趣标签格式不完整")
         id2name = {c.get("id"): (c.get("labelName") or c.get("name") or "")
                    for c in catalog if isinstance(c, dict)}
         return [{
@@ -229,12 +277,43 @@ class EncryptedHttpProvider(BaseYoungProvider):
         } for r in records if isinstance(r, dict)]
 
     def fetch_tobe_involved(self, page_size: int = 50) -> list[dict]:
-        """待参与列表（已报名、尚未开始的项目；type 参数必传，语义待积累）。"""
-        data = self._get("/personal/scExperience/tobeInvolvedList",
-                         {"type": 0, "pageNo": 1, "pageSize": page_size})
-        records = (data.get("result") or {}).get("records") or []
-        return [{k: r.get(k) for k in ("id", "itemId", "itemName", "name", "st", "et", "state")}
-                for r in records if isinstance(r, dict)]
+        """完整待参与列表（type=0）；不是个人全部报名/参与历史。"""
+        if type(page_size) is not int or not 1 <= page_size <= 100:
+            raise RuntimeError("青春科大查询分页参数无效")
+        rows, seen = [], set()
+        expected_total = None
+        deadline = time.monotonic() + 30
+        for page_no in range(1, self.MAX_PAGES + 1):
+            if time.monotonic() >= deadline:
+                raise RuntimeError("青春科大查询超时")
+            self._request_deadline = deadline
+            data = self._get("/personal/scExperience/tobeInvolvedList",
+                             {"type": 0, "pageNo": page_no, "pageSize": page_size})
+            if time.monotonic() >= deadline:
+                raise RuntimeError("青春科大查询超时")
+            result = data.get("result") if isinstance(data, dict) else None
+            records = result.get("records") if isinstance(result, dict) else None
+            total = result.get("total") if isinstance(result, dict) else None
+            if (not isinstance(records, list) or type(total) is not int or total < 0
+                    or total > page_size * self.MAX_PAGES
+                    or len(records) != min(page_size, max(0, total - len(rows)))
+                    or any(not isinstance(row, dict) or not isinstance(row.get("id"), (str, int))
+                           or isinstance(row.get("id"), bool) or not str(row["id"]).strip()
+                           for row in records)):
+                raise RuntimeError("青春科大待参与分页不完整")
+            if expected_total is None:
+                expected_total = total
+            elif expected_total != total:
+                raise RuntimeError("青春科大待参与总数发生变化，请重试")
+            for row in records:
+                key = str(row["id"])
+                if key in seen:
+                    raise RuntimeError("青春科大待参与分页重复，请重试")
+                seen.add(key)
+                rows.append({k: row.get(k) for k in ("id", "itemId", "itemName", "name", "st", "et", "state")})
+            if len(rows) == expected_total:
+                return rows
+        raise RuntimeError("青春科大待参与超过查询上限，未返回完整列表")
 
     # ── 2026-09-02 实测新增：活动详情（列表缺地点/联系方式时兜底）───────────
 

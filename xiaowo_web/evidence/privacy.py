@@ -13,12 +13,14 @@ from xiaowo_web.privacy_patterns import STUDENT_ID_RE
 
 _STUDENT_ID = STUDENT_ID_RE  # 名单与边界统一到 privacy_patterns（与个人问题识别同源）
 _CREDENTIAL = re.compile(
-    r"(?:\bST-[A-Za-z0-9._~-]{6,}\b|\b(?:CASTGC|JSESSIONID)\s*=|"
+    r"(?:\b(?:ST|TGT)-[A-Za-z0-9._~-]{6,}\b|"
+    r"\b(?:CASTGC|SOURCEID_TGC|JSESSIONID|jw_session|xiaowo_jw|rememberToken)\b|"
+    r"[\"']SESSION[\"']\s*:|[\"']name[\"']\s*:\s*[\"']SESSION[\"']|"
     r"\b(?:authorization|cookie|token|ticket|session)\s*[:=]\s*\S+)",
     re.IGNORECASE,
 )
 _PERSONAL_TABLE = re.compile(
-    r"(?:成绩|绩点|GPA|课表|考试安排).{0,40}(?:\b\d{2,3}(?:\.\d+)?\b|周[一二三四五六日])",
+    r"(?:(?:我的|本人|个人).{0,12}(?:成绩|绩点|GPA|课表|考试安排).{0,40}(?:\d+(?:\.\d+)?|周[一二三四五六日])|(?:成绩|课表|考试安排)\s*[:：]\s*(?:\d|\|))",
     re.IGNORECASE | re.DOTALL,
 )
 
@@ -72,9 +74,21 @@ def sanitize_public_query(question: str, profile: dict[str, Any] | None = None) 
         raise QuerySafetyError("WEB_QUERY_UNSAFE", "问题包含不能发送到公网的敏感信息。")
 
     cleaned = question
-    for value in (profile or {}).values():
-        text = str(value or "").strip()
-        if len(text) >= 2:
+    name = str((profile or {}).get("name") or "").strip()
+    if len(name) >= 2:
+        # Remove only an explicit self-introduction, keeping common subject
+        # words (major/cohort or names used inside ordinary public sentences).
+        self_intro = (r"(?:我是|我叫|我的(?:姓名|名字)(?:是|为)?|姓名\s*[:：])\s*"
+                      r"(?P<context>[^，,。；;！？!?\n]{0,40}?)" + re.escape(name))
+        cleaned, introduced = re.subn(self_intro, lambda match: match.group("context").strip().rstrip("的"), cleaned)
+        if introduced and name in cleaned:
+            raise QuerySafetyError("WEB_QUERY_UNSAFE", "问题仍包含本人姓名，无法安全用于公开搜索。")
+        cleaned = re.sub(r"^" + re.escape(name) + r"(?=(?:想|要|希望|请|需要))", "", cleaned)
+    # Major/cohort/name are common public words. Never erase them by substring;
+    # only explicit identifiers should be removed from an otherwise public query.
+    for key in ("student_id", "id", "phone", "email", "id_card"):
+        text = str((profile or {}).get(key) or "").strip()
+        if len(text) >= 4:
             cleaned = cleaned.replace(text, " ")
     cleaned = _STUDENT_ID.sub(" ", cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()

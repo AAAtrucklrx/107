@@ -22,10 +22,11 @@ async def live(request: Request) -> dict:
 
 
 def _approved_index_ok(request: Request) -> bool:
-    """活性发布索引：任一 namespace 有 active 指针且 manifest/bm25 文件在盘。"""
+    """Only the current service namespace can establish index availability."""
     try:
         settings = request.app.state.settings
-        for namespace in ("demo", "production"):
+        namespaces = ('demo',) if settings.auth_mode.value == 'demo' else ('production',)
+        for namespace in namespaces:
             active = request.app.state.review_store.get_active_generation(namespace)
             if active:
                 generation_id = str(active.get("generation_id") or "")
@@ -60,6 +61,7 @@ def _search_quality_ok() -> bool:
 
 @router.get("/health/ready")
 async def ready(request: Request) -> JSONResponse:
+    from knowledge.intent_classifier import classifier_diagnostics
     settings = request.app.state.settings
     checks = {
         "database": request.app.state.store.healthcheck(),
@@ -83,7 +85,10 @@ async def ready(request: Request) -> JSONResponse:
     status = "ready" if all(core_checks.values()) else "not_ready"
     return JSONResponse(
         status_code=200 if status == "ready" else 503,
-        content={"status": status, "checks": checks},
+        content={"status": status, "checks": checks,
+                 # Process-local observation only: a health probe never makes
+                 # paid embedding requests or changes lazy initialization.
+                 "intent_embedding": classifier_diagnostics()},
     )
 
 
@@ -97,14 +102,19 @@ async def public_config(request: Request) -> dict:
         "features": {
             "chat": True,
             "web_search": settings.web_search_enabled,
-            "personal_workspace": settings.auth_mode.value in {"demo", "cas"},
-            "review_workspace": settings.auth_mode.value in {"demo", "cas"},
+            "personal_workspace": settings.school_sso_enabled or settings.mobile_auth_enabled or settings.auth_mode.value in {"demo", "cas"},
+            "review_workspace": settings.school_sso_enabled or settings.auth_mode.value in {"demo", "cas"},
+            "school_sso": settings.school_sso_enabled or settings.mobile_auth_enabled,
+            "cas_callback": not settings.api_only and settings.auth_mode.value == "cas",
+            "mobile_session_v2": settings.mobile_auth_enabled,
             "ingestion_worker": settings.ingestion_worker_enabled,
-            "demo_reset_enabled": settings.demo_reset_enabled,
+            "demo_reset_enabled": not settings.api_only and settings.demo_reset_enabled,
         },
         "time_budget_seconds": {
-            "search": settings.search_timeout_seconds,
-            "evidence": settings.evidence_timeout_seconds,
+            "search": (settings.web_sidecar_search_timeout_seconds if settings.web_sidecar_enabled
+                       else settings.search_timeout_seconds),
+            "evidence": (settings.web_sidecar_search_timeout_seconds + settings.web_sidecar_fetch_timeout_seconds
+                         if settings.web_sidecar_enabled else settings.evidence_timeout_seconds),
             "generation": settings.generation_timeout_seconds,
             "total": settings.run_timeout_seconds,
         },

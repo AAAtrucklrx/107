@@ -8,8 +8,11 @@
 from __future__ import annotations
 
 import base64
+import json
 import re
-from urllib.parse import urlparse
+from http.cookiejar import DefaultCookiePolicy
+from time import monotonic
+from urllib.parse import urlencode, urlparse
 
 import requests
 from Crypto.Cipher import PKCS1_v1_5
@@ -18,6 +21,28 @@ from Crypto.PublicKey import RSA
 from utils.logger import get_logger
 
 log = get_logger("xiaowo.cas")
+
+
+def _school_result(client, stage, result, reason, started, http_status=0):
+    """Log only caller-owned enums and numeric metadata, never upstream text."""
+    client._probe_unavailable = result == 'unavailable'
+    status = http_status if type(http_status) is int and 100 <= http_status <= 599 else 0
+    log.info('School restore stage=%s result=%s reason=%s http_status=%s elapsed_ms=%s',
+             stage, result, reason, status, max(0, int((monotonic() - started) * 1000)))
+    return result == 'connected'
+
+
+class _SchoolSession(requests.Session):
+    def prepare_request(self, request):
+        prepared = super().prepare_request(request)
+        # requests merges into a fresh jar, losing the session jar's policy.
+        # Enforce host-only scope on that outgoing jar; redirect copies retain
+        # its policy, including when they merge subsequent response cookies.
+        prepared._cookies.set_policy(DefaultCookiePolicy(
+            strict_ns_domain=DefaultCookiePolicy.DomainStrictNonDomain))
+        prepared.headers.pop('Cookie', None)
+        prepared.prepare_cookies(prepared._cookies)
+        return prepared
 
 
 def _value_text(value) -> str:
@@ -136,10 +161,9 @@ class CASClient:
     TIMEOUT = 20
 
     def __init__(self) -> None:
-        self._session = requests.Session()
+        self._session = _SchoolSession()
         self._session.headers.update({
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                          "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            "User-Agent": "XiaowaAssistant/1.0",
         })
         self._logged_in = False
         self._student_id: str | None = None
@@ -173,7 +197,7 @@ class CASClient:
         try:
             payload = _json.loads(_Path(path).read_text(encoding="utf-8"))
         except Exception as exc:  # noqa: BLE001
-            log.error(f"cookie 文件读取失败: {type(exc).__name__}: {exc}")
+            log.error(f"cookie 文件读取失败: {type(exc).__name__}")
             return False
         items = payload.get("cookies") or []
         if not items:
@@ -191,26 +215,49 @@ class CASClient:
             except Exception:  # noqa: BLE001 — 单条坏 cookie 不影响其余
                 continue
         self._logged_in = self.probe_jw_session()
-        log.info(f"已加载会话 cookie {loaded} 条（{path}），会话可用={self._logged_in}")
+        log.info(f"已加载会话 cookie {loaded} 条，会话可用={self._logged_in}")
         return self._logged_in
 
     def probe_jw_session(self) -> bool:
         """用一次只读请求确认教务会话是否有效（不依赖账号密码）。"""
         self._probe_unavailable = False
+        started = monotonic()
         try:
             resp = self._session.get(
                 f"{self.JW_BASE}/home/menu", timeout=self.TIMEOUT, allow_redirects=False,
             )
-        except Exception as exc:  # noqa: BLE001
-            self._probe_unavailable = True
-            log.warning(f"教务会话探测失败: {type(exc).__name__}")
-            return False
+        except requests.Timeout:
+            return _school_result(self, 'probe', 'unavailable', 'timeout', started)
+        except Exception:  # noqa: BLE001
+            return _school_result(self, 'probe', 'unavailable', 'network_error', started)
         if resp.status_code != 200:
-            self._probe_unavailable = resp.status_code >= 500 or resp.status_code in {408, 429}
-            log.info(f"教务会话探测: HTTP {resp.status_code}")
-            return False
+            from urllib.parse import urljoin, urlsplit
+            from services.jw_reconnect import LOGIN_ROUTES
+            if resp.status_code in {401, 403}:
+                return _school_result(self, 'probe', 'reconnect_required', 'auth_status', started, resp.status_code)
+            if resp.status_code not in {301, 302, 303, 307, 308}:
+                return _school_result(self, 'probe', 'unavailable', 'upstream_status', started, resp.status_code)
+            target = resp.headers.get('Location') or ''
+            if not target:
+                return _school_result(self, 'probe', 'unavailable', 'missing_location', started, resp.status_code)
+            try:
+                location = urlsplit(urljoin(self.JW_BASE, target))
+                login_redirect = (location.scheme == 'https' and location.port in (443, None)
+                    and not location.username and not location.password and not location.fragment
+                    and not any(c in target for c in '\r\n\t')
+                    and (location.hostname, location.path) in LOGIN_ROUTES)
+            except ValueError:
+                return _school_result(self, 'probe', 'unavailable', 'invalid_redirect', started, resp.status_code)
+            return _school_result(self, 'probe', 'reconnect_required' if login_redirect else 'unavailable',
+                                  'login_redirect' if login_redirect else 'unexpected_redirect', started, resp.status_code)
         location = (resp.headers.get("Location") or "").lower()
-        return "cas/login" not in location and "id.ustc.edu.cn" not in location
+        connected = "cas/login" not in location and "id.ustc.edu.cn" not in location
+        return _school_result(self, 'probe', 'connected' if connected else 'reconnect_required',
+                              'connected' if connected else 'login_redirect', started, resp.status_code)
+
+    def reconnect_jw_session(self) -> bool:
+        from services.jw_reconnect import reconnect
+        return reconnect(self)
 
     @property
     def is_logged_in(self) -> bool:
@@ -267,13 +314,13 @@ class CASClient:
                     import re
                     m = re.search(r'<cas:user>([^<]+)</cas:user>', text)
                     username = m.group(1) if m else None
-                    log.info(f"CAS ticket 验证成功: user={username}")
+                    log.info("CAS ticket 验证成功")
                     return True, username
                 else:
-                    log.warning(f"CAS ticket 验证失败: {text[:200]}")
+                    log.warning("CAS ticket 验证失败")
                     return False, None
         except Exception as e:
-            log.error(f"CAS ticket 验证请求失败: {e}")
+            log.error(f"CAS ticket 验证请求失败: {type(e).__name__}")
         return False, None
 
     def login_with_ticket(self, ticket: str, service_url: str = None) -> bool:
@@ -294,7 +341,7 @@ class CASClient:
             return False
 
         self._student_id = username
-        log.info(f"CAS 重定向登录: user={username}")
+        log.info("CAS 重定向登录")
 
         # 2. 手动访问 jw 建立 session cookies
         try:
@@ -313,7 +360,7 @@ class CASClient:
                 self._logged_in = True
                 self._extract_data_id(resp.text)
                 self._home_page_html = resp.text
-                log.info(f"jw session 建立成功: {username}")
+                log.info("jw session 建立成功")
 
                 # 3. 建立 catalog session
                 try:
@@ -325,17 +372,17 @@ class CASClient:
                     )
                     log.info("Catalog session 建立成功")
                 except Exception as e:
-                    log.warning(f"Catalog session 建立失败（不影响教务功能）: {e}")
+                    log.warning(f"Catalog session 建立失败（不影响教务功能）: {type(e).__name__}")
 
                 # 4. 获取学生信息
                 self._fetch_student_info()
                 return True
             log.error(
-                f"jw session 未建立: status={resp.status_code}, final_url={resp.url}"
+                f"jw session 未建立: status={resp.status_code}"
             )
             return False
         except Exception as e:
-            log.error(f"jw session 建立失败: {e}")
+            log.error(f"jw session 建立失败: {type(e).__name__}")
             return False
 
     # ── 表单登录（备用）─────────────────────
@@ -353,7 +400,7 @@ class CASClient:
             True 登录成功，False 失败
         """
         service = service or self.JW_SERVICE
-        log.info(f"CAS 登录开始: user={username}, service={service[:50]}...")
+        log.info("CAS 登录开始")
 
         # Step 1: 获取登录页面，提取 execution 和 RSA 公钥
         login_url = f"{self.CAS_BASE}/cas/login"
@@ -365,7 +412,7 @@ class CASClient:
             )
             resp.raise_for_status()
         except Exception as e:
-            log.error(f"CAS 登录页获取失败: {e}")
+            log.error(f"CAS 登录页获取失败: {type(e).__name__}")
             return False
 
         html = resp.text
@@ -408,19 +455,19 @@ class CASClient:
                 allow_redirects=True,  # 自动跟随重定向
             )
         except Exception as e:
-            log.error(f"CAS 登录 POST 失败: {e}")
+            log.error(f"CAS 登录 POST 失败: {type(e).__name__}")
             return False
 
         # Step 4: 验证登录成功
         if resp.status_code == 200 and "login" not in resp.url.lower().split("/")[-1]:
             self._logged_in = True
             self._student_id = username
-            log.info(f"CAS 登录成功: {username}")
+            log.info("CAS 登录成功")
             # 尝试获取 student_data_id
             self._fetch_student_info()
             return True
         else:
-            log.error(f"CAS 登录失败: status={resp.status_code}, url={resp.url}")
+            log.error(f"CAS 登录失败: status={resp.status_code}")
             return False
 
     def login_catalog(self, username: str, password: str) -> bool:
@@ -452,7 +499,7 @@ class CASClient:
                 log.info("Catalog session 建立成功")
                 return True
         except Exception as e:
-            log.warning(f"Catalog session 建立失败: {e}")
+            log.warning(f"Catalog session 建立失败: {type(e).__name__}")
         return False
 
     def get(self, url: str, **kwargs) -> requests.Response:
@@ -461,25 +508,26 @@ class CASClient:
             raise RuntimeError("未登录，请先调用 login()")
         return self._session.get(url, timeout=self.TIMEOUT, **kwargs)
 
-    def get_json(self, path: str, base: str = None) -> dict | list:
+    def get_json(self, path: str, base: str = None, *, timeout: float | None = None) -> dict | list:
         """
         带认证的 GET 请求，返回 JSON。
 
         Args:
             path: API 路径，如 "/for-std/course-table/get-data"
             base: 基础 URL，默认 jw.ustc.edu.cn
+            timeout: 当前调用剩余的网络超时预算，默认 TIMEOUT
         """
         if not self._logged_in:
             return {"error": "未登录"}
         base = base or self.JW_BASE
         url = f"{base}{path}"
         try:
-            resp = self._session.get(url, timeout=self.TIMEOUT)
+            resp = self._session.get(url, timeout=self.TIMEOUT if timeout is None else timeout)
             resp.raise_for_status()
             return resp.json()
         except Exception as e:
-            log.error(f"GET {url} 失败: {e}")
-            return {"error": str(e)}
+            log.warning("教务 JSON 查询失败 (%s)", type(e).__name__)
+            return {"error": "教务接口暂不可用，请稍后重试", "code": "JW_UPSTREAM_UNAVAILABLE"}
 
     # ── 内部方法 ──────────────────────────────────
 
@@ -512,7 +560,7 @@ class CASClient:
             encrypted = cipher.encrypt(password.encode("utf-8"))
             return base64.b64encode(encrypted).decode("utf-8")
         except Exception as e:
-            log.error(f"RSA 加密失败: {e}")
+            log.error(f"RSA 加密失败: {type(e).__name__}")
             return None
 
     def _fetch_student_info(self) -> None:
@@ -565,7 +613,7 @@ class CASClient:
             self._merge_student_profile(profile, "cas_grade_profile")
             return grade_data
         except Exception as e:
-            log.warning(f"从成绩接口读取学生档案失败: {e}")
+            log.warning(f"从成绩接口读取学生档案失败: {type(e).__name__}")
             return None
 
     def _resolve_data_id_from_grades(self) -> int | None:
@@ -577,10 +625,10 @@ class CASClient:
                     for sc in (sem.get("scores") or []):
                         did = sc.get("studentAssoc")
                         if did:
-                            log.info(f"从成绩接口提取到 student_data_id: {did}")
+                            log.info("从成绩接口提取到学生档案标识")
                             return int(did)
         except Exception as e:
-            log.warning(f"从成绩接口解析 data_id 失败: {e}")
+            log.warning(f"从成绩接口解析 data_id 失败: {type(e).__name__}")
         return None
 
     def get_student_info(self) -> dict | None:
@@ -665,7 +713,7 @@ class CASClient:
             m = re.search(pattern, html)
             if m:
                 self._student_data_id = int(m.group(1))
-                log.info(f"提取到 student_data_id: {self._student_data_id}")
+                log.info("提取到学生档案标识")
                 return
         log.debug("未能从页面提取 student_data_id")
 
@@ -702,6 +750,21 @@ class CASClient:
         path = f"/for-std/course-table/semester/{semester_id}/print-data/{did}?weekIndex={week_index}"
         return self.get_json(path)
 
+    def get_course_table_details(self, semester_id: int, data_id: int = None) -> dict:
+        """Full-semester structured studentTableVm.activities, including exact weeks."""
+        if not self._logged_in:
+            return {"error": "未登录"}
+        did = data_id or self._student_data_id
+        if not did:
+            return {"error": "缺少 student_data_id"}
+        return self.get_json(f"/for-std/course-table/semester/{semester_id}/print-data/{did}")
+
+    def get_semester_calendar(self, semester_id: int) -> dict:
+        """School semester start/end dates and explicit Sunday/Monday boundary."""
+        if not self._logged_in:
+            return {"error": "未登录"}
+        return self.get_json(f"/ws/semester/get/{semester_id}")
+
     def get_grade_semesters(self) -> list | dict:
         """
         获取成绩学期列表。
@@ -709,13 +772,17 @@ class CASClient:
         """
         return self.get_json("/for-std/grade/sheet/getSemesters")
 
-    def get_grades(self, semester_ids: list[int]) -> dict | list:
+    def get_grade_sheet_types(self) -> list | dict:
+        """正式成绩单类型；学校页面以首项作为默认类型。"""
+        return self.get_json("/for-std/grade/sheet/getGradeSheetTypes")
+
+    def get_grades(self, semester_ids: list[int], train_type_id: int = 1) -> dict | list:
         """
         获取成绩列表。
-        GET /for-std/grade/sheet/getGradeList?trainTypeId=1&semesterIds={ids}
+        显式类型供成绩业务使用；默认值保留登录档案探针原有单次请求。
         """
         ids_str = ",".join(str(s) for s in semester_ids)
-        path = f"/for-std/grade/sheet/getGradeList?trainTypeId=1&semesterIds={ids_str}"
+        path = f"/for-std/grade/sheet/getGradeList?trainTypeId={train_type_id}&semesterIds={ids_str}"
         return self.get_json(path)
 
     def get_course_selection(self, semester_id: int, data_id: int = None) -> dict | list:
@@ -759,16 +826,70 @@ class CASClient:
         except Exception as exc:
             return {"error": str(exc)[:120]}
 
-    def search_all_lessons(self, semester_id: int, data_id: int = None) -> list | dict:
-        """全校开课查询(GET /for-std/lesson-search/semester/{semId}/search/{dataId})。
-        返回全学期教学班列表（~240KB）：code(带班号)/nameZh/courseName/teachers/
-        schedule/开课院系等；关键词过滤建议在调用侧做（接口参数名未公开）。"""
+    def search_all_lessons(self, semester_id: int, data_id: int = None,
+                           *, keyword: str | None = None) -> list | dict:
+        """按学校真实分页/筛选参数检索开课，明确披露截断和总数。
+
+        queryPage__=页码,条数，每路只取首 50 条；关键词分别查询课程名、
+        课程编号、教师名、课堂号后去重，避免只在全校首屏本地筛选。
+        多路任一路截断时无法确定 OR 去重总数，total=None，另给保守下界。
+        全部请求共用三十秒预算；任一路失败不把半结果标为完整。
+        """
         if not self._logged_in:
             return {"error": "未登录"}
         did = data_id or self._student_data_id
-        if not did:
-            return {"error": "缺少 student_data_id，请先登录或手动指定"}
-        return self.get_json(f"/for-std/lesson-search/semester/{semester_id}/search/{did}")
+        if not did or did != self._student_data_id:
+            return {"error": "无法确认当前用户的教务查询范围", "code": "JW_IDENTITY_MISMATCH"}
+        if type(semester_id) is not int or semester_id <= 0:
+            return {"error": "缺少有效学期编号", "code": "JW_INVALID_SEMESTER"}
+        keyword = (keyword or "").strip()
+        fields = ("courseNameZhLike", "courseCodeLike", "teacherNameLike", "codeLike") if keyword else (None,)
+        deadline = monotonic() + 30
+        rows, seen, totals = [], set(), []
+        truncated = False
+        invalid = {"error": "教务开课分页不完整，请稍后重试", "code": "JW_PAGINATION_INVALID"}
+        path = f"/for-std/lesson-search/semester/{semester_id}/search/{did}"
+        for field in fields:
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                return {"error": "教务开课查询超时，请稍后重试", "code": "JW_QUERY_TIMEOUT"}
+            params = {"queryPage__": "1,50"}
+            if field:
+                params[field] = keyword
+            payload = self.get_json(f"{path}?{urlencode(params)}",
+                                    timeout=min(self.TIMEOUT, remaining))
+            if monotonic() >= deadline:
+                return {"error": "教务开课查询超时，请稍后重试", "code": "JW_QUERY_TIMEOUT"}
+            if not isinstance(payload, dict) or payload.get("error"):
+                return {"error": "教务开课查询暂不可用", "code": "JW_UPSTREAM_UNAVAILABLE"}
+            page, entries = payload.get("_page_"), payload.get("data")
+            if not isinstance(page, dict) or not isinstance(entries, list):
+                return invalid
+            metadata = ("currentPage", "rowsInPage", "rowsPerPage", "totalRows", "totalPages")
+            if any(type(page.get(key)) is not int for key in metadata):
+                return invalid
+            total, pages, size = page["totalRows"], page["totalPages"], page["rowsPerPage"]
+            if (page["currentPage"] != 1 or page["rowsInPage"] != len(entries)
+                    or not 1 <= size <= 50 or total < 0
+                    or pages != (total + size - 1) // size
+                    or len(entries) != min(size, total)
+                    or not all(isinstance(row, dict) for row in entries)):
+                return invalid
+            totals.append(total)
+            truncated = truncated or total > len(entries)
+            page_seen = set()
+            for row in entries:
+                identity = ("id", str(row["id"])) if row.get("id") is not None else (
+                    "row", json.dumps(row, sort_keys=True, ensure_ascii=False))
+                if identity in page_seen:
+                    return invalid
+                page_seen.add(identity)
+                if identity not in seen:
+                    seen.add(identity)
+                    rows.append(row)
+        total = totals[0] if not keyword else (None if truncated else len(rows))
+        return {"data": rows, "total": total, "truncated": truncated,
+                "matched_at_least": max(len(rows), *totals) if truncated else len(rows)}
 
     # ── 2026-08-27 实测新接口(旧 student/home/student-info 已 404) ──
 
@@ -862,34 +983,58 @@ class CASClient:
         """
         获取学生个人培养方案模块树（登录后优先使用，比全量库方案更精准）。
 
-        实测链路（2026-08-13）：
+        实测链路（2026-10-27）：
         1. GET /for-std/program → 302 到 /for-std/program/info/{dataId}，
-           HTML 内嵌 program JSON（含 'hasAttachment':null,'id':{programId}）；
+           核对本人 dataId，HTML 内嵌 program 对象中的 hasAttachment 可为
+           null/布尔值，其后 id 必须对应唯一正整数；
         2. GET /for-std/program/root-module-json/{programId} → 个人模块树
            （节点 children 递归、type.nameZh 模块名、planCourses[].course、
            readableTerms(list)、compulsory、credits）。
 
         Returns:
-            模块树 dict；未登录或解析失败返回 {"error": ...}
+            含真实课程的模块树 dict/list；未登录、空壳或解析失败返回 {"error": ...}
         """
         if self._injected_program_tree is not None:
             return self._injected_program_tree
         if not self._logged_in:
             return {"error": "未登录"}
+        if type(self._student_data_id) is not int or self._student_data_id <= 0:
+            return {"error": "无法确认当前用户的个人培养方案", "code": "JW_IDENTITY_MISMATCH"}
         try:
             resp = self._session.get(f"{self.JW_BASE}/for-std/program", timeout=self.TIMEOUT)
             resp.raise_for_status()
+            destination = urlparse(resp.url)
+            if (destination.scheme != "https" or destination.hostname != "jw.ustc.edu.cn"
+                    or destination.path.rstrip("/") != f"/for-std/program/info/{self._student_data_id}"):
+                return {"error": "个人方案页面与当前用户不匹配，请重新登录", "code": "JW_IDENTITY_MISMATCH"}
             html = resp.text
-            # HTML 内嵌 program JSON 锚点（hasAttachment 为 program 特有字段，其后紧跟 id）
-            m = re.search(r"'hasAttachment':null,'id':(\d+),'logs'", html)
-            if not m:
-                log.warning("未能从个人方案页提取 program id（可能未登录）")
-                return {"error": "未能定位个人培养方案"}
-            program_id = int(m.group(1))
-            return self.get_json(f"/for-std/program/root-module-json/{program_id}")
-        except Exception as e:
-            log.error(f"获取个人培养方案失败: {e}")
-            return {"error": str(e)}
+            # hasAttachment 是方案对象锚点；学校现在返回布尔值，后续字段顺序也已改变。
+            identifiers = {int(value) for value in re.findall(
+                r'''["']hasAttachment["']\s*:\s*(?:null|false|true)\s*,\s*["']id["']\s*:\s*(-?\d+)\s*[,}]''',
+                html)}
+            if len(identifiers) != 1 or next(iter(identifiers)) <= 0:
+                return {"error": "未能唯一定位个人培养方案", "code": "JW_PROGRAM_ID_INVALID"}
+            tree = self.get_json(f"/for-std/program/root-module-json/{identifiers.pop()}")
+            if not isinstance(tree, (dict, list)) or isinstance(tree, dict) and tree.get("error"):
+                return {"error": "教务个人培养方案暂不可用", "code": "JW_UPSTREAM_UNAVAILABLE"}
+            pending = list(tree) if isinstance(tree, list) else [tree]
+            while pending:
+                node = pending.pop()
+                if not isinstance(node, dict):
+                    continue
+                courses = node.get("planCourses") or []
+                if isinstance(courses, list) and any(
+                    isinstance(item, dict) and isinstance(item.get("course"), dict)
+                    and bool(item["course"]) for item in courses
+                ):
+                    return tree
+                children = node.get("children")
+                if isinstance(children, list):
+                    pending.extend(children)
+            return {"error": "个人培养方案未返回课程，不能作为完整方案使用", "code": "JW_PROGRAM_EMPTY"}
+        except Exception:
+            log.warning("获取个人培养方案失败")
+            return {"error": "教务个人培养方案暂不可用", "code": "JW_UPSTREAM_UNAVAILABLE"}
 
     def inject_program_tree(self, tree: dict | list | None) -> None:
         """仅为当前客户端注入离线个人方案；测试用户之间互不共享。"""

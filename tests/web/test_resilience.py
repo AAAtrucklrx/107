@@ -119,7 +119,11 @@ def test_unhealthy_sidecars_fail_readiness_without_disabling_liveness(tmp_path, 
     assert live.status_code == 200
     assert live.json()["status"] == "ok"
     assert ready.status_code == 503
-    assert ready.json() == {
+    payload = ready.json()
+    diagnostics = payload.pop("intent_embedding")
+    assert isinstance(diagnostics["initialized"], bool)
+    assert diagnostics["example_count"] >= 0
+    assert payload == {
         "status": "not_ready",
         "checks": {
             "database": True,

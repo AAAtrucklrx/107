@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 """query_activities —— 青春科大（第二课堂）活动实时查询工具（P4-B）。
 
-实时拉取 young.ustc.edu.cn「报名中」活动（10 分钟进程缓存防打爆平台），
-支持关键词/分类/时间窗过滤；token 失效时如实报错并给更新指引，不造假数据。
+读取 young.ustc.edu.cn「报名中」活动（账号隔离的15分钟加密缓存），
+支持关键词/分类/时间窗过滤；学校鉴权失效不借用共享账号或历史快照。
 """
 from __future__ import annotations
 
 import html as _html
 import re
 import time
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 from langchain_core.tools import tool
 
@@ -19,10 +19,92 @@ from utils.semester_time import semester_now
 
 log = get_logger("xiaowo.tools.activities")
 
-_CACHE_TTL = 600  # 秒
+_CACHE_TTL = 900  # 秒；与客户端活动新鲜期一致
 _cache: dict = {"ts": 0.0, "acts": None, "err": ""}
 # 详情补全缓存（item_id -> detail dict，进程级；避免重复打平台）
 _detail_cache: dict = {}
+
+
+def _young_service():
+    """An explicitly bound school client never inherits the administrator's token."""
+    from services.jw_session import current_client
+    from services.young_session import young_for_client
+    client = current_client()
+    return young_for_client(client) if client is not None else None
+
+
+def _activity_fetched_at():
+    service = _young_service()
+    cache = service.activity_cache if service is not None else _cache
+    return datetime.fromtimestamp(cache["ts"], timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _outcome(outcome: str, **payload) -> dict:
+    return {"outcome": outcome, "scope": "account", "source": "青春科大 · 当前账号",
+            "fetched_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z") if outcome in {"ok", "empty"} else None,
+            "complete": outcome in {"ok", "empty"},
+            "retryable": outcome in {"partial", "unavailable"}, **payload}
+
+
+def _young_error(exc):
+    auth = exc.code in {"YOUNG_AUTH_REQUIRED", "YOUNG_IDENTITY_MISMATCH", "AUTH_REQUIRED"}
+    return _outcome("auth_required" if auth else "unavailable",
+                    error=exc.message, error_code=exc.code, source="unavailable")
+
+
+def _current_young_overview() -> dict:
+    from services.jw_session import current_client
+    from services.session_ctx import current_student
+    from xiaowo_web.academic.young import young_overview
+    from xiaowo_web.auth.models import Principal
+    from xiaowo_web.errors import ApiError
+    client = current_client()
+    sid = str(getattr(client, "student_id", "") or "")
+    if client is None or not sid or (current_student() and current_student() != sid):
+        raise ApiError(409, "YOUNG_AUTH_REQUIRED", "请先连接当前账号的青春科大学校会话。")
+    return young_overview(Principal(sid, "cas", {}, False, ""))
+
+
+def _personal_result(section: str) -> dict:
+    from xiaowo_web.errors import ApiError
+    try:
+        data = _current_young_overview()
+    except ApiError as exc:
+        auth = exc.status_code in {401, 403, 409}
+        return _outcome("auth_required" if auth else "unavailable", error=exc.message, error_code=exc.code)
+    sections = data.get("sections") or {}
+    selected = sections.get(section) or {}
+    complete = selected.get("status") == "ok" and selected.get("complete") is True
+    source_info = data.get("source") or {}
+    source = ("青春科大 · 本人缓存（上次成功）" if source_info.get("stale") else source_info.get("label")) or "青春科大 · 本人数据"
+    base = {"source": source, "fetched_at": selected.get("fetched_at", data.get("fetched_at")),
+            "limitations": list(data.get("limitations") or [])}
+    if section == "pending_activities":
+        rows = data.get(section) or []
+        return _outcome("ok" if rows and complete else "empty" if complete else "partial", **base,
+                        activities=rows, pending_activities=rows, count=len(rows),
+                        complete=complete, message=("当前没有待参与活动。" if complete and not rows else
+                            "仅显示青春科大待参与列表，不代表全部报名或参与历史。" if complete else
+                            "待参与活动未能完整读取，请稍后重试；不能据此判断没有报名活动。"))
+    profile = data.get("profile") or {}
+    labels_complete = (sections.get("labels") or {}).get("complete") is True
+    # Missing module values remain unknown, never zero or an invented deficit.
+    base["limitations"].append("当前未取得适用的认定或毕业学时要求，不能据此计算还差多少学时。")
+    return _outcome("ok" if complete and labels_complete else "partial", **base, complete=complete and labels_complete,
+                    profile=profile, labels=data.get("labels") or [],
+                    message="以下为青春科大当前本人五育数据；未返回的学时显示为未知。")
+
+
+@tool
+def get_my_young_overview() -> dict:
+    """读取当前学校账号的本人五育学时和兴趣标签；不接受学号，不推算毕业差额。"""
+    return _personal_result("profile")
+
+
+@tool
+def get_my_young_pending() -> dict:
+    """读取当前学校账号的待参与活动；仅此列表，不代表全部报名或参与历史。"""
+    return _personal_result("pending_activities")
 
 # ── 活动描述的富文本清洗（2026-09-17）────────────────────────────────────────
 # 背景：young 返回的 description 本身就是 HTML。实测 19 条报名中活动里 14 条含
@@ -67,7 +149,10 @@ def _enrich_places(acts, max_fill: int = 4, gap: float = 0.6):
     每次间隔 gap 秒防打爆平台；任何异常只跳过该条（不阻断主流程）。
     """
     from services.young_client import YoungService
-    svc = YoungService.from_token(YOUNG_TOKEN)
+    from services.young_session import YoungSessionError
+    personal = _young_service()
+    svc = personal if personal is not None else YoungService.from_token(YOUNG_TOKEN)
+    cache = personal.detail_cache if personal is not None else _detail_cache
     filled = 0
     for a in acts:
         if filled >= max_fill:
@@ -75,15 +160,24 @@ def _enrich_places(acts, max_fill: int = 4, gap: float = 0.6):
         item_id = getattr(a, "id", "")
         if not item_id or getattr(a, "place_info", ""):
             continue
-        detail = _detail_cache.get(item_id)
+        if personal is not None:
+            personal.check_access()
+        detail = cache.get(item_id)
         if detail is None:
             try:
                 detail = svc.fetch_item_detail(item_id)
+            except YoungSessionError as exc:
+                if exc.code == "YOUNG_AUTH_REQUIRED":
+                    raise
+                # Details are optional; a complete, current list remains usable.
+                break
             except Exception as e:  # noqa: BLE001
-                log.debug(f"活动详情补全失败 {item_id}: {e}")
+                log.debug("活动详情补全失败 (%s)", type(e).__name__)
                 detail = None
             if detail:
-                _detail_cache[item_id] = detail
+                if personal is not None:
+                    personal.check_access()
+                cache[item_id] = detail
             time.sleep(gap)
         if not isinstance(detail, dict):
             continue
@@ -101,28 +195,45 @@ def _enrich_places(acts, max_fill: int = 4, gap: float = 0.6):
 
 
 def _fetch_enrolment_cached():
-    """带 TTL 缓存的「报名中」拉取；token 失效时回退本地快照（source 如实标注）。"""
+    """账号/学校连接隔离的完整列表；仅临时故障可显示24小时内旧数据。"""
     now = time.time()
-    if _cache["acts"] is not None and now - _cache["ts"] < _CACHE_TTL:
-        return _cache["acts"], None
-    try:
-        from services.young_client import YoungService
-        acts = YoungService.from_token(YOUNG_TOKEN).fetch_enrolment_activities()
-        _cache.update(ts=now, acts=acts, err="")
+    personal = _young_service()
+    if personal is not None:
+        personal.begin_query()
+        cache = personal.activity_cache
+        from dataclasses import fields
+        from services.personal_resource_cache import current_cache, connection_generation
+        from services.young_client import YoungActivity
+        from services.young_session import YoungSessionError
+        persistent = current_cache()
+        if persistent is not None:
+            # Store display DTOs, never the school's raw response or access token.
+            names = tuple(field.name for field in fields(YoungActivity) if field.name != "raw")
+            def load():
+                rows = personal.fetch_enrolment_activities()
+                personal.check_access()
+                return [{name: getattr(row, name) for name in names} for row in rows]
+            value = persistent.fetch(personal.student_id, connection_generation(personal.client),
+                                     "young_activities", "enrolment", load, freshness=_CACHE_TTL,
+                                     source="young", fallback_on_error=lambda exc: isinstance(exc, YoungSessionError)
+                                     and exc.code not in {"YOUNG_AUTH_REQUIRED", "YOUNG_IDENTITY_MISMATCH"})
+            personal.check_access()
+            acts = [YoungActivity(**row) for row in value["data"]]
+            warning = "显示本账号上次成功活动，请联网更新后再报名。" if value.get("stale") else ""
+            cache.update(ts=value["fetched_at"], acts=acts, err=warning)
+            return acts, warning or None
+        if cache["acts"] is not None and now - cache["ts"] < _CACHE_TTL:
+            personal.check_access()
+            return cache["acts"], cache["err"] or None
+        # Authenticated failure must not inherit another account's token/snapshot.
+        acts = personal.fetch_enrolment_activities()
+        personal.check_access()
+        cache.update(ts=now, acts=acts, err="")
         return acts, None
-    except Exception as e:  # noqa: BLE001
-        log.warning(f"青春科大活动实时拉取失败: {e}")
-        # P4-D 回退：本地快照（young_snapshot.json 的 enrolment 段），YoungActivity 同构
-        snap_acts, snap_at = _load_snapshot_activities()
-        if snap_acts:
-            _cache.update(ts=now, acts=snap_acts, err="")
-            return snap_acts, (f"本地缓存（快照于 {snap_at}；实时拉取失败：{str(e)[:60]}；"
-                               "管理员可登录 young.ustc.edu.cn 更新 YOUNG_TOKEN）")
-        hint = ("青春科大登录态（token）已失效且无本地快照。"
-                "请管理员登录 young.ustc.edu.cn 后从浏览器 localStorage 更新 .env 的 YOUNG_TOKEN"
-                "（约 7 天有效期），或运行 scripts/crawl_young.py 生成快照。")
-        _cache.update(ts=now, acts=None, err=hint)
-        return None, hint
+    # Account-visible data is not a public feed. Anonymous users must connect
+    # their own school session; a shared token or personal snapshot is forbidden.
+    from services.young_session import YoungSessionError
+    raise YoungSessionError("YOUNG_AUTH_REQUIRED", "请先连接学校账号，再查询青春科大可报名活动。")
 
 
 def _load_snapshot_activities():
@@ -146,7 +257,7 @@ def _load_snapshot_activities():
         ) for a in snap.get("enrolment") or []]
         return acts, snap.get("fetched_at", "")
     except Exception as e:  # noqa: BLE001
-        log.warning(f"活动快照读取失败: {e}")
+        log.warning(f"活动快照读取失败: {type(e).__name__}")
         return [], ""
 
 
@@ -197,6 +308,13 @@ def _in_window(act, window: str, now: datetime) -> bool | None:
     if not window:
         return None
     w = window.strip()
+    explicit = re.fullmatch(r"(?:(20\d{2})[-年])?(\d{1,2})[-月](\d{1,2})[日号]?", w)
+    if explicit:
+        try:
+            return _covers_day(act, date(int(explicit.group(1) or _bj_today(now).year),
+                                         int(explicit.group(2)), int(explicit.group(3))))
+        except ValueError:
+            return False
     deadline = act.apply_deadline
     today = _bj_today(now).date()
     if "今日" in w or "今天" in w:
@@ -280,13 +398,14 @@ def _resolve_activity_limit(limit, total: int) -> int:
 @tool
 def query_activities(keyword: str = "", category: str = "",
                      time_window: str = "", limit: int = _ACTIVITY_DEFAULT_LIMIT,
-                     student_id: str = None) -> dict:
+                     student_id: str = None, module: str = "") -> dict:
     """查询青春科大（第二课堂）当前可报名的活动列表（实时数据）。
 
     Args:
         keyword: 关键词，匹配活动名/简介/主办方（如 "讲座"、"辩论"、"志愿服务"）
         category: 分类过滤（如 "单次项目"、"系列项目"）
         time_window: 时间窗（"今天"/"明天"/"后天"/"周X"/"周末"/"本周"/"即将截止"）
+        module: 五育模块过滤（d德/z智/t体/m美/l劳）
         limit: 返回条数上限（默认 8；**传 0 或负数表示返回全部**）
         student_id: 学号（登录用户自动注入）
 
@@ -294,9 +413,29 @@ def query_activities(keyword: str = "", category: str = "",
         {"count": N, "activities": [...], "fetched_at": ...,
          "source": "实时数据（青春科大 young.ustc.edu.cn）"} 或 {"error": ...}
     """
-    acts, err = _fetch_enrolment_cached()
+    return _query_activities(keyword, category, time_window, limit, student_id, module)
+
+
+def browse_activities(keyword="", category="", time_window="", limit=0, student_id=""):
+    """Fast list path: recommendations and optional details must not block browsing."""
+    return _query_activities(keyword, category, time_window, limit, student_id, rank=False, enrich=False)
+
+
+def _query_activities(keyword="", category="", time_window="", limit=_ACTIVITY_DEFAULT_LIMIT,
+                      student_id=None, module="", *, rank=True, enrich=True):
+    from services.jw_session import current_client
+    from services.young_session import YoungSessionError
+    client = current_client()
+    if client is not None:
+        if student_id and student_id != client.student_id:
+            return _outcome("auth_required", error="只能查询当前登录用户的活动", error_code="YOUNG_IDENTITY_MISMATCH")
+        student_id = client.student_id
+    try:
+        acts, err = _fetch_enrolment_cached()
+    except YoungSessionError as exc:
+        return _young_error(exc)
     if acts is None:
-        return {"error": err, "source": "实时数据（青春科大）"}
+        return _outcome("unavailable", error=err or "青春科大活动暂时不可用，请稍后重试。")
 
     source = ("实时数据（青春科大 young.ustc.edu.cn）" if not err
               else f"本地缓存（青春科大快照）——{err}")
@@ -310,6 +449,8 @@ def query_activities(keyword: str = "", category: str = "",
             hay = f"{a.name} {a.description} {a.organizer}".lower()
             if kw not in hay:
                 continue
+        if module and str(getattr(a, "module", "") or "").lower() != module.lower():
+            continue
         if cat and cat not in (a.category or ""):
             continue
         keep = _in_window(a, time_window, now)
@@ -320,59 +461,58 @@ def query_activities(keyword: str = "", category: str = "",
     # 2026-09-04 接线推荐引擎：紧迫度+课表空闲+热度+(登录)个性化 四因子 + MMR 多样性，
     # 全部推荐附带理由；推荐器失败/异常时回退原始顺序（降级不报错）
     reasons: dict[int, str] = {}
-    try:
-        from services.activity_recommender import FreeTimeMatcher, recommend
+    if rank:
+        try:
+            from services.activity_recommender import FreeTimeMatcher, recommend
 
-        matcher = None
-        personal_profile = None
-        if student_id:
-            from services.service_container import ServiceContainer
-            from services.activity_profile import get_profile
-            db = ServiceContainer().db
-            try:
-                matcher = FreeTimeMatcher.from_db(db, student_id)
-            except Exception:  # noqa: BLE001 — 课表解析失败 → 空闲因子中性
-                matcher = None
-            try:
-                personal_profile = get_profile(db, student_id)
-            except Exception:  # noqa: BLE001 — 画像不可用 → 退回三因子
-                personal_profile = None
+            matcher = None
+            personal_profile = None
+            if student_id:
+                from services.service_container import ServiceContainer
+                from services.activity_profile import get_profile
+                db = ServiceContainer().db
+                try:
+                    matcher = FreeTimeMatcher.from_db(db, student_id)
+                except Exception:  # noqa: BLE001 — 课表解析失败 → 空闲因子中性
+                    matcher = None
+                try:
+                    personal_profile = get_profile(db, student_id)
+                except Exception:  # noqa: BLE001 — 画像不可用 → 退回三因子
+                    personal_profile = None
 
-        ranked = recommend(
-            out,
-            matcher=matcher,
-            now=now,
-            top_n=_resolve_activity_limit(limit, len(out)),
-            personal_profile=personal_profile,
-        )
-        if ranked:
-            out = [item["activity"] for item in ranked]
-            reasons = {id(item["activity"]): str(item.get("reason", "") or "") for item in ranked}
-    except Exception as e:  # noqa: BLE001
-        log.warning(f"活动推荐引擎异常，回退原始顺序: {e}")
+            ranked = recommend(
+                out,
+                matcher=matcher,
+                now=now,
+                top_n=_resolve_activity_limit(limit, len(out)),
+                personal_profile=personal_profile,
+            )
+            if ranked:
+                out = [item["activity"] for item in ranked]
+                reasons = {id(item["activity"]): str(item.get("reason", "") or "") for item in ranked}
+        except Exception as e:  # noqa: BLE001
+            log.warning(f"活动推荐引擎异常，回退原始顺序: {type(e).__name__}")
 
     out = out[: _resolve_activity_limit(limit, len(out))]
 
     # 2026-09-02：展示集补全地点/联系人（仅实时模式；快照回退时 token 多已失效，详情接口同样不可用）
-    if not err:
-        out = _enrich_places(out)
-
-    # P4-C 埋点：对话追问（asked）计入偏好画像（最多记 3 条防爆）
-    if student_id:
+    if enrich and not err:
         try:
-            from services.service_container import ServiceContainer
-            from services.activity_profile import record_interaction
-            db = ServiceContainer().db
-            for a in out[:3]:
-                record_interaction(db, student_id, a, "asked")
-        except Exception as e:  # noqa: BLE001
-            log.debug(f"asked 埋点跳过: {e}")
+            out = _enrich_places(out)
+        except YoungSessionError as exc:
+            return _young_error(exc)
 
+    try:
+        fetched_at = _activity_fetched_at()
+    except YoungSessionError as exc:
+        return _young_error(exc)
     window_label = _activity_window_label(time_window, now) if time_window else ""
     if time_window and not out:
         # 窗口内没有命中：**不要**把别天的活动塞进卡片（实测用户问"周日"却拿到周六那批），
         # 如实说明并保留窗口标签，正文/卡片都能看出这是哪一天的结果
         return {
+            **_outcome("empty"),
+            "owner": {"student_id": student_id or ""},
             "count": 0,
             "total_enrolment": len(acts),
             "activities": [],
@@ -382,19 +522,24 @@ def query_activities(keyword: str = "", category: str = "",
                 f"{window_label or time_window}没有正在报名的活动"
                 "（活动是陆续上架的，可以换个时间窗或过两天再看看）。"
             ),
-            "fetched_at": datetime.fromtimestamp(_cache["ts"]).strftime("%Y-%m-%d %H:%M"),
+            "fetched_at": fetched_at,
             "source": source,
         }
 
     return {
+        **_outcome("ok" if out else "empty"),
+        "owner": {"student_id": student_id or ""},
+        "message": "" if out else "当前没有符合条件的可报名活动。",
         "count": len(out),
         "total_enrolment": len(acts),
         "window": time_window,
         "window_label": window_label,
         "activities": [{
+            "id": a.id,
             "name": a.name,
             "organizer": a.organizer,
             "category": a.category,
+            "module": getattr(a, "module", None),
             "start": a.start_time,
             "end": a.end_time,
             "apply_start": a.apply_start,
@@ -410,6 +555,6 @@ def query_activities(keyword: str = "", category: str = "",
             "description": _plain_text(a.description),
             "reason": reasons.get(id(a), ""),
         } for a in out],
-        "fetched_at": datetime.fromtimestamp(_cache["ts"]).strftime("%Y-%m-%d %H:%M"),
+        "fetched_at": fetched_at,
         "source": source,
     }

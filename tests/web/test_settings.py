@@ -91,3 +91,32 @@ def test_evidence_extractor_reuses_the_configured_llm_unless_overridden() -> Non
         XIAOWO_EVIDENCE_EXTRACTOR_MODEL="fixture-evidence-model",
     ))
     assert overridden.evidence_extractor_model == "fixture-evidence-model"
+
+
+def _mobile_settings(**updates: str) -> WebSettings:
+    return WebSettings.from_env(_base(**{
+        "XIAOWO_PUBLIC_ORIGIN": "https://xiaowo.example.edu",
+        "XIAOWO_MOBILE_AUTH_ENABLED": "true",
+        "XIAOWO_DATA_KEY": "synthetic-personal-history-key",
+        "XIAOWO_MOBILE_VAULT_KEY": "synthetic-distinct-mobile-vault-key-32-bytes",
+        **updates,
+    }))
+
+
+def test_mobile_school_token_defaults_to_thirty_days_without_changing_browser_lifetime() -> None:
+    settings = _mobile_settings()
+    assert settings.mobile_token_seconds == 30 * 86400
+    assert settings.session_vault_ttl_seconds == 43200
+    assert settings.session_idle_seconds == 43200
+    assert settings.session_absolute_seconds == 7 * 86400
+
+
+@pytest.mark.parametrize("seconds", [60, 43200, 2592000])
+def test_mobile_token_accepts_up_to_thirty_days(seconds: int) -> None:
+    assert _mobile_settings(XIAOWO_MOBILE_TOKEN_SECONDS=str(seconds)).mobile_token_seconds == seconds
+
+
+@pytest.mark.parametrize("seconds", [59, 2592001])
+def test_mobile_token_rejects_lifetimes_outside_explicit_bounds(seconds: int) -> None:
+    with pytest.raises(SettingsError):
+        _mobile_settings(XIAOWO_MOBILE_TOKEN_SECONDS=str(seconds))

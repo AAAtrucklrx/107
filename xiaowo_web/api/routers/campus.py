@@ -55,18 +55,32 @@ async def activities(
     # 原 20 会把大部分报名中活动挡在界面外（实测平台有 86 条）。
     limit: Annotated[int, Query(ge=0, le=500)] = 12,
     time_window: Annotated[str, Query(max_length=20)] = "",
+    refresh: bool = False,
     principal: Annotated[Principal | None, Depends(optional_principal)] = None,
 ) -> dict:
-    # 登录用户传 student_id → 推荐引擎启用课表空闲匹配+个性化（理由含真实时间匹配）
+    # 仅绑定当前账号；列表不读取课表或预取详情，推荐匹配保留在问答工具中。
     sid = principal.principal_id if (principal is not None and principal.is_authenticated) else ""
-    return await asyncio.to_thread(
-        request.app.state.campus_service.activities,
-        query,
-        category,
-        limit,
-        time_window,
-        sid,
-    )
+    from services.personal_resource_cache import refresh_resources, CacheInvalidated
+    try:
+        with refresh_resources(refresh):
+            return await asyncio.to_thread(request.app.state.campus_service.activities, query, category, limit, time_window, sid)
+    except CacheInvalidated:
+        raise ApiError(409, "DATA_REFRESH_CANCELLED", "缓存已删除，请重新刷新。") from None
+
+
+@router.get("/activities/{activity_id}")
+async def activity_detail(
+    activity_id: str,
+    request: Request,
+    principal: Annotated[Principal, Depends(require_authenticated)],
+) -> dict:
+    if not activity_id or len(activity_id) > 128:
+        raise ApiError(422, "INVALID_ACTIVITY_ID", "活动编号无效。")
+    from services.personal_resource_cache import CacheInvalidated
+    try:
+        return await asyncio.to_thread(request.app.state.campus_service.activity_detail, activity_id, principal.principal_id)
+    except CacheInvalidated:
+        raise ApiError(409, "DATA_REFRESH_CANCELLED", "缓存已删除，请重新刷新。") from None
 
 
 @router.get("/tools")

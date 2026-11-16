@@ -26,6 +26,9 @@ from xiaowo_web.settings import AuthMode
 log = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+# These cookie/demo/redirect entry points do not participate in mobile PKCE.
+# Keeping a separate router prevents their registration in APK-only deployments.
+browser_router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 def _capabilities(principal: Principal) -> dict[str, bool]:
@@ -78,6 +81,10 @@ async def session(
     principal: Annotated[Principal, Depends(ensure_principal)],
 ) -> dict:
     if request.headers.get("authorization") is not None:
+        mobile = request.app.state.mobile_auth
+        raw = getattr(request.state, 'mobile_token', None)
+        if mobile and raw and mobile.resolve_device(raw):
+            return mobile.device_session(raw)
         if principal.auth_mode == "cas":
             from services.jw_session import current_client
             client = current_client()
@@ -113,7 +120,7 @@ async def session(
     return payload
 
 
-@router.post("/demo")
+@browser_router.post("/demo")
 async def login_demo(
     request: Request,
     response: Response,
@@ -129,7 +136,7 @@ async def login_demo(
     return _session_payload(demo_principal, demo_principal.csrf_token)
 
 
-@router.get("/jw-wiring")
+@browser_router.get("/jw-wiring")
 async def jw_wiring(request: Request) -> dict:
     """调试：确认工具层 _cas() 拿到的是请求级会话（XIAOWO_DEBUG=1 才启用）。"""
     import os as _os
@@ -151,7 +158,7 @@ async def jw_wiring(request: Request) -> dict:
             "probe_status": status}
 
 
-@router.post("/sso_cookie")
+@browser_router.post("/sso_cookie")
 async def import_sso_cookie(
     request: Request,
     response: Response,
@@ -170,6 +177,8 @@ async def import_sso_cookie(
     )
 
     settings = request.app.state.settings
+    if settings.environment.value == 'production' and not settings.school_sso_enabled:
+        raise ApiError(404, 'SCHOOL_SSO_DISABLED', '学校账号连接未启用。')
     vault = SessionVault(settings.session_vault_key, ttl_seconds=settings.session_vault_ttl_seconds)
     if not vault.enabled:
         raise ApiError(503, "SESSION_VAULT_DISABLED", "会话托管未启用（缺少 XIAOWO_SESSION_VAULT_KEY）。")
@@ -244,7 +253,7 @@ def _revoke_mobile(request: Request) -> None:
     request.app.state.chat_manager.cancel_owner(principal)
 
 
-@router.post("/demo/reset")
+@browser_router.post("/demo/reset")
 async def reset_demo(
     request: Request,
     principal: Annotated[Principal, Depends(require_mutation)],
@@ -362,7 +371,7 @@ def _service_with_state(service_url: str, state: str) -> str:
     return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), ""))
 
 
-@router.get("/cas/login")
+@browser_router.get("/cas/login")
 async def cas_login(request: Request) -> RedirectResponse:
     settings = request.app.state.settings
     if settings.auth_mode is not AuthMode.CAS:
@@ -383,7 +392,7 @@ async def cas_login(request: Request) -> RedirectResponse:
     return response
 
 
-@router.get("/cas/callback")
+@browser_router.get("/cas/callback")
 async def cas_callback(
     request: Request,
     ticket: Annotated[str, Query(min_length=3, max_length=512)],

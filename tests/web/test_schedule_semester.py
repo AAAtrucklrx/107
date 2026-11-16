@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 from datetime import date as _Date
+import pytest
 
 import agents.qa.nodes as nodes
 import tools.course_tools as course_tools
@@ -28,6 +29,13 @@ from tools.schedule_tools import get_week_view
 
 DEMO = "PB25111691"
 OTHER = "PB99999999"
+
+
+@pytest.fixture(autouse=True)
+def encrypted_cache(tmp_path, monkeypatch):
+    from services.personal_resource_cache import PersonalResourceCache
+    cache = PersonalResourceCache(tmp_path / "synthetic-cache.db", "synthetic-test-key")
+    monkeypatch.setattr("services.personal_resource_cache._CACHE", cache)
 
 
 class _FakeDB:
@@ -78,6 +86,12 @@ def _patch_tools(monkeypatch, db: _FakeDB) -> None:
     monkeypatch.setattr(course_tools, "_cas", lambda: None)
     monkeypatch.setattr(course_tools, "_is_locked", lambda _sid: False)
     monkeypatch.setattr(schedule_tools, "_db", lambda: db)
+    from services.personal_resource_cache import current_cache
+    groups = {}
+    for row in db.courses:
+        groups.setdefault((row["student_id"], row["semester"]), []).append(row)
+    for (owner, semester), rows in groups.items():
+        current_cache().put(owner, "legacy", "schedule", semester, rows)
 
 
 # ---------- 1. 当前学期解析：不能再命中 2002 年夏季学期 ----------
@@ -180,6 +194,9 @@ def test_week_view_lists_events_with_dates(monkeypatch) -> None:
         _event(OTHER, "组会", "2026-09-17T14:00:00", "2026-09-17T16:00:00"),
     ])
     _patch_tools(monkeypatch, db)
+    # Empty is authoritative only after the current timetable was checked.
+    monkeypatch.setattr(schedule_tools, "_agenda_schedule",
+                        lambda sid: {"source": "real", "courses": [], "semester": _current_semester_zh()})
     out = get_week_view.invoke({"student_id": OTHER, "start_date": "2026-09-14"})
     assert out["week_start"] == "2026-09-14" and out["week_end"] == "2026-09-20"
     assert out["total_events"] == 2

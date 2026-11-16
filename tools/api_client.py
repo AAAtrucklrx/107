@@ -1,17 +1,21 @@
 """
 小蜗 — Catalog API 客户端
-封装 catalog.ustc.edu.cn 的公开 API，全部无需认证
+封装 catalog.ustc.edu.cn 的教学查询 API；校外访问遵循学校 SSO 认证。
 """
 
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from datetime import date
+import json
+from pathlib import Path
 
 import requests
 
 from utils.logger import get_logger
 from utils.semester_time import semester_today
+from services.catalog_session import APPLICATION_USER_AGENT, CatalogAuthError
 
 log = get_logger("xiaowo.api.catalog")
 
@@ -31,9 +35,9 @@ BUILDING_CODE_MAP: dict[int, str] = {
     15: "高新校区2号学科楼",
     16: "高新校区3号学科楼",
     22: "高新校区信智楼",
-    41: "太湖路校区教学楼1",
-    42: "太湖路校区教学楼2",
-    43: "太湖路校区教学楼3",
+    41: "太湖路园区教学楼A楼",
+    42: "太湖路园区教学楼B楼",
+    43: "太湖路园区教学楼C楼（报告厅）",
 }
 
 # 常用简称映射（用户输入 → buildingCode）
@@ -46,6 +50,7 @@ BUILDING_ALIAS: dict[str, int] = {
     "高新B": 12, "高新B楼": 12, "图教B": 12,
     "高新C": 13, "高新C楼": 13, "图教C": 13,
     "信智楼": 22,
+    "太湖路校区教学楼1": 41, "太湖路校区教学楼2": 42, "太湖路校区教学楼3": 43,
 }
 
 
@@ -54,20 +59,25 @@ def resolve_building(name: str) -> int | None:
     将用户输入的教学楼名称转换为 buildingCode。
     支持 "三教"、"第三教学楼"、"3"、3 等多种输入。
     """
-    # 直接数字
-    if isinstance(name, int):
-        return name
+    import re
+    import unicodedata
+    # 直接数字，未知编号也不能当作有效教学楼。
+    if type(name) is int:
+        return name if name in BUILDING_CODE_MAP else None
+    if not isinstance(name, str):
+        return None
+    name = re.sub(r"\s+", "", unicodedata.normalize("NFKC", name)).casefold()
     try:
         code = int(name)
         if code in BUILDING_CODE_MAP:
             return code
     except (ValueError, TypeError):
         pass
-    # 别名查找
-    for alias, code in BUILDING_ALIAS.items():
-        if alias in name:
-            return code
-    return None
+    # Official names and aliases share normalization. Ambiguous multiple
+    # buildings require a choice rather than silently taking the first alias.
+    aliases = {**BUILDING_ALIAS, **{value: key for key, value in BUILDING_CODE_MAP.items()}}
+    matches = {code for alias, code in aliases.items() if alias.casefold() in name}
+    return next(iter(matches)) if len(matches) == 1 else None
 
 
 def building_name(code: int) -> str:
@@ -79,7 +89,7 @@ def building_short_name(code: int) -> str:
     """buildingCode → 简称"""
     short = {1: "一教", 2: "二教", 3: "三教", 5: "五教",
              11: "高新A", 12: "高新B", 13: "高新C", 22: "信智楼"}
-    return short.get(code, f"{code}教")
+    return short.get(code, building_name(code))
 
 
 # ── CatalogAPI 客户端 ───────────────────────────────
@@ -98,44 +108,41 @@ class CatalogAPI:
     TIMEOUT = 15  # 秒
     CACHE_TTL = 300  # 5 分钟
 
-    def __init__(self, session: requests.Session = None) -> None:
+    def __init__(self, session: requests.Session = None, *, authorize: Callable[[], None] | None = None) -> None:
         """
         Args:
             session: 可选的外部已认证 session（来自 CASClient）。
-                     不提供则创建新 session（需要 warmup 建立 cookie）。
+                     不提供则创建独立匿名 session。
+            authorize: 仅当前已验证用户的正常学校 SSO；匿名实例不提供。
         """
         self._session = session or requests.Session()
-        self._session.headers.update({
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-            "Accept": "application/json",
-        })
+        # Per-request headers: never change the JW session's shared defaults.
+        self._headers = {"User-Agent": APPLICATION_USER_AGENT, "Accept": "application/json"}
+        self._authorize = authorize
         self._cache: dict[str, tuple[float, object]] = {}
         self._external_session = session is not None
-
-    def _warmup(self) -> None:
-        """
-        如果使用外部 session（已认证），跳过 warmup。
-        否则访问一个页面建立 session cookie。
-        """
-        if self._external_session:
-            return
-        # 无外部 session 时，warmup 也无法通过 CAS 认证
-        # 仅作为 fallback 尝试
-        pass
 
     def set_session(self, session: requests.Session) -> None:
         """设置外部已认证的 session（CAS 登录后调用）"""
         self._session = session
         self._external_session = True
+        self._authorize = None
         self._cache.clear()
         log.debug("CatalogAPI 已切换到外部认证 session")
 
-    def _get(self, path: str, params: dict = None) -> dict | list:
-        """
-        带缓存的 GET 请求。
-        成功返回 JSON，失败返回 {"error": "..."}。
-        """
-        cache_key = f"{path}:{params}"
+    def _check_access(self) -> None:
+        guard = getattr(self._session, "_xiaowo_access_guard", None)
+        if guard is not None:
+            guard()
+
+    @staticmethod
+    def _login_required() -> dict:
+        return {"code": "CATALOG_AUTH_REQUIRED", "error": "学校课程目录的校外访问需要学校登录，请先登录学校账号。"}
+
+    def _request_json(self, method: str, path: str, payload: dict | None) -> dict | list:
+        # Check before cache lookup, including retained clients after logout.
+        self._check_access()
+        cache_key = f"{method}:{path}:{payload}"
         now = time.time()
 
         # 检查缓存
@@ -145,54 +152,62 @@ class CatalogAPI:
                 log.debug(f"缓存命中: {path}")
                 return cached_data
 
-        self._warmup()
         url = f"{self.BASE_URL}{path}"
         try:
-            log.debug(f"GET {url} params={params}")
-            resp = self._session.get(url, params=params, timeout=self.TIMEOUT)
-            resp.raise_for_status()
+            kwargs = {"params": payload} if method == "GET" else {"json": payload}
+            def request():
+                return self._session.request(method, url, headers=self._headers,
+                                             timeout=self.TIMEOUT, allow_redirects=False, **kwargs)
+            resp = request()
+            if resp.status_code == 401:
+                if self._authorize is None:
+                    return self._login_required()
+                self._authorize()
+                resp = request()  # One retry of the same read-only query, never a loop.
+            if resp.status_code == 401:
+                return self._login_required()
+            if resp.status_code != 200:
+                return {"code": "CATALOG_UNAVAILABLE", "error": f"学校课程目录暂不可用（HTTP {resp.status_code}）。"}
             data = resp.json()
-            # 写入缓存
-            self._cache[cache_key] = (now, data)
+            if not isinstance(data, (dict, list)):
+                return {"code": "CATALOG_INVALID_RESPONSE", "error": "学校课程目录返回的数据格式异常。"}
+            self._check_access()
+            if not (isinstance(data, dict) and "error" in data):
+                self._cache[cache_key] = (now, data)
             return data
+        except CatalogAuthError as exc:
+            return {"code": exc.code, "error": exc.message}
         except requests.exceptions.Timeout:
-            log.error(f"API 超时: {url}")
-            return {"error": f"请求超时 ({self.TIMEOUT}s)"}
-        except requests.exceptions.ConnectionError:
-            log.error(f"API 连接失败: {url}")
-            return {"error": "网络连接失败"}
-        except requests.exceptions.HTTPError as e:
-            log.error(f"API HTTP 错误: {e}")
-            return {"error": f"HTTP 错误: {e.response.status_code}"}
-        except Exception as e:
-            log.error(f"API 未知错误: {e}")
-            return {"error": str(e)}
+            return {"code": "CATALOG_UNAVAILABLE", "error": f"学校课程目录请求超时 ({self.TIMEOUT}s)。"}
+        except requests.RequestException:
+            return {"code": "CATALOG_UNAVAILABLE", "error": "学校课程目录网络连接失败。"}
+        except ValueError:
+            return {"code": "CATALOG_INVALID_RESPONSE", "error": "学校课程目录返回的数据格式异常。"}
+
+    def _get(self, path: str, params: dict = None) -> dict | list:
+        return self._request_json("GET", path, params)
 
     def _post(self, path: str, json_data: dict = None) -> dict | list:
-        """带缓存的 POST 请求"""
-        cache_key = f"POST:{path}:{json_data}"
-        now = time.time()
-
-        if cache_key in self._cache:
-            cached_time, cached_data = self._cache[cache_key]
-            if now - cached_time < self.CACHE_TTL:
-                log.debug(f"缓存命中: {path}")
-                return cached_data
-
-        self._warmup()
-        url = f"{self.BASE_URL}{path}"
-        try:
-            log.debug(f"POST {url} json={json_data}")
-            resp = self._session.post(url, json=json_data, timeout=self.TIMEOUT)
-            resp.raise_for_status()
-            data = resp.json()
-            self._cache[cache_key] = (now, data)
-            return data
-        except Exception as e:
-            log.error(f"API POST 错误: {e}")
-            return {"error": str(e)}
+        """Catalog 的只读课程详情 POST 查询。"""
+        return self._request_json("POST", path, json_data)
 
     # ── 公开 API 方法 ─────────────────────────────
+
+    def get_classrooms(self) -> dict:
+        """Public room directory bundled from the official classroom page.
+
+        Timetable rows are occupancy, not a room inventory. The official SPA
+        independently lists enabled rooms; keep its source/version with the
+        snapshot so an empty day does not make real rooms disappear.
+        """
+        path = Path(__file__).resolve().parents[1] / "config" / "catalog_classrooms.json"
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(data, dict) or not isinstance(data.get("rooms"), list):
+                raise ValueError("Invalid directory")
+            return data
+        except (OSError, ValueError):
+            return {"code": "CLASSROOM_INVENTORY_UNAVAILABLE", "error": "暂时无法读取官方教室目录。"}
 
     def get_timetable(self, date_str: str) -> dict:
         """

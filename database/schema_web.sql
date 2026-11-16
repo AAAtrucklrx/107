@@ -20,6 +20,11 @@ CREATE INDEX IF NOT EXISTS idx_web_sessions_expiry
 CREATE INDEX IF NOT EXISTS idx_web_sessions_principal
     ON web_sessions(principal_id, created_at DESC);
 
+CREATE TABLE IF NOT EXISTS web_history_epochs (
+    owner_key TEXT PRIMARY KEY,
+    generation INTEGER NOT NULL DEFAULT 0
+);
+
 CREATE TABLE IF NOT EXISTS web_chat_runs (
     run_id TEXT PRIMARY KEY,
     owner_key TEXT NOT NULL,

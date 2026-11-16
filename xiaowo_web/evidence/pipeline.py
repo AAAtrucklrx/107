@@ -9,11 +9,12 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Protocol
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from xiaowo_web.chat.models import AnswerBundle
 from xiaowo_web.evidence.clients import Crawl4AiClient, SearxngClient, SidecarContractError
-from xiaowo_web.evidence.gate import assess_claim
+from xiaowo_web.evidence.excerpts import public_excerpt
+from xiaowo_web.evidence.gate import assess_claim, can_attribute_single_source, claim_requires_confirmation
 from xiaowo_web.evidence.models import (
     CrawledPage,
     EvidenceSource,
@@ -175,6 +176,17 @@ def _smart_source_tier(host: str, title: str) -> str:
 # 正常内容页的摘录（纯搜索模式）在 1000~1499 字，200 的门槛不会误伤。
 _SNIPPET_MIN_CHARS = 200
 
+# Node fetch intentionally handles HTML/plain text only. Skip explicit file
+# links before spending its three-page budget; Content-Type remains authoritative
+# for extensionless URLs and is checked by the sidecar/client.
+_NODE_BINARY_SUFFIXES = (
+    ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx",
+    ".odt", ".ods", ".odp", ".rtf", ".zip", ".rar", ".7z", ".gz", ".tar",
+    ".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".ico",
+    ".mp3", ".mp4", ".avi", ".mov", ".wav", ".exe", ".apk", ".bin",
+)
+_NODE_CONTENT_LIMITATION = "已跳过 PDF、文档或其他附件链接；当前网页抓取仅支持 HTML 和纯文本。"
+
 # 过于宽泛的 2 字片段：几乎任何校园标题都会命中，留着就会把无关文章判成"相关"
 # （2026-09-17 收紧公众号相关性过滤时加的，见 _wechat_core_words）
 _WECHAT_GENERIC_WORDS = frozenset({
@@ -240,8 +252,9 @@ class EvidencePipeline:
         sources_acc: list[dict] = []
         wechat_sources: list[dict] = []  # 2026-09-05：公众号未确认时保留，供互联网检索后合并
         limitations_acc: list[str] = []
+        last_assessment_notes: list[str] = []
         claims_acc: list[dict] | None = None
-        year_anchor = temporal_anchor(sanitized.text) if self.settings.web_query_rewrite else None
+        year_anchor = temporal_anchor(sanitized.text) if self.settings.web_query_rewrite or self.settings.web_sidecar_enabled else None
 
         # ── 公众号分支 与 纯搜索**并行**（2026-09-17）──
         # 量得公众号 collect 固定约 9.7s（搜狗检索+取 3 篇正文），而它多数情况**不会确认**
@@ -253,6 +266,7 @@ class EvidencePipeline:
         pure_limitations: list[str] = []
         if (
             self.wechat is not None
+            and not self.settings.web_sidecar_enabled
             and self.settings.wechat_enabled
             and WECHAT_TRIGGER_RE.search(sanitized.text)
         ):
@@ -261,6 +275,7 @@ class EvidencePipeline:
             )
         if (
             self.settings.web_answer_mode == "pure"
+            and not self.settings.web_sidecar_enabled
             and self.settings.search_provider == "baidu"
         ):
             pure_task = asyncio.create_task(
@@ -314,6 +329,7 @@ class EvidencePipeline:
         # 仅 provider=baidu 且 web_answer_mode=smart 时启用；失败自动回退经典链路。
         if (
             self.settings.web_answer_mode == "pure"
+            and not self.settings.web_sidecar_enabled
             and self.settings.search_provider == "baidu"
         ):
             pure = await self._pure_search_answer(
@@ -325,6 +341,7 @@ class EvidencePipeline:
 
         if (
             self.settings.web_answer_mode == "smart"
+            and not self.settings.web_sidecar_enabled
             and self.settings.search_provider == "baidu"
         ):
             smart = await self._smart_answer(
@@ -367,30 +384,42 @@ class EvidencePipeline:
             ranked = sorted(batch.hits, key=self._rank_hit)
             ranked = await self._rerank_hits(query, ranked)
             validated_hits: list[tuple[SearchHit, ValidatedUrl, TrustDecision]] = []
+            seen_urls: set[str] = set()
+            skipped_binary = False
             for hit in ranked:
                 try:
                     validated = await asyncio.to_thread(self.url_guard.validate, hit.url)
                 except UrlSafetyError:
                     continue
+                if self.settings.web_sidecar_enabled:
+                    if unquote(validated.path).casefold().endswith(_NODE_BINARY_SUFFIXES):
+                        skipped_binary = True
+                        continue
+                    if validated.normalized_url in seen_urls:
+                        continue
+                    seen_urls.add(validated.normalized_url)
                 trust = self.trust_store.classify(validated)
                 validated_hits.append((hit, validated, trust))
                 if len(validated_hits) >= 3:
                     break
+            if skipped_binary and _NODE_CONTENT_LIMITATION not in limitations_acc:
+                limitations_acc.append(_NODE_CONTENT_LIMITATION)
             if not validated_hits:
-                limitations_acc.append("无搜索结果通过公开网络地址与来源安全校验。")
+                if not skipped_binary:
+                    limitations_acc.append("无搜索结果通过公开网络地址与来源安全校验。")
                 continue
 
             self._stage(on_stage, "web_fetch", "正在抓取公开页面")
             if not await self.crawler.health():
                 return self._insufficient(
-                    [], limitations_acc + ["Crawl4AI 未通过 egress、robots 与连接固定健康检查。"],
+                    [], limitations_acc + ["网页抓取服务未通过公开网络、robots 与连接固定健康检查。"],
                     terminal_reason="CRAWL_BLOCKED",
                 )
             tasks = [self._crawl_one(hit, validated, trust) for hit, validated, trust in validated_hits]
             try:
                 crawled = await asyncio.wait_for(
                     asyncio.gather(*tasks, return_exceptions=True),
-                    timeout=max(0.1, self.settings.evidence_timeout_seconds - self.settings.search_timeout_seconds),
+                    timeout=self._fetch_timeout(),
                 )
             except TimeoutError:
                 crawled = []
@@ -403,9 +432,16 @@ class EvidencePipeline:
                 continue
 
             sources_accext = [self._public_source(record, index + 1) for index, record in enumerate(pages)]
+            # Node rounds share transport/content limitations, but an earlier
+            # failed assessment is not a limitation on a later confirmed answer.
+            assessment_limitations = (list(limitations_acc) if self.settings.web_sidecar_enabled
+                                      else limitations_acc)
+            common_note_count = len(assessment_limitations)
             confirmed, claims = await self._assess_and_answer(
-                pages, sanitized.text, limitations_acc, year_anchor, on_stage,
+                pages, sanitized.text, assessment_limitations, year_anchor, on_stage,
             )
+            if self.settings.web_sidecar_enabled:
+                last_assessment_notes = assessment_limitations[common_note_count:]
             # insufficient 收束只保留最后一轮 sources（与 claims 同源）：
             # 跨轮累计会导致 citation 每轮从 1 重复编号，声明与来源对不上号
             sources_acc = sources_accext
@@ -418,6 +454,8 @@ class EvidencePipeline:
         for item in wechat_sources:
             if str(item.get("source_id") or "") not in seen_sids:
                 merged_sources.append(item)
+        if self.settings.web_sidecar_enabled:
+            limitations_acc = [*limitations_acc, *last_assessment_notes]
         return self._insufficient(merged_sources, limitations_acc, claims=claims_acc)
 
 
@@ -453,14 +491,22 @@ class EvidencePipeline:
             }
             limitations.append(messages.get(extractor_code, "结构化证据提取暂不可用。"))
         claims, confirmed_lines, conflict_lines, ingestion_spans, year_notes = self._verify_claims(
-            extracted, pages, year_anchor=year_anchor,
+            extracted, pages, year_anchor=year_anchor, question=question,
         )
         if year_notes:
             limitations.extend(item for item in year_notes if item not in limitations)
+        if self.settings.web_sidecar_enabled and any(claim["status"] == "attributed" for claim in claims):
+            note = "部分内容仅有单一来源，已明确归因供参考，尚未交叉确认。"
+            if note not in limitations:
+                limitations.append(note)
         if not confirmed_lines and not conflict_lines:
             limitations.append("已找到公开来源，但尚无声明达到确定性证据门槛。")
             return None, claims
         if not confirmed_lines:
+            if self.settings.web_sidecar_enabled and conflict_lines:
+                return AnswerBundle(markdown="不同来源存在分歧，暂不能确定统一结论。\n\n" + "\n".join(conflict_lines),
+                    claims=claims, sources=[self._public_source(record, index + 1) for index, record in enumerate(pages)],
+                    limitations=limitations, terminal_reason="web_evidence_conflict"), claims
             limitations.append("已找到来源但声明存在分歧，继续核验。")
             return None, claims
         sources = [self._public_source(record, index + 1) for index, record in enumerate(pages)]
@@ -472,7 +518,7 @@ class EvidencePipeline:
             claims=claims,
             sources=sources,
             limitations=limitations,
-            terminal_reason="web_evidence_confirmed",
+            terminal_reason=("web_evidence_reference" if not any(claim["status"] == "confirmed" for claim in claims) else "web_evidence_confirmed"),
             ingestion_candidates=self._ingestion_candidates(pages, ingestion_spans),
         ), claims
 
@@ -594,13 +640,13 @@ class EvidencePipeline:
         try:
             batch = await asyncio.wait_for(
                 self.search.search(query, limit=10),
-                timeout=self.settings.search_timeout_seconds,
+                timeout=self._search_timeout(),
             )
         except (TimeoutError, SidecarContractError, Exception) as exc:
             if isinstance(exc, asyncio.CancelledError):
                 raise
             return None, ["联网搜索当前不可用或超时。"]
-        if not batch.hits:
+        if not batch.hits and not self.settings.web_sidecar_enabled:
             await asyncio.sleep(1.5)
             try:
                 batch = await asyncio.wait_for(
@@ -613,6 +659,14 @@ class EvidencePipeline:
                 return None, ["联网搜索当前不可用或超时。"]
         limitations = ["部分搜索引擎未响应，结果可能不完整。"] if batch.partial else []
         return batch, limitations
+
+    def _search_timeout(self) -> float:
+        return (self.settings.web_sidecar_search_timeout_seconds if self.settings.web_sidecar_enabled
+                else self.settings.search_timeout_seconds)
+
+    def _fetch_timeout(self) -> float:
+        return (self.settings.web_sidecar_fetch_timeout_seconds if self.settings.web_sidecar_enabled
+                else max(0.1, self.settings.evidence_timeout_seconds - self.settings.search_timeout_seconds))
 
     async def _crawl_one(
         self,
@@ -632,6 +686,7 @@ class EvidencePipeline:
         page_records: list[_PageRecord],
         *,
         year_anchor: str | None = None,
+        question: str = "",
     ) -> tuple[list[dict], list[str], list[str], dict[str, list[str]], list[str]]:
         pages = {record.source_id: record for record in page_records}
         citation_map = {record.source_id: index + 1 for index, record in enumerate(page_records)}
@@ -658,9 +713,12 @@ class EvidencePipeline:
                     continue
                 if _match_text(quote) not in normalized_pages[evidence.source_id]:
                     continue
-                if year_anchor:
+                if year_anchor or getattr(self.settings, "web_sidecar_enabled", False):
                     published_year = self._published_year(record.page)
-                    if published_year and not self._evidence_year_ok(record.page, year_anchor):
+                    year_ok = (self._sidecar_evidence_year_ok(record.page, year_anchor,
+                                   target_date=self._sidecar_target_date(question, year_anchor))
+                               if self.settings.web_sidecar_enabled else self._evidence_year_ok(record.page, year_anchor))
+                    if not year_ok:
                         seen_mismatch = True
                         continue
                     if published_year is None:
@@ -685,14 +743,21 @@ class EvidencePipeline:
                     "relation": evidence.relation,
                     "excerpt_hash": excerpt_hash,
                     "citation": citation_map[record.source_id],
+                    # Verification tolerates punctuation normalization, but a
+                    # displayed original quote must occur in the actual text.
+                    **(public_excerpt(quote, field="quote")
+                       if quote in " ".join(record.page.markdown.split()) else {}),
                 })
             assessment = assess_claim(evidence_sources)
+            reference = (getattr(self.settings, "web_sidecar_enabled", False) and assessment.status == "insufficient"
+                         and can_attribute_single_source(evidence_sources, candidate.text))
             claim_id = f"c{index}"
             claims.append({
                 "claim_id": claim_id,
+                "verification_scope": "claim",
                 "text": candidate.text.strip(),
                 "kind": "factual",
-                "status": assessment.status,
+                "status": "attributed" if reference else assessment.status,
                 "evidence": public_evidence,
             })
             citations = sorted({
@@ -704,7 +769,9 @@ class EvidencePipeline:
                 if source_id in citation_map
             })
             suffix = "".join(f"[{citation}]" for citation in citations)
-            if assessment.status == "confirmed":
+            if reference:
+                confirmed_lines.append(f"据来源{suffix}：{candidate.text.strip()}")
+            elif assessment.status == "confirmed":
                 confirmed_lines.append(f"{candidate.text.strip()} {suffix}".strip())
                 accepted_ids = set(assessment.supporting_source_ids)
                 for item in public_evidence:
@@ -713,7 +780,7 @@ class EvidencePipeline:
             elif assessment.status == "conflict":
                 conflict_lines.append(f"- {candidate.text.strip()} {suffix}".strip())
         if seen_mismatch:
-            year_notes.append("已排除发布年份与问题年份不一致的联网证据。")
+            year_notes.append("已排除有效期或适用年度与问题不一致的联网证据。" if self.settings.web_sidecar_enabled else "已排除发布年份与问题年份不一致的联网证据。")
         if seen_undated:
             year_notes.append("部分来源未标注发布时间，年份一致性未核对。")
         return claims, confirmed_lines, conflict_lines, ingestion_spans, year_notes
@@ -729,6 +796,65 @@ class EvidencePipeline:
         """年份引用侧核对：问题含年份锚时，证据的发布年份必须与锚一致。"""
         published_year = EvidencePipeline._published_year(page)
         return published_year is None or published_year == year_anchor
+
+    @staticmethod
+    def _sidecar_target_date(question: str, year_anchor: str | None):
+        from datetime import date
+        from utils.semester_time import semester_today
+        explicit = re.search(r"(20\d{2})[-年](\d{1,2})[-月](\d{1,2})日?", question or "")
+        if explicit:
+            try:
+                return date(*map(int, explicit.groups()))
+            except ValueError:
+                return None
+        if not year_anchor or re.search(r"现行|目前|今天|当前|现在|截至|最新", question or ""):
+            return semester_today()
+        # A historical year has year precision; do not reinterpret it as today.
+        return None
+
+    @staticmethod
+    def _sidecar_evidence_year_ok(page: CrawledPage, year_anchor: str | None, *, target_date=None) -> bool:
+        """Use declared validity, with full date precision for current questions."""
+        from datetime import date
+        target = target_date.year if target_date is not None else int(year_anchor)
+        body = f"{page.title}\n{page.markdown}"
+        end = re.search(r"(?:有效期(?:截至|至|到)|有效至|失效日期[为是：:]?|废止日期[为是：:]?)\s*(20\d{2})(?:[-年](\d{1,2})(?:[-月](\d{1,2})日?)?)?", body)
+        if end is None:
+            end = re.search(r"(20\d{2})[-年](\d{1,2})[-月](\d{1,2})日?\s*(?:已)?(?:到期|失效|废止|终止)", body)
+        if end:
+            year, month, day = end.groups()
+            if target_date is not None and month and day:
+                try:
+                    if target_date > date(int(year), int(month), int(day)):
+                        return False
+                except ValueError:
+                    return False
+            elif target > int(year):
+                return False
+        full_period = re.search(r"(?:有效期|适用期)[^。\n]{0,12}?(20\d{2})[-年](\d{1,2})[-月](\d{1,2})日?\s*(?:至|到|—|–|-)\s*(20\d{2})[-年](\d{1,2})[-月](\d{1,2})日?", body)
+        if full_period:
+            values = list(map(int, full_period.groups()))
+            try:
+                start_date, end_date = date(*values[:3]), date(*values[3:])
+            except ValueError:
+                return False
+            return (start_date <= target_date <= end_date if target_date is not None
+                    else start_date.year <= target <= end_date.year)
+        period = re.search(r"(?:有效期|适用期)[^。\n]{0,12}?(20\d{2})年?\s*(?:至|到|—|–|-)\s*(20\d{2})年?", body)
+        if period:
+            return int(period.group(1)) <= target <= int(period.group(2))
+        full_start = re.search(r"自\s*(20\d{2})[-年](\d{1,2})[-月](\d{1,2})日?\s*起?(?:施行|执行|生效)", body)
+        if full_start and target_date is not None:
+            try:
+                if target_date < date(*map(int, full_start.groups())):
+                    return False
+            except ValueError:
+                return False
+        start = re.search(r"自\s*(20\d{2})年[^。\n]{0,20}?(?:施行|执行|生效)", body)
+        if start and target < int(start.group(1)):
+            return False
+        applicable = re.search(r"(20\d{2})年(?:春季|秋季|夏季|冬季|度|招生|报名|考试|活动)", body)
+        return applicable is None or int(applicable.group(1)) == target
 
     @staticmethod
     def _ingestion_candidates(
@@ -788,9 +914,13 @@ class EvidencePipeline:
                     words.append(w)
         return list(dict.fromkeys(words))
 
-    def _rank_hit(self, hit: SearchHit) -> tuple[int, str]:
+    def _rank_hit(self, hit: SearchHit) -> tuple[int, str, str]:
         decision = self.trust_store.classify_url_without_dns(hit.url)
         rank = {"official_primary": 0, "reliable_independent": 1, "general": 2, "unverified": 3}
+        if self.settings.web_sidecar_enabled:
+            # Python's stable sort retains DeepSeek's relevance order among
+            # equally trusted sources. The optional semantic reranker still runs.
+            return rank.get(decision.level, 3), "", ""
         # 2026-09-05：信任级同级内，权威分高者优先（百度 authority_score：1 权威 / 0.5 普通）
         authority = f"{float(getattr(hit, 'rank_hint', 0.5)):0.1f}"
         return rank.get(decision.level, 3), authority, hit.url
@@ -1329,6 +1459,8 @@ class EvidencePipeline:
                 "validity": validity,
                 "citation": index,
                 "tags": tags,
+                **public_excerpt(ref.get("content")),
+                "excerpt_kind": "search_snippet",
             })
         return sources, official_n, dropped
 
@@ -1346,6 +1478,8 @@ class EvidencePipeline:
             "validity": "active",
             "citation": citation,
             "tags": list(record.trust.tags),
+            **public_excerpt(record.page.markdown),
+            "excerpt_kind": "web_page",
         }
 
     @staticmethod

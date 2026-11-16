@@ -91,7 +91,7 @@ def test_exchange_binds_school_identity_and_rejects_replay(client):
     assert exchange(client, code, "w" * 64).status_code == 400
     response = exchange(client, code)
     assert response.status_code == 200
-    assert response.json()["expires_in"] <= 43200
+    assert 2_591_999 <= response.json()["expires_in"] <= 2_592_000
     assert "set-cookie" not in response.headers
     token = response.json()["access_token"]
     session = client.get("/api/v1/auth/session", headers=headers(token))
@@ -184,7 +184,9 @@ def test_authorize_uses_real_cas_identity_only_after_successful_probe(settings, 
         real_client.app.state.academic_service = SchoolCourses()
         courses = real_client.get("/api/v1/academic/courses", headers=headers(response.json()["access_token"]))
         assert courses.status_code == 200, courses.text
-        assert courses.json() == responses[course_url]
+        assert courses.json()["lessons"] == responses[course_url]["lessons"]
+        assert courses.json()["owner"] == {"student_id": "PB26000001"}
+        assert courses.json()["scope"] == "account"
         assert requested[-1] == course_url
 
 
@@ -197,7 +199,10 @@ def test_verified_identity_reaches_academic_client_without_cookie_fallback(clien
     client.app.state.academic_service = Inspector()
     token = login(client)
     response = client.get("/api/v1/academic/courses", headers=headers(token))
-    assert response.json() == {"school_student": "PB26000001", "principal_student": "PB26000001"}
+    assert response.json()["school_student"] == "PB26000001"
+    assert response.json()["principal_student"] == "PB26000001"
+    assert response.json()["owner"] == {"student_id": "PB26000001"}
+    assert response.json()["scope"] == "account"
 
 
 @pytest.mark.parametrize("boundary", ["tool", "school_http"])
@@ -326,6 +331,7 @@ def test_credentials_are_encrypted_recoverable_and_bound_to_record(client, setti
 def test_grant_and_token_absolute_expiry(client, monkeypatch):
     import xiaowo_web.auth.mobile as mobile
     now = mobile.time.time()
+    monkeypatch.setattr(mobile.time, "time", lambda: now)
     grant = authorize(client)
     assert grant.status_code == 200
     token = login(client)
@@ -334,10 +340,51 @@ def test_grant_and_token_absolute_expiry(client, monkeypatch):
     import sqlite3
     with sqlite3.connect(client.app.state.settings.mobile_auth_db_path) as db:
         assert db.execute("SELECT COUNT(*) FROM mobile_grants").fetchone()[0] == 0
-    monkeypatch.setattr(mobile.time, "time", lambda: now + 43201)
+    # Frequent use does not extend the 30-day absolute deadline.
+    for age in (13 * 3600, 29 * 86400, 30 * 86400 - 1):
+        monkeypatch.setattr(mobile.time, "time", lambda age=age: now + age)
+        assert client.get("/api/v1/auth/session", headers=headers(token)).status_code == 200
+    monkeypatch.setattr(mobile.time, "time", lambda: now + 30 * 86400)
     assert client.get("/api/v1/auth/session", headers=headers(token)).status_code == 401
     with sqlite3.connect(client.app.state.settings.mobile_auth_db_path) as db:
         assert db.execute("SELECT sealed FROM mobile_sessions").fetchone()[0] is None
+
+
+@pytest.mark.parametrize("configured_seconds", [60, 43200, 2592000])
+def test_anonymous_token_lifetime_is_capped_at_twelve_hours(client, monkeypatch, configured_seconds):
+    import xiaowo_web.auth.mobile as mobile
+    now = mobile.time.time()
+    monkeypatch.setattr(mobile.time, "time", lambda: now)
+    store = client.app.state.mobile_auth
+    store.settings = replace(store.settings, mobile_token_seconds=configured_seconds)
+    response = client.post("/api/v1/auth/mobile/bootstrap", headers={"Origin": ORIGIN}, json={})
+    assert response.status_code == 200
+    lifetime = min(configured_seconds, 43200)
+    assert response.json()["expires_in"] == lifetime
+    token = response.json()["access_token"]
+    monkeypatch.setattr(mobile.time, "time", lambda: now + lifetime - 1)
+    assert client.get("/api/v1/auth/session", headers=headers(token)).status_code == 200
+    monkeypatch.setattr(mobile.time, "time", lambda: now + lifetime)
+    assert client.get("/api/v1/auth/session", headers=headers(token)).status_code == 401
+
+
+def test_extending_configuration_does_not_extend_existing_tokens(client, monkeypatch):
+    import xiaowo_web.auth.mobile as mobile
+    now = mobile.time.time()
+    monkeypatch.setattr(mobile.time, "time", lambda: now)
+    store = client.app.state.mobile_auth
+    store.settings = replace(store.settings, mobile_token_seconds=43200)
+    old_token = login(client)
+    store.settings = replace(store.settings, mobile_token_seconds=2592000)
+    new_token = login(client)
+    # Re-opening the persisted store must honor each record's original expiry.
+    reopened = mobile.MobileAuth(store.settings)
+    reopened.initialize()
+    monkeypatch.setattr(mobile.time, "time", lambda: now + 43200 - 1)
+    assert reopened.resolve(old_token) is not None
+    monkeypatch.setattr(mobile.time, "time", lambda: now + 43200)
+    assert reopened.resolve(old_token) is None
+    assert reopened.resolve(new_token) is not None
 
 
 def test_missing_school_identity_does_not_create_grant(client, monkeypatch):
@@ -371,17 +418,26 @@ def test_legacy_mobile_payload_without_data_id_requires_login_without_cookie_fal
     assert client.get("/api/v1/auth/session", headers=headers(login(client))).status_code == 200
 
 
-def test_restoring_token_with_expired_school_session_requires_login(client, monkeypatch):
+@pytest.mark.parametrize("age", [0, 13 * 3600, 29 * 86400])
+def test_restoring_token_with_expired_school_session_requires_login(client, monkeypatch, age):
     from services.cas_client import CASClient
+    import xiaowo_web.auth.mobile as mobile
+    now = mobile.time.time()
     token = login(client)
+    monkeypatch.setattr(mobile.time, "time", lambda: now + age)
+    assert client.app.state.mobile_auth.resolve(token) is not None
     monkeypatch.setattr(CASClient, "probe_jw_session", lambda self: False)
     assert client.get("/api/v1/auth/session", headers=headers(token)).status_code == 401
     assert client.app.state.mobile_auth.resolve(token) is None
 
 
-def test_school_network_failure_preserves_existing_token(client, monkeypatch):
+@pytest.mark.parametrize("age", [0, 13 * 3600, 29 * 86400])
+def test_school_network_failure_preserves_existing_token(client, monkeypatch, age):
     from services.cas_client import CASClient
+    import xiaowo_web.auth.mobile as mobile
+    now = mobile.time.time()
     token = login(client)
+    monkeypatch.setattr(mobile.time, "time", lambda: now + age)
     def unavailable(self):
         self._probe_unavailable = True
         return False

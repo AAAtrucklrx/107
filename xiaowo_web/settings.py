@@ -113,6 +113,13 @@ class WebSettings:
     searxng_url: str
     crawl4ai_url: str
     ingestion_worker_enabled: bool
+    # Production APK deployments expose API services only. The React source is
+    # still used to build bundled APK assets and optional local previews.
+    api_only: bool = False
+    web_sidecar_enabled: bool = False
+    web_sidecar_url: str = "http://127.0.0.1:11300"
+    web_sidecar_search_timeout_seconds: float = 45.0
+    web_sidecar_fetch_timeout_seconds: float = 20.0
     # ingest 清洗器：true（默认）= LLM 语义清洗（失败自动回退确定性）；false = 仅确定性归一化
     ingest_llm_clean: bool = True
     # 进料 LLM 预审（2026-09-17）：四项判定 + 相关性闸门。默认开——它只做判定与
@@ -150,10 +157,11 @@ class WebSettings:
     session_vault_key: str = ""            # 方案 B：会话托管密钥（为空则功能关闭）
     session_vault_ttl_seconds: int = 43_200  # 12 小时
     mobile_auth_enabled: bool = False
+    school_sso_enabled: bool = False
     mobile_debug_loopback: bool = False
     mobile_auth_db_path: Path = PROJECT_ROOT / "data" / "mobile_auth.db"
     mobile_vault_key: str = ""
-    mobile_token_seconds: int = 43_200
+    mobile_token_seconds: int = 30 * 24 * 60 * 60  # 已验证学校身份的绝对期限；学校会话可更早失效
     cookie_name: str = "xiaowo_session"
     csrf_cookie_name: str = "xiaowo_csrf"
     cas_state_cookie_name: str = "xiaowo_cas_state"
@@ -198,6 +206,7 @@ class WebSettings:
                 environment=environment,
                 auth_mode=auth_mode,
                 public_origin=public_origin,
+                api_only=_env_bool(source, "XIAOWO_API_ONLY"),
                 app_db_path=app_db_path,
                 schema_web_path=PROJECT_ROOT / "database" / "schema_web.sql",
                 review_db_path=Path(
@@ -225,10 +234,11 @@ class WebSettings:
                 session_vault_key=source.get("XIAOWO_SESSION_VAULT_KEY", "").strip(),
                 session_vault_ttl_seconds=int(source.get("XIAOWO_SESSION_VAULT_TTL", "43200")),
                 mobile_auth_enabled=_env_bool(source, "XIAOWO_MOBILE_AUTH_ENABLED"),
+                school_sso_enabled=_env_bool(source, "XIAOWO_SCHOOL_SSO_ENABLED"),
                 mobile_debug_loopback=_env_bool(source, "XIAOWO_MOBILE_DEBUG_LOOPBACK"),
                 mobile_auth_db_path=Path(source.get("XIAOWO_MOBILE_AUTH_DB_PATH", str(PROJECT_ROOT / "data" / "mobile_auth.db"))).resolve(),
                 mobile_vault_key=source.get("XIAOWO_MOBILE_VAULT_KEY", "").strip(),
-                mobile_token_seconds=int(source.get("XIAOWO_MOBILE_TOKEN_SECONDS", "43200")),
+                mobile_token_seconds=int(source.get("XIAOWO_MOBILE_TOKEN_SECONDS", "2592000")),
                 session_secret=source.get("XIAOWO_SESSION_SECRET", "").strip(),
                 trusted_proxy_cidrs=_split_csv(source, "XIAOWO_TRUSTED_PROXY_CIDRS"),
                 sidecar_allowed_hosts=frozenset(
@@ -239,6 +249,10 @@ class WebSettings:
                 ),
                 cas_service_url=source.get("CAS_SERVICE_URL", "").strip(),
                 web_search_enabled=_env_bool(source, "XIAOWO_WEB_SEARCH_ENABLED"),
+                web_sidecar_enabled=_env_bool(source, "XIAOWO_WEB_SIDECAR_ENABLED"),
+                web_sidecar_url=source.get("XIAOWO_WEB_SIDECAR_URL", "http://127.0.0.1:11300").rstrip("/"),
+                web_sidecar_search_timeout_seconds=float(source.get("XIAOWO_WEB_SIDECAR_SEARCH_TIMEOUT_SECONDS", "45")),
+                web_sidecar_fetch_timeout_seconds=float(source.get("XIAOWO_WEB_SIDECAR_FETCH_TIMEOUT_SECONDS", "20")),
                 search_provider=source.get("XIAOWO_SEARCH_PROVIDER", "searxng").strip().casefold(),
                 bocha_api_key=source.get("XIAOWO_BOCHA_API_KEY", "").strip(),
                 bocha_base_url=source.get("XIAOWO_BOCHA_BASE_URL", "https://api.bochaai.com").rstrip("/"),
@@ -312,6 +326,8 @@ class WebSettings:
 
     def validate(self) -> None:
         public_origin = _origin_tuple(self.public_origin, "XIAOWO_PUBLIC_ORIGIN")
+        if self.api_only and not self.mobile_auth_enabled:
+            raise SettingsError("API-only 部署要求 XIAOWO_MOBILE_AUTH_ENABLED=true")
         if self.mobile_auth_enabled:
             if not self.data_key:
                 raise SettingsError("移动认证必须配置 XIAOWO_DATA_KEY 以加密个人历史")
@@ -319,8 +335,8 @@ class WebSettings:
                 raise SettingsError("移动认证必须配置至少32字节独立 XIAOWO_MOBILE_VAULT_KEY")
             if self.mobile_vault_key in {self.data_key, self.session_vault_key, self.session_secret}:
                 raise SettingsError("移动认证密钥必须与其他用途密钥独立")
-            if not 60 <= self.mobile_token_seconds <= 43200:
-                raise SettingsError("移动令牌有效期必须在60到43200秒之间")
+            if not 60 <= self.mobile_token_seconds <= 30 * 24 * 60 * 60:
+                raise SettingsError("移动令牌有效期必须在60到2592000秒之间")
             parsed = urlparse(self.public_origin)
             debug_loopback = (self.environment is AppEnvironment.DEVELOPMENT and self.mobile_debug_loopback
                               and parsed.scheme == "http" and parsed.hostname in {"127.0.0.1", "::1", "localhost"})
@@ -330,7 +346,22 @@ class WebSettings:
                 raise SettingsError("移动认证必须使用独立数据库")
         if self.environment is AppEnvironment.PRODUCTION and self.auth_mode is AuthMode.DEMO:
             raise SettingsError("production 环境禁止 demo 认证")
-        if self.auth_mode is AuthMode.ANONYMOUS and self.admin_ids:
+        if self.school_sso_enabled:
+            if not self.cookie_secure:
+                raise SettingsError("学校会话认证要求HTTPS")
+            if len(self.session_vault_key.encode()) < 32:
+                raise SettingsError("学校会话认证必须配置独立会话托管密钥")
+            if not self.data_key or len(self.session_secret.encode()) < 32:
+                raise SettingsError("学校会话认证必须配置数据加密密钥和会话密钥")
+            if self.session_vault_key in {self.data_key, self.session_secret, self.mobile_vault_key}:
+                raise SettingsError("学校会话托管密钥必须用途独立")
+        if (self.environment is AppEnvironment.PRODUCTION
+                and (self.mobile_auth_enabled or self.school_sso_enabled or self.auth_mode is AuthMode.CAS)):
+            if not self.data_key or len(self.session_secret.encode()) < 32:
+                raise SettingsError("生产个人身份必须配置数据加密密钥与会话密钥")
+            if self.data_key == self.session_secret:
+                raise SettingsError("生产数据加密与会话密钥必须用途独立")
+        if self.auth_mode is AuthMode.ANONYMOUS and self.admin_ids and not self.school_sso_enabled:
             raise SettingsError("anonymous 模式禁止配置管理员 ID")
         if self.auth_mode is AuthMode.DEMO and self.admin_ids - {DEMO_STUDENT_ID}:
             raise SettingsError("demo 模式只能把 PB25111691 配置为演示管理员")
@@ -375,7 +406,15 @@ class WebSettings:
             raise SettingsError("孤儿 generation 保留期不能少于 1 天")
         if self.review_cleanup_interval_seconds < 30:
             raise SettingsError("XIAOWO_REVIEW_CLEANUP_INTERVAL_SECONDS 不能少于 30 秒")
-        if self.web_search_enabled:
+        if self.web_sidecar_enabled:
+            self._validate_sidecar_url(self.web_sidecar_url, "XIAOWO_WEB_SIDECAR_URL")
+            if urlparse(self.web_sidecar_url).hostname not in {"127.0.0.1", "::1", "localhost"}:
+                raise SettingsError("XIAOWO_WEB_SIDECAR_URL 必须使用本机回环地址")
+            if not 0 < self.web_sidecar_search_timeout_seconds <= 120:
+                raise SettingsError("Node 搜索时限必须在 (0, 120] 秒内")
+            if not 0 < self.web_sidecar_fetch_timeout_seconds <= 60:
+                raise SettingsError("Node 抓取时限必须在 (0, 60] 秒内")
+        elif self.web_search_enabled:
             if self.search_provider == "bocha":
                 if not self.bocha_api_key:
                     raise SettingsError(

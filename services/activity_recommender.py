@@ -36,7 +36,7 @@ MMR_LAMBDA = 0.7
 # ── 课表空闲匹配 ──────────────────────────────────
 
 class FreeTimeMatcher:
-    """基于每周课程时段的空闲匹配器（由 student_courses 构建）"""
+    """基于当前账号课表时段的空闲匹配器。"""
 
     def __init__(self, courses_by_weekday: dict[int, list[tuple[str, str]]]):
         """courses_by_weekday: ISO 星期(1-7) → [(start "08:00", end "09:35"), ...]"""
@@ -44,15 +44,15 @@ class FreeTimeMatcher:
 
     @classmethod
     def from_db(cls, db, student_id: str) -> "FreeTimeMatcher":
-        """从 student_courses 表构建（time 字段如 "周二 11~12周 第3,4节"）。
+        """从账号隔离的课表工具构建（time 字段如 "周二 11~12周 第3,4节"）。
 
         2026-08-22 修复：原正则只认旧格式（冒号+数字+括号节次，如 "1~18周 5301 :3(3,4)"），
         与现行 jw 格式永不相配 → 空闲因子恒中性；改用统一时间解析器 schedule_parse。
         """
         from utils.schedule_parse import normalize_time_str, parse_course_time, slot_clock_range
 
-        rows = db.query("SELECT time FROM student_courses WHERE student_id = ?",
-                        (student_id,))
+        from tools.course_tools import query_schedule
+        rows = query_schedule.invoke({"student_id": student_id}).get("courses") or []
         by_weekday: dict[int, list[tuple[str, str]]] = {}
         for r in rows:
             time_str = r.get("time", "") or ""

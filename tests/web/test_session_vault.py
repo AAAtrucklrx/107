@@ -77,6 +77,17 @@ def test_apply_cookies_populates_session():
     assert {c.name for c in session.cookies} == {"SOURCEID_TGC", "SESSION"}
 
 
+def test_apply_cookies_does_not_create_a_cookie_for_every_host_when_domain_is_missing():
+    import requests
+
+    session = requests.Session()
+    try:
+        assert apply_cookies(session, [{'name': 'SESSION', 'value': 'synthetic'}]) == 0
+        assert len(session.cookies) == 0
+    finally:
+        session.close()
+
+
 def test_validate_payload_accepts_real_jar():
     items = validate_payload(COOKIES)
     assert {c["name"] for c in items} == {"SOURCEID_TGC", "SESSION"}

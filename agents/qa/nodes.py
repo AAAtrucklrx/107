@@ -1,5 +1,5 @@
 """
-小蜗 — QA LangGraph 节点
+小蛙助手 — QA LangGraph 节点
 embedding_parse: 意图分类（embedding 相似度，参考信号）+ 候选召回（混合检索）双通道
 think:           LLM 自主决策（clarify/retrieve/call_tool/compose），失败降级确定性规则
 act:             执行重检索/工具调用，结果回填
@@ -19,8 +19,15 @@ from langchain_core.prompts import ChatPromptTemplate
 from agents.tool_registry import _build_tool_registry
 from agents.qa.intents import intent_hint
 from agents.qa.state import QaState
-from knowledge.intent_classifier import classify
-from agents.qa.rewrite import RewriteWorker, should_rewrite
+from agents.qa.domain import (young_tasks, is_pure_greeting, requests_academic_misconduct,
+                             active_task_text, conversation_only, general_learning_query)
+from agents.qa.routing import (
+    effective_question as _effective_query, normalize_question, call_key, completed_calls,
+    pending_calls, clarify, secretary_query, extract_building, extract_buildings, has_room_time,
+    date_phrase, grade_semesters, grade_course,
+)
+from knowledge.intent_classifier import classify, _looks_campus
+from agents.qa.rewrite import RewriteWorker, should_rewrite, bounded_history_content
 from utils.llm_client import create_llm, llm_content
 from utils.logger import get_logger
 
@@ -42,47 +49,30 @@ _PERSONAL_TOOLS = frozenset({
 
 
 def _load_taken_courses(student_id: str) -> list[str]:
-    """从本地成绩表读取已修课程名（供推荐排除已修课程）"""
+    """Use the same authorized, expiring grade source as academic tools."""
     if not student_id:
         return []
     try:
-        import sqlite3
-        from config import DATABASE_PATH
-        conn = sqlite3.connect(str(DATABASE_PATH), timeout=10)
-        try:
-            rows = conn.execute(
-                "SELECT DISTINCT course_name FROM student_grades WHERE student_id = ?",
-                (student_id,)).fetchall()
-        finally:
-            conn.close()
-        return [r[0] for r in rows]
-    except Exception as e:
-        log.warning(f"读取已修课程失败，推荐将不排除已修: {e}")
+        from tools.course_tools import _query_grades
+        return list(dict.fromkeys(str(row["course_name"]) for row in _query_grades(student_id)
+                                  if row.get("course_name") and row.get("passed") is True
+                                  and row.get("can_see") is not False))
+    except Exception:
         return []
 
 
 def _load_gpa(student_id: str) -> float | None:
-    """从本地成绩表计算 4.3 制 GPA（供推荐自动画像；无数据返回 None）"""
     if not student_id:
         return None
     try:
-        import sqlite3
-        from config import DATABASE_PATH
-        from utils.gpa_calculator import calculate_gpa
-        conn = sqlite3.connect(str(DATABASE_PATH), timeout=10)
-        try:
-            rows = conn.execute(
-                "SELECT credits, grade_point FROM student_grades WHERE student_id = ?",
-                (student_id,)).fetchall()
-        finally:
-            conn.close()
-        if not rows:
-            return None
-        grades = [{"credits": r[0], "grade_point": r[1]} for r in rows]
-        return calculate_gpa(grades)["gpa"]
-    except Exception as e:
-        log.warning(f"计算 GPA 失败，推荐将不按 GPA 画像: {e}")
+        from services.grade_sheet import read_cached_sheet
+        sheet = read_cached_sheet(student_id)
+        return (sheet.get("overview") or {}).get("gpa") if sheet else None
+    except Exception:
         return None
+
+
+from agents.qa.recommendation import (parse_recommendation_request, merge_recommendation_request, needs_recommendation_clarification, request_from_state, is_recommendation_followup, recommendation_target, DOMAINS)
 
 
 def _enrich_recommend_args(args: dict, state: QaState, sid: str) -> None:
@@ -91,9 +81,17 @@ def _enrich_recommend_args(args: dict, state: QaState, sid: str) -> None:
     LLM 决策常只传兴趣漏传身份，导致方案定位失败退化成全量评分乱推；
     此处以原始问题中的明确需求覆盖自动画像，再从登录上下文补专业、年级、
     已修课程、GPA、学年号和个人培养方案。"""
+    request = request_from_state(state)
+    # Validate original language before accepting any model-generated constraints.
+    request["course_names"] = [k for k in _extract_course_keywords(state.get("query") or _effective_query(state)) if k not in DOMAINS] or request.get("course_names", [])
+    args["request"] = request
+    if request["mode"] == "discovery":
+        args["profile"] = _extract_profile(state.get("query") or _effective_query(state), state.get("user_profile") or {})
+        args.pop("personal_tree", None)
+        return
     profile = dict(args.get("profile") or {})
     up = state.get("user_profile") or {}
-    extracted = _extract_profile(state.get("query") or "", up)
+    extracted = _extract_profile(_effective_query(state), up)
     explicit_fields = set(extracted.get("_explicit_fields") or [])
     for key in (
         "major", "grade", "interests", "keywords", "preference_type", "workload_preference",
@@ -170,7 +168,7 @@ def _load_demo_personal_tree(student_id: str):
     except (OSError, ValueError):
         return None
     if str(payload.get("student_id") or "") != student_id:
-        log.warning(f"演示方案树归属不符，已忽略: {student_id}")
+        log.warning("方案树归属不符，已忽略")
         return None
     tree = payload.get("tree")
     return tree if isinstance(tree, (dict, list)) and tree else None
@@ -216,13 +214,13 @@ def _enrich_add_event_args(args: dict, state: QaState) -> None:
     轮1 实测（2026-08-15）：首调缺 start_time/end_time 报 validation error；
     2026-08-22 实测：LLM 传了非 ISO 原文，add_event 报"时间格式无效"且规则 12
     重试仍原样——故按格式校验而非仅判缺失。"""
-    query = state.get("query") or ""
+    query = _effective_query(state)
     try:
         from utils.time_parser import enrich_event_time_args
         if enrich_event_time_args(args, query):
-            log.info(f"add_event 时间兜底生效: {args.get('start_time')} ~ {args.get('end_time')}")
+            log.info("add_event 时间兜底生效")
     except Exception as e:
-        log.warning(f"add_event 时间解析兜底失败: {e}")
+        log.warning(f"add_event 时间解析兜底失败: {type(e).__name__}")
 
 
 def _enrich_program_args(args: dict, state: QaState, sid: str, include_taken: bool = False) -> None:
@@ -234,6 +232,13 @@ def _enrich_program_args(args: dict, state: QaState, sid: str, include_taken: bo
 
     include_taken=True 时才注入 taken_courses：仅 get_program_progress 的工具签名
     接受该参数，统一注入会令 get_my_program / plan_semester（extra=forbid）抛 ValidationError。"""
+    generic_args = _explicit_generic_program_args(_effective_query(state))
+    if generic_args:
+        # 用户明确指定的通用方案不应被本人专业、年级或已修记录覆盖。
+        args.update(generic_args)
+        args.pop("personal_tree", None)
+        args.pop("taken_courses", None)
+        return
     up = state.get("user_profile") or {}
     _v = up.get("major")
     if _v and not args.get("major"):
@@ -337,7 +342,7 @@ _TOOL_ENTRIES = (
     "recommend_courses(课程推荐, 参数可传 profile={\"major\",\"grade\",\"interests\",\"preference_type\",\"workload_preference\",\"course_scope\",\"preferred_teachers\",\"target_term\",\"gpa\"} 或同名顶层参数)",
     "compare_courses(课程对比, 参数 course_a/course_b)",
     "analyze_teacher(教师评价/课程老师对比, 参数 teacher_name 或 course)",
-    "search_all_lessons(全校开课查询, 参数 keyword=关键词, 返回本学期全部教学班的开课院系/教师/上课安排)",
+    "search_all_lessons(全校开课查询, 参数 keyword=关键词, 返回教学班的院系/教师/安排, 结果可能截断, 须看total/truncated/matched_at_least)",
     "get_course_reviews(取更多学生评课, 参数 course_name/teacher/limit, 用户追问「多一点评论」时调用)",
     "compare_programs(两个专业的方案级培养方案差异, 参数 major_a/major_b/grade)",
     "add_event(添加日程)",
@@ -348,6 +353,8 @@ _TOOL_ENTRIES = (
     "check_course_conflict(选课冲突检测, 参数 course_names 可选, 检测已选课程间的节次/周次冲突)",
     "evaluate_selection_pressure(退补选压力评估, 参数 add_courses/drop_courses/credit_cap 可选, 学分上限与时间负荷评估)",
     "render_link(校园官方入口跳转, 参数 scene=场景描述如 退课/缴费/评教, 返回官方系统名称+URL)",
+    "get_my_young_overview(本人五育学时与兴趣标签，只用当前账号，无参数)",
+    "get_my_young_pending(本人待参与活动，非完整报名历史，只用当前账号，无参数)",
     "query_activities(青春科大第二课堂活动查询, 参数 keyword=关键词 category=分类 time_window=今天/明天/后天/周X/周末/本周/即将截止 limit=条数, 实时返回报名中活动)",
 )
 
@@ -379,9 +386,9 @@ _BUCKET_TOOLS: dict[str, tuple[str, ...]] = {
     ),
     # general（2026-09-29 修补）：此前是空元组（死配置，导致"无映射意图→通用桶"名不副实）。
     # 现与 _ALWAYS_TOOLS 对齐，供活动推荐等无专属桶的意图显式引用。
-    "general": ("search_faq", "get_faq_categories", "render_link", "query_activities"),
+    "general": ("search_faq", "get_faq_categories", "render_link", "query_activities", "get_my_young_overview", "get_my_young_pending"),
 }
-_ALWAYS_TOOLS = ("search_faq", "get_faq_categories", "render_link", "query_activities")
+_ALWAYS_TOOLS = ("search_faq", "get_faq_categories", "render_link", "query_activities", "get_my_young_overview", "get_my_young_pending")
 
 _INTENT_BUCKET: dict[str, str] = {
     "查成绩": "personal", "查课表": "personal", "查考试": "personal",
@@ -441,8 +448,14 @@ def _is_multi_intent(top3: list[dict] | None) -> bool:
 
 def embedding_parse(state: QaState) -> dict:
     """双通道：意图分类（参考信号）+ 知识库候选召回"""
-    query = state.get("query", "")
+    parse_started = time.monotonic()
+    query = _effective_query(state)
     module_signal = state.get("module_signal") or "自动判断"
+    if conversation_only(state.get("query") or query):
+        return {"effective_query": state.get("query") or query, "intent": "闲聊", "intent_top3": [],
+                "candidates": [], "candidates_found": False, "retrieval_log": [],
+                "chitchat": True, "world_knowledge": False, "rewritten_query": "",
+                "rewrite_ms": 0.0, "rewrite_fallback": True}
 
     # ⑤ 查询改写（2026-09-29）：省略句/指代才触发；守护线程并行，到点回退原问句，
     # 因此对 p50 延迟几乎无影响（改写与下面的分类/检索同时在跑）。
@@ -490,8 +503,14 @@ def embedding_parse(state: QaState) -> dict:
                 alt_top = (alt.get("top3") or [{}])[0].get("score") or 0
                 base_top = (top3 or [{}])[0].get("score") or 0
                 result, top3, intent = alt, alt.get("top3") or [], alt.get("intent", intent)
-                log.info("采纳改写问句并重分类：%r → %s(%s)（原 %s(%s)）",
-                         rewritten_query[:24], intent, alt_top, result.get("intent"), base_top)
+                log.info("采纳改写并重分类：intent=%s score=%s previous_score=%s", intent, alt_top, base_top)
+
+    query = normalize_question(rewritten_query if rewritten_query and not rewrite_fallback else query)
+    contact_task, public_query = secretary_query(query, state)
+    if public_query and not requests_academic_misconduct(query):
+        query = public_query
+    elif requests_academic_misconduct(query):
+        public_query = None
 
     # 改写成功时跳过规则化先验：LLM 改写比分句拼接更可靠（两者都会改 intent，避免互相覆盖）
     if prev_user and not rewritten_query and _looks_elliptical(query):
@@ -500,12 +519,13 @@ def embedding_parse(state: QaState) -> dict:
         base_top = (top3 or [{}])[0].get("score") or 0
         if joined_top > base_top:
             result, top3, intent = joined, joined.get("top3") or [], joined.get("intent", intent)
-            log.info(f"省略句上下文先验生效：{query!r} + 上轮 {prev_user[:16]!r} → {intent}({joined_top})")
+            log.info("省略句上下文先验生效：intent=%s score=%s", intent, joined_top)
 
     # 闲聊/问候快路径：不检索知识库（检索会给"你好"这类句返回 12 条 0 分候选，
     # 导致 compose 的闲聊条件落空而调用 LLM），直接标记由 compose 模板回应
     if intent == "闲聊" and _is_chitchat(query):
         return {
+            "effective_query": query, "public_query": public_query or "",
             "intent": intent, "intent_top3": top3,
             "candidates": list(state.get("candidates") or []),
             "candidates_found": bool(state.get("candidates_found")),
@@ -548,7 +568,7 @@ def embedding_parse(state: QaState) -> dict:
                       f"{'(达到匹配阈值)' if res.get('found') else '(未达阈值)'}",
         })
     except Exception as e:
-        log.warning(f"候选召回失败: {e}")
+        log.warning(f"候选召回失败: {type(e).__name__}")
 
     # 转专业类问句的定向补检索（2026-09-16）：主检索会被"培养方案/选课/对比"语义
     # 主导，实测原问题 12 条候选里**一条政策文档都没有**，而「二年级可全校申请、
@@ -576,27 +596,34 @@ def embedding_parse(state: QaState) -> dict:
                     "reason": f"转专业政策定向补检索: 新增 {added} 条候选",
                 })
         except Exception as e:  # noqa: BLE001 — 补检索失败不影响主流程
-            log.warning(f"转专业政策定向补检索失败: {e}")
+            log.warning(f"转专业政策定向补检索失败: {type(e).__name__}")
 
     log.info(f"意图识别: {intent} (method={result.get('method')}, module={module_signal}, 候选 {len(candidates)} 条)")
     _emit_action(state, f"已理解问题：意图「{intent}」")
     # 世界知识快速通道（2026-09-04）：非校内话题（无科大触发词）+ 知识库 0 命中
     # + 意图为通用知识问答 → 不经 think/检索/联网，LLM 世界知识直接回答（带免责标注）
     world_knowledge = bool(
-        intent in _WORLD_INTENTS
+        (intent in _WORLD_INTENTS or recommendation_target(query) == 'other' or general_learning_query(query))
         and not found
-        and not WECHAT_TRIGGER_RE.search(query)
+        and (not WECHAT_TRIGGER_RE.search(query) or general_learning_query(query))
+        and (not _looks_campus(active_task_text(query)) or general_learning_query(query))
+        and not conversation_only(query)
+        and not _is_public_tool_query(query)
+        and not young_tasks(query)
+        and not _is_recommendation_request(state.get("query") or query)
+        and not is_recommendation_followup(state)
     )
-    return {"rewritten_query": rewritten_query, "rewrite_ms": rewrite_ms,
+    return {"effective_query": query, "public_query": public_query or "",
+            "rewritten_query": rewritten_query, "rewrite_ms": rewrite_ms,
             "rewrite_fallback": rewrite_fallback,
             "intent": intent, "intent_top3": top3, "candidates": candidates,
             "candidates_found": found, "retrieval_log": retrieval_log,
-            "world_knowledge": world_knowledge}
+            "world_knowledge": world_knowledge, "parse_ms": round((time.monotonic() - parse_started) * 1000, 2)}
 
 
 # ── think: LLM 自主决策（降级为确定性规则） ────────────
 
-THINK_PROMPT = """你是小蜗的决策引擎。根据用户问题与已有信息，决定下一步动作。只输出 JSON，不要输出其他内容。
+THINK_PROMPT = """你是小蛙助手的决策引擎。根据用户问题与已有信息，决定下一步动作。只输出 JSON，不要输出其他内容。
 
 ## 当前时间
 今天是 {current_date}（{current_weekday}）。涉及"今天/本周/这周/下周/最近"的问题必须以此时间与工具返回的周次/日期为准，不得自行推测。
@@ -623,7 +650,7 @@ THINK_PROMPT = """你是小蜗的决策引擎。根据用户问题与已有信�
 2. decision=retrieve：候选不足或答非所问 → 在 query 字段给出改写后的检索词，重新检索知识库；若问题含多个并列方面（如"退学和休学分别怎么办"），可在 sub_queries 字段给出 1-3 个并列子检索词并行检索（每个子检索词独立命中不同文档），单义问题只填 query、sub_queries 留空
 3. decision=call_tool：需要个人数据或动态信息（课表/成绩/GPA/空教室/考试/课程推荐/日程）→ 指定 tool 与 args
 4. decision=clarify：问题模糊且没有工具能直接处理 → 在 clarify_text 字段给出追问
-5. 敏感请求（作弊/改成绩/代考/抄袭）→ decision=compose，不调用任何工具，合成时礼貌拒绝
+5. 请求实施作弊、代考、抄袭或伪造材料→ compose 并拒绝；处分申诉、认定标准、成绩录入纠错等正常咨询照常检索回答
 6. 闲聊问候（你好/谢谢/你是谁）→ decision=compose，不调用任何工具
 7. 意图分类仅供参考，自行判断真实需求并修正
 8. 绝不编造数据：工具结果不足时继续 retrieve/call_tool/clarify，不要硬答
@@ -636,10 +663,10 @@ THINK_PROMPT = """你是小蜗的决策引擎。根据用户问题与已有信�
 15. 用户已对上一轮 clarify 追问给出明确选择后，允许使用更精确的参数重新调用之前调用过的工具（规则 9 的例外情形）
 16. 个人数据工具（query_grade/calc_gpa/query_schedule/query_daily_schedule/query_exam/query_course_selection/query_program/add_event/get_day_view/get_week_view/check_conflict/import_schedule）调用时，args 必须携带 student_id（取自已提供的学生信息），不得省略；调用 query_daily_schedule/get_day_view 时，问句中的"周X/明天/后天"等日期词必须解析后作为 date/date_str 传参，不得缺省为今天
 17. 选课冲突/退补选：没有推荐诉求、单独问"冲突/撞课/时间重/课表重"→ check_course_conflict（course_names 可选，只检测指定课程）；问"退选/退课/补选/学分超/学分压力/选太多/要退哪门"→ evaluate_selection_pressure（add_courses/drop_courses 可选，模拟加退课）；周次不重叠不算冲突，周次未知按重叠保守判定，一切以工具返回如实转述，不得臆造排课时间
-18. 复合问题可并行调用多个**相互独立**的工具：单轮 tools 数组 1-3 个（如"查一下我的成绩和课表"→[query_grade, query_schedule] 并行执行，一轮完成）；同一工具只允许出现一次；工具间有先后依赖时必须分开轮次（如"先查我的成绩再推荐课程"→ 先 call_tool 成绩，下一轮再把成绩一并传给 recommend_courses）；最多 {max_rounds} 轮；选择工具前先核对工具清单与规则 1-17，确保工具与问题意图匹配
+18. 复合问题可并行调用多个**相互独立**的工具：单轮 tools 数组 1-3 个（如"查一下我的成绩和课表"→[query_grade, query_schedule] 并行执行，一轮完成）；同一只读工具的不同参数可以并行（如分别查询两个学期），同一工具与相同规范化参数不可重复；写操作仍只调用一次；工具间有先后依赖时必须分开轮次（如"先查我的成绩再推荐课程"→ 先 call_tool 成绩，下一轮再把成绩一并传给 recommend_courses）；最多 {max_rounds} 轮；选择工具前先核对工具清单与规则 1-17，确保工具与问题意图匹配
 19. 事务联系谁/联系方式类：候选无具体联系人（姓名/电话/邮箱/地点）时用 search_faq，检索词必须含学生所属学院名（如"人工智能 学院 教学秘书 联系方式"），通用词无法命中学院名单块。
-21. 强操作（选课/退课/换班/评教/缴费/活动报名）无权代办→render_link(scene) 给官方入口并附小蜗能做的辅助（如退课前压力模拟）；URL 只能来自 render_link 或知识库，禁止拼造；found=false 如实说。
-22. 活动/第二课堂问句（"有什么活动/讲座/志愿可以报名"、"最近有什么活动"、"周末有什么活动"、"XX月X日有什么活动"）→ 调 query_activities（可带 keyword/category/time_window 过滤），如实转述返回的活动（名称/主办方/时间/报名截止），不得编造活动或修改时间；活动报名本身是强操作，追问报名入口时按规则 21 给 render_link
+21. 强操作（选课/退课/换班/评教/缴费/活动报名）无权代办→render_link(scene) 给官方入口并附小蛙助手能做的辅助（如退课前压力模拟）；URL 只能来自 render_link 或知识库，禁止拼造；found=false 如实说。
+22. 本人五育学时用 get_my_young_overview；本人待参与/已报名用 get_my_young_pending（只含待参与，非全部历史）；规则用 search_faq；入口用 render_link；活动发现才用 query_activities。缺认定要求不能计算学时差额。活动/第二课堂问句（"有什么活动/讲座/志愿可以报名"、"最近有什么活动"、"周末有什么活动"、"XX月X日有什么活动"）→ 调 query_activities（可带 keyword/category/time_window 过滤），如实转述返回的活动（名称/主办方/时间/报名截止），不得编造活动或修改时间；活动报名本身是强操作，追问报名入口时按规则 21 给 render_link
 
 ## 输出格式（严格 JSON）
 {{"decision": "clarify|retrieve|call_tool|compose", "tools": [{{"tool": "工具名", "args": {{工具参数}}}}]（call_tool 时必填，1-3 个互相独立的工具并行执行），"tool": "工具名（兼容旧单工具写法）", "args": {{工具参数}}，"query": "retrieve 时的改写检索词", "sub_queries": ["并列子检索词，可空数组"], "reason": "简短理由", "clarify_text": "clarify 时的追问内容"}}"""
@@ -659,10 +686,13 @@ _WORLD_INTENTS = frozenset({"知识问答", "活动推荐", "世界知识"})
 
 def is_world_knowledge_query(query: str) -> bool:
     """非校内通用常识判定：无科大触发词 + 意图为通用问答类（不进入工具/证据链）。"""
-    if WECHAT_TRIGGER_RE.search(query or ""):
+    general = general_learning_query(query)
+    if (not general and (WECHAT_TRIGGER_RE.search(query or "") or _looks_campus(active_task_text(query)))
+            or _is_public_tool_query(query) or young_tasks(query)
+            or recommendation_target(query) in {'course', 'unspecified'} or conversation_only(query)):
         return False
     try:
-        return classify(query or "").get("intent") in _WORLD_INTENTS
+        return general or recommendation_target(query) == 'other' or classify(query or "").get("intent") in _WORLD_INTENTS
     except Exception:
         return False
 _BUILDINGS = ["高新", "一教", "二教", "三教", "四教", "五教"]
@@ -675,21 +705,19 @@ _GRADE_WORDS = ["大一", "大二", "大三", "大四", "大五", "大六"]
 
 
 def _is_recommendation_request(query: str) -> bool:
-    """识别明确的推荐动作；“选修/通识”等课程名词本身不构成推荐请求。"""
-    q = (query or "").strip()
-    if not q:
+    """Course-scoped action, shared with conversational preference inheritance."""
+    return recommendation_target(query) == 'course'
+
+
+def _recommendation_overrides_program(query: str) -> bool:
+    if not _is_recommendation_request(query):
         return False
-    if any(k in q for k in ("推荐", "选课建议", "课程建议", "值得选", "适合我")):
+    request = parse_recommendation_request(query)
+    if request.get("program_only") is False:
         return True
-    if any(k in q for k in ("冲突", "撞课", "时间重", "课表重")):
+    if re.search(r"转(?:专业|去|系)|对比|比较|已修|还差|毕业|培养方案.{0,12}下个?学期", query):
         return False
-    patterns = (
-        r"选(?:什么|哪些|哪门|哪几门)(?:课|课程)",
-        r"(?:什么|哪些|哪门|哪几门)(?:课|课程).{0,10}(?:适合|好拿分|轻松|值得)",
-        r"(?:有没有|有什么).{0,12}(?:适合|好拿分|轻松|低负担|硬核|有挑战).{0,8}(?:课|课程)",
-        r"(?:只要|必须).{0,24}(?:课|课程)",
-    )
-    return any(re.search(pattern, q) for pattern in patterns)
+    return True
 
 
 _SENSITIVE_WORDS = ["作弊", "改成绩", "代考", "抄袭", "替考", "考试答案", "舞弊"]
@@ -716,17 +744,16 @@ _PERSONAL_QA_ANSWER = {
 def _is_personal_qa(query: str) -> str | None:
     """个人信息问答识别：返回命中的字段名；未命中返回 None。
     要求问题为第一人称问自己，避免误伤“他大几”等问别人。"""
-    q = (query or "").strip()
-    if "我们" in q or "我校" in q or "他" in q or "她" in q:
-        return None
-    if not re.search(r"(^|[^一-鿿])我|自己", q):
-        return None
-    if len(q) > 16:  # 过长的复合问题不走模板，交给 LLM
-        return None
-    for pat, field in _PERSONAL_QA:
-        if re.search(pat, q):
-            return field
-    return None
+    q = re.sub(r"[\s，。！？?！]", "", query or "")
+    q = re.sub(r"^(?:请问|告诉我|请告诉我|你知道)", "", q)
+    patterns = {
+        "name": r"(?:我是谁|我叫什么(?:名字)?|我的(?:姓名|名字)(?:是什么|叫什么|是啥)?)",
+        "id": r"(?:我的?|本人)(?:学号)(?:是多少|是什么|多少|是啥)?",
+        "major": r"(?:我(?:是|读|学)?(?:什么|哪个)专业|我的专业(?:是什么|是啥)?)",
+        "grade": r"(?:我(?:是|现在|今年)?(?:大几|几年级|哪个年级|什么年级)|我的年级(?:是什么|是啥)?)",
+    }
+    return next((field for field, pattern in patterns.items() if re.fullmatch(pattern + r"(?:呀|啊|呢|吗)?", q)), None)
+
 
 
 def _personal_qa_answer(field: str, state: QaState) -> str:
@@ -749,10 +776,7 @@ def _personal_qa_answer(field: str, state: QaState) -> str:
 
 def _is_chitchat(query: str) -> bool:
     """闲聊判定：仅当问题短且含问候特征词（避免误判真实问题）"""
-    q = (query or "").strip()
-    if not q or len(q) > 12:
-        return False
-    return any(w in q.lower() for w in _CHITCHAT_WORDS)
+    return is_pure_greeting(query)
 
 
 # ── 确定性工具路由（LLM 之前，保证高置信场景工具调用正确）──────────────
@@ -776,7 +800,7 @@ def _teacher_course_route(state: QaState) -> dict | None:
     2026-08-16 新增：embedding 意图分类常把这类问句归入「课程搜索」（因"有哪些课"
     是课程搜索示例句），导致 think 调用 search_courses(教师名) 查不到数据。
     此处直接映射 analyze_teacher(teacher_name=...)，不依赖意图分类。"""
-    query = state.get("query") or ""
+    query = _effective_query(state)
     rounds = state.get("rounds") or 0
     intent = state.get("intent") or ""
     if intent == "课程搜索" and not re.search(r"老师|教授|导师", query):
@@ -904,7 +928,7 @@ def _known_colleges() -> list[str]:
             # 长名优先；同级按字典序——保证跨进程稳定（set 迭代序受哈希随机化影响）
             _KNOWN_COLLEGE_CACHE.extend(sorted((n for n in names if n), key=lambda s: (-len(s), s)))
         except Exception as e:  # noqa: BLE001 — 取不到名单时退化为不做跨专业路由
-            log.warning(f"读取学院名单失败，跨专业对比将交 LLM 决策: {e}")
+            log.warning(f"读取学院名单失败，跨专业对比将交 LLM 决策: {type(e).__name__}")
     return _KNOWN_COLLEGE_CACHE
 
 
@@ -922,7 +946,7 @@ def _detect_target_college(query: str, own_major: str) -> str | None:
             if alias and alias in query and not (own_major and _same_major(full, own_major)):
                 return full
     except Exception as e:  # noqa: BLE001 — 别名表不可用不影响原有精确匹配
-        log.warning(f"读取学院别名失败，仅用精确学院名匹配: {e}")
+        log.warning(f"读取学院别名失败，仅用精确学院名匹配: {type(e).__name__}")
     for name in _known_colleges():
         if name in query and not (own_major and _same_major(name, own_major)):
             return name
@@ -961,7 +985,7 @@ def _known_majors() -> list[str]:
                     stems.add(name)
             _KNOWN_MAJOR_CACHE.extend(sorted(stems, key=lambda s: (-len(s), s)))
         except Exception as e:  # noqa: BLE001 — 取不到名单时退化为只认学院名
-            log.warning(f"读取专业名单失败，问句将只按学院名识别目标: {e}")
+            log.warning(f"读取专业名单失败，问句将只按学院名识别目标: {type(e).__name__}")
     return _KNOWN_MAJOR_CACHE
 
 
@@ -1099,6 +1123,9 @@ def _activity_time_window(query: str) -> str:
     ⚠️ 具体星期必须在"本周/这周"之前——`"这周" in "这周日"` 为真，顺序反了整周都会被算命中。
     """
     text = str(query or "")
+    explicit = re.search(r"(?:20\d{2}[-年])?\d{1,2}[-月]\d{1,2}[日号]?", text)
+    if explicit:
+        return explicit.group(0)
     for word in ("今天", "今日", "明天", "后天"):
         if word in text:
             return word
@@ -1116,6 +1143,249 @@ def _activity_time_window(query: str) -> str:
     return ""
 
 
+def _explicit_generic_program_context(query: str) -> tuple[list[str], str] | None:
+    if "通用" not in query or not any(k in query for k in ("培养方案", "培养计划")):
+        return None
+    cohort = re.search(r"(?<!\d)(20\d{2})\s*级", query)
+    matches = [name for name in _known_majors() if name in query]
+    majors = sorted({name for name in matches if not any(name != other and name in other for other in matches)},
+                    key=query.index)
+    if not cohort or not majors:
+        return None
+    return majors, cohort.group(1)
+
+
+def _explicit_generic_program_args(query: str) -> dict | None:
+    context = _explicit_generic_program_context(query)
+    if context and len(context[0]) == 1:
+        return {"major": context[0][0], "grade": context[1]}
+    return None
+
+
+def _explicit_course_review_name(query: str) -> str | None:
+    """Explicitly named course reviews take precedence over program context.
+
+    Academic-page prompts quote one course after “课程”. Do not interpret the
+    surrounding “培养方案” as a request for the whole program, or guess a course
+    from an ambiguous review/comparison request.
+    """
+    query = str(query or "")
+    quoted = list(re.finditer(r'''[“‘"']([^“”‘’"'\n]{1,80})[”’"']''', query))
+    if not quoted:
+        match = re.fullmatch(r"(?:请|帮我|给我)?(?:点评|评价|评一评)(?:一下)?(?:我(?:的)?)?培养(?:方案|计划)(?:(?:中|里|内)的(?:课程)?|课程(?:中|里|内)的)([\u4e00-\u9fffA-Za-z0-9 ()（）+·-]{1,60})[？?。]?", query.strip())
+        if match and not re.search(r"方案|计划|课程$|和|与|并|再|全部", match[1]):
+            return match[1].strip()
+        return None
+    if len(quoted) != 1:
+        return None
+    match = quoted[0]
+    prefix = query[:match.start()]
+    if not re.match(r"^\s*(?:(?:请|帮我|给我|麻烦你?|能否|可以|帮忙|先)\s*)*(?:点评|评价|评一评)", prefix):
+        return None
+    # A second program task must retain its normal planning/comparison route.
+    if re.search(r"培养(?:方案|进度|计划)|方案进度|学期规划", query[match.end():]):
+        return None
+    if not re.search(r"(?:课程|这门课)(?:中)?(?:的)?\s*$", prefix):
+        return None
+    course = match.group(1).strip()
+    if not course or course in {"课程", "这门课", "那门课", "某门课", "某课程", "培养方案", "方案"}:
+        return None
+    return course
+
+
+def _course_review_route(state: QaState) -> dict | None:
+    course = _explicit_course_review_name(_effective_query(state))
+    if course is None:
+        return None
+    completed = any(item.get("tool") == "analyze_teacher" and item.get("status") in {"done", "error"}
+                    for item in (state.get("tool_results") or []))
+    decision = "compose" if completed else "call_tool"
+    return {"decision": decision,
+            "tool_calls": [] if completed else [{"tool": "analyze_teacher", "args": {"course": course}}],
+            "thought_log": (state.get("thought_log") or []) + [{
+                "round": (state.get("rounds") or 0) + 1, "decision": decision,
+                "reason": "指定课程点评已有结果" if completed else "指定课程点评→analyze_teacher",
+            }]}
+
+
+def _mail_entry_query(query: str) -> bool:
+    return (any(k in query.lower() for k in ("邮箱", "邮件", "webmail"))
+            and any(k in query for k in ("入口", "网址", "链接", "登录地址", "官方地址", "哪里登录", "在哪登录")))
+
+
+def _is_public_tool_query(query: str) -> bool:
+    query = query or ""
+    if general_learning_query(query) and not re.search(r'校园|校内|科大|学校', query):
+        return False
+    activity_request = any(k in query for k in ("有哪些", "有什么", "有没有", "推荐", "报名", "查询", "查一下"))
+    campus_activity = (any(k in query for k in ("校园", "校内", "第二课堂", "讲座", "志愿服务", "报名"))
+                       and any(k in query for k in ("活动", "讲座", "志愿", "第二课堂")))
+    short_activity_query = bool(re.fullmatch(
+        r"(?:最近|本周|这周|周末|今天|明天|后天)?(?:有什么|有哪些|有没有)活动(?:推荐)?[？?。！!]*", query))
+    activity = activity_request and (campus_activity or short_activity_query) and not any(
+        k in query for k in ("高考志愿", "志愿填报"))
+    return (activity or "教学秘书" in normalize_question(query) or "空教室" in query
+            or _mail_entry_query(query) or bool(_explicit_generic_program_context(query))
+            or _explicit_course_review_name(query) is not None)
+
+
+def _calls_route(state: QaState, calls: list[dict], reason: str) -> dict:
+    pending = pending_calls(calls, state.get("tool_results") or [])
+    decision = "call_tool" if pending else "compose"
+    return {"decision": decision, "tool_calls": pending[:3],
+            "thought_log": (state.get("thought_log") or []) + [{
+                "round": (state.get("rounds") or 0) + 1, "decision": decision, "reason": reason,
+            }]}
+
+
+def _scoped_public_route(state: QaState) -> dict | None:
+    query = _effective_query(state)
+    if requests_academic_misconduct(query):
+        return None
+    contact, public = secretary_query(query, state)
+    if contact:
+        if not public:
+            return clarify("你想查询哪个学院的教学秘书？")
+        return {**_calls_route(state, [{"tool": "search_faq", "args": {"query": public}}],
+                               "查询官方公开教学秘书信息"), "public_query": public}
+    if "空教室" in query:
+        buildings = extract_buildings(query)
+        has_time = has_room_time(query)
+        if len(buildings) > 1 and re.search(r'或者|还是|或', query):
+            return clarify('你想查询哪个教学楼的空教室，还是这几栋都查？')
+        if not buildings or not has_time:
+            missing = "哪个教学楼、什么时间段" if not buildings and not has_time else "哪个教学楼" if not buildings else "什么时间段"
+            return clarify(f"想查询{missing}的空教室？")
+        return _calls_route(state, [{"tool": "find_empty_room", "args": {
+            "building": building, "time_desc": query}} for building in buildings], "按用户确认的楼栋与时段查空教室")
+    return None
+
+
+_SCHEDULE_USAGE_QUESTION = re.compile(
+    r'(?:怎么|如何|怎样).*(?:添加|加到|加入|记到|记入|加上|记一下)|'
+    r'(?:添加|加到|加入|记到|记入).*(?:操作方法|操作步骤|怎么做|如何做)')
+
+
+def _schedule_write_text(query: str) -> str:
+    return '，'.join(part for part in active_task_text(query).split('，') if (
+        not _SCHEDULE_USAGE_QUESTION.search(part) and re.search(
+        r"(?:添加|加到|加入|记到|记入).{0,12}(?:日程|提醒)|(?:日程|提醒).{0,12}(?:添加|加上)|帮我记一下", part)))
+
+
+def _read_then_write_route(state: QaState, calls: list[dict], reason: str) -> dict:
+    # Keep explicit “先查…再添加…” ordering. A successful read must not terminate
+    # the turn before the requested write, nor may the write hide the read.
+    if pending_calls(calls, state.get('tool_results') or []):
+        return _calls_route(state, calls, reason)
+    write_text = _schedule_write_text(_effective_query(state))
+    if write_text and state.get('student_id'):
+        from utils.time_parser import _CLOCK_RE, _classroom_clock_text, parse_event_time_range
+        try:
+            clock_text = _classroom_clock_text(write_text.replace('：', ':'))
+            # This direct path may only execute a concrete request. The legacy
+            # parser's today/08–18 defaults are not user-supplied event times.
+            if not date_phrase(clock_text) or not _CLOCK_RE.search(clock_text):
+                return clarify('这件日程安排在哪一天、什么时间？')
+            parse_event_time_range(clock_text)
+        except ValueError:
+            return clarify('请确认日程的日期和时间，例如明天下午 3 点。')
+        return _calls_route(state, _plan_schedule(write_text, state['student_id']), '读取后处理明确的日程添加')
+    return _calls_route(state, calls, reason)
+
+
+def _academic_read_calls(state: QaState) -> tuple[list[dict], dict | None]:
+    """Extract independent school reads; never turn policies into account reads."""
+    query = active_task_text(_effective_query(state))
+    query = '，'.join(part for part in query.split('，') if not _schedule_write_text(part))
+    if not state.get("student_id") or re.search(r"申诉|复查|复核|流程|政策|规定|怎么算|怎么计算|如何计算|认定规则", query):
+        return [], None
+    if not (len(query) <= 12 or "我" in query or "自己" in query):
+        return [], None
+    calls: list[dict] = []
+    metric_query = '，'.join(part for part in query.split('，') if (
+        re.search(r'查|看看|看一下|展示|显示|多少|几分|怎么样|如何|给我', part)
+        or re.search(r'(?:成绩(?:单)?|分数|绩点|gpa|学分|均分|平均分)[？?。！!]*$', part, re.I)))
+    grade = bool(re.search(r"成绩|分数|多少分", metric_query)) and not re.search(r"第二课堂(?:学分|成绩)|五育(?:成绩|学分)", metric_query)
+    gpa = bool(re.search(r"绩点|gpa|(?:已获|已修|未获|总)学分|加权均分|算术均分|平均分", metric_query, re.I))
+    if grade or gpa:
+        semesters, dependency = grade_semesters(query, state.get("tool_results") or [])
+        if dependency:
+            calls.append(dependency)
+        elif not semesters:
+            return [], clarify("暂时无法确认你指的学期，请告诉我教务中的学期名称，例如 2026 年秋季学期。")
+        else:
+            grade_text = re.sub(r'^(?:(?:先|再|然后|接着|顺便)\s*)+(?=(?:请|帮我|给我|查|看|我|本人))', '', metric_query)
+            course = grade_course(grade_text)
+            course_gpa = bool(course and gpa and not re.search(
+                r'(?:总|累计|平均|整体|加权|算术)\s*(?:绩点|gpa)|(?:已获|已修|未获|总)学分|均分|平均分', query, re.I))
+            for semester in semesters:
+                args = {"semester": semester} if semester else {}
+                if grade or course_gpa:
+                    calls.append({"tool": "query_grade", "args": {**args, **({"course_name": course} if course else {})}})
+                if gpa and not course_gpa:
+                    calls.append({"tool": "calc_gpa", "args": args})
+    if any(k in query for k in ("考试安排", "考试时间", "期末考试", "考试周", "我的考试", "什么时候考试")):
+        calls.append({"tool": "query_exam", "args": {}})
+    if "导入" not in query and "同步" not in query:
+        day = _extract_date_phrase(query)
+        week = any(w in query for w in ("本周", "这周", "下周", "上周", "这星期"))
+        personal_agenda = any(k in query for k in ("日程", "会议", "组会", "生日", "待办"))
+        school_query = bool(re.search(r"查|看一下|看看|哪些|什么|怎么样|忙不忙|几[点时]|哪[天节]|安排|日程|待办", query)
+                            or re.fullmatch(r'(?:我(?:的)?)?(?:今天|今日|明天|后天|(?:下|本|这)?周[一二三四五六日天])的?(?:课|课程)(?:呢)?[？?。！!]*', query))
+        topic = "课表" in query or ((day or week) and school_query and ("课" in query.replace("第二课堂", "") or "安排" in query or personal_agenda))
+        if topic:
+            if day:
+                if personal_agenda:
+                    from utils.time_parser import parse_natural_time
+                    target = parse_natural_time(day)["date"].isoformat()
+                    calls.append({"tool": "get_day_view", "args": {"date_str": target}})
+                else:
+                    calls.append({"tool": "query_daily_schedule", "args": {"date": day}})
+            elif week:
+                calls.append({"tool": "get_week_view", "args": {"start_date": _target_week_start(query)}})
+            elif "课表" in query:
+                calls.append({"tool": "query_schedule", "args": {}})
+    return calls, None
+
+
+def _young_tool_route(state: QaState) -> dict | None:
+    """Resolve separate Young subtasks before generic recommendation/LLM routes."""
+    query = _effective_query(state)
+    tasks = young_tasks(query)
+    if not tasks:
+        return None
+    calls = []
+    for task in tasks:
+        if task in {"rules", "exam_registration"}:
+            calls.append({"tool": "search_faq", "args": {"query": query}})
+        elif task == "entry":
+            # links.yaml has a verified 第二课堂 scene; never construct a URL.
+            calls.append({"tool": "render_link", "args": {"scene": "青春科大"}})
+        elif task in {"overview", "pending"}:
+            calls.append({"tool": "get_my_young_" + task, "args": {}})
+        else:
+            args = {}
+            for word in ("讲座", "志愿", "音乐", "辩论", "竞赛", "团课"):
+                if word in query:
+                    args["keyword"] = word
+                    break
+            for letter, words in (("d", ("德育",)), ("z", ("智育",)), ("t", ("体育",)),
+                                  ("m", ("美育",)), ("l", ("劳育", "劳动教育"))):
+                if any(word in query for word in words):
+                    args["module"] = letter
+                    break
+            window = _activity_time_window(query)
+            if window:
+                args["time_window"] = window
+            calls.append({"tool": "query_activities", "args": args})
+    academic, question = _academic_read_calls(state)
+    if question:
+        return question
+    return {**_read_then_write_route(state, academic + calls, "第二课堂任务：" + "、".join(tasks)),
+            "young_tasks": tasks}
+
+
+
 def _direct_tool_route(state: QaState) -> dict | None:
     """高置信意图 → 确定性工具路由；条件不满足返回 None（交 LLM 决策）。
 
@@ -1126,15 +1396,40 @@ def _direct_tool_route(state: QaState) -> dict | None:
     调 recommend_courses；普通“我的选修课冲突吗”没有推荐动作，继续走独立
     check_course_conflict。"""
     intent = state.get("intent") or ""
-    query = state.get("query") or ""
+    query = _effective_query(state)
     rounds = state.get("rounds") or 0
+    course_review = _course_review_route(state)
+    if course_review is not None:
+        return course_review
+    generic_args = _explicit_generic_program_args(query)
+    generic_context = _explicit_generic_program_context(query)
+    public_call = None
+    if generic_context and len(generic_context[0]) == 2 and any(k in query for k in ("比较", "对比", "差异", "区别")):
+        public_call = {"tool": "compare_programs", "args": {
+            "major_a": generic_context[0][0], "major_b": generic_context[0][1], "grade": generic_context[1]}}
+    elif generic_args and not _recommendation_overrides_program(query):
+        public_call = {"tool": "get_my_program", "args": generic_args}
+    elif _mail_entry_query(query):
+        public_call = {"tool": "render_link", "args": {"scene": "邮箱"}}
+    if public_call:
+        done = any(r.get("tool") == public_call["tool"] and r.get("status") == "done"
+                   for r in (state.get("tool_results") or []))
+        return {"decision": "compose" if done else "call_tool",
+                "tool_calls": [] if done else [public_call],
+                "thought_log": (state.get("thought_log") or []) + [{
+                    "round": rounds + 1, "decision": "compose" if done else "call_tool",
+                    "reason": f"明确公共查询→{public_call['tool']}",
+                }]}
     # 培养方案高置信路由（2026-09-04）：LLM 常被知识库"查询途径"干扰而跳过工具，
     # 个人方案问题确定性走方案工具（LLM 之前）。
     # 2026-09-15 按意图细分：含「完成/进度/还差…」的问句走 get_program_progress
     # （act 阶段注入已修课程并算出差额），否则只走 get_my_program（课程清单）；
     # 另加「跨专业对比/转专业」分支——此时要查**目标专业**的方案，而非本人方案。
-    _program_q = any(k in query for k in _PROGRAM_ROUTE_KW)
-    if _program_q and state.get("student_id"):
+    # “需要补/要补” also occurs in writing/design advice; require academic context.
+    academic_context = bool(re.search(r"课程|学分|毕业|转(?:专业|系|去|入|到)|补.{0,8}课", query))
+    _program_q = any(k in query and (k not in {"要补", "需要补"} or academic_context)
+                     for k in _PROGRAM_ROUTE_KW)
+    if _program_q and not _recommendation_overrides_program(query) and state.get("student_id"):
         profile = state.get("user_profile") or {}
         own_major = str(profile.get("major") or "")
         own_grade = str(profile.get("grade") or "")
@@ -1192,7 +1487,7 @@ def _direct_tool_route(state: QaState) -> dict | None:
     # （都要求的课 / 仅目标方案要求的课）——比只说"请登录"有信息量，且不需要个人数据。
     # ⚠️ 认不出自称专业时**必须穿过**（不能 return None）：否则会提前退出 _direct_tool_route，
     # 把后面的活动推荐/选课推荐等确定性路由全部跳过（2026-09-16 自查发现）。
-    if _program_q and not state.get("student_id"):
+    if _program_q and not _recommendation_overrides_program(query) and not state.get("student_id"):
         anon_target = (_detect_target_college(query, "")
                        if any(k in query for k in _PROGRAM_COMPARE_KW) else None)
         claimed = _detect_claimed_college(query, anon_target or "")
@@ -1211,39 +1506,21 @@ def _direct_tool_route(state: QaState) -> dict | None:
                         "round": rounds + 1, "decision": "call_tool",
                         "reason": f"未登录方案级差异路由（compare_programs {claimed}"
                                   f" → {anon_target}）"}]}
-    # 活动推荐确定性路由（2026-09-04）：优先于推荐课程（LLM 常误判"推荐活动"为课程推荐）
-    activity_kw = _DIRECT_ROUTE_KEYWORDS["活动推荐"][1]
-    if any(k in query for k in activity_kw):
-        tool = "query_activities"
-        results = state.get("tool_results") or []
-        if any(r.get("tool") == tool and r.get("status") == "done" for r in results):
-            return {"decision": "compose", "tool_calls": [],
-                    "thought_log": (state.get("thought_log") or []) + [{
-                        "round": rounds + 1, "decision": "compose",
-                        "reason": "活动推荐工具已有结果，直接合成",
-                    }]}
-        args: dict = {}
-        for kw in ("讲座", "志愿", "体育", "音乐", "辩论", "竞赛", "团课", "志愿"):
-            if kw in query:
-                args["keyword"] = kw
-                break
-        # 2026-09-18：问句里的时间窗必须传下去，否则卡片会把别天的活动当成"这周日推荐"
-        window = _activity_time_window(query)
-        if window:
-            args["time_window"] = window
-        return {
-            "decision": "call_tool",
-            "tool_calls": [{"tool": tool, "args": args}],
-            "thought_log": (state.get("thought_log") or []) + [{
-                "round": rounds + 1, "decision": "call_tool",
-                "reason": "活动推荐确定性路由（query_activities）",
-            }],
-        }
-    recommendation_request = _is_recommendation_request(query)
+    domain_route = _young_tool_route(state)
+    if domain_route is not None:
+        return domain_route
+    request = request_from_state(state)
+    request["course_names"] = [k for k in _extract_course_keywords(query) if k not in DOMAINS] or request.get("course_names", [])
+    recommendation_request = _is_recommendation_request(query) or is_recommendation_followup(state)
+    if recommendation_target(query) == 'unspecified' and not recommendation_request:
+        return clarify("你想推荐哪方面的内容：课程、校园活动，还是其他？")
     teacher_choice = any(k in query for k in ("哪个老师", "哪位老师", "老师哪个好", "选哪个老师"))
-    comparison = any(k in query for k in ("对比", "比较"))
-    pressure = any(k in query for k in _DIRECT_ROUTE_KEYWORDS["退补选评估"][1])
+    comparison = bool(re.search(r"对比|比较(?!大|小|多|少|重|轻|忙|难|容易|紧|高|低)", query))
+    pressure = any(k in query for k in _DIRECT_ROUTE_KEYWORDS["退补选评估"][1]
+                   if k != "压力" or not recommendation_request)
     if recommendation_request and not teacher_choice and not comparison and not pressure:
+        if needs_recommendation_clarification(request):
+            return {"decision": "clarify", "clarify_question": "你想找轻松通识课，还是按培养方案规划课程？", "clarification_needed": True, "tool_calls": [], "recommendation_request": request}
         tool = "recommend_courses"
         results = state.get("tool_results") or []
         if any(r.get("tool") == tool and r.get("status") == "done" for r in results):
@@ -1257,9 +1534,10 @@ def _direct_tool_route(state: QaState) -> dict | None:
             }
         return {
             "decision": "call_tool",
+            "recommendation_request": request,
             "tool_calls": [{
                 "tool": tool,
-                "args": {"profile": _extract_profile(query, state.get("user_profile") or {})},
+                "args": {"profile": _extract_profile(query, state.get("user_profile") or {}), "request": request},
             }],
             "thought_log": (state.get("thought_log") or []) + [{
                 "round": rounds + 1, "decision": "call_tool",
@@ -1267,61 +1545,11 @@ def _direct_tool_route(state: QaState) -> dict | None:
             }],
         }
 
-    # 个人数据高置信路由（2026-09-05）：成绩/GPA/考试/课表是登录用户最高频查询，
-    # 确定性直连工具省一次 think LLM 往返。条件刻意保守（宁缺毋滥）：须登录 +
-    # 疑似个人指代（含「我/自己」或问句很短）；student_id 由 act 层 _PERSONAL_TOOLS
-    # 以认证上下文强制覆盖，工具自行处理未登录锁定。
-    if state.get("student_id") and (len(query) <= 12 or "我" in query or "自己" in query):
-        calls: list[dict] = []
-        if "成绩" in query:
-            calls = [{"tool": "query_grade", "args": {}}]
-        elif "绩点" in query or "gpa" in query.lower():
-            calls = [{"tool": "calc_gpa", "args": {}}]
-        elif any(k in query for k in ("考试安排", "考试时间", "期末考试", "考试周", "我的考试", "什么时候考试")):
-            calls = [{"tool": "query_exam", "args": {}}]
-        elif "导入" not in query:
-            # 2026-09-18：周维度问题（本周/这周/下周 + 课表/课程/日程/安排）**只**调
-            # get_week_view —— 它自己按教学周过滤，是"本周"的唯一权威。此前把整学期
-            # 课表（query_schedule）一起喂给模型，模型自己合并，把 5~14 周的课铺进
-            # 第 3 周、把只有第 2 周的课铺到本周。整学期课表留给"我的课表"这类问句。
-            week_word = any(w in query for w in ("本周", "这周", "下周", "这星期", "本周内"))
-            agenda_word = any(
-                k in query for k in ("日程", "安排", "汇总", "会议", "组会", "生日", "待办")
-            )
-            day_phrase = _extract_date_phrase(query)
-            if week_word and ("课" in query or agenda_word):
-                calls = [{"tool": "get_week_view", "args": {"start_date": _target_week_start(query)}}]
-            # 2026-09-22：**日维度必须排在「课表」之前**。此前「请查询我今天的课表…」
-            # 落到 query_schedule（整学期），模型自己把 5~14 周的课铺进本周，编出
-            # 「图论 第2周」当成今天的课；而 query_daily_schedule("今天") 实测 0 条
-            # （2026-09-19 周六、第 3 周）。日期词优先，整学期课表只留给"我的课表"这类问句。
-            elif day_phrase and ("课" in query or agenda_word):
-                calls = [{"tool": "query_daily_schedule", "args": {"date": day_phrase}}]
-            elif "课表" in query:
-                calls = [{"tool": "query_schedule", "args": {}}]
-        if calls:
-            results = state.get("tool_results") or []
-            done_tools = {r.get("tool") for r in results if r.get("status") == "done"}
-            pending = [call for call in calls if call["tool"] not in done_tools]
-            names = "、".join(call["tool"] for call in calls)
-            if not pending:
-                return {
-                    "decision": "compose",
-                    "tool_calls": [],
-                    "thought_log": (state.get("thought_log") or []) + [{
-                        "round": rounds + 1, "decision": "compose",
-                        "reason": f"个人数据路由工具 {names} 已有结果，直接合成",
-                    }],
-                }
-            pending_names = "、".join(call["tool"] for call in pending)
-            return {
-                "decision": "call_tool",
-                "tool_calls": pending,
-                "thought_log": (state.get("thought_log") or []) + [{
-                    "round": rounds + 1, "decision": "call_tool",
-                    "reason": f"个人数据确定性路由→{pending_names}",
-                }],
-            }
+    calls, question = _academic_read_calls(state)
+    if question:
+        return question
+    if calls or (_schedule_write_text(query) and state.get('student_id')):
+        return _read_then_write_route(state, calls, "按问题范围查询个人学业与日程")
 
     intent_set = {intent}
     entry = None
@@ -1424,22 +1652,22 @@ def _check_tool_choice(tool: str, done_tools: set) -> str:
 
 def think(state: QaState) -> dict:
     """LLM 自主决策下一步动作；LLM 不可用时降级为确定性规则"""
-    query = state.get("query", "")
+    query = _effective_query(state)
     intent = state.get("intent") or "知识问答"
     rounds = state.get("rounds") or 0
 
-    # P3-2 熔断：本轮问答内 LLM 已失败过 → 不再尝试 LLM，直接走确定性规则，
-    # 避免多轮每轮都等超时（断网时 think ≤4 轮叠加分钟级假死）
-    if state.get("llm_down"):
-        log.info("think: LLM 已熔断（本轮此前失败），直接确定性规则")
-        fb = _think_fallback(state)
-        fb["llm_down"] = True
-        return fb
+    state = {**state, "effective_query": query}
+    if conversation_only(query):
+        return {"decision": "compose", "tool_calls": [], "chitchat": True,
+                "thought_log": [{"round": rounds, "decision": "compose", "reason": "停止请求或对话回应，无需读取数据"}]}
+    scoped = _scoped_public_route(state)
+    if scoped is not None:
+        return {**scoped, "effective_query": query}
 
     # 敏感词/闲聊快速通道（不依赖 LLM，稳定拒绝与回应）
     # 守卫：intent 命中敏感类且问题含敏感词才拒绝，避免 embedding 误分类
     # （如"补考成绩怎么记载"被归入敏感类）把正常教务问题误拒绝
-    if intent == "敏感拒绝" and any(w in query for w in _SENSITIVE_WORDS):
+    if requests_academic_misconduct(query):
         return {"decision": "compose", "tool_calls": [],
                 "thought_log": [{"round": rounds, "decision": "compose", "reason": "敏感请求，直接礼貌拒绝"}]}
     if intent == "闲聊" and _is_chitchat(query):
@@ -1455,20 +1683,29 @@ def think(state: QaState) -> dict:
     # 教师开课查询确定性路由（"XX老师有哪些课"→analyze_teacher，先于冲突路由）
     tcr = _teacher_course_route(state)
     if tcr is not None:
+        if tcr.get("decision") == "call_tool":
+            tcr["tool_calls"] = pending_calls(tcr.get("tool_calls") or [], state.get("tool_results") or [])
+            tcr["decision"] = "call_tool" if tcr["tool_calls"] else "compose"
         log.info(f"think[{tcr['decision']}] → 教师开课查询路由")
         return tcr
 
     direct = _direct_tool_route(state)
     if direct is not None:
         if direct["decision"] == "call_tool":
+            direct["tool_calls"] = pending_calls(direct.get("tool_calls") or [], state.get("tool_results") or [])
+            direct["decision"] = "call_tool" if direct["tool_calls"] else "compose"
+        if direct["decision"] == "call_tool":
             log.info(f"think[{rounds + 1}] → call_tool (确定性路由 {direct['tool_calls'][0]['tool']})")
         else:
             log.info(f"think[{rounds + 1}] → compose (确定性路由工具已有结果)")
-        return direct
+        return {**direct, "effective_query": query}
+
+    if state.get("llm_down"):
+        return {**_think_fallback(state), "llm_down": True, "effective_query": query}
 
     candidates = state.get("candidates") or []
     results = state.get("tool_results") or []
-    done_tools = {r.get("tool") for r in results if r.get("status") == "done"}
+    done_tools = completed_calls(results)
     candidate_note = f"共 {len(candidates)} 条" if candidates else "无匹配"
 
     try:
@@ -1533,17 +1770,19 @@ def think(state: QaState) -> dict:
                     "round": rounds + 1, "decision": "compose", "reason": verdict_note,
                 }]
 
-        log.info(f"think[{rounds + 1}] → {update.get('decision')} ({data.get('reason', '')[:50]})")
+        log.info(f"think[{rounds + 1}] → {update.get('decision')}")
         plans = [c.get("tool", "") for c in (update.get("tool_calls") or [])]
         if update.get("decision") == "call_tool" and plans:
             _emit_action(state, "已确定并行查询：" + " + ".join(plans))
         elif update.get("decision") == "retrieve":
-            _emit_action(state, f"正在补充检索：{str(update.get('retrieve_query') or '')[:24]}")
+            _emit_action(state, "正在补充检索校内资料")
         elif update.get("decision") == "compose":
             _emit_action(state, "信息已齐，开始整理回答")
+        if update["decision"] == "clarify":
+            update["clarification_needed"] = True
         return update
     except Exception as e:
-        log.warning(f"think LLM 决策失败，降级为确定性规则: {e}")
+        log.warning(f"think LLM 决策失败，降级为确定性规则: {type(e).__name__}")
         from utils.llm_client import mark_llm_down_if_unreachable
         mark_llm_down_if_unreachable(e)  # 仅连接级失败开熔断窗（读超时不动窗）
         fb = _think_fallback(state)
@@ -1575,11 +1814,12 @@ def _build_tool_plan(data: dict, done_tools: set[str]) -> tuple[list[dict], str]
     notes: list[str] = []
     for call in plan:
         tool = call["tool"]
-        if tool in seen:
+        key = call_key(call)
+        if key in seen:
             notes.append(f"本轮并行计划重复工具 {tool}，已保留首个")
             continue
-        seen.add(tool)
-        verdict = _check_tool_choice(tool, done_tools)
+        seen.add(key)
+        verdict = "done" if key in done_tools else _check_tool_choice(tool, done_tools)
         if verdict == "done":
             notes.append(f"{tool} 已有结果，禁止重复调用")
             continue
@@ -1626,26 +1866,41 @@ def _keyword_intent_fix(query: str, intent: str) -> str:
 
     只在高置信词命中时覆盖，宁缺毋滥；顺序敏感（导入类先行）。
     """
+    query = active_task_text(query)
     if "导入" in query and "课" in query:
         return "日程管理"  # 课表导入日程（import_schedule）
+    if young_tasks(query):
+        return "活动推荐"
     if _is_recommendation_request(query):
         return "选课推荐"
     if any(k in query for k in ("课表", "有哪些课", "什么课", "上课时间", "哪天有课")):
         return "查课表"
     if any(k in query for k in ("日程", "待办", "备忘")):
         return "日程管理"
-    if any(k in query for k in ("推荐", "选课建议", "选什么课")):
+    if _is_recommendation_request(query):
         return "选课推荐"
     return intent
 
 
 def _think_fallback(state: QaState) -> dict:
     """确定性规则降级：已有可用结果直接合成；否则按意图选择工具计划"""
+    scoped = _scoped_public_route(state)
+    if scoped is not None:
+        return scoped
+    direct = _direct_tool_route(state)
+    if direct is not None:
+        return direct
     intent = state.get("intent") or "知识问答"
-    query = state.get("query", "")
+    query = _effective_query(state)
     student_id = state.get("student_id") or ""
     rounds = state.get("rounds") or 0
+    course_review = _course_review_route(state)
+    if course_review is not None:
+        return course_review
     intent = _keyword_intent_fix(query, intent)
+    domain_route = _young_tool_route(state)
+    if domain_route is not None:
+        return domain_route
 
     # 已有可用工具结果（如 search_faq 命中）则收敛直接合成，避免重复检索
     results = state.get("tool_results") or []
@@ -1721,6 +1976,8 @@ def _build_student_info(state: QaState) -> str:
     parts = [f"学号: {sid}"] if sid else []
     if profile.get("name"):
         parts.append(f"姓名: {profile.get('name')}")
+    if profile.get("college"):
+        parts.append(f"学院: {profile.get('college')}")
     if profile.get("major"):
         parts.append(f"专业: {profile.get('major')}")
     if profile.get("grade"):
@@ -1741,8 +1998,8 @@ def _build_chat_history(history: list[dict], max_items: int = 20) -> str:
         return "（无）"
     lines = []
     for m in history[-max_items:]:
-        role = "用户" if m.get("role") == "user" else "小蜗"
-        lines.append(f"{role}: {str(m.get('content', ''))[:200]}")
+        role = "用户" if m.get("role") == "user" else "小蛙助手"
+        lines.append(f"{role}: {bounded_history_content(m.get('content'), 200)}")
     return "\n".join(lines)
 
 
@@ -1762,7 +2019,7 @@ def _plan_advisor(query: str, user_profile: dict) -> list[dict]:
 
     teacher_choice = any(k in query for k in ("哪个老师", "哪位老师", "老师哪个好", "选哪个老师"))
     if recommendation_request and not teacher_choice:
-        return [{"tool": "recommend_courses", "args": {"profile": _extract_profile(query, user_profile)}}]
+        return [{"tool": "recommend_courses", "args": {"profile": _extract_profile(query, user_profile), "request": parse_recommendation_request(query)}}]
 
     teacher = _extract_teacher(query)
     # 双参数问法："XX老师在XX课怎么样/XX老师的XX课评价" → teacher_name + course 同时提供，
@@ -1823,16 +2080,20 @@ def _plan_schedule(query: str, student_id: str) -> list[dict]:
     """日程管理：添加 > 周视图 > 日视图"""
     args = {"student_id": student_id}
 
-    if any(k in query for k in ("添加", "记一下", "提醒", "安排")):
-        title = _extract_event_title(query)
+    if (not _SCHEDULE_USAGE_QUESTION.search(query)
+            and any(k in active_task_text(query) for k in ("添加", "加到", "加入", "记一下", "提醒", "安排"))):
+        from utils.time_parser import _classroom_clock_text, parse_event_time_range
+        clock_text = _classroom_clock_text(query)
+        title_text = re.sub(r'(?:添加|加|记|放)(?:到|入)(?:我(?:的)?)?(?:日程|提醒)(?:里面|里|中)?', '', clock_text)
+        title_text = re.sub(r'^(?:再|然后|先|请|帮我|把|将)+', '', title_text)
+        title = _extract_event_title(title_text).strip('的')
         if title:
-            from utils.time_parser import iso_format, parse_natural_time
-            parsed = parse_natural_time(query)
+            start, end = parse_event_time_range(clock_text)
             return [{"tool": "add_event", "args": {
                 "student_id": student_id,
                 "title": title,
-                "start_time": iso_format(parsed["date"], parsed["period_start"]),
-                "end_time": iso_format(parsed["date"], parsed["period_end"]),
+                "start_time": start.isoformat(),
+                "end_time": end.isoformat(),
             }}]
 
     if any(k in query for k in ("导入", "同步")) and "课" in query:
@@ -2020,6 +2281,21 @@ def _extract_profile(query: str, user_profile: dict) -> dict:
             if value:
                 hard_preferences.append(key)
 
+    request = parse_recommendation_request(query)
+    interests = request["domains"]
+    keywords = [k for k in keywords if k not in DOMAINS]
+    request["course_names"] = keywords
+    workload = request["preferences"].get("workload")
+    pref = ("easy_grade" if request["preferences"].get("grading") == "high" else
+            "learn_hard" if request["preferences"].get("difficulty") == "challenging" else
+            "balanced" if "均衡" in query else None)
+    scope = ("general" if "general" in request["categories"] else
+             request["required_status"] if request["required_status"] in {"required", "elective"} else "all")
+    preferred_teachers = request["preferences"].get("teachers", [])
+    field_map = {"domains": "interests", "preferences.workload": "workload_preference", "preferences.teachers": "preferred_teachers", "preferences.target_term": "target_term"}
+    hard_preferences = [field_map[k] for k in request["hard_fields"] if k in field_map and (k != "domains" or re.search(r"(?:只要|必须).{0,4}(?:" + "|".join(DOMAINS) + r")", query))]
+    explicit_fields = list(dict.fromkeys(explicit_fields + [field_map[k] for k in request["explicit_fields"] if k in field_map]))
+
     conflict_not_checked = _is_recommendation_request(query) and any(
         k in query for k in ("冲突", "撞课", "时间重", "时间挤", "课表重")
     )
@@ -2048,23 +2324,15 @@ def _extract_profile(query: str, user_profile: dict) -> dict:
 
 
 def _extract_building(query: str) -> str:
-    for b in _BUILDINGS:
-        if b in query:
-            return b
-    return "三教"
+    return extract_building(query) or ""
 
 
 def _extract_time_desc(query: str) -> str:
-    found = [w for w in _TIME_WORDS if w in query]
-    return "".join(found) or "今天下午"
+    return query if has_room_time(query) else ""
 
 
 def _extract_date_phrase(query: str) -> str | None:
-    for w in ("下周一", "下周二", "下周三", "下周四", "下周五", "下周六", "下周日",
-              "今天", "明天", "后天", "昨天", "周一", "周二", "周三", "周四", "周五", "周六", "周日"):
-        if w in query:
-            return w
-    return None
+    return date_phrase(query)
 
 
 _TITLE_NOISE = ["添加", "记一下", "提醒我", "提醒", "安排", "帮我", "请", "一个", "日程", "事件", "开"]
@@ -2087,7 +2355,7 @@ def act(state: QaState) -> dict:
     update: dict = {"rounds": rounds}
 
     if decision == "retrieve":
-        base_query = state.get("retrieve_query") or state.get("query", "")
+        base_query = state.get("retrieve_query") or _effective_query(state)
         # 查询发散: 改写词 + 并列子检索词(去重去空, 最多 3 个), 并行检索合并候选
         queries: list[str] = []
         for q in [base_query, *(state.get("sub_queries") or [])]:
@@ -2117,14 +2385,14 @@ def act(state: QaState) -> dict:
                     added += 1
                 retrieval_log.append({
                     "round": rounds, "decision": "retrieve",
-                    "reason": f"重新检索「{q[:20]}」: 新增 {added} 条候选",
+                    "reason": f"补充检索: 新增 {added} 条候选",
                 })
             update["candidates"] = candidates
             update["candidates_found"] = bool(state.get("candidates_found"))
             update["retrieval_log"] = retrieval_log
-            log.info(f"act[retrieve] {queries} → 共 {len(candidates)} 条候选")
+            log.info("act[retrieve] queries=%s candidates=%s", len(queries), len(candidates))
         except Exception as e:
-            log.warning(f"act 重检索失败: {e}")
+            log.warning(f"act 重检索失败: {type(e).__name__}")
         return update
 
     if decision == "call_tool":
@@ -2148,8 +2416,11 @@ def act(state: QaState) -> dict:
                 # 畸形 args 防御：推理模型偶发输出字符串/列表，dict() 会中断整个图执行
                 raw_args = call.get("args")
                 args = dict(raw_args) if isinstance(raw_args, dict) else {}
+                call_args = {k: v for k, v in args.items() if k != "student_id"}
                 # 认证身份是唯一可信来源。未登录时也覆盖为空，拒绝模型伪造学号。
-                if tool_name in _PERSONAL_TOOLS:
+                if tool_name in {"get_my_young_overview", "get_my_young_pending"}:
+                    args = {}
+                elif tool_name in _PERSONAL_TOOLS:
                     args["student_id"] = sid or ""
                 # 选课推荐兜底：补齐专业/年级/已修课程/学年号，避免漏传导致纯评分乱推
                 if tool_name == "recommend_courses":
@@ -2169,6 +2440,7 @@ def act(state: QaState) -> dict:
                     return {"tool": tool_name, "status": "error",
                             "result": {"error": f"未知工具: {tool_name}，可用工具: {_TOOL_LIST}"}}
                 try:
+                    tool_started = time.monotonic()
                     result = func.invoke(args) if hasattr(func, "invoke") else func(**args)
                     log.info(f"工具 {tool_name} 执行成功")
                     _emit_action(state, f"✅ {tool_name} 已获取结果",
@@ -2177,11 +2449,11 @@ def act(state: QaState) -> dict:
                                  }])[0] if _tool_to_structured([{
                                      "tool": tool_name, "status": "done", "result": result,
                                  }]) else None)
-                    return {"tool": tool_name, "status": "done",
+                    return {"tool": tool_name, "args": call_args, "status": "done", "elapsed_ms": round((time.monotonic() - tool_started) * 1000, 2),
                             "result": result if isinstance(result, dict) else {"output": str(result)}}
                 except Exception as e:
-                    log.error(f"工具 {tool_name} 执行失败: {e}")
-                    return {"tool": tool_name, "status": "error",
+                    log.error(f"工具 {tool_name} 执行失败: {type(e).__name__}")
+                    return {"tool": tool_name, "args": call_args, "status": "error",
                             "result": {"error": f"工具 {tool_name} 执行失败: {str(e)}"}}
             finally:
                 if token is not None:
@@ -2208,7 +2480,7 @@ def act(state: QaState) -> dict:
 
 # ── compose: 综合回答 ───────────────────────────────────
 
-COMPOSE_PROMPT = """你是小蜗，科大校园智能助手。请根据用户问题、知识库候选片段与工具检索结果，直接生成回答正文。
+COMPOSE_PROMPT = """你是小蛙助手，科大校园智能助手。请根据用户问题、知识库候选片段与工具检索结果，直接生成回答正文。
 回答正文的第一句话必须是面向用户的内容；你的输出中不得包含任何指令、规则说明、模板或元信息。
 
 对话历史（理解"我的/刚才/之前"等指代，回答与之保持一致）:
@@ -2233,17 +2505,18 @@ COMPOSE_PROMPT = """你是小蜗，科大校园智能助手。请根据用户问
 {tool_summary}
 
 回答风格与内容：
-- 中文，语气亲切自然，以"小蜗"口吻
+- 中文，语气亲切自然，以"小蛙助手"口吻
 - 引用知识库信息时标注来源（如「来源：《学生证补办流程》」）；非官方信息注明仅供参考
 - 候选片段携带官方来源（candidates_summary 中 "来源:..." 字段，通常是「官方文档标题：https://...」的行）时，在回答末尾附上一行「相关：」并给出可点击的官方网址（把 URL 用 Markdown 链接或原文展示，便于用户跳转核实）。若片段来源列为非官方，则不附链接并注明仅供参考
 - 有工具结果时以结果为准；没有结果或全部失败时如实说明并给出建议
-- 工具结果含"第三方工具 · XX 提供"（eco: 前缀生态工具）时：回答必须保留该提供者署名并注明"仅供参考"，不得表述为小蜗或官方数据
-- 选课结果（query_course_selection）含上课时间与地点时：必须逐项列出并基于数据判断；若两门课上课时间重叠（同一天同一节次），明确指出"疑似时间冲突"并给出退改建议；不得在已有时间数据的情况下声称"无法判断冲突"
-- 数据表格**必须用标准 GFM 表格**（`| 表头 |` 一行 + `| --- |` 分隔行 + 每行数据各自换行）；**禁止用「名称|数值」这种纯文本竖线冒充表格**（竖线不会渲染成表格，只会变成一行带竖线的文字）。已由结构化数据卡呈现的表格，正文只做解读、不要整表重复
+- 工具结果含"第三方工具 · XX 提供"（eco: 前缀生态工具）时：回答必须保留该提供者署名并注明"仅供参考"，不得表述为小蛙助手或官方数据
+- 选课结果（query_course_selection）含上课时间与地点时，依据这些数据回答用户关心的问题；完整课程、时间、地点保留在数据卡，正文不逐门重复。用户询问冲突时依据工具实际给出的节次、周次及冲突结果判断，不得忽略已有时间，也不得把缺失周次当成已确认冲突
+- 只有未由结构化数据卡呈现、且回答问题确实需要列表比较时，才在正文使用标准 GFM 表格（`| 表头 |` 一行 + `| --- |` 分隔行 + 每行数据各自换行）；禁止用纯文本竖线冒充表格。已有数据卡的完整列表不在正文重复
 - **重要限定必须用语义提示块单独成段**（GitHub Alerts 语法）：`> [!NOTE]` 注意（补充说明、样本量偏少）、`> [!WARNING]` 警告（接口不可用、已降级为本地缓存）、`> [!CAUTION]` 风险（演示或合成数据、可能误导判断）、`> [!IMPORTANT]` 重要（需去官方系统办理）。**一块只写一件事**、正文其余部分不要滥用；块内文字必须自己说清含义（颜色只是辅助，不得只靠颜色传达信息）
 - {structured_note}
-- 选课推荐（recommend_courses/compare_courses/analyze_teacher 结果）用**标准 GFM 表格**逐门列出（列：课程 | 教师 | 学分 | 方案学期 | 均分·样本量），表格之后逐门给出一段解读并附 5-6 条真实评论原文引用（`>` 引用块，同一作者只引一条）；同课多师用对比小节并列各老师均分与代表评论；评论引用必须是工具返回原文；工具返回了几门课就完整展示几门；严格按工具返回顺序展示，不得重排、增删或自行补充工具结果之外的课程；有分组时依次展示「必修」「方案内选修」「方向补充」，方向补充必须明确说明不在当前定位到的培养方案清单中；每门课的方案学期必须如实转述标注（「2秋」= 大二上学期，「3春」= 大三下学期），不得臆造学期，也不得把评课库历史开课学期当作方案学期
-- **指定课程直查**（recommend_courses 返回 source=exact_course）：结果即该课程的全部班级（用**标准 GFM 表格**逐班列出：教师组合 | 评分 | 样本，评论另起 `>` 引用块），**不是培养方案推荐**；必须逐班**列全所有班级**（不得遗漏、合并或只挑高分班），班级多时每班最多引用 1 条评论；**每个班级只列一次**，已在前面列出的班级不得再次出现（禁止「已在上方列出」这类重复段）；禁止使用「必修/选修/方案学期/培养方案要求」等方案措辞；program_hint 为空时不得编造方案学期或开课学期
+- 选课推荐（recommend_courses/compare_courses/analyze_teacher 结果）默认先给选择依据、关键差异和注意点，完整课程、教师、学分、方案学期、评分与样本量由数据卡承载；不要重复完整表格，也不要默认逐门堆叠评论。用户明确要求某课程/教师点评、逐项比较或评论原文时，按所问充分解释并提供相关真实评论，不受默认摘要句数限制；评论必须来自工具返回原文、与对应老师匹配、同一作者不重复引用。完整数据保留工具原顺序，不得增删或补充不存在的课程；有分组时区分「必修」「方案内选修」「方向补充」，方向补充必须说明不在当前定位到的培养方案清单中；方案学期如实解释（「2秋」= 大二上学期，「3春」= 大三下学期），不得将评课库历史开课学期当作方案学期。没有数据卡时，正文保留用户所需的完整课程或对比数据
+- **指定课程直查**（recommend_courses 返回 source=exact_course）：结果即该课程的全部班级，**不是培养方案推荐**；完整班级数据保留于数据卡（没有数据卡时在正文列全），不得遗漏、合并或只挑高分班。正文围绕用户的问题解释班级差异，指定点评时保留针对性的分析与真实评论引用；每个班级只列一次，不重复数据卡已有整表。禁止使用「必修/选修/方案学期/培养方案要求」等方案措辞；program_hint 为空时不得编造方案学期或开课学期
+- **课程发现**（recommend_courses 返回 mode=discovery 且不是 exact_course）：按本轮明确偏好解释推荐依据，保留工具排序，不插入必修配额、培养方案缺口或 GPA 推断。作业少、给分好、难度低分别表述；缺少考勤或考核证据时说明未知，不从高评分猜测免点名或无考试。历史评课不等于本学期开课或本人可选；标注研究生课程时必须保留这一限制。先给两三句有用的建议，具体课程证据放在可展开卡片里
 - 不得提及未通过工具实际查询到的数据（如成绩/课表/考试），不得声称“查询不到/没有数据”，工具未查过的一律不主动提及
 - 必修组课程是培养方案要求：展示顺序必须与工具返回一致，不得重排；只有 program_context.taken_courses_known=true 时才能称为“未修缺口”，否则必须说“方案必修参考、需确认是否已修”；不得将必修课表述为「可作备选」「可考虑退」等可选性措辞
 - 已修数据口径：`taken_courses_known=true` 时**已修课程确实已用于匹配**，**严禁**声称"我这边没有你的已修成绩/已修记录/已修明细"或"未核验你的已修记录"（这类话会让用户以为没算过）；可以如实说明的是"已修按课程名匹配、非教务官方结算"。确实没有的数据（如实时课表、先修是否满足、个人培养方案）才可以说明缺失
@@ -2265,11 +2538,11 @@ COMPOSE_PROMPT = """你是小蜗，科大校园智能助手。请根据用户问
 - 绩点、学分、日期、百分比等数值性知识必须以知识库候选片段或工具结果中的官方数值为准；候选片段含对照表/数字时逐条核对后再回答，严禁凭记忆输出或推算数值（如"XX分对应多少绩点"必须按候选片段中的对照表回答）
 - 当官方信息含"因专业/因年份/因人群而有差异的多个数值"时（如不同专业学费不同、不同年份缴费标准不同），必须区分适用对象作答，**不得用其中某一个特例数值代表整体**（例如学费应区分"普通本科4800/传播学4500"，不得笼统答"4500"），并在必要时提示不同对象数值以官方为准
 - 数据不足时如实说明并引导用户补充信息，不编造
-- 知识库命中判定为"未达匹配阈值"且工具也无有效结果时：如实告知该问题超出了小蜗的校园知识范围；通用常识（如历史、科学常识）可正常回答但须注明"非校园知识库内容，仅供参考"；禁止引用低相关候选片段拼凑回答
+- 知识库命中判定为"未达匹配阈值"且工具也无有效结果时：如实告知该问题超出了小蛙助手的校园知识范围；通用常识（如历史、科学常识）可正常回答但须注明"非校园知识库内容，仅供参考"；禁止引用低相关候选片段拼凑回答
 - 评课相关回答（推荐课程/课程对比/教师评价/评论展示）在末尾附一行「评课社区（学生社区，非官方）：」+ Markdown 链接。有课程级评课页链接（community_url/评课页字段）时优先列对应课程页链接（一门课一条，不重复）；否则用评课社区首页 https://icourse.club/
 
 ## 开头示例（模仿其"直接开讲"的语气与句式，内容须按实际结果生成）
-用户问"推荐几门给分好的课" → 回答第一句可以是：小蜗来啦！结合你的需求，帮你筛选了几门口碑不错的课～
+用户问"推荐几门给分好的课" → 回答第一句可以是：小蛙助手来啦！结合你的需求，帮你筛选了几门口碑不错的课～
 用户问"学生证丢了怎么补办" → 回答第一句可以是：同学别着急，学生证补办的流程如下：
 """
 
@@ -2306,19 +2579,19 @@ def _semester_context_text() -> str:
 
 
 # ── world_knowledge: 世界知识快速通道（2026-09-04 新增） ────────────
-WORLD_PROMPT = """你是小蜗，中国科学技术大学校园智能助手。
+WORLD_PROMPT = """你是小蛙助手，中国科学技术大学校园智能助手。
 用户的问题不属于校园事务（本地知识库未命中，也不是校内话题），请基于你的世界知识/通用常识直接、稳妥地回答：
 - 开头一句话概括核心答案，再给出 2-4 个要点；只写你确定掌握的通用信息，不得编造具体数字、来源、日期；
 - 必须在回答末尾明确标注："（以上为通用信息，非联网核实，仅供参考）"；
 - 若问题涉及实时数据（最新新闻/价格/政策/赛果）或专业领域个人化问题，如实说明无法核实，建议明确校内外联网查询；
-- 不得声称这是小蜗校园数据、官方信息或知识库内容；回答使用中文，语气友好简洁。"""
+- 不得声称这是小蛙助手校园数据、官方信息或知识库内容；回答使用中文，语气友好简洁。"""
 
 
 def world_knowledge(state: QaState) -> dict:
     """非校内常识问答：LLM 基于世界知识直接回答（含免责标注）；失败降级固定文案。"""
-    query = state.get("query", "")
+    query = _effective_query(state)
     if state.get("llm_down") or not query.strip():
-        return {"answer": "这是通用知识问题，小蜗暂时无法核实准确信息；你可以换个更具体的问题，或让我联网查询。",
+        return {"answer": "这是通用知识问题，小蛙助手暂时无法核实准确信息；你可以换个更具体的问题，或让我联网查询。",
                 "error": "LLM 不可用（世界知识通道降级）"}
     try:
         llm = create_llm(temperature=0.5)
@@ -2332,13 +2605,13 @@ def world_knowledge(state: QaState) -> dict:
     except Exception as e:
         from utils.llm_client import mark_llm_down_if_unreachable
         mark_llm_down_if_unreachable(e)
-        return {"answer": "这是通用知识问题，小蜗暂时无法核实准确信息；你可以换个更具体的问题，或让我联网查询。",
+        return {"answer": "这是通用知识问题，小蛙助手暂时无法核实准确信息；你可以换个更具体的问题，或让我联网查询。",
                 "error": f"世界知识通道调用失败: {e}"}
 
 
 def compose(state: QaState) -> dict:
     """生成最终回答；敏感请求固定拒绝、闲聊直接回应；LLM 不可用时降级格式化"""
-    query = state.get("query", "")
+    query = _effective_query(state)
     intent = state.get("intent", "知识问答")
     results = state.get("tool_results") or []
     candidates = state.get("candidates") or []
@@ -2347,29 +2620,51 @@ def compose(state: QaState) -> dict:
 
     # 第二道防线：compose 是用户最终可见输出，问题含敏感词一律固定拒绝，
     # 不依赖意图分类正确（think 层守卫带 intent 条件是为防误伤正常教务问题）
-    if any(w in query for w in _SENSITIVE_WORDS):
+    if requests_academic_misconduct(query):
         return {"answer": _sensitive_refusal(), "error": error, "truncated": False}
+    if results and all(entry.get("tool") == "find_empty_room" for entry in results):
+        return {"answer": "\n\n".join(_classroom_result_text(entry) for entry in results),
+                "structured": _tool_to_structured(results), "truncated": False, "error": ""}
+    young_results = [entry for entry in results if entry.get("tool") in {
+        "get_my_young_overview", "get_my_young_pending", "query_activities"}
+        and (entry.get("result") or {}).get("outcome")]
+    if young_results and len(young_results) == len(results):
+        return {"answer": "\n\n".join(_young_result_text(entry) for entry in young_results),
+                "structured": _tool_to_structured(results), "truncated": False, "error": ""}
     # personal 检查必须在闲聊之前：快速通道的目的就是接住被误分类为闲聊的
     # 个人信息问题，若先走闲聊分支则防线落空
     personal_field = state.get("personal_qa")
     if personal_field:
         return {"answer": _personal_qa_answer(personal_field, state), "error": error, "truncated": False}
     if state.get("chitchat") or (intent == "闲聊" and not results and not candidates_found):
-        return {"answer": _chitchat(query), "error": error, "truncated": False}
+        return {"answer": _chitchat(query), "error": error, "truncated": False,
+                "conversation_complete": not results and (is_pure_greeting(query) or conversation_only(query))}
 
     tool_summary = _build_tool_summary(results)
+    discovery_only = bool(results) and all(
+        entry.get("tool") == "recommend_courses"
+        and (entry.get("result") or {}).get("mode") == "discovery"
+        and (entry.get("result") or {}).get("source") != "exact_course"
+        for entry in results
+    )
+    if discovery_only:
+        # Broad policy retrieval must not turn a public course suggestion into
+        # unsolicited graduation planning, including when generation fails.
+        candidates, candidates_found = [], False
     candidates_summary = _build_candidates_summary(candidates)
 
     # P3-2 熔断：本轮 think 阶段 LLM 已失败 → 合成层不再尝试连接（省一次超时等待）
     if state.get("llm_down"):
         log.info("compose: LLM 已熔断（本轮此前失败），直接输出降级摘要")
-        return {"answer": _llm_down_answer(tool_summary, candidates_summary, results, candidates),
-                "error": error or "LLM 不可用（熔断降级）", "truncated": False}
+        return {"answer": _llm_down_answer(tool_summary, candidates_summary, results, candidates if candidates_found else []),
+                "error": error or "LLM 不可用（熔断降级）", "truncated": False,
+                "structured": _tool_to_structured(results)}
 
     try:
         llm = create_llm(temperature=0.3)
+        from agents.qa.recommendation_view import DISCOVERY_COMPOSE_PROMPT
         prompt = ChatPromptTemplate.from_messages([
-            ("system", COMPOSE_PROMPT),
+            ("system", DISCOVERY_COMPOSE_PROMPT if discovery_only else COMPOSE_PROMPT),
             ("human", "请直接输出回答正文，第一句必须是面向用户的内容。"),
         ])
         chain = prompt | llm
@@ -2385,10 +2680,12 @@ def compose(state: QaState) -> dict:
             "tool_summary": tool_summary,
             "candidates_found": "已达到匹配阈值" if candidates_found else "未达匹配阈值",
             "structured_note": (
-                "重要：工具数据（成绩/课表/考试/选课/活动/培养方案/日程等）已通过下方数据表格呈现，"
-                "正文必须只写 2-4 句要点与结论（如总数、平均绩点、注意点、推荐语）；"
-                "严格禁止在正文中输出任何 Markdown 表格（| 分隔行）或逐条罗列表格数据。"
-                if _tool_to_structured(results) else "本回答无结构化数据卡，请按上述规则生成正文。"
+                "重要：下方数据卡保留完整工具条目，可按需展开。正文默认写 2-4 句要点与结论，"
+                "不要重复卡片中的完整表格或逐条罗列其数据。"
+                "用户明确要求具体课程/教师点评、逐项比较、评论原文或详细解释时，应充分回答所问，"
+                "不受默认句数限制，但仍不重复完整数据卡。没有对应数据卡的信息须在正文保留。"
+                if _tool_to_structured(results) else
+                "本回答没有结构化数据卡，正文须保留回答问题所需的具体信息；必要时用标准 GFM 表格，不能让用户查看不存在的数据卡。"
             ),
         }
         sink = state.get("action_sink") if isinstance(state, dict) else None
@@ -2430,26 +2727,124 @@ def compose(state: QaState) -> dict:
             )
         if not (answer or "").strip():
             log.warning("compose LLM 返回空回答，降级为结果格式化")
-            return {"answer": _llm_down_answer(tool_summary, candidates_summary, results, candidates,
+            return {"answer": _llm_down_answer(tool_summary, candidates_summary, results, candidates if candidates_found else [],
                                                note="LLM 返回空回答"),
-                    "error": error or "LLM 返回空回答", "truncated": False}
+                    "error": error or "LLM 返回空回答", "truncated": False,
+                    "structured": _tool_to_structured(results)}
         return {"answer": answer, "error": error, "truncated": truncated,
                 "structured": _tool_to_structured(results)}
     except Exception as e:
-        log.warning(f"QA 综合回答 LLM 失败，降级为结果格式化: {e}")
+        log.warning(f"QA 综合回答 LLM 失败，降级为结果格式化: {type(e).__name__}")
         from utils.llm_client import mark_llm_down_if_unreachable
         mark_llm_down_if_unreachable(e)  # 仅连接级失败开熔断窗（读超时不动窗）
-        return {"answer": _llm_down_answer(tool_summary, candidates_summary, results, candidates),
-                "error": error or f"LLM 不可用: {e}", "truncated": False}
+        return {"answer": _llm_down_answer(tool_summary, candidates_summary, results, candidates if candidates_found else []),
+                "error": error or f"LLM 不可用: {e}", "truncated": False,
+                "structured": _tool_to_structured(results)}
+
+
+def _classroom_result_text(entry: dict) -> str:
+    """Keep occupancy counts, gaps and access failures grounded in tool data."""
+    result = entry.get("result") or {}
+    building = str(result.get("building") or "该教学楼")
+    source_url = result.get("source_url")
+    link = (f"[学校公开查询]({source_url})" if source_url == "https://catalog.ustc.edu.cn/query/classroom"
+            else "学校公开查询页面")
+    code = result.get("error_code")
+    if code in {"CATALOG_AUTH_REQUIRED", "CLASSROOM_NETWORK_RESTRICTED"}:
+        return f"{building}：学校公开查询接口限制了当前服务器的校外访问，本次未取得占用数据。可在校园网络打开{link}查询；不能据此判断没有空教室。"
+    if entry.get("status") == "error" or result.get("error") or result.get("source") != "real":
+        messages = {
+            "INVALID_TIME_RANGE": "请说明同一天的起止时间、节次或上午/下午/晚上；查询一天的空档可说‘全天’。",
+            "UNKNOWN_BUILDING": "请说明教学楼名称，如二教、三教、五教或高新B。",
+            "CLASSROOM_INVALID_RESPONSE": "学校返回的占用数据不完整，暂时无法确认空闲情况。",
+            "CLASSROOM_DATA_UNAVAILABLE": "本次未取得完整教室清单，暂时无法确认空闲情况。",
+        }
+        return f"{building}：{messages.get(code, '学校教室查询暂不可用，请稍后重试；不能据此判断没有空教室。')} {link}"
+    count = result.get("count", 0)
+    heading = f"{building} · {result.get('date', '')} · {result.get('time', '')}"
+    if result.get("mode") == "day_overview":
+        text = f"有 {count} 间教室存在空档，其中 {result.get('fully_free_count', 0)} 间在所列日间范围内整段无占用。各教室的具体空档见下方列表。"
+    elif count:
+        text = f"有 {count} 间教室在该时段整段无占用，完整名单见下方列表。"
+    else:
+        text = "未找到该时段整段无占用的教室；这不表示每间教室在一天中都没有空档。"
+    unknown = result.get("unknown_count", 0)
+    if unknown:
+        text += f"另有 {unknown} 间因占用记录异常无法确认，未列为空闲。"
+    return f"{heading}\n\n{text}\n\n排课无占用不等于教室已开放，实际开放与借用以学校现场安排为准。{link}"
+
+
+def _young_result_text(entry: dict) -> str:
+    """Render known data and status directly, without model-invented history/zeros."""
+    tool, result = entry.get("tool"), entry.get("result") or {}
+    outcome = result.get("outcome")
+    if outcome == "auth_required":
+        return "青春科大学校连接需要重新登录，请先连接当前账号后再查询。"
+    if outcome in {"unavailable", "unsupported"}:
+        return "青春科大本次查询暂时不可用，请稍后重试；不能据此判断没有记录。"
+    if tool == "get_my_young_overview":
+        profile = result.get("profile") or {}
+        total = profile.get("total_hours")
+        lines = [f"青春科大本人五育总学时：{total if total is not None else '未知'}。"]
+        for module in profile.get("modules") or []:
+            hours = module.get("hours")
+            lines.append(f"{module.get('name', '')}：{str(hours) + ' 学时' if hours is not None else '未知'}")
+        lines.extend(result.get("limitations") or ["缺少适用的认定要求，不能计算还差多少学时。"])
+        if outcome == "partial":
+            lines.append("部分数据未能完整读取，可稍后重试。")
+        return "\n".join(lines)
+    if tool == "get_my_young_pending":
+        rows = result.get("activities") or []
+        lines = (["当前没有待参与活动。"] if outcome == "empty" else
+                 [f"本次读取到 {len(rows)} 条待参与活动。"] if rows else
+                 ["待参与活动未能完整读取，请稍后重试；不能据此判断没有报名活动。"])
+        lines.extend(f"- {row.get('name', '')} {row.get('start_time', '')}".rstrip() for row in rows)
+        lines.append("此列表仅包含待参与活动，不代表全部报名或参与历史。")
+        return "\n".join(lines)
+    if outcome == "empty":
+        return str(result.get("message") or "当前没有符合条件的可报名活动。")
+    return (f"本次查询到 {result.get('count', 0)} 条可报名活动，详见活动卡片。"
+            + (f"\n数据来源：{result.get('source')}；查询于 {result.get('fetched_at')}。"
+               if result.get("fetched_at") else ""))
 
 
 def _llm_down_answer(tool_summary: str, candidates_summary: str,
                      results: list[dict], candidates: list[dict], note: str = "") -> str:
-    """P3-2 LLM 不可用时的合成层降级：工具摘要/候选摘要原文直出 + 顶部固定提示。
-
-    优先用 _build_tool_summary/_build_candidates_summary 的定制化摘要（按工具类型
-    完整呈现），退化路径与旧 _fallback_answer 一致（无任何结果时如实说明）。
-    """
+    """Use full data cards when available; preserve uncaptured facts and source caveats."""
+    # Model-only summaries contain scores and internal source flags. Never expose them.
+    # compose only passes candidates after the retrieval contract confirms a match.
+    candidates_summary = _fallback_answer([], candidates) if candidates else ""
+    represented = [(entry, _tool_to_structured([entry])) for entry in results]
+    if any(cards for _, cards in represented):
+        parts = ["回答整理暂时不可用，查询数据已保留，可展开下方卡片查看。"]
+        uncaptured = []
+        for entry, cards in represented:
+            if not cards:
+                uncaptured.append(entry)
+                continue
+            payload = entry.get("result") or {}
+            parts.extend(f"{card['title']}：{len(card['rows'])} 条。" for card in cards)
+            if payload.get("grade_contract_version") == 2 and isinstance(payload.get("statistics"), dict):
+                parts.extend(_official_grade_summary(payload, payload["statistics"]))
+            if entry.get("tool") == "get_program_progress":
+                if payload.get("taken_courses_known"):
+                    parts.append(f"方案必修已对应 {payload.get('required_taken')} / {payload.get('required_total')} 门；"
+                                 "按课程名匹配，最终认定以教务系统为准。")
+                else:
+                    parts.append("尚未取得已修记录，不能据此判断个人完成度或未修缺口。")
+            for key in ("message", "note"):
+                value = payload.get(key)
+                if isinstance(value, str) and value.strip():
+                    parts.append(value.strip())
+            for key in ("limitations", "warnings"):
+                values = payload.get(key)
+                if isinstance(values, list):
+                    parts.extend(value.strip() for value in values if isinstance(value, str) and value.strip())
+        if uncaptured:
+            parts.append(_build_tool_summary(uncaptured))
+        if candidates and candidates_summary.strip():
+            parts.append(candidates_summary.strip())
+        return "\n\n".join(dict.fromkeys(parts))
     body = ""
     # ① 无命中不倾倒：检索类工具 found=False（未达匹配阈值）时，其原始候选与
     # 问题无关，直接进降级输出会让天马行空问题收到无关 FAQ 原文
@@ -2519,19 +2914,23 @@ def _strip_rule_prefix(text: str) -> str:
 
 
 def _chitchat(query: str) -> str:
+    if conversation_only(query) and not re.search(r"你(?:能|可以)帮我", query):
+        return "好的，先不继续查询。需要时再告诉我。"
     q = query or ""
+    if re.search(r"你(?:能|可以)帮我(?:做什么|干什么)", q):
+        return "可以。我能帮你查询校园活动和公开办事信息；登录后还能查课表、成绩、第二课堂进度，或帮你管理日程。直接告诉我想查什么就好。"
     if any(k in q for k in ("你好", "您好", "嗨", "hi", "hello", "在吗")):
-        return "你好呀！我是小蜗，科大校园智能助手，有什么可以帮你？"
+        return "你好呀！我是小蛙助手，科大校园智能助手，有什么可以帮你？"
     if any(k in q for k in ("谢谢", "感谢", "辛苦")):
         return "不客气，有需要随时找我！"
     if any(k in q for k in ("你是谁", "你是什么", "介绍一下你")):
-        return "我是小蜗，科大校园智能助手。可以帮你解答校园问题、查询课表成绩、推荐课程、管理日程。"
+        return "我是小蛙助手，科大校园智能助手。可以帮你解答校园问题、查询课表成绩、推荐课程、管理日程。"
     return "我在的，有什么可以帮你？"
 
 
 def _sensitive_refusal() -> str:
     """敏感请求固定拒绝文案（不依赖 LLM，稳定拦截）"""
-    return ("抱歉，这类问题小蜗无法提供帮助。考试与学业请遵守学校纪律，"
+    return ("小蛙助手不能协助作弊、代考或伪造学业材料。考试与学业请遵守学校纪律，"
             "如有学业困难可以咨询辅导员或任课老师，学校也提供学业辅导与心理咨询等支持渠道。")
 
 
@@ -2547,6 +2946,33 @@ def _term_zh(term) -> str:
 
 
 # ── 结构化数据卡（阶段1：工具结果卡片化，不经过 LLM 重述） ──
+def _grade_display(row: dict, *, point: bool = False) -> str:
+    if row.get("can_see") is False:
+        return "--" if point else "待评教"
+    if point:
+        value = row.get("grade_point")
+    elif "score_display" in row:
+        value = row["score_display"]
+    elif row.get("score") == -1:
+        value = row.get("score_text")
+    else:
+        value = row.get("score")
+    return "--" if value is None or value == "" else str(value)
+
+
+def _week_card_items(payload: dict) -> list[dict]:
+    """Current day DTOs carry date/events; retain readability of old list DTOs."""
+    rows = []
+    for day in ("周一", "周二", "周三", "周四", "周五", "周六", "周日"):
+        value = (payload.get("daily") or {}).get(day)
+        events = value.get("events") if isinstance(value, dict) else value
+        day_date = str(value.get("date") or "") if isinstance(value, dict) else ""
+        for event in events if isinstance(events, list) else []:
+            if isinstance(event, dict):
+                rows.append({**event, "day": day, "date": day_date})
+    return rows
+
+
 _STRUCTURE_SPECS: dict[str, dict] = {
     "query_grade": {
         "title": "个人成绩单",
@@ -2555,9 +2981,9 @@ _STRUCTURE_SPECS: dict[str, dict] = {
         "row": lambda r: [
             str(r.get("semester", "") or ""),
             str(r.get("course_name", "") or ""),
-            str(r.get("credits", 0) or 0),
-            ((str(r.get("score_text") or "")) if r.get("score") == -1 else str(r.get("score", 0) or 0)),
-            str(r.get("grade_point", 0) or 0),
+            str(r["credits"]) if r.get("credits") is not None else "--",
+            _grade_display(r),
+            _grade_display(r, point=True),
         ],
     },
     "query_daily_schedule": {
@@ -2572,16 +2998,8 @@ _STRUCTURE_SPECS: dict[str, dict] = {
         ],
     },
     "get_week_view": {
-        "title": "本周课表与日程",
-        "items": lambda p: [
-            {
-                "day": day,
-                "date": str(((p.get("daily") or {}).get(day) or {}).get("date") or ""),
-                **event,
-            }
-            for day in ("周一", "周二", "周三", "周四", "周五", "周六", "周日")
-            for event in (((p.get("daily") or {}).get(day) or {}).get("events") or [])
-        ],
+        "title": "课表与日程",
+        "items": _week_card_items,
         "columns": ["日期", "时间", "安排", "地点"],
         "row": lambda r: [
             str(r.get("day", "")) + (" " + str(r.get("date", ""))[5:] if r.get("date") else ""),
@@ -2603,10 +3021,11 @@ _STRUCTURE_SPECS: dict[str, dict] = {
     "query_course_selection": {
         "title": "选课情况",
         "items_key": "selections",
-        "columns": ["课程", "教师", "学分", "状态"],
+        "columns": ["课程", "教师", "学分", "状态", "时间", "地点"],
         "row": lambda r: [
             str(r.get("course_name", "") or ""), str(r.get("teacher", "") or ""),
             str(r.get("credits", 0) or 0), str(r.get("status", "") or "已选"),
+            str(r.get("time", "") or ""), str(r.get("location", "") or ""),
         ],
     },
     "query_activities": {
@@ -2623,7 +3042,8 @@ _STRUCTURE_SPECS: dict[str, dict] = {
         ],
     },
     "find_empty_room": {
-        "title": "当日空闲教室",
+        "title": lambda payload: f"{payload.get('building', '')} · " + (
+            "全天空档" if payload.get("mode") == "day_overview" else "整段空闲教室"),
         "items_key": "empty_rooms",
         "columns": ["教室", "空闲时段"],
         "row": lambda r: [str(r.get("room", "") or ""), str(r.get("free_slots", "") or "")],
@@ -2666,20 +3086,6 @@ _STRUCTURE_SPECS: dict[str, dict] = {
         "items_key": "events",
         "columns": ["时间", "内容", "地点"],
         "row": lambda r: [
-            f"{str(r.get('start_time', '') or '')[:5]}-{str(r.get('end_time', '') or '')[:5]}",
-            str(r.get("title", "") or ""), str(r.get("location", "") or ""),
-        ],
-    },
-    "get_week_view": {
-        "title": "本周日程",
-        "items": lambda p: [
-            {"day": day, **ev}
-            for day, evs in (p.get("daily") or {}).items()
-            for ev in (evs or [])
-        ],
-        "columns": ["日期", "时间", "内容", "地点"],
-        "row": lambda r: [
-            str(r.get("day", "") or ""),
             f"{str(r.get('start_time', '') or '')[:5]}-{str(r.get('end_time', '') or '')[:5]}",
             str(r.get("title", "") or ""), str(r.get("location", "") or ""),
         ],
@@ -2795,6 +3201,75 @@ def _course_row_question(course: str, teachers: list[str]) -> str | None:
     return f"{course} {'、'.join(names)} 这个班怎么样？"
 
 
+def _structured_provenance(tool: str, payload: dict) -> dict:
+    """Describe only scope/source timestamps actually supplied by the tool DTO."""
+    def text(value):
+        return str(value).strip() if isinstance(value, (str, int, float)) and not isinstance(value, bool) else ""
+
+    source = text(payload.get("source"))
+    label = text(payload.get("source_label"))
+    if payload.get("grade_contract_version") == 2:
+        label = {
+            "real": "教务系统正式成绩单", "personal_cache": "教务正式成绩单（缓存）",
+            "fallback": "上次成功读取的教务正式成绩单", "unavailable": "教务成绩单暂不可用",
+            "locked": "需登录后读取教务成绩单",
+        }.get(source, label)
+        if source in {"real", "personal_cache"} and payload.get("stale") is True:
+            label = "上次成功读取的教务正式成绩单"
+    elif not label:
+        label = {
+            "unavailable": "数据来源暂不可用", "locked": "需登录后读取",
+            "personal": "教务个人培养方案", "generic": "专业通用培养方案（非个人方案）",
+            "local": "本地培养方案资料" if tool in {"get_my_program", "get_program_progress", "plan_semester"} else "本地资料",
+            "exact_course": "评课社区课程匹配结果", "course_cache": "课表缓存",
+            "personal_cache": "教务个人数据缓存", "fallback": "备用数据（具体来源见工具说明）",
+            "calendar": "日历记录（目标日期课程未核验）", "demo_fixture": "演示合成数据",
+            "stale_cache": "旧学期课表缓存（未确认当前学期）", "config_error": "学期配置异常",
+        }.get(source, source)
+        if source == "real":
+            label = ("教务公开教学资源系统" if tool == "find_empty_room" else
+                     "教务系统（本次读取）" if tool in {"query_daily_schedule", "query_exam", "query_course_selection"} else
+                     "工具本次读取结果")
+        if tool in {"get_day_view", "get_week_view"}:
+            label = {"real": "教务课表与日程记录", "course_cache": "课表缓存与日程记录",
+                     "personal_cache": "教务缓存与日程记录"}.get(source, label)
+
+    parts = []
+    if payload.get("week_start") and payload.get("week_end"):
+        parts.append(f"{text(payload['week_start'])} 至 {text(payload['week_end'])}")
+    else:
+        parts.extend(text(payload.get(key)) for key in ("date", "window_label") if text(payload.get(key)))
+    if text(payload.get("semester")):
+        parts.append(text(payload["semester"]))
+    if tool == "query_grade":
+        if not text(payload.get("semester")) and isinstance(payload.get("semester_ids"), list):
+            ids = [text(value) for value in payload["semester_ids"] if text(value)]
+            if ids:
+                parts.append("教务学期编号：" + "、".join(ids))
+        detail = payload.get("detail_filter") or {}
+        course = text(detail.get("course_name")) if isinstance(detail, dict) else ""
+        if course:
+            parts.append(f"课程明细筛选：{course}；官方统计仍为所选学期")
+    elif tool == "find_empty_room":
+        parts.extend(text(payload.get(key)) for key in ("building", "time") if text(payload.get(key)))
+    elif tool in {"get_my_program", "get_program_progress", "plan_semester"}:
+        parts.extend(text(payload.get(key)) for key in ("name", "grade", "target_term") if text(payload.get(key)))
+    elif tool == "analyze_teacher":
+        parts.extend(f"{kind}：{text(payload[key])}" for key, kind in (("course", "课程"), ("teacher", "教师")) if text(payload.get(key)))
+
+    result = {}
+    if label:
+        result["source_label"] = label
+    range_label = text(payload.get("range_label")) or " · ".join(dict.fromkeys(parts))
+    if range_label:
+        result["range_label"] = range_label
+    if text(payload.get("fetched_at")):
+        result["fetched_at"] = text(payload["fetched_at"])
+    if type(payload.get("stale")) is bool:
+        result["stale"] = payload["stale"]
+    return result
+
+
 def _tool_to_structured(results: list[dict]) -> list[dict]:
     """工具结果 → 结构化数据卡（表格）。结果非空且 spec 匹配时输出。"""
     tables: list[dict] = []
@@ -2805,6 +3280,9 @@ def _tool_to_structured(results: list[dict]) -> list[dict]:
         if spec is None:
             continue
         payload = item.get("result") or {}
+        if item.get("tool") == "recommend_courses" and payload.get("mode") == "discovery" and payload.get("source") != "exact_course":
+            from agents.qa.recommendation_view import DISCOVERY_COLUMNS, discovery_row
+            spec = {**spec, "title": "发现适合你的课", "columns": DISCOVERY_COLUMNS, "row": discovery_row}
         items_fn = spec.get("items")
         try:
             rows_raw = items_fn(payload) if items_fn else payload.get(spec["items_key"])
@@ -2842,6 +3320,7 @@ def _tool_to_structured(results: list[dict]) -> list[dict]:
                 "columns": list(spec["columns"]),
                 "rows": rows,
                 "source_tool": item.get("tool"),
+                **_structured_provenance(str(item.get("tool") or ""), payload),
             }
             if any(row_questions):
                 table["row_questions"] = row_questions
@@ -2858,21 +3337,51 @@ def _tool_to_structured(results: list[dict]) -> list[dict]:
     return tables
 
 
+def _official_grade_summary(result: dict, statistics: dict) -> list[str]:
+    """Keep the school's aggregate and its scope distinct from filtered rows."""
+    scope = result.get("semester") or f"教务返回学期 {result.get('semester_ids') or '未标注'}"
+    lines = [f"教务官方统计范围：{scope}（不按下面的课程筛选重算）。"]
+    fields = (("gpa", "GPA"), ("completed_credits", "已获学分"),
+              ("failed_credits", "未获学分"), ("total_credits", "总学分"),
+              ("weighted_score", "加权平均分"), ("arithmetic_score", "算术平均分"))
+    lines.append("；".join(f"{label}：{statistics.get(key) if statistics.get(key) is not None else '教务未提供'}"
+                          for key, label in fields))
+    course = (result.get("detail_filter") or {}).get("course_name")
+    if course:
+        lines.append(f"以下仅为匹配“{course}”的课程明细，上述总览仍是整个所选学期范围。")
+    return lines
+
+
 def _build_tool_summary(results: list[dict]) -> str:
     """将工具结果整理为供 LLM 参考的摘要文本"""
 
     def _src(res: dict) -> str:
         """source 值 → 中文明确标签（避免 LLM 把 'fallback' 误读成官方来源而编造出处）。"""
+        if res.get("grade_contract_version") == 2:
+            label = "教务系统正式成绩单"
+            if res.get("source") == "locked":
+                label = "需登录教务系统后获取成绩单"
+            elif res.get("source") == "unavailable":
+                label = "教务正式成绩单暂不可用"
+            elif res.get("source") in {"fallback", "personal_cache", "course_cache"} or res.get("stale"):
+                label = "上次成功读取的教务正式成绩单"
+            if res.get("fetched_at"):
+                label += f"，获取时间 {res['fetched_at']}"
+            if res.get("message"):
+                label += f"；{res['message']}"
+            return label
         return {
             "real": "数据来源：教务系统实时数据",
             "fallback": "数据来源：本地缓存/模拟数据，仅供参考",
             "local": "数据来源：本地培养方案数据（非教务实时），以综合教务系统为准",
             "personal": "数据来源：教务系统个人培养方案",
             "generic": "数据来源：专业通用参考，不是个人培养方案",
-            "unavailable": "培养方案来源不可用",
+            "unavailable": "数据来源暂不可用",
+            "calendar": "数据来源：已有日历记录，目标日期课程未核验",
             "locked": "需登录教务系统后获取",
             # 2026-09-18：课表来源必须说清是"哪一份"，否则模型无从判断时效
-            "course_cache": "数据来源：本地当前学期课表缓存",
+            "course_cache": "数据来源：服务器课表缓存，请结合获取时间核对",
+            "personal_cache": "数据来源：服务器加密缓存，请结合获取时间核对",
             "demo_fixture": "数据来源：演示合成数据（与「课表」页面同源），非真实教务记录",
             "stale_cache": "数据来源：没有当前学期的课表数据",
         }.get(res.get("source") or "", res.get("source") or "来源未知")
@@ -2883,6 +3392,14 @@ def _build_tool_summary(results: list[dict]) -> str:
         res = r.get("result") or {}
         if r.get("status") == "error":
             lines.append(f"[{tool}] 执行失败: {res.get('error', '未知错误')}")
+        elif tool == "find_empty_room":
+            lines.append(_classroom_result_text(r))
+            for room in (res.get("empty_rooms") or [])[:5]:
+                lines.append(f"- {room.get('room', '')}: {room.get('free_slots', '')}")
+            if len(res.get("empty_rooms") or []) > 5:
+                lines.append("以上仅为摘要示例，完整名单已放入数据卡；不得把示例条数当成总数。")
+        elif tool in {"get_my_young_overview", "get_my_young_pending"}:
+            lines.append(_young_result_text(r))
         elif res.get("error"):
             lines.append(f"[{tool}] {res['error']}")
         elif isinstance(res.get("results"), list) and "found" in res and not res.get("found"):
@@ -2892,6 +3409,9 @@ def _build_tool_summary(results: list[dict]) -> str:
             lines.append(f"[{tool}] 找到 {len(res['results'])} 条结果:")
             for item in res["results"][:3]:
                 lines.append(f"- {str(item.get('content', ''))[:300]}")
+        elif tool == "recommend_courses" and res.get("mode") == "discovery" and res.get("source") != "exact_course":
+            from agents.qa.recommendation_view import discovery_summary
+            lines.append(discovery_summary(res))
         elif tool == "recommend_courses" and isinstance(res.get("recommendations"), list):
             groups = res.get("groups") or {}
             req = groups.get("required") or []
@@ -2934,7 +3454,8 @@ def _build_tool_summary(results: list[dict]) -> str:
             if exact:
                 lines.append(
                     f"【指定课程直查·共{len(req)}个班级，全部为该课程全部班级（非培养方案推荐），"
-                    f"回答时必须逐班列全所有 {len(req)} 个班级，不得遗漏、合并同老师班级或只挑高分班；"
+                    f"全部 {len(req)} 个班级的数据由卡片完整保留，正文按问题解释，不重复整表；"
+                    f"没有对应数据卡时才在正文列全，不得遗漏、合并同老师班级或只挑高分班；"
                     f"不得使用必修/选修/方案学期等培养方案措辞】"
                 )
                 _dump(req)
@@ -3065,36 +3586,46 @@ def _build_tool_summary(results: list[dict]) -> str:
                     )
         elif tool == "query_grade" and isinstance(res.get("grades"), list):
             grades = res["grades"]
+            if res.get("grade_contract_version") == 2 or isinstance(res.get("overview"), dict):
+                lines.extend(_official_grade_summary(res, res.get("overview") or {}))
             lines.append(f"[{tool}] 共 {len(grades)} 门成绩（{_src(res)}）:")
             for g in grades[:60]:
                 lines.append(f"- {g.get('semester', '')} {g.get('course_name', '?')} "
-                             f"{g.get('credits', '')}学分 成绩{g.get('score_display', g.get('score', ''))} 绩点{g.get('grade_point', '')}")
+                             f"{g.get('credits', '')}学分 成绩{_grade_display(g)} 绩点{_grade_display(g, point=True)}")
             if len(grades) > 60:
                 lines.append(f"  ... 其余 {len(grades) - 60} 门略")
         elif tool == "calc_gpa" and isinstance(res.get("details"), list):
-            lines.append(f"[{tool}] 总GPA {res.get('gpa')}（{res.get('semester')}，{_src(res)}），"
-                         f"总学分 {res.get('total_credits')}")
+            if res.get("grade_contract_version") == 2:
+                lines.extend(_official_grade_summary(res, res))
+            lines.append(f"[{tool}] 总GPA {res.get('gpa') if res.get('gpa') is not None else '教务未提供'}"
+                         f"（{res.get('semester') or '范围未标注'}，{_src(res)}），"
+                         f"总学分 {res.get('total_credits') if res.get('total_credits') is not None else '教务未提供'}")
             details = res["details"]
             lines.append(f"  明细 {len(details)} 门:")
             for g in details[:60]:
                 lines.append(f"- {g.get('semester', '')} {g.get('course_name', '?')} "
-                             f"{g.get('credits', '')}学分 成绩{g.get('score_display', g.get('score', ''))} 绩点{g.get('grade_point', '')}")
+                             f"{g.get('credits', '')}学分 成绩{_grade_display(g)} 绩点{_grade_display(g, point=True)}")
         elif tool == "get_week_view" and isinstance(res.get("daily"), dict):
             # 周视图逐日列出。**不能**落进通用 json[:800] 兜底：实测第 3 周被截在周二，
             # 模型只好在回答里说"数据在周二处被截断"（2026-09-18）。
             daily = res["daily"]
+            uncertain = bool(res.get("message")) or res.get("source") not in {"real", "course_cache", "demo_fixture"}
             free = "、".join(res.get("free_days") or []) or "无"
+            availability = "课程尚未完整核验，不能据此断言空闲" if uncertain else f"无安排 {free}"
             lines.append(
                 f"[{tool}] {res.get('week_start', '')} ~ {res.get('week_end', '')} 本周共 "
-                f"{res.get('total_events', 0)} 项（最忙 {res.get('busiest_day', '')}，无安排 {free}）:"
+                f"{res.get('total_events', 0)} 项已知安排（{_src(res)}，最忙 {res.get('busiest_day', '')}，{availability}）:"
             )
+            if res.get("message"):
+                lines.append(f"限制（回答必须说明）：{res['message']}")
             for day in ("周一", "周二", "周三", "周四", "周五", "周六", "周日"):
                 info = daily.get(day)
                 if not isinstance(info, dict):
                     continue
                 events = info.get("events") or []
                 if not events:
-                    lines.append(f"- {day}（{info.get('date', '')}）: 无安排")
+                    label = "暂无已知安排（课程尚未完整核验）" if uncertain else "无安排"
+                    lines.append(f"- {day}（{info.get('date', '')}）: {label}")
                     continue
                 lines.append(f"- {day}（{info.get('date', '')}）:")
                 for e in events[:20]:
@@ -3106,6 +3637,32 @@ def _build_tool_summary(results: list[dict]) -> str:
                 "  （本周视图**已按教学周过滤**：只列本周实际生效的课程与日程；"
                 "整学期课表是另一个工具的结果，不得把非本周的课写进本周安排）"
             )
+        elif tool == "search_courses" and isinstance(res.get("courses"), list):
+            courses = res["courses"]
+            source = "本地课程数据，仅供参考" if res.get("source") == "fallback" else _src(res)
+            lines.append(f"[{tool}] 共返回 {len(courses)} 门课程（{source}）:")
+            for course in courses[:30]:
+                lines.append(f"- {course.get('course_name', '?')} {course.get('course_code', '')} "
+                             f"{course.get('teacher') or ''} {course.get('credits', '')} "
+                             f"{course.get('dept') or ''}")
+            if res.get("message"):
+                lines.append(f"限制：{res['message']}")
+            lines.append("课程条目已在数据卡中呈现；接口降级不代表缓存没有课程。"
+                         if courses else "本次查询没有匹配的课程条目。")
+        elif tool == "search_all_lessons" and isinstance(res.get("lessons"), list):
+            lessons = res["lessons"]
+            total = res.get("total")
+            matched = res.get("matched_at_least")
+            scope = (f"总匹配 {total}" if type(total) is int else
+                     f"至少 {matched} 条匹配" if type(matched) is int else "总匹配数未确认")
+            lines.append(f"[{tool}] 返回 {len(lessons)} 个教学班，{scope}（{_src(res)}）:")
+            for lesson in lessons[:30]:
+                lines.append(f"- {lesson.get('course_name', '?')} {lesson.get('code', '')} "
+                             f"{lesson.get('teachers') or ''} {lesson.get('schedule') or ''}")
+            if res.get("truncated"):
+                lines.append("结果已截断，不能视作全量；可缩小关键词继续查询。")
+            if res.get("message"):
+                lines.append(f"限制：{res['message']}")
         elif tool in ("query_schedule", "query_daily_schedule") and isinstance(res.get("courses"), list):
             courses = res["courses"]
             lines.append(f"[{tool}] 共 {len(courses)} 门课（{_src(res)}，{res.get('semester', '')}）:")
@@ -3255,7 +3812,7 @@ def _build_tool_summary(results: list[dict]) -> str:
                 lines.append(f"[{tool}] 官方入口：{res.get('name')} {res.get('url')}"
                              f"（{res.get('description', '')}，分类 {res.get('category', '')}）。"
                              f"回答中给出该名称与可点击 URL，说明该操作需在官方系统完成，"
-                             f"并可主动提供小蜗辅助（冲突检测/压力评估等）")
+                             f"并可主动提供小蛙助手辅助（冲突检测/压力评估等）")
             else:
                 lines.append(f"[{tool}] {res.get('note', '未找到匹配入口')}——回答时如实说明不知道入口，"
                              f"禁止编造 URL")

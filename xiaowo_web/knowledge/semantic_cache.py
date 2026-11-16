@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS semantic_cache(
     sources TEXT NOT NULL DEFAULT '[]',
     kind TEXT NOT NULL DEFAULT 'local',
     limitations TEXT NOT NULL DEFAULT '[]',
+    policy_version INTEGER NOT NULL DEFAULT 0,
     created_at REAL NOT NULL,
     hit_count INTEGER NOT NULL DEFAULT 0
 );
@@ -63,6 +64,9 @@ def _ensure_columns(conn: "sqlite3.Connection") -> None:
         # 2026-09-18：限制说明必须跟着答案一起存，否则联网答案的"未核实来源""未命中
         # 官方来源"等警示会在命中时丢掉
         conn.execute("ALTER TABLE semantic_cache ADD COLUMN limitations TEXT NOT NULL DEFAULT '[]'")
+    if "policy_version" not in cols:
+        # 0 means unknown legacy provenance, not a safely shareable answer.
+        conn.execute("ALTER TABLE semantic_cache ADD COLUMN policy_version INTEGER NOT NULL DEFAULT 0")
     conn.commit()
 
 
@@ -142,7 +146,7 @@ class SemanticCache:
             # 先按**最长**的 TTL 粗筛，再逐条按自己的 kind 判有效期
             window = max(self.ttl, self.web_ttl)
             rows = conn.execute(
-                "SELECT id, question, answer, structured, sources, kind, limitations, embedding, created_at "
+                "SELECT id, question, answer, structured, sources, kind, limitations, embedding, created_at, policy_version "
                 "FROM semantic_cache WHERE namespace = ? AND created_at > ? ORDER BY created_at DESC",
                 (namespace, timestamp - window),
             ).fetchall()
@@ -161,6 +165,10 @@ class SemanticCache:
             if score >= self.threshold and score > best_score:
                 best_score = score
                 best = {
+                    # Runner policy rechecks the original question too: a
+                    # semantically similar live/personal query is not reusable.
+                    "question": row["question"],
+                    "policy_version": row["policy_version"],
                     "answer": row["answer"],
                     "structured": json.loads(row["structured"] or "[]") or [],
                     "sources": json.loads(row["sources"] or "[]") or [],
@@ -190,6 +198,7 @@ class SemanticCache:
         sources: list[dict] | None = None,
         kind: str = "local",
         limitations: list[str] | None = None,
+        policy_version: int = 0,
         now: float | None = None,
     ) -> bool:
         if not (question or "").strip() or not (answer or "").strip():
@@ -203,7 +212,7 @@ class SemanticCache:
         with self._lock, self._connect() as conn:
             conn.execute(
                 "INSERT INTO semantic_cache(namespace, question, answer, structured, embedding, "
-                "source_hashes, sources, kind, limitations, created_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                "source_hashes, sources, kind, limitations, created_at, policy_version) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
                 (
                     namespace,
                     question.strip(),
@@ -215,6 +224,7 @@ class SemanticCache:
                     "web" if str(kind) == "web" else "local",
                     json.dumps(list(limitations or []), ensure_ascii=False),
                     timestamp,
+                    policy_version if type(policy_version) is int else 0,
                 ),
             )
             conn.commit()

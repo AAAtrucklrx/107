@@ -287,14 +287,20 @@ def test_composite_tool_answer_reaches_web_with_hint(monkeypatch) -> None:
 
     monkeypatch.setattr(runner_mod, "_llm_judge_answered", lambda *_a, **_k: False)
     web = AnswerBundle(
-        markdown="评价 + 实验室（联网）。",
-        claims=[{"claim_id": "c1", "status": "generated"}],
-        sources=[{"level": "official_primary", "title": "计算机学院官网"}],
+        markdown="实验室（联网）[1]。",
+        claims=[{"claim_id": "c1", "status": "generated", "text": "实验室（联网）[1]", "evidence": [{"citation": 1}]}],
+        sources=[{"source_id": "public-lab", "citation": 1, "level": "official_primary", "title": "计算机学院官网"}],
         terminal_reason="AI_GENERATED",
     )
     pipeline = _WebStub(web)
-    runner = EvidenceAwareRunner(_LocalStub(_tool_bundle()), pipeline)  # type: ignore[arg-type]
+    local = _tool_bundle()
+    local.markdown += " [1]"
+    local.sources[0].update(source_id="teacher-review", citation=1)
+    runner = EvidenceAwareRunner(_LocalStub(local), pipeline)  # type: ignore[arg-type]
     result = asyncio.run(runner.run(_request("龚伟老师评价，还有龚伟老师的实验室是什么")))
     assert pipeline.hints and pipeline.hints[0] is not None
     assert pipeline.hints[0]["titles"] == ["教师评价"]
-    assert result is web, "联网答案生效，同时评价内容作为合并基础带过去"
+    assert "龚伟老师共 5 门课，综合均分 8.3" in result.markdown
+    assert "实验室（联网）[2]" in result.markdown
+    assert [source["citation"] for source in result.sources] == [1, 2]
+    assert result.claims[-1]["evidence"][0]["citation"] == 2

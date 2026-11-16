@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 
 from xiaowo_web.privacy_patterns import STUDENT_ID_PATTERN
+from agents.qa.domain import is_personal_young
 
 _PERSONAL_PATTERNS = tuple(
     re.compile(pattern, re.IGNORECASE)
@@ -20,4 +21,4 @@ _PERSONAL_PATTERNS = tuple(
 def is_personal_query(question: str) -> bool:
     """Return True only for high-confidence personal academic intent."""
 
-    return any(pattern.search(question) for pattern in _PERSONAL_PATTERNS)
+    return is_personal_young(question) or any(pattern.search(question) for pattern in _PERSONAL_PATTERNS)

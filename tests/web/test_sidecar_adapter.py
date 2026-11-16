@@ -66,7 +66,7 @@ def test_tracked_crawl4ai_profile_has_no_llm_or_redis_secret_fallback() -> None:
 def test_health_fails_closed_until_runtime_is_attested(tmp_path) -> None:
     async def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.path == "/health"
-        return httpx.Response(200, json={"status": "ok", "version": "0.9.2"})
+        return httpx.Response(200, json={"status": "ok", "version": "0.9.5", "xiaowa_public_policy": "xiaowa-public-text-v1"})
 
     upstream = httpx.AsyncClient(transport=httpx.MockTransport(handler), base_url="http://crawl4ai-upstream")
     app = create_app(_settings(tmp_path, attested=False), client=upstream)
@@ -83,12 +83,15 @@ def test_health_fails_closed_until_runtime_is_attested(tmp_path) -> None:
 def test_crawl_translates_upstream_contract_without_credentials(tmp_path) -> None:
     async def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/health":
-            return httpx.Response(200, json={"status": "ok", "version": "0.9.2"})
+            return httpx.Response(200, json={"status": "ok", "version": "0.9.5", "xiaowa_public_policy": "xiaowa-public-text-v1"})
         assert request.url.path == "/crawl"
         assert request.headers["authorization"] == "Bearer fixture-token"
         assert "cookie" not in request.headers
         body = json.loads(request.content)
         assert body["urls"] == ["https://example.com/public"]
+        assert request.headers["x-xiaowa-max-redirects"] == "5"
+        assert body["browser_config"]["params"]["user_agent"] == "XiaowaAssistant/1.0"
+        assert body["browser_config"]["params"]["java_script_enabled"] is False
         assert body["crawler_config"]["params"]["check_robots_txt"] is True
         assert "credentials" not in json.dumps(body).casefold()
         return httpx.Response(200, json={
@@ -101,7 +104,7 @@ def test_crawl_translates_upstream_contract_without_credentials(tmp_path) -> Non
                 "html": "<main>public text</main>",
                 "markdown": {"raw_markdown": "Public source text."},
                 "metadata": {"title": "Public page", "date": "2026-08-27"},
-                "response_headers": {"Content-Type": "text/html; charset=utf-8"},
+                "response_headers": {"Content-Type": "text/html; charset=utf-8", "x-xiaowa-public-policy": "xiaowa-public-text-v1", "x-xiaowa-redirect-count": "1"},
             }],
         })
 
@@ -132,7 +135,7 @@ def test_adapter_rejects_private_targets_and_credentials_before_upstream(tmp_pat
     async def handler(request: httpx.Request) -> httpx.Response:
         nonlocal calls
         calls += 1
-        return httpx.Response(200, json={"status": "ok", "version": "0.9.2"})
+        return httpx.Response(200, json={"status": "ok", "version": "0.9.5", "xiaowa_public_policy": "xiaowa-public-text-v1"})
 
     upstream = httpx.AsyncClient(transport=httpx.MockTransport(handler), base_url="http://crawl4ai-upstream")
     app = create_app(_settings(tmp_path, attested=True), client=upstream)
@@ -154,3 +157,31 @@ def test_adapter_rejects_private_targets_and_credentials_before_upstream(tmp_pat
     assert private.status_code == 422
     assert credentialed.status_code == 422
     assert calls == 0
+
+
+def test_health_rejects_unpatched_crawler_version(tmp_path) -> None:
+    async def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"status": "ok", "version": "0.9.2"})
+
+    upstream = httpx.AsyncClient(transport=httpx.MockTransport(handler), base_url="http://crawl4ai-upstream")
+    app = create_app(_settings(tmp_path, attested=True), client=upstream)
+    with TestClient(app) as client:
+        payload = client.get("/health").json()
+    assert payload["status"] == "degraded"
+    assert payload["expected_version"] == "0.9.5"
+    assert payload["egress_protection"] is False
+
+
+def test_hardened_profile_refuses_disabled_renderer_sandbox(tmp_path) -> None:
+    profile = _profile(tmp_path)
+    profile.write_text(profile.read_text().replace("extra_args: []", "extra_args: [--no-sandbox]"))
+    assert _profile_is_hardened(profile, redis_password_configured=True) is False
+
+
+def test_health_refuses_stock_image_without_strict_navigation_policy(tmp_path):
+    async def handler(request):
+        return httpx.Response(200, json={"status": "ok", "version": "0.9.5"})
+    upstream = httpx.AsyncClient(transport=httpx.MockTransport(handler), base_url="http://crawl4ai-upstream")
+    app = create_app(_settings(tmp_path, attested=True), client=upstream)
+    with TestClient(app) as client:
+        assert client.get("/health").json()["status"] == "degraded"

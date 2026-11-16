@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 
 from xiaowo_web.evidence.clients import Crawl4AiClient
+from xiaowo_web.evidence.sidecar_client import NodeFetchClient
 from xiaowo_web.knowledge.approved import ApprovedKnowledgeRetriever
 from xiaowo_web.review import ReviewStore
 from xiaowo_web.review.store import AUTO_APPROVE_SETTING_KEY
@@ -46,10 +47,7 @@ async def _run() -> None:
         retriever=ApprovedKnowledgeRetriever(store, settings),
     )
     publisher = PublicationWorker(store, settings)
-    crawler = Crawl4AiClient(
-        settings.crawl4ai_url,
-        timeout=max(0.1, settings.evidence_timeout_seconds - settings.search_timeout_seconds),
-    )
+    crawler = _build_crawler(settings)
     refetch = RefetchWorker(store, crawler)
     try:
         while True:
@@ -63,6 +61,15 @@ async def _run() -> None:
                 await asyncio.sleep(1.0)
     finally:
         await crawler.close()
+
+
+def _build_crawler(settings: WebSettings):
+    if settings.web_sidecar_enabled:
+        return NodeFetchClient(settings.web_sidecar_url, timeout=settings.web_sidecar_fetch_timeout_seconds)
+    return Crawl4AiClient(
+        settings.crawl4ai_url,
+        timeout=max(0.1, settings.evidence_timeout_seconds - settings.search_timeout_seconds),
+    )
 
 
 def main() -> None:

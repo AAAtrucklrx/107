@@ -24,6 +24,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from xiaowo_web.auth.models import Principal
 from xiaowo_web.errors import ApiError
+from xiaowo_web.auth.mobile_sessions import RememberedDevices
 
 MOBILE_ORIGINS = ("https://localhost", "capacitor://localhost")
 _TOKEN = re.compile(r"^[A-Za-z0-9_-]{43}$")
@@ -59,7 +60,7 @@ def require_json(request) -> None:
         raise ApiError(415, "JSON_REQUIRED", "请使用 JSON 请求。")
 
 
-class MobileAuth:
+class MobileAuth(RememberedDevices):
     def __init__(self, settings) -> None:
         self.settings = settings
         self.path = Path(settings.mobile_auth_db_path)
@@ -86,6 +87,7 @@ class MobileAuth:
                     sealed TEXT, expires_at REAL NOT NULL, revoked INTEGER NOT NULL DEFAULT 0);
                 CREATE INDEX IF NOT EXISTS mobile_session_expiry ON mobile_sessions(expires_at);
             """)
+            self.initialize_devices(conn)
         self.prune()
 
     @contextmanager
@@ -139,45 +141,63 @@ class MobileAuth:
             conn.execute("UPDATE mobile_sessions SET sealed = NULL, revoked = 1 WHERE expires_at <= ?", (now,))
             # Retain only non-sensitive revocation tombstones for repeat logout.
             conn.execute("DELETE FROM mobile_sessions WHERE expires_at <= ?", (now - 86400,))
+            self.prune_devices(conn, now)
 
     @staticmethod
-    def validate_cookies(cookies: Any) -> list[dict]:
-        if not isinstance(cookies, list) or not 1 <= len(cookies) <= 20:
+    def validate_cookies(cookies: Any, *, stored: bool = False) -> list[dict]:
+        minimum = 0 if stored else 1
+        if not isinstance(cookies, list) or not minimum <= len(cookies) <= 20:
             raise ApiError(400, "INVALID_COOKIES", "学校会话格式不正确。")
         clean = []
         seen = set()
         for cookie in cookies:
-            if not isinstance(cookie, dict) or set(cookie) - {"name", "value", "domain", "path"}:
+            allowed = {"name", "value", "domain", "path"} | ({"expires", "secure", "host_only"} if stored else set())
+            if not isinstance(cookie, dict) or set(cookie) - allowed:
                 raise ApiError(400, "INVALID_COOKIES", "学校会话格式不正确。")
             name, value, domain, path = (cookie.get(k, "/" if k == "path" else "") for k in ("name", "value", "domain", "path"))
             if not all(isinstance(v, str) for v in (name, value, domain, path)):
                 raise ApiError(400, "INVALID_COOKIES", "学校会话格式不正确。")
-            domain = domain.lstrip(".")
-            if (domain not in _ALLOWED_COOKIES or name not in _ALLOWED_COOKIES[domain]
-                    or not value or len(value) > 4096 or path != "/"
+            host = domain.removeprefix('.')
+            if (host not in _ALLOWED_COOKIES or name not in _ALLOWED_COOKIES[host]
+                    or not value or len(value) > 4096
+                    or (path != '/' if not stored else not path.startswith('/') or len(path) > 1024)
+                    or any(ord(c) < 32 or ord(c) == 127 for c in path)
                     or any(ord(c) < 32 or ord(c) == 127 for c in value)
-                    or (domain, name) in seen):
+                    or (host, name, path) in seen):
                 raise ApiError(400, "INVALID_COOKIES", "学校会话包含不允许的项目。")
-            seen.add((domain, name))
-            clean.append({"name": name, "value": value, "domain": domain, "path": path})
-        if ("id.ustc.edu.cn", "SOURCEID_TGC") not in seen:
+            item = {"name": name, "value": value, "domain": domain, "path": path}
+            if stored:
+                expires = cookie.get('expires')
+                secure = cookie.get('secure', False)
+                host_only = cookie.get('host_only', not domain.startswith('.'))
+                if ((expires is not None and type(expires) is not int)
+                        or type(secure) is not bool or type(host_only) is not bool
+                        or (host_only and domain.startswith('.'))):
+                    raise ApiError(400, 'INVALID_COOKIES', '学校会话属性不正确。')
+                item.update(expires=expires, secure=secure, host_only=host_only)
+            seen.add((host, name, path))
+            clean.append(item)
+        if not stored and ("id.ustc.edu.cn", "SOURCEID_TGC", '/') not in seen:
             raise ApiError(400, "MISSING_TGC", "缺少学校登录会话，请重新登录。")
-        return clean
+        return sorted(clean, key=lambda c: (c['domain'].removeprefix('.'), c['path'], c['name']))
 
     def authorize(self, cookies: list[dict], challenge: str) -> dict:
         from services.cas_client import CASClient
         from services.jw_session import identity_for_client
         from services.session_vault import apply_cookies
+        from xiaowo_web.auth.mobile_connections import essential_cookies
         clean = self.validate_cookies(cookies)
         client = CASClient()
         try:
             apply_cookies(client.session, clean)
+            baseline = essential_cookies(client)
             if not client.probe_jw_session():
                 if getattr(client, "_probe_unavailable", False):
                     raise ApiError(503, "SCHOOL_UNAVAILABLE", "暂时无法连接教务系统，请稍后重试。")
                 raise ApiError(401, "SCHOOL_SESSION_INVALID", "学校会话已失效，请重新登录。")
             # The probe verifies cookies but does not update CASClient's API gate.
             client._logged_in = True
+            baseline = essential_cookies(client, baseline)
             identity = identity_for_client(client)
             sid = str(identity.get("student_id") or "").strip().upper()
             name = str(identity.get("name") or "").strip()
@@ -188,11 +208,10 @@ class MobileAuth:
             profile = {k: str(identity.get(k) or "") for k in ("name", "major", "grade", "college")}
             profile.update(id=sid, student_id=sid, logged_in=True, profile_source="mobile_school_verified")
             # Probe/profile requests may rotate SESSION; persist only the necessary jar.
-            jar = [{"name": c.name, "value": c.value, "domain": c.domain.lstrip("."), "path": c.path}
-                   for c in client.session.cookies
-                   if c.name in _ALLOWED_COOKIES.get(c.domain.lstrip("."), set()) and c.path == "/"]
-            payload = {"principal_id": sid, "profile": profile, "cookies": self.validate_cookies(jar),
-                       "auth_mode": "cas", "student_data_id": data_id}
+            jar = essential_cookies(client, baseline)
+            payload = {"principal_id": sid, "profile": profile, "cookies": self.validate_cookies(jar, stored=True),
+                       "auth_mode": "cas", "student_data_id": data_id,
+                       "connection_generation": secrets.token_urlsafe(18)}
         finally:
             client.session.close()
         self.prune()
@@ -213,10 +232,12 @@ class MobileAuth:
     def bootstrap(self) -> dict:
         self.prune()
         with self._lock, self._connect() as conn:
+            # Longer remembered sessions apply only to school-verified identities.
+            anonymous_seconds = min(self.settings.mobile_token_seconds, 12 * 60 * 60)
             return self._insert_session(conn, {"principal_id": "anon:" + secrets.token_urlsafe(12), "auth_mode": "anonymous", "profile": {"logged_in": False}, "cookies": []},
-                                        expires_at=time.time() + self.settings.mobile_token_seconds)
+                                        expires_at=time.time() + anonymous_seconds)
 
-    def exchange(self, code: str, verifier: str) -> dict:
+    def exchange(self, code: str, verifier: str, session_version: int = 1) -> dict:
         invalid = ApiError(400, "MOBILE_CODE_INVALID", "登录授权已失效，请重新登录。")
         if not _TOKEN.fullmatch(code) or not _VERIFIER.fullmatch(verifier):
             raise invalid
@@ -232,6 +253,8 @@ class MobileAuth:
             if payload is None:
                 raise invalid
             conn.execute("DELETE FROM mobile_grants WHERE code_hash=?", (digest,))
+            if session_version == 2:
+                return self._insert_device(conn, payload)
             return self._insert_session(conn, payload, expires_at=time.time() + self.settings.mobile_token_seconds)
 
     def resolve(self, token: str) -> Principal | None:
@@ -241,6 +264,9 @@ class MobileAuth:
     def resolve_with_payload(self, token: str) -> tuple[Principal, dict] | None:
         if not _TOKEN.fullmatch(token):
             return None
+        device = self.resolve_device(token)
+        if device is not None:
+            return device
         with self._lock, self._connect() as conn:
             row = conn.execute("SELECT * FROM mobile_sessions WHERE token_hash=?", (token_hash(token),)).fetchone()
             if row is None or row["revoked"]:
@@ -260,9 +286,13 @@ class MobileAuth:
         principal = Principal(payload["principal_id"], payload["auth_mode"], payload["profile"],
                               payload["auth_mode"] == "cas" and payload["principal_id"] in self.settings.admin_ids,
                               row["session_id"])
+        payload["connection_generation"] = payload.get("connection_generation") or row["session_id"]
         return principal, payload
 
     def revoke(self, token: str) -> str | None:
+        device = self.revoke_device(token)
+        if device is not None:
+            return device
         with self._lock, self._connect() as conn:
             row = conn.execute("SELECT session_id FROM mobile_sessions WHERE token_hash=?", (token_hash(token),)).fetchone()
             if row is None:

@@ -150,10 +150,9 @@ class ServiceContainer:
     # ── Catalog API ────────────────────────────────────
 
     def init_catalog_api(self, session=None) -> CatalogAPI:
-        """初始化 CatalogAPI 客户端（catalog 端点为公开 API，不绑定登录态）"""
+        """初始化匿名 Catalog 客户端；个人会话绝不进入此全局实例。"""
         from tools.api_client import CatalogAPI
-        # Phase 2a：catalog 全部端点无需认证，使用共享无会话实例，
-        # 不再复用某个学生的 CAS session，避免多用户串登录态。
+        # 保留旧参数兼容性，但显式忽略，避免个人 cookie 进入共享单例。
         self._catalog_api = CatalogAPI(session=None)
         return self._catalog_api
 
@@ -193,8 +192,13 @@ class ServiceContainer:
 
     @property
     def catalog_api(self) -> CatalogAPI:
+        from services.jw_session import current_client, request_context_active
+        from services.catalog_session import catalog_for_client
+        # Explicitly anonymous requests must not inherit legacy student buckets.
+        client = current_client() if request_context_active() else self._cas_clients.get(current_student())
+        if client is not None and client.is_logged_in:
+            return catalog_for_client(client)
         if self._catalog_api is None:
-            # 懒初始化：如果没有 CAS session，创建无认证的 CatalogAPI
             self._catalog_api = self.init_catalog_api()
         return self._catalog_api
 

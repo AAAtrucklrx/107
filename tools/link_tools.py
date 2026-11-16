@@ -44,11 +44,13 @@ def render_link(scene: str) -> dict:
         return {"found": False, "note": "请描述你要办理的事项（如退课/缴费/评教）"}
 
     links = load_links()
-    best, best_hits = None, 0
+    best, best_score = None, (0, 0)
+    generic_keywords = {"登录", "账号", "密码"}
     for entry in links:
-        hits = sum(1 for kw in entry.get("scene") or [] if kw and kw in scene)
-        if hits > best_hits:
-            best, best_hits = entry, hits
+        matched = [kw for kw in entry.get("scene") or [] if kw and kw in scene]
+        score = (sum(kw not in generic_keywords for kw in matched), len(matched))
+        if score > best_score:
+            best, best_score = entry, score
 
     if best is None:
         # 兜底：场景词直接命中名称或描述

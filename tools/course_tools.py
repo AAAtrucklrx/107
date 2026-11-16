@@ -75,31 +75,33 @@ except ImportError:  # 独立脚本场景
 def _is_locked(student_id: str) -> bool:
     """仅允许当前认证会话读取其自身的个人数据。
 
-    演示学生例外：demo 身份不走 CAS，但其在 xiaowo.db 有真实同步数据
-    （2026-09-03 起为本人真实课表/成绩），放行后各工具走 db 数据源。
+    演示学生仅可读经过 synthetic 标记校验的演示 fixture。
     """
     cas = _cas()
+    if cas is not None:
+        guard = getattr(cas.session, "_xiaowo_access_guard", None)
+        if guard is not None:
+            try:
+                guard()
+            except Exception:
+                return True
+        return not (cas.is_logged_in and student_id and cas.student_id == student_id)
+    from services.jw_session import request_context_active
+
+    if request_context_active():
+        return True
     if student_id and student_id == _DEMO_STUDENT_ID:
-        try:
-            rows = _db().query(
-                "SELECT 1 FROM student_courses WHERE student_id = ? "
-                "UNION ALL SELECT 1 FROM student_grades WHERE student_id = ?",
-                (student_id, student_id),
-            )
-            if rows:
-                return False
-        except sqlite3.Error:
-            pass
-    return cas is None or not student_id or cas.student_id != student_id
+        return not bool(_demo_fixture_courses(student_id))
+    return True
 
 
 # ── 当前学期课表来源（2026-09-18 统一） ────────────────
 #
 # 病根：课表界面（/api/v1/academic/schedule，演示身份）读 fixtures/demo/<学号>.json，
-# 而聊天工具只读 student_courses 里那份 2026 **春季**缓存 → 同一句"本周课表"，
+# 而聊天工具曾只读旧业务表里那份 2026 **春季**缓存 → 同一句"本周课表"，
 # 界面是对的、回答是错的（2026-09-18 用户实测）。这里把"本地当前学期课表"收敛成
 # **一个**入口，来源按优先级：
-#   1. student_courses 里属于**当前学期**的行（CAS 同步落库）
+#   1. 当前账号/学校连接加密短缓存里属于**当前学期**的记录
 #   2. 演示学生的合成 fixture（与课表界面同源）
 #   3. 都没有 → 如实说"只有别的学期的缓存"，**绝不**用旧学期数据冒充本学期
 
@@ -132,7 +134,7 @@ def _current_semester_labels() -> set[str]:
 
 
 def _current_semester_zh() -> str:
-    """当前学期的中文标签（与 jw nameZh / student_courses.semester 同形）。"""
+    """当前学期的中文标签（与 jw nameZh 同形）。"""
     for label in sorted(_current_semester_labels()):
         if "年" in label and "学期" in label:
             return label
@@ -160,13 +162,41 @@ def _demo_fixture_courses(student_id: str) -> list[dict] | None:
 def _local_courses_current_semester(student_id: str) -> dict:
     """本地（无 CAS 登录态）取**当前学期**课表，返回 courses 与来源说明。"""
     labels = _current_semester_labels()
-    rows = _db().query("SELECT * FROM student_courses WHERE student_id = ?", (student_id,))
+    from services.personal_resource_cache import current_cache, connection_generation
+    cache = current_cache()
+    connection = connection_generation(_cas())
+    # A semester is an index, never a user-specific identifier. Only decrypt
+    # records owned by this verified account and current school connection.
+    rows = []
+    metadata = []
+    if cache:
+        for item in cache.describe(student_id):
+            if item["resource"] not in {"schedule", "schedule_v2"}:
+                continue
+            if item["resource"] == "schedule" and cache.get(student_id, connection, "schedule_v2", item["semester"]):
+                continue
+            value = cache.get(student_id, connection, item["resource"], item["semester"])
+            if value:
+                rows.extend(dict(row) for row in value["data"])
+                metadata.append(value)
     cached = sorted({str(r.get("semester") or "").strip() for r in rows if r.get("semester")})
     fresh = [r for r in rows if str(r.get("semester") or "").strip() in labels] if labels else []
     if fresh:
+        from datetime import datetime, timezone
+        relevant = [value for value in metadata if any(str(row.get("semester") or "").strip() in labels for row in value["data"])]
+        provenance = {}
+        if relevant:
+            provenance = {key: datetime.fromtimestamp(min(value[key] for value in relevant), timezone.utc).isoformat().replace("+00:00", "Z")
+                          for key in ("fetched_at", "expires_at")}
+            provenance["stale"] = any(value.get("stale") for value in relevant)
         return {"courses": fresh, "semester": _current_semester_zh(),
-                "source": "course_cache", "message": "", "cached_semesters": cached}
-    fixture = _demo_fixture_courses(student_id)
+                "source": "fallback" if provenance.get("stale") else "course_cache", "message": "", "cached_semesters": cached,
+                "calendar": next((row["schedule_calendar"] for row in fresh if row.get("schedule_calendar")), None),
+                **provenance}
+    from services.jw_session import request_context_active
+
+    fixture = (_demo_fixture_courses(student_id)
+               if _cas() is None and not request_context_active() else None)
     if fixture:
         return {"courses": fixture, "semester": _current_semester_zh(),
                 "source": "demo_fixture", "cached_semesters": cached,
@@ -187,19 +217,30 @@ def _norm_course_name(name: str) -> str:
 
 
 def _query_grades(student_id: str, course_name: str = None, semester: str = None) -> list[dict]:
-    """直接查询成绩（避免 @tool 包装带来的递归调用问题）"""
-    sql = "SELECT * FROM student_grades WHERE student_id = ?"
-    params = [student_id]
-    if semester:
-        sql += " AND semester = ?"
-        params.append(semester)
+    """Read the same verified, expiring records used by grade tools."""
+    if _is_locked(student_id):
+        return []
+    from services.grade_sheet import read_cached_sheet
+    sheet = read_cached_sheet(student_id, semester, client=_cas())
+    rows = [dict(row) for row in sheet["grades"]] if sheet else []
+    if not rows and student_id == _DEMO_STUDENT_ID and _cas() is None:
+        from services.jw_session import request_context_active
+        if not request_context_active():
+            try:
+                path = Path(__file__).resolve().parents[1] / "fixtures" / "demo" / f"{student_id}.json"
+                fixture = json.loads(path.read_text(encoding="utf-8"))
+                if fixture.get("synthetic"):
+                    rows = [dict(row) for row in fixture.get("grades") or []]
+            except (OSError, ValueError):
+                pass
+    if semester and not sheet:
+        rows = [row for row in rows if semester in str(row.get("semester") or "")]
     if course_name:
-        sql += " AND REPLACE(REPLACE(REPLACE(REPLACE(course_name,'(',''),')',''),' ',''),'　','') LIKE ?"
-        params.append(f"%{_norm_course_name(course_name)}%")
-    rows = _db().query(sql, tuple(params))
+        rows = [row for row in rows if _norm_course_name(course_name) in _norm_course_name(str(row.get("course_name") or ""))]
     # 展示口径：等级制（score 哨兵 -1 且有原文）用原文
     for r in rows:
-        r["score_display"] = r.get("score_text") if r.get("score") == -1 and r.get("score_text") else r.get("score", 0)
+        if "score_display" not in r:
+            r["score_display"] = r.get("score_text") if r.get("score") == -1 and r.get("score_text") else r.get("score")
     return rows
 
 
@@ -244,6 +285,12 @@ def _parse_schedule_groups(s: str) -> list[dict]:
             result["day_num"] = int(dm.group(1))
             result["day_str"] = _DAY_MAP.get(dm.group(1), f"周{dm.group(1)}")
             result["periods"] = dm.group(2).strip()
+            # Some experimental classes use explicit clocks rather than unit numbers.
+            clock_slot = next((slot for slot in parse_course_time(dm.group(2)) if slot.get("clock")), None)
+            if clock_slot:
+                start, end = clock_slot["clock"]
+                result["start_time"] = f"{start // 60:02d}:{start % 60:02d}"
+                result["end_time"] = f"{end // 60:02d}:{end % 60:02d}"
 
         loc_part = part[:dm.start()] if dm else part
         if result["weeks"]:
@@ -273,7 +320,7 @@ def _parse_schedule_group_str(s: str) -> dict:
     }
 
 
-def _fetch_real_schedule(cas_client, semester_id: int) -> list[dict] | None:
+def _fetch_real_schedule_uncached(cas_client, semester_id: int) -> list[dict] | None:
     """
     从 jw 内部 API 获取个人课表，解析为标准格式。
     返回 None 表示失败。
@@ -284,8 +331,8 @@ def _fetch_real_schedule(cas_client, semester_id: int) -> list[dict] | None:
     if not isinstance(data, dict) or "error" in data:
         return None
 
-    lessons = data.get("lessons", [])
-    if not lessons:
+    lessons = data.get("lessons")
+    if not isinstance(lessons, list) or any(not isinstance(item, dict) for item in lessons):
         return None
 
     courses = []
@@ -293,8 +340,12 @@ def _fetch_real_schedule(cas_client, semester_id: int) -> list[dict] | None:
         if not isinstance(lesson, dict):
             continue
         course_obj = lesson.get("course", {})
+        if not isinstance(course_obj, dict):
+            return None
         course_code = course_obj.get("code", lesson.get("code", ""))
         course_name = course_obj.get("nameZh", lesson.get("nameZh", ""))
+        if not any(isinstance(value, str) and value.strip() for value in (course_code, course_name)):
+            return None
         credits = lesson.get("credits", 0) or course_obj.get("credits", 0)
 
         # 解析教师
@@ -325,9 +376,10 @@ def _fetch_real_schedule(cas_client, semester_id: int) -> list[dict] | None:
                 "week_numbers": parsed["week_numbers"],
                 "periods": periods_list,
                 "period_label": time_range["periods_text"] if time_range else "",
-                "start_time": time_range["start"] if time_range else "",
-                "end_time": time_range["end"] if time_range else "",
+                "start_time": parsed.get("start_time") or (time_range["start"] if time_range else ""),
+                "end_time": parsed.get("end_time") or (time_range["end"] if time_range else ""),
                 "location": parsed["location"],
+                "teachers": [parsed["teacher_hint"]] if parsed["teacher_hint"] else teacher_names,
                 "raw": parsed["raw"],
             })
 
@@ -353,6 +405,8 @@ def _fetch_real_schedule(cas_client, semester_id: int) -> list[dict] | None:
         first_meeting = meetings[0] if len(meetings) == 1 else {}
 
         courses.append({
+            "lesson_id": str(lesson.get("id") or ""),
+            "lesson_code": str(lesson.get("code") or ""),
             "course_code": course_code,
             "course_name": course_name,
             "teacher": teacher_str,
@@ -368,136 +422,190 @@ def _fetch_real_schedule(cas_client, semester_id: int) -> list[dict] | None:
             "compulsory": lesson.get("compulsory", True),
         })
 
-    return courses
+    from utils.schedule_normalize import normalize_courses, courses_from_activities, calendar_with_school_dates
+    calendar = calendar_with_school_dates(_get_schedule_calendar(cas_client, semester_id), data)
+    if hasattr(cas_client, "get_course_table_details"):
+        try:
+            structured = courses_from_activities(cas_client.get_course_table_details(semester_id), courses)
+            if structured is not None:
+                for row in structured:
+                    row["schedule_calendar"] = calendar
+                return structured
+        except Exception as exc:
+            from services.personal_resource_cache import CacheInvalidated
+            if isinstance(exc, CacheInvalidated):
+                raise
+            log.warning("精确课表暂不可用 (%s)", type(exc).__name__)
+    for row in courses:
+        row["schedule_precision"] = "summary"
+        row["schedule_calendar"] = calendar
+    return normalize_courses(courses)
 
 
 def _sync_courses_to_db(student_id: str, courses: list[dict], semester: str) -> None:
-    """将真实课表数据同步到 student_courses 表（单事务先删后插，失败整体回滚）"""
-    db = _db()
-    with db.transaction() as conn:
-        conn.execute("DELETE FROM student_courses WHERE student_id = ? AND semester = ?",
-                     (student_id, semester))
-        for c in courses:
-            conn.execute(
-                "INSERT INTO student_courses (student_id, course_code, course_name, teacher, credits, time, location, semester, schedule_json) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (student_id, c["course_code"], c["course_name"], c.get("teacher", ""),
-                 c.get("credits", 0), c.get("time", ""), c.get("location", ""), semester,
-                 json.dumps(c.get("meetings") or [], ensure_ascii=False, separators=(",", ":"))),
-            )
-    log.info(f"已同步 {len(courses)} 门课表到数据库")
+    """Compatibility hook; persistence is performed by the guarded fetch cache."""
+    return None
 
 
-def _fetch_real_grades(cas_client) -> list[dict] | None:
-    """
-    从 jw 内部 API 获取成绩，解析为标准格式。
-    返回 None 表示失败。
-    """
+def _fetch_real_grades_uncached(cas_client) -> list[dict] | None:
+    """Compatibility projection of the official transcript, without persistence."""
     if _OFFLINE:
         return None
-    # 1. 获取学期列表
-    sem_data = cas_client.get_grade_semesters()
-    if not isinstance(sem_data, list) or not sem_data:
-        return None
+    from services.grade_sheet import get_grade_sheet
+    return _grade_rows(get_grade_sheet(cas_client, use_cache=False))
 
-    sem_ids = [s["id"] for s in sem_data if isinstance(s, dict) and "id" in s]
-    if not sem_ids:
-        return None
 
-    # 建立 sem_id → sem_name 映射
-    sem_map = {}
-    for s in sem_data:
-        if isinstance(s, dict):
-            sem_map[s.get("id")] = s.get("nameZh", str(s.get("id", "")))
-
-    # 2. 获取全部成绩
-    grade_data = cas_client.get_grades(sem_ids)
-    if not isinstance(grade_data, dict) or "error" in grade_data:
-        return None
-
-    semesters = grade_data.get("semesters", [])
-    if not semesters:
-        return None
-
-    # 3. 解析成绩
-    from utils.gpa_calculator import score_to_grade_point
-
-    grades = []
-    for sem in semesters:
-        if not isinstance(sem, dict):
-            continue
-        sem_id = sem.get("id")
-        sem_name = sem_map.get(sem_id, str(sem_id))
-        scores = sem.get("scores", [])
-        for sc in scores:
-            if not isinstance(sc, dict):
-                continue
-            score = sc.get("score")
-            if score is None:
-                continue
-            # score 可能是数字或字符串（百分制数字；等级制如 "优秀"/"通过"）
-            try:
-                score_int = int(score)
-                score_text = None
-            except (ValueError, TypeError):
-                # 等级制：保留原文（哨兵 -1），绩点以 jw 返回的 gp 为准；
-                # 无 gp 时不做编造映射，跳过并告警
-                score_int = -1
-                score_text = str(score)
-                if sc.get("gp") is None:
-                    log.warning(f"等级制成绩无绩点字段，跳过: {sc.get('courseNameCh', '')} = {score_text}")
-                    continue
-
-            credits = sc.get("credits", 0) or 0
-            gp = sc.get("gp")
-            if gp is None:
-                gp = score_to_grade_point(score_int)
-            else:
-                try:
-                    gp = float(gp)
-                except (ValueError, TypeError):
-                    gp = score_to_grade_point(score_int) if score_int >= 0 else 0.0
-
-            grades.append({
-                "semester": sem_name,
-                "course_name": sc.get("courseNameCh", ""),
-                "course_code": sc.get("courseCode", ""),
-                "credits": credits,
-                "score": score_int,
-                "score_text": score_text,
-                "score_display": score_text if score_int == -1 else score_int,
-                "grade_point": gp,
-                "passed": sc.get("passed", score_int >= 60),
-            })
-
-    return grades
+def _grade_rows(sheet: dict):
+    rows = _SchoolRows(dict(row) for row in sheet["grades"])
+    rows.grade_sheet = sheet
+    rows.source = sheet["source"]
+    return rows
 
 
 def _sync_grades_to_db(student_id: str, grades: list[dict]) -> None:
-    """将真实成绩数据同步到 student_grades 表（单事务先删后插，失败整体回滚）"""
-    db = _db()
-    with db.transaction() as conn:
-        conn.execute("DELETE FROM student_grades WHERE student_id = ?", (student_id,))
-        for g in grades:
-            conn.execute(
-                "INSERT INTO student_grades (student_id, semester, course_name, credits, score, score_text, grade_point) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (student_id, g["semester"], g["course_name"],
-                 g.get("credits", 0), g.get("score", 0), g.get("score_text"), g.get("grade_point", 0)),
-            )
-    log.info(f"已同步 {len(grades)} 条成绩到数据库")
+    """Compatibility hook; personal records never return to legacy plaintext."""
+    return None
 
 
-def _get_current_semester_id() -> int | None:
-    """从 CatalogAPI 获取当前学期 ID"""
+def _cached_school_fetch(client, resource: str, semester: str, loader):
+    from services.personal_resource_cache import current_cache, connection_generation
+    cache = current_cache()
+    if cache is None:
+        return loader()
+    owner = str(client.student_id or "")
+    if not owner:
+        return None
+    loaded = False
+    def load():
+        nonlocal loaded
+        loaded = True
+        return loader()
+    value = cache.fetch(owner, connection_generation(client), resource, semester, load)
+    if value is None:
+        return None
+    rows = _SchoolRows(dict(row) for row in value["data"])
+    rows.cache_metadata = {key: value[key] for key in ("fetched_at", "expires_at", "stale")}
+    rows.source = "fallback" if value["stale"] else ("real" if loaded else ("course_cache" if resource in {"schedule", "schedule_v2"} else "personal_cache"))
+    return rows
+
+
+class _SchoolRows(list):
+    """Internal list projection that retains the cache's actual timestamps."""
+
+
+def _cache_provenance(rows):
+    from datetime import datetime, timezone
+    values = dict(getattr(rows, "cache_metadata", {}))
+    for key in ("fetched_at", "expires_at"):
+        if key in values:
+            values[key] = datetime.fromtimestamp(values[key], timezone.utc).isoformat().replace("+00:00", "Z")
+    return values
+
+
+def _fetch_real_schedule(cas_client, semester_id: int, semester_name: str | None = None) -> list[dict] | None:
+    def load():
+        rows = _fetch_real_schedule_uncached(cas_client, semester_id)
+        if rows is not None:
+            # Persist an explicit semester label for all downstream consumers.
+            label = semester_name
+            if not label:
+                current = _get_current_semester()
+                label = str(current.get("nameZh") or semester_id) if current and current.get("id") == semester_id else str(semester_id)
+            for row in rows:
+                row.setdefault("semester", label)
+        return rows
+    return _cached_school_fetch(cas_client, "schedule_v2", str(semester_id), load)
+
+
+def _fetch_real_grades(cas_client, semester: str | None = None) -> list[dict] | None:
+    if _OFFLINE:
+        return None
+    from services.grade_sheet import get_grade_sheet
+    return _grade_rows(get_grade_sheet(cas_client, semester))
+
+
+def _request_jw_semesters():
+    """Use only this request's school session, never another user's client."""
+    from services.jw_session import current_client
+
+    cas = current_client()
+    if cas is None or _OFFLINE:
+        return None, None
+    if not cas.is_logged_in:
+        return cas, None
+    try:
+        values = cas.get_grade_semesters()
+        return cas, values if isinstance(values, list) else None
+    except Exception as exc:
+        log.warning("教务学期查询失败 (%s)", type(exc).__name__)
+        return cas, None
+
+
+def _unique_jw_current(semesters) -> dict | None:
+    if not isinstance(semesters, list):
+        return None
+    current = [item for item in semesters if isinstance(item, dict) and item.get("current") is True]
+    if len(current) != 1:
+        return None
+    item = current[0]
+    semester_id = item.get("id")
+    if isinstance(semester_id, str) and semester_id.isascii() and semester_id.isdecimal():
+        semester_id = int(semester_id)
+    if type(semester_id) is not int or semester_id <= 0:
+        return None
+    return {**item, "id": semester_id}
+
+
+def _get_current_semester() -> dict | None:
+    """School current flag is authoritative; use public Catalog without a JW request."""
+    cas, semesters = _request_jw_semesters()
+    if cas is not None:
+        return _unique_jw_current(semesters)
     try:
         api = _catalog()
         current = api.get_current_semester()
         if current and isinstance(current, dict) and "error" not in current:
-            return current.get("id")
+            return current
     except Exception:
         pass
     return None
+
+
+def _get_current_semester_id() -> int | None:
+    current = _get_current_semester()
+    return current.get("id") if current else None
+
+
+def _get_schedule_calendar(cas_client, semester_id: int) -> dict:
+    from utils.schedule_normalize import calendar_from_school, configured_calendar
+    from services.personal_resource_cache import current_cache, connection_generation
+    if not hasattr(cas_client, "get_semester_calendar"):
+        return configured_calendar()
+    def load():
+        return calendar_from_school(cas_client.get_semester_calendar(semester_id))
+    try:
+        cache = current_cache()
+        owner = str(getattr(cas_client, "student_id", "") or "")
+        if cache and owner:
+            value = cache.fetch(owner, connection_generation(cas_client), "semester_calendar", str(semester_id), load, freshness=1800)
+            if value:
+                return value["data"]
+        else:
+            value = load()
+            if value:
+                return value
+    except Exception as exc:
+        from services.personal_resource_cache import CacheInvalidated
+        if isinstance(exc, CacheInvalidated):
+            raise
+        log.warning("教务学期日历暂不可用 (%s)", type(exc).__name__)
+    return configured_calendar()
+
+
+def _schedule_precision_message(courses: list[dict]) -> str:
+    if any(row.get("schedule_precision") != "structured" for row in courses):
+        return "精确排课暂不可用，当前显示课程摘要；临时安排请核对教务系统或点击刷新。"
+    return ""
 
 
 def _time_str_to_minutes(t: str) -> int:
@@ -535,22 +643,20 @@ def query_schedule(student_id: str = None, week: int = None, day: str = None) ->
     """
     sid = student_id
 
+    if _is_locked(sid):
+        return {"student_id": sid, "courses": [], "count": 0,
+                "source": "locked", "message": _LOGIN_MSG}
+
     # 尝试真实 jw API
     cas = _cas()
     if cas:
         try:
-            sem_id = _get_current_semester_id()
+            current = _get_current_semester()
+            sem_id = current.get("id") if current else None
             if sem_id:
-                real_courses = _fetch_real_schedule(cas, sem_id)
-                if real_courses:
-                    # 获取当前学期名称
-                    sem_name = ""
-                    try:
-                        current = _catalog().get_current_semester()
-                        if current:
-                            sem_name = current.get("nameZh", "")
-                    except Exception:
-                        pass
+                real_courses = _fetch_real_schedule(cas, sem_id, str(current.get("nameZh") or ""))
+                if real_courses is not None:
+                    sem_name = str(current.get("nameZh") or "")
 
                     # 同步到数据库
                     _sync_courses_to_db(sid, real_courses, sem_name)
@@ -561,9 +667,15 @@ def query_schedule(student_id: str = None, week: int = None, day: str = None) ->
                         courses = [c for c in courses if day in c.get("time", "")]
 
                     return {"student_id": sid, "courses": courses, "count": len(courses),
-                            "source": "real", "semester": sem_name}
+                            "source": getattr(real_courses, "source", "real"), "semester": sem_name,
+                            "calendar": next((row["schedule_calendar"] for row in real_courses if row.get("schedule_calendar")), None) or _get_schedule_calendar(cas, sem_id),
+                            "message": _schedule_precision_message(courses),
+                            **_cache_provenance(real_courses)}
         except Exception as e:
-            log.warning(f"课表 API 失败 (student_id={sid}, day={day})，降级到本地数据: {e}")
+            from services.personal_resource_cache import CacheInvalidated
+            if isinstance(e, CacheInvalidated):
+                raise
+            log.warning("课表 API 失败，降级到本地缓存 (%s)", type(e).__name__)
 
     # ── Fallback: 本地**当前学期**数据或 锁定提示 ──
     if _is_locked(sid):
@@ -574,17 +686,19 @@ def query_schedule(student_id: str = None, week: int = None, day: str = None) ->
     courses = local["courses"]
     if day:
         courses = [c for c in courses if day in str(c.get("time") or "")]
+    from utils.schedule_normalize import normalize_courses
+    courses = normalize_courses(courses)
     for c in courses:
         c["credits"] = c.get("credits") or 0
-        try:
-            c["meetings"] = json.loads(c.get("schedule_json") or "[]")
-        except (TypeError, ValueError):
-            c["meetings"] = []
 
     result = {"student_id": sid, "courses": courses, "count": len(courses),
-              "source": local["source"], "semester": local["semester"]}
+              "source": local["source"], "semester": local["semester"],
+              "calendar": local.get("calendar"),
+              **{key: local[key] for key in ("fetched_at", "expires_at", "stale") if key in local}}
     if local["message"]:
         result["message"] = local["message"]
+    elif courses:
+        result["message"] = _schedule_precision_message(courses)
     return result
 
 
@@ -651,18 +765,6 @@ def query_daily_schedule(date: str = None, student_id: str = None) -> dict:
             "message": "学期配置无效，无法判断目标日期对应的教学周",
         }
     current_week = teaching_week(target_date, semester_start, total_weeks)
-    if current_week is None:
-        return {
-            "student_id": sid,
-            "date": target_date.isoformat(),
-            "weekday": weekday,
-            "teaching_week": None,
-            "courses": [],
-            "count": 0,
-            "source": "calendar",
-            "message": "目标日期不在当前配置学期范围内",
-        }
-
     # 优先真实 jw API（登录后）
     cas = _cas()
     if cas:
@@ -670,264 +772,292 @@ def query_daily_schedule(date: str = None, student_id: str = None) -> dict:
             sem_id = _get_current_semester_id()
             if sem_id:
                 real_courses = _fetch_real_schedule(cas, sem_id)
-                if real_courses:
-                    day_courses = []
-                    for course in real_courses:
-                        slots = parse_course_time(
-                            normalize_time_str(course.get("time") or "")
-                        )
-                        if any(
-                            slot.get("day") == weekday
-                            and slot_is_active_in_week(slot, current_week)
-                            for slot in slots
-                        ):
-                            day_courses.append(course)
+                if real_courses is not None:
+                    from utils.schedule_normalize import project_day, week_for_date
+                    calendar = next((row["schedule_calendar"] for row in real_courses if row.get("schedule_calendar", {}).get("calendar_source") == "jw"), None) or _get_schedule_calendar(cas, sem_id)
+                    current_week = week_for_date(target_date, calendar)
+                    day_courses = project_day(real_courses, target_date, calendar)
                     return {"student_id": sid, "date": target_date.isoformat(), "weekday": weekday,
                             "teaching_week": current_week, "courses": day_courses,
-                            "count": len(day_courses), "source": "real"}
+                            "count": len(day_courses), "source": getattr(real_courses, "source", "real") if current_week else "calendar",
+                            "calendar": calendar, "message": _schedule_precision_message(real_courses) if current_week else "目标日期不在当前学期范围内",
+                            **_cache_provenance(real_courses)}
         except Exception as e:
-            log.warning(f"课表 API 失败 (student_id={sid}, date={date or target_date.isoformat()})，降级到本地数据: {e}")
+            from services.personal_resource_cache import CacheInvalidated
+            if isinstance(e, CacheInvalidated):
+                raise
+            log.warning("日课表 API 失败，降级到本地缓存 (%s)", type(e).__name__)
 
     # Fallback: 本地**当前学期**数据（旧学期缓存不再冒充本学期）
     local = _local_courses_current_semester(sid)
-    rows = local["courses"]
-    courses = []
-    for r in rows:
-        time_str = r.get("time", "") or ""
-        # 统一时间解析器（兼容 jw/备份/时钟变体），按目标星期取该课的排课时段
-        slots = parse_course_time(normalize_time_str(time_str))
-        for slot in slots:
-            if slot.get("day") != weekday or not slot_is_active_in_week(slot, current_week):
-                continue
-            clock = slot_clock_range(slot)
-            periods = slot.get("periods") or []
-            courses.append({
-                "course_code": r.get("course_code", ""),
-                "course_name": r.get("course_name", ""),
-                "teacher": r.get("teacher", ""),
-                "location": r.get("location", ""),
-                "time": time_str,
-                "start_time": f"{clock[0] // 60:02d}:{clock[0] % 60:02d}" if clock else "",
-                "end_time": f"{clock[1] // 60:02d}:{clock[1] % 60:02d}" if clock else "",
-                "periods": f"第{','.join(str(p) for p in periods)}节" if periods else "",
-                "weeks": slot.get("weeks_raw", ""),
-            })
-    # 日内按上课时间排序：用户要的是"按日期排序"，日内顺序也应当稳定（2026-09-18）
-    courses.sort(key=lambda c: str(c.get("start_time") or ""))
+    from utils.schedule_normalize import project_day, week_for_date
+    current_week = week_for_date(target_date, local.get("calendar"))
+    courses = project_day(local["courses"], target_date, local.get("calendar"))
+
     result = {"student_id": sid, "date": target_date.isoformat(), "weekday": weekday,
               "teaching_week": current_week, "courses": courses,
-              "count": len(courses), "source": local["source"],
-              "semester": local["semester"]}
+              "count": len(courses), "source": local["source"] if current_week else "calendar",
+              "semester": local["semester"], "calendar": local.get("calendar"),
+              **{key: local[key] for key in ("fetched_at", "expires_at", "stale") if key in local}}
     if local["message"]:
         result["message"] = local["message"]
     return result
 
 
+def _classroom_occupancy_minutes(value: object) -> int | None:
+    import re
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    # Official catalog's ag(':0') -> Number('0') -> 0; hs(0) -> '00:00'.
+    # Accept only this observed sentinel, not arbitrary malformed clocks.
+    if value == ":0":
+        return 0
+    match = re.fullmatch(r"([0-9]{1,2}):([0-9]{2})", value)
+    if match is None:
+        return None
+    hour, minute = map(int, match.groups())
+    if minute > 59 or hour > 24 or (hour == 24 and minute != 0):
+        return None
+    return hour * 60 + minute
+
+
+def _classroom_free_intervals(start: int, end: int, occupied: list[tuple[int, int]]) -> list[dict]:
+    """Complement of the union of half-open intervals, clipped to the query."""
+    free = []
+    cursor = start
+    for left, right in sorted(occupied):
+        left, right = max(start, left), min(end, right)
+        if right <= left:
+            continue
+        if left > cursor:
+            free.append((cursor, left))
+        cursor = max(cursor, right)
+    if cursor < end:
+        free.append((cursor, end))
+    def clock(minutes):
+        return f"{minutes // 60:02}:{minutes % 60:02}"
+    return [{"start": clock(left), "end": clock(right)} for left, right in free]
+
+
+def _catalog_administrative_notice(kind: str, item: dict) -> bool:
+    """The official page ignores these notices in three specific rooms only."""
+    import re
+    return (kind == "tmpLessons"
+            and item.get("classroomName") in {"5101", "3B103", "2721"}
+            and isinstance(item.get("courseName"), str)
+            and re.search(r"shaomy|63606483|登记|申请|确认", item["courseName"]) is not None)
+
+
 @tool
 def find_empty_room(building: str, time_desc: str) -> dict:
-    """
-    查找指定教学楼的空教室。
-    通过真实教室占用 API 判断：获取该楼所有教室，减去被占用的，得到空闲教室。
+    """查询官方教室目录与实时占用。指定时段仅返回整段无占用的教室；
+    “全天/整天”返回当日各教室空档总览，不解释为连续24小时空闲。
 
     Args:
-        building: 教学楼名称，如 "三教"、"五教"、"高新A"
-        time_desc: 自然语言时间段，如 "今天下午"、"周二上午"
-
-    Returns:
-        {"building": "...", "time": "...", "empty_rooms": [...], "count": N,
-         "source": "real"|"fallback"}
+        building: 教学楼名称，如“三教”“五教”“高新A”。
+        time_desc: 同日时段，如“今天下午”“今天10:00到12:00”；“今天全天”列出空档。
     """
-    from utils.time_parser import parse_natural_time
     from tools.api_client import resolve_building, building_short_name
+    from utils.time_parser import parse_classroom_time_range
 
-    parsed = parse_natural_time(time_desc)
-    period = parsed.get("period", "全天")
-    period_start = parsed.get("period_start", "08:00")
-    period_end = parsed.get("period_end", "18:00")
-    target_date = parsed.get("date", semester_today())
+    source_url = "https://catalog.ustc.edu.cn/query/classroom"
+    period, period_start, period_end = "", "", ""
+    mode = "range"
 
+    def unavailable(code: str, message: str, **extra) -> dict:
+        return {"building": building,
+                "time": f"{period}({period_start}-{period_end})" if period_start else time_desc,
+                "mode": mode, "empty_rooms": [], "count": 0, "displayed_count": 0,
+                "source": "fallback", "source_url": source_url,
+                "outcome": "unsupported" if code in {"INVALID_TIME_RANGE", "UNKNOWN_BUILDING"} else "unavailable",
+                "error_code": code, "error": message, "message": message, **extra}
+
+    try:
+        window = parse_classroom_time_range(time_desc)
+    except (ValueError, OverflowError):
+        return unavailable("INVALID_TIME_RANGE", "请提供同一天的完整起止时间（如今天10:00到12:00），或说明上午、下午、晚上；跨天请分两天查询。")
+    target_date, period = window["date"], window["period"]
+    period_start, period_end = window["period_start"], window["period_end"]
+    mode = window.get("mode", "day_overview" if period == "全天" else "range")
+    if mode == "day_overview":
+        # Official page's first/last class channels, not a promise of opening hours.
+        period_start, period_end = "07:50", "21:55"
+    req_start, req_end = _time_str_to_minutes(period_start), _time_str_to_minutes(period_end)
     building_code = resolve_building(building)
-    building_display = building  # 默认使用用户输入
+    if building_code is None:
+        return unavailable("UNKNOWN_BUILDING", "暂未识别该教学楼，请使用一教、二教、三教、五教、高新A/B/C或信智楼等名称。")
 
-    # 尝试真实 API
+    invalid_message = "学校教室接口返回的数据不完整，无法判断空闲情况，请稍后重试。"
     try:
         api = _catalog()
         date_str = target_date.isoformat() if isinstance(target_date, Date) else str(target_date)
-        timetable_data = api.get_timetable(date_str)
+        payload = api.get_timetable(date_str)
+        if isinstance(payload, dict) and "error" in payload:
+            if payload.get("code") == "CATALOG_AUTH_REQUIRED":
+                return unavailable("CATALOG_AUTH_REQUIRED", "学校课程目录限制了当前服务器的校外访问。可打开官方页面查询，或登录学校账号后重试。")
+            return unavailable("CLASSROOM_UPSTREAM_UNAVAILABLE", "当前未能连接学校教室查询服务（catalog.ustc.edu.cn），未能取得实时占用数据；请稍后重试，当前不能判断哪些教室空闲。")
+        keys = ("lessons", "tmpLessons", "roomOccupies", "exams", "makeupExams", "tmpExams")
+        timetable = payload.get("timetable") if isinstance(payload, dict) else None
+        if (not isinstance(timetable, dict)
+                or any(not isinstance(timetable.get(key), list) for key in keys)
+                or any(not isinstance(item, dict) for key in keys for item in timetable[key])):
+            return unavailable("CLASSROOM_INVALID_RESPONSE", invalid_message)
 
-        if isinstance(timetable_data, dict) and "error" not in timetable_data:
-            timetable = timetable_data.get("timetable", {})
-            lessons = timetable.get("lessons", [])
-            tmp_lessons = timetable.get("tmpLessons", [])
-            room_occupies = timetable.get("roomOccupies", [])
+        inventory = api.get_classrooms()
+        if (not isinstance(inventory, dict) or "error" in inventory
+                or not isinstance(inventory.get("rooms"), list)):
+            return unavailable("CLASSROOM_INVENTORY_UNAVAILABLE", "暂时无法读取官方教室目录，不能用当日占用记录推测全部教室。")
+        rooms = {}
+        for item in inventory["rooms"]:
+            if not isinstance(item, dict):
+                return unavailable("CLASSROOM_INVENTORY_UNAVAILABLE", "官方教室目录格式异常。")
+            if str(item.get("buildingCode")) != str(building_code):
+                continue
+            name = item.get("cn")
+            if not isinstance(name, str) or not name.strip() or name.strip() in rooms:
+                return unavailable("CLASSROOM_INVENTORY_UNAVAILABLE", "官方教室目录格式异常。")
+            rooms[name.strip()] = item
+        if not rooms:
+            return unavailable("CLASSROOM_INVENTORY_UNAVAILABLE", "官方教室目录暂未包含该教学楼，无法核实全部教室。")
 
-            # 合并所有占用数据
-            all_occupied = lessons + tmp_lessons + room_occupies
+        occupied = {name: [] for name in rooms}
+        unknown, unlisted = set(), set()
+        ignored_notice_count = 0
+        for key in keys:
+            for item in timetable[key]:
+                if str(item.get("buildingCode")) != str(building_code):
+                    continue
+                name = item.get("classroomName")
+                if not isinstance(name, str) or not name.strip():
+                    # Cannot localize this occupancy to a room; no room is proven free.
+                    return unavailable("CLASSROOM_INVALID_RESPONSE", invalid_message)
+                name = name.strip()
+                if name not in rooms:
+                    unlisted.add(name)
+                    continue
+                if _catalog_administrative_notice(key, item):
+                    ignored_notice_count += 1
+                    continue
+                start = _classroom_occupancy_minutes(item.get("start"))
+                end = _classroom_occupancy_minutes(item.get("end"))
+                if start is None or end is None or start >= end:
+                    unknown.add(name)
+                    continue
+                occupied[name].append((start, end))
 
-            if building_code is not None:
-                code_str = str(building_code)
-                building_display = building_short_name(building_code)
+        empty_rooms = []
+        occupied_count = fully_free_count = 0
+        for name in sorted(rooms):
+            if name in unknown:
+                continue
+            intervals = _classroom_free_intervals(req_start, req_end, occupied[name])
+            fully_free = intervals == [{"start": period_start, "end": period_end}]
+            if fully_free:
+                fully_free_count += 1
+            else:
+                occupied_count += 1
+            if not intervals or (mode == "range" and not fully_free):
+                continue
+            empty_rooms.append({"room": name,
+                                "free_slots": "、".join(f"{entry['start']}-{entry['end']}" for entry in intervals),
+                                "free_intervals": intervals, "fully_free": fully_free,
+                                "seats": rooms[name].get("seats"), "floor": rooms[name].get("floor"),
+                                "room_type_code": rooms[name].get("roomTypeCode")})
 
-                # 收集该教学楼所有教室
-                building_rooms: dict[str, dict] = {}  # classroomName → 占用信息
-                occupied_in_period: set[str] = set()
+        if mode == "day_overview":
+            def longest_gap(room):
+                return max(_time_str_to_minutes(entry["end"]) - _time_str_to_minutes(entry["start"])
+                           for entry in room["free_intervals"])
+            empty_rooms.sort(key=lambda room: (not room["fully_free"], -longest_gap(room), room["room"]))
 
-                for item in all_occupied:
-                    bc = item.get("buildingCode")
-                    if str(bc) != code_str:
-                        continue
-                    room = item.get("classroomName", "")
-                    if not room:
-                        continue
+        warnings = []
+        if unknown:
+            warnings.append(f"{len(unknown)}间教室的占用时间异常，已排除，未计为空闲。")
+        if unlisted:
+            warnings.append(f"占用数据含{len(unlisted)}间目录外教室，未计入可用教室；目录可能需要更新。")
+        meta = {"date": date_str, "period_start": period_start, "period_end": period_end,
+                "total_rooms": len(rooms), "occupied_rooms": occupied_count,
+                "fully_free_count": fully_free_count, "unknown_count": len(unknown),
+                "unknown_rooms": sorted(unknown), "unlisted_rooms": sorted(unlisted),
+                "warnings": warnings, "ignored_notice_count": ignored_notice_count,
+                "inventory_version": inventory.get("version"),
+                "inventory_source_url": inventory.get("source_url"),
+                "inventory_retrieved_on": inventory.get("retrieved_on")}
+        if len(unknown) == len(rooms):
+            return unavailable("CLASSROOM_INVALID_RESPONSE", invalid_message, **meta)
+        return {"building": building_short_name(building_code),
+                "time": f"{'全天空档' if mode == 'day_overview' else period}({period_start}-{period_end})",
+                "mode": mode, "empty_rooms": empty_rooms, "count": len(empty_rooms),
+                "displayed_count": len(empty_rooms), "source": "real", "source_url": source_url,
+                "outcome": "partial" if unknown or unlisted else ("ok" if empty_rooms else "empty"),
+                "message": "结果表示官方时间表无占用，不代表教室已开放或允许自习。", **meta}
+    except Exception as exc:
+        log.warning("空教室 API 请求失败，暂不返回空闲结论: %s", type(exc).__name__)
+        return unavailable("CLASSROOM_UPSTREAM_UNAVAILABLE", "当前未能连接学校教室查询服务（catalog.ustc.edu.cn），未能取得实时占用数据；请稍后重试，当前不能判断哪些教室空闲。")
 
-                    building_rooms[room] = building_rooms.get(room, {})
-                    # 检查时间冲突
-                    item_start = _time_str_to_minutes(str(item.get("start", "0:0")))
-                    item_end = _time_str_to_minutes(str(item.get("end", "23:59")))
-                    req_start = _time_str_to_minutes(period_start)
-                    req_end = _time_str_to_minutes(period_end)
 
-                    # 有重叠 → 该时段被占用
-                    if item_start < req_end and item_end > req_start:
-                        occupied_in_period.add(room)
-
-                # 空闲 = 全部 - 占用
-                empty_rooms = []
-                for room in sorted(building_rooms.keys()):
-                    if room not in occupied_in_period:
-                        empty_rooms.append({
-                            "room": f"{building_display}{room}",
-                            "free_slots": f"{period_start}-{period_end}",
-                        })
-
-                return {
-                    "building": building_display,
-                    "date": date_str,
-                    "time": f"{period}({period_start}-{period_end})",
-                    "empty_rooms": empty_rooms[:10],
-                    "count": min(len(empty_rooms), 10),
-                    "total_rooms": len(building_rooms),
-                    "occupied_rooms": len(occupied_in_period),
-                    "source": "real",
-                }
-    except Exception as e:
-        log.warning(f"空教室 API 失败 (building={building}, time={time_desc})，降级到模拟数据: {e}")
-
-    # ── Fallback: 如实提示无数据（不再生成模拟教室，避免误导）──
-    return {
-        "building": building,
-        "time": f"{period}({period_start}-{period_end})",
-        "empty_rooms": [],
-        "count": 0,
-        "source": "fallback",
-        "message": "⚠️ 教务接口暂时不可用，暂无空教室数据，请稍后重试",
-    }
+def _official_grade_result(sid: str, semester: str | None = None) -> dict:
+    from services.grade_sheet import GradeSheetError, read_cached_sheet
+    empty = {"student_id": sid, "grade_contract_version": 2, "grades": [], "count": 0,
+             "overview": {}, "transcript": None}
+    if _is_locked(sid):
+        return {**empty, "source": "locked", "message": _LOGIN_MSG}
+    cas = _cas()
+    error_code = "GRADE_SHEET_UNAVAILABLE"
+    message = "暂时无法读取教务正式成绩单，请稍后刷新。"
+    if cas:
+        try:
+            rows = _fetch_real_grades(cas, semester)
+            if rows is not None:
+                sheet = rows.grade_sheet
+                return {**sheet, "student_id": sid, "count": len(rows)}
+        except GradeSheetError as exc:
+            error_code, message = exc.code, str(exc)
+        except Exception as exc:
+            from services.personal_resource_cache import CacheInvalidated
+            if isinstance(exc, CacheInvalidated):
+                raise
+            log.warning("教务正式成绩单读取失败 (%s)", type(exc).__name__)
+    # A historical flattened list lacks both official statistics and transcript
+    # selection, so it can never serve as a fallback for this contract.
+    cached = read_cached_sheet(sid, semester, client=cas)
+    if cached and error_code != "GRADE_SEMESTER_UNKNOWN":
+        return {**cached, "student_id": sid, "count": len(cached["grades"]),
+                "source": "fallback", "message": "教务暂时未更新，显示上次成功读取的正式成绩单。"}
+    return {**empty, "source": "unavailable", "error_code": error_code, "message": message}
 
 
 @tool
 def query_grade(student_id: str = None, course_name: str = None, semester: str = None) -> dict:
+    """查询本人教务正式成绩单，保留学校显示成绩、绩点与可见性。
+
+    semester 可为教务学期名、ID 或 2025-2026-1；未指定则查询全部学期。
+    course_name 按课程名筛选明细。官方统计仍对应所选学期的完整成绩单。
     """
-    查询学生成绩。
-    优先从 jw 内部 API 获取真实成绩，失败时回退到 SQLite。
-
-    Args:
-        student_id: 学号（登录用户；未登录时此查询锁定）
-        course_name: 课程名（可选），支持模糊匹配
-        semester: 学期（可选），如 "2025-2026-1"
-
-    Returns:
-        {"student_id": "...", "grades": [...], "count": N,
-         "source": "real"|"fallback"}
-    """
-    sid = student_id
-
-    # 尝试真实 jw API
-    cas = _cas()
-    if cas:
-        try:
-            real_grades = _fetch_real_grades(cas)
-            if real_grades:
-                _sync_grades_to_db(sid, real_grades)
-                # 过滤
-                grades = real_grades
-                if semester:
-                    grades = [g for g in grades if semester in g.get("semester", "")]
-                if course_name:
-                    grades = [g for g in grades if course_name in g.get("course_name", "")]
-                return {"student_id": sid, "grades": grades, "count": len(grades),
-                        "source": "real"}
-        except Exception as e:
-            log.warning(f"成绩 API 失败 (student_id={sid}, course_name={course_name}, semester={semester})，降级到本地数据: {e}")
-
-    # ── Fallback: SQLite 本地缓存或 锁定提示 ──
-    if _is_locked(sid):
-        return {"student_id": sid, "grades": [], "count": 0,
-                "source": "locked", "message": _LOGIN_MSG}
-
-    grades = _query_grades(sid, course_name, semester)
-    return {"student_id": sid, "grades": grades, "count": len(grades),
-            "source": "fallback", "message": "⚠️ 教务接口暂时不可用，以下为本地缓存成绩，仅供参考"}
+    result = _official_grade_result(student_id, semester)
+    result["semester"] = semester or "全部学期"
+    result["detail_filter"] = {"course_name": course_name} if course_name else {}
+    if course_name:
+        result["grades"] = [row for row in result["grades"]
+                            if _norm_course_name(course_name) in _norm_course_name(row["course_name"])]
+        result["count"] = len(result["grades"])
+    return result
 
 
 @tool
 def calc_gpa(student_id: str = None, semester: str = None) -> dict:
+    """读取教务已计算的 GPA、已获学分与平均分，不自行重算学校统计。
+
+    semester 未指定时为全部学期；指定后读取学校对该学期的统计。
+    官方未提供的统计返回 None，不能按现有明细猜测。
     """
-    计算GPA（科大4.3制）。
-    GPA计算公式：sum(绩点 × 学分) / sum(学分)
-    优先从 jw API 获取真实成绩计算，失败时回退到 SQLite。
-
-    Args:
-        student_id: 学号（登录用户；未登录时此查询锁定）
-        semester: 学期（可选），不指定则计算所有学期累计GPA
-
-    Returns:
-        {"student_id": "...", "semester": "...", "gpa": 3.53,
-         "total_credits": 13, "details": [...], "source": "real"|"fallback"}
-    """
-    from utils.gpa_calculator import calculate_gpa
-
-    sid = student_id
-
-    # 尝试真实 jw API
-    cas = _cas()
-    if cas:
-        try:
-            real_grades = _fetch_real_grades(cas)
-            if real_grades:
-                _sync_grades_to_db(sid, real_grades)
-                grades = real_grades
-                if semester:
-                    grades = [g for g in grades if semester in g.get("semester", "")]
-                result = calculate_gpa(grades)
-                return {
-                    "student_id": sid,
-                    "semester": semester or "全部学期",
-                    "gpa": result["gpa"],
-                    "total_credits": result["total_credits"],
-                    "details": grades,
-                    "source": "real",
-                }
-        except Exception as e:
-            log.warning(f"GPA 计算 API 失败 (student_id={sid}, semester={semester})，降级到本地数据: {e}")
-
-    # ── Fallback: SQLite 本地缓存或 锁定提示 ──
-    if _is_locked(sid):
-        return {"student_id": sid, "semester": semester or "全部学期",
-                "gpa": 0, "total_credits": 0, "details": [],
-                "source": "locked", "message": _LOGIN_MSG}
-
-    grades = _query_grades(sid, semester=semester)
-    result = calculate_gpa(grades)
-
-    return {
-        "student_id": sid,
-        "semester": semester or "全部学期",
-        "gpa": result["gpa"],
-        "total_credits": result["total_credits"],
-        "details": grades,
-        "source": "fallback",
-        "message": "⚠️ 教务接口暂时不可用，以下为本地缓存成绩计算，仅供参考",
-    }
+    result = _official_grade_result(student_id, semester)
+    summary = result.get("overview") or {}
+    return {**{key: value for key, value in result.items() if key not in {"grades", "overview", "count"}},
+            "semester": semester or "全部学期", "details": result["grades"],
+            **{key: summary.get(key) for key in ("gpa", "completed_credits", "failed_credits",
+                                                "total_credits", "weighted_score", "arithmetic_score")}}
 
 
 @tool
@@ -954,10 +1084,11 @@ def query_exam(student_id: str = None, course_name: str = None) -> dict:
     # 优先：教务个人考试安排（精确到本人 + 考场/校区/说明；学期初可能无数据）
     try:
         cas = _cas()
-        if cas and cas.is_logged_in():
+        if cas and cas.is_logged_in:
             personal = cas.get_exam_arrange()
             rows = personal.get("exams") if isinstance(personal, dict) else None
-            if rows:
+            if (isinstance(rows, list) and "error" not in personal and not personal.get("note")
+                    and all(isinstance(row, dict) for row in rows)):
                 exams = []
                 for r in rows:
                     datetime_text = str(r.get("datetime") or "")
@@ -982,7 +1113,7 @@ def query_exam(student_id: str = None, course_name: str = None) -> dict:
                     "source": "jw_personal",
                 }
     except Exception as e:
-        log.warning(f"教务个人考试安排不可用 (student_id={sid})，回退 catalog: {e}")
+        log.warning("教务个人考试安排不可用，回退 catalog (%s)", type(e).__name__)
 
     # 尝试真实 API
     try:
@@ -1059,12 +1190,7 @@ def query_exam(student_id: str = None, course_name: str = None) -> dict:
                     cas = _cas()
                     selected = _fetch_real_schedule(cas, sem_id) if cas else None
                     if selected is None:
-                        rows = _db().query(
-                            "SELECT course_code, course_name FROM student_courses "
-                            "WHERE student_id = ?",
-                            (sid,),
-                        )
-                        selected = rows
+                        selected = _local_courses_current_semester(sid)["courses"]
                     selected_codes = {
                         str(c.get("course_code") or "").strip().upper()
                         for c in selected if c.get("course_code")
@@ -1092,7 +1218,7 @@ def query_exam(student_id: str = None, course_name: str = None) -> dict:
                     return {"student_id": sid, "exams": exams, "count": len(exams), "source": "real",
                             "semester": current_sem.get("nameZh", "")}
     except Exception as e:
-        log.warning(f"考试 API 失败 (student_id={sid}, course_name={course_name})，如实提示无数据: {e}")
+        log.warning("考试 API 失败，如实提示无数据 (%s)", type(e).__name__)
 
     # ── Fallback: 如实提示无数据（不再生成模拟考试日期，避免误导）──
     return {"exams": [], "source": "fallback",
@@ -1132,7 +1258,7 @@ def search_courses(keyword: str, limit: int = 10) -> dict:
                 return {"keyword": keyword, "courses": courses, "count": len(courses),
                         "source": "real"}
     except Exception as e:
-        log.warning(f"课程搜索 API 失败 (keyword={keyword}): {e}")
+        log.warning("课程搜索 API 失败 (%s)", type(e).__name__)
 
     # Fallback: 本地数据库
     rows = _db().query(
@@ -1163,7 +1289,7 @@ def search_courses(keyword: str, limit: int = 10) -> dict:
             courses.append({"course_code": r["code"] or "", "course_name": r["name"],
                             "teacher": "", "credits": r["credit"] or 0})
     except Exception as e:
-        log.warning(f"评课库课程检索合并失败 (keyword={keyword}): {e}")
+        log.warning("评课库课程检索合并失败 (%s)", type(e).__name__)
     courses = courses[:limit]
     return {"keyword": keyword, "courses": courses, "count": len(courses),
             "source": "fallback", "message": "⚠️ 教务接口暂时不可用，以下为本地课程数据，仅供参考"}
@@ -1177,8 +1303,23 @@ def get_semester_list() -> dict:
 
     Returns:
         {"semesters": [...], "current_semester": "...", "source": "real"|"fallback"}
+        接口不可用时两项学期结果留空；configured_semester 仅为本地配置参考。
     """
+    cas, school_semesters = _request_jw_semesters()
+    if isinstance(school_semesters, list):
+        current = _unique_jw_current(school_semesters)
+        result = [{
+            "id": item.get("id"), "code": item.get("code", ""),
+            "name": item.get("nameZh", ""), "start": item.get("start", ""),
+            "end": item.get("end", ""),
+            "is_current": current is not None and str(item.get("id")) == str(current["id"]),
+        } for item in school_semesters if isinstance(item, dict) and "error" not in item]
+        return {"semesters": result,
+                "current_semester": str(current.get("nameZh") or "") if current else "",
+                "source": "real"}
     try:
+        if cas is not None:
+            raise ValueError("school semesters unavailable")
         api = _catalog()
         semesters = api.get_semesters()
         if isinstance(semesters, list) and semesters and "error" not in semesters[0]:
@@ -1207,16 +1348,14 @@ def get_semester_list() -> dict:
             return {"semesters": result, "current_semester": current or "",
                     "source": "real"}
     except Exception as e:
-        log.warning(f"学期列表 API 失败: {e}")
+        log.warning("学期列表 API 失败 (%s)", type(e).__name__)
 
     return {
-        "semesters": [
-            {"name": "2025-2026学年第二学期", "is_current": True},
-            {"name": "2025-2026学年第一学期", "is_current": False},
-        ],
-        "current_semester": "2025-2026学年第二学期",
+        "semesters": [],
+        "current_semester": "",
+        "configured_semester": _current_semester_zh(),
         "source": "fallback",
-        "message": "⚠️ 教务接口暂时不可用，以下为本地学期数据，仅供参考",
+        "message": "⚠️ 教务接口暂时不可用，无法确认当前学期；本地学期配置仅供参考，未经学校实时确认",
     }
 
 
@@ -1236,6 +1375,10 @@ def query_course_selection(student_id: str = None, semester: str = None) -> dict
     """
     sid = student_id
 
+    if _is_locked(sid):
+        return {"student_id": sid, "selections": [], "count": 0,
+                "source": "locked", "message": _LOGIN_MSG}
+
     # 尝试真实 jw API
     cas = _cas()
     if cas:
@@ -1246,24 +1389,39 @@ def query_course_selection(student_id: str = None, semester: str = None) -> dict
                 if isinstance(data, (dict, list)) and not (isinstance(data, dict) and "error" in data):
                     # 解析选课结果
                     selections = []
-                    items = data if isinstance(data, list) else data.get("datas", data.get("results", []))
-                    if isinstance(items, list):
+                    items = data if isinstance(data, list) else data.get("data", data.get("datas", data.get("results")))
+                    if isinstance(items, list) and all(isinstance(item, dict) for item in items):
                         for item in items:
-                            if not isinstance(item, dict):
-                                continue
-                            course = item.get("course", item)
+                            course = item.get("course") or {}
+                            if not isinstance(course, dict):
+                                raise ValueError("invalid selection course")
+                            course_code = item.get("courseCode") or course.get("code", item.get("code", ""))
+                            course_name = item.get("courseName") or course.get("nameZh", item.get("courseNameCh", item.get("nameZh", "")))
+                            if not any(isinstance(value, str) and value.strip() for value in (course_code, course_name)):
+                                raise ValueError("selection has no course identity")
+                            teachers = []
+                            for assignment in item.get("teacherAssignmentList") or []:
+                                if isinstance(assignment, dict):
+                                    person = assignment.get("person") or {}
+                                    name = (assignment.get("name") or assignment.get("nameZh")
+                                            or (person.get("nameZh") if isinstance(person, dict) else ""))
+                                    if name:
+                                        teachers.append(str(name))
+                            status = item.get("courseTakeStatus", item.get("status", item.get("selectStatus", "已选")))
+                            if isinstance(status, dict):
+                                status = status.get("nameZh") or status.get("name") or ""
                             selections.append({
-                                "course_code": course.get("code", item.get("courseCode", "")),
-                                "course_name": course.get("nameZh", item.get("courseNameCh", "")),
-                                "teacher": item.get("teacherName", ""),
+                                "course_code": course_code,
+                                "course_name": course_name,
+                                "teacher": ",".join(teachers) or item.get("teacherName", ""),
                                 "credits": course.get("credits", item.get("credits", 0)),
-                                "status": item.get("status", item.get("selectStatus", "已选")),
+                                "status": status,
+                                "time": item.get("dateTimePlacePersonText", item.get("scheduleText", "")),
                             })
-                    if selections:
                         return {"student_id": sid, "selections": selections,
                                 "count": len(selections), "source": "real"}
         except Exception as e:
-            log.warning(f"选课结果 API 失败 (student_id={sid}, semester={semester})，降级到本地数据: {e}")
+            log.warning("选课结果 API 失败，降级到本地缓存 (%s)", type(e).__name__)
 
     # ── Fallback: 本地数据或 锁定提示 ──
     if _is_locked(sid):
@@ -1297,70 +1455,81 @@ def query_program(student_id: str = None, module_id: int = None) -> dict:
 
     Args:
         student_id: 学号（登录用户；未登录时此查询锁定）
-        module_id: 模块ID（可选），不指定则获取根模块
+        module_id: 本人培养方案内的模块ID（可选），不指定则获取本人方案
 
     Returns:
-        {"student_id": "...", "modules": [...], "source": "real"|"fallback"}
+        {"student_id": "...", "modules": [...], "source": "real"|"unavailable"|"locked"}
     """
     sid = student_id
-
-    # 尝试真实 jw API
-    cas = _cas()
-    if cas:
-        try:
-            data = cas.get_program_modules(module_id)
-            if isinstance(data, (dict, list)) and not (isinstance(data, dict) and "error" in data):
-                modules = []
-                items = data if isinstance(data, list) else data.get("subModules", data.get("modules", [data]))
-                if isinstance(items, list):
-                    for item in items:
-                        if not isinstance(item, dict):
-                            continue
-                        modules.append({
-                            "name": item.get("nameZh", item.get("name", "")),
-                            "code": item.get("code", ""),
-                            "credits_required": item.get("credits", item.get("requiredCredits", 0)),
-                            "type": item.get("type", item.get("moduleType", "")),
-                            "courses": item.get("courses", []),
-                        })
-                if modules:
-                    return {"student_id": sid, "modules": modules,
-                            "count": len(modules), "source": "real"}
-        except Exception as e:
-            log.warning(f"培养方案 API 失败 (student_id={sid}, module_id={module_id}): {e}")
-
-    # ── Fallback: 锁定提示 ──
     if _is_locked(sid):
         return {"student_id": sid, "modules": [], "count": 0,
                 "source": "locked", "message": _LOGIN_MSG}
 
-    return {
-        "student_id": sid,
-        "modules": [
-            {"name": "公共基础课", "type": "必修", "credits_required": 40},
-            {"name": "专业基础课", "type": "必修", "credits_required": 30},
-            {"name": "专业方向课", "type": "选修", "credits_required": 20},
-            {"name": "通识选修课", "type": "选修", "credits_required": 10},
-        ],
-        "count": 4,
-        "source": "fallback",
-        "message": "⚠️ 教务接口暂时不可用，以下为本地培养方案数据，仅供参考",
-    }
+    cas = _cas()
+    if cas:
+        try:
+            from tools.program_tools import _parse_tree, _public_plan_course
+
+            data = cas.get_my_program_tree()
+            if isinstance(data, (dict, list)) and not (isinstance(data, dict) and "error" in data):
+                # The root belongs to this verified student. An optional module
+                # must be found inside that tree, never fetched by an arbitrary ID.
+                def nodes(tree):
+                    if isinstance(tree, list):
+                        for item in tree:
+                            yield from nodes(item)
+                    elif isinstance(tree, dict):
+                        yield tree
+                        yield from nodes(tree.get("children") or tree.get("subModules") or [])
+
+                if module_id is not None:
+                    roots = [node for node in nodes(data) if type(module_id) is int
+                             and module_id > 0 and node.get("id") == module_id]
+                elif isinstance(data, list):
+                    roots = data
+                else:
+                    roots = ([data] if data.get("planCourses") else
+                             data.get("children") or data.get("subModules") or [data])
+                modules = []
+                for node in roots:
+                    if not isinstance(node, dict):
+                        continue
+                    courses = [course for course in _parse_tree(node) if course.get("name") or course.get("code")]
+                    if not courses:
+                        continue
+                    kind = node.get("type") or {}
+                    name = (kind.get("nameZh") if isinstance(kind, dict) else "") or node.get("nameZh") or node.get("name") or "培养方案"
+                    required = node.get("requireInfo") or {}
+                    modules.append({
+                        "name": name, "code": node.get("code", ""),
+                        "credits_required": required.get("requiredCredits", node.get("requiredCredits", 0)),
+                        "type": name,
+                        "courses": [_public_plan_course(course) for course in courses],
+                    })
+                if modules:
+                    return {"student_id": sid, "modules": modules, "count": len(modules), "source": "real"}
+        except Exception as exc:
+            log.warning("个人培养方案读取失败 (%s)", type(exc).__name__)
+
+    return {"student_id": sid, "modules": [], "count": 0, "source": "unavailable",
+            "error_code": "PERSONAL_PROGRAM_UNAVAILABLE",
+            "message": "暂时无法读取个人培养方案，请确认教务登录有效后重试。"}
 
 
 @tool
 def search_all_lessons(student_id: str = None, keyword: str = None) -> dict:
     """
-    全校开课查询：检索本学期全部教学班（开课院系/教师/上课安排）。
+    全校开课查询：查询本学期教学班，返回有界结果及总数或已确认数量。
 
     Args:
         student_id: 学号（登录用户；未登录时此查询锁定）
-        keyword: 关键词（可选），过滤课程名/课程编号/教师/开课院系
+        keyword: 关键词（可选），查询课程名/课程编号/教师/课堂号
 
     Returns:
         {"lessons": [{"code", "course_name", "teachers", "schedule",
                       "open_department", "credits", "course_type"}, ...],
-         "count", "total", "source": "jw_lesson_search"}
+         "count", "total"（总量未确认时为 None）, "truncated", "matched_at_least",
+         "source": "jw_lesson_search"}
     """
     sid = student_id
 
@@ -1369,59 +1538,80 @@ def search_all_lessons(student_id: str = None, keyword: str = None) -> dict:
                 "source": "locked", "message": _LOGIN_MSG}
 
     cas = _cas()
-    if not (cas and cas.is_logged_in()):
+    if not (cas and cas.is_logged_in):
         # 2026-09-29：未登录不再返回空 —— 用本地评课库给出"谁开过/哪些学期/哪个院系"
         # 本地版走独立模块（本文件模块级名字会被包装成 StructuredTool，不能当函数调）
         from tools.lesson_local import search_lessons_local
 
         return search_lessons_local(sid, keyword)
     try:
-        api = _catalog()
-        current_sem = api.get_current_semester() if api else None
-        sem_id = current_sem.get("id") if current_sem and "error" not in current_sem else None
+        sem_id = _get_current_semester_id()
         if not sem_id:
             return {"student_id": sid, "lessons": [], "count": 0,
                     "source": "fallback", "message": "无法确认当前学期，未查询开课数据"}
 
-        lessons = cas.search_all_lessons(sem_id)
-        if not isinstance(lessons, list):
+        keyword = (keyword or "").strip()
+        response = cas.search_all_lessons(sem_id, keyword=keyword) if keyword else cas.search_all_lessons(sem_id)
+        if isinstance(response, dict) and "error" not in response:
+            lessons = response.get("data")
+            total = response.get("total")
+            truncated = response.get("truncated")
+            matched_at_least = response.get("matched_at_least")
+            valid = (isinstance(lessons, list)
+                     and type(truncated) is bool
+                     and type(matched_at_least) is int and matched_at_least >= len(lessons)
+                     and (total is None or (type(total) is int and total >= len(lessons))))
+        elif isinstance(response, list):
+            # Compatibility with older complete-list clients. New paged clients
+            # already apply the school's filters; never filter their page again.
+            lessons = response
+            if keyword:
+                lessons = [item for item in lessons if keyword.lower() in json.dumps(item, ensure_ascii=False).lower()]
+            total = matched_at_least = len(lessons)
+            truncated = False
+            valid = True
+        else:
+            valid = False
+        if not valid or any(not isinstance(item, dict) for item in lessons):
             return {"student_id": sid, "lessons": [], "count": 0,
                     "source": "fallback", "message": "教务开课查询返回异常，未获取教学班数据"}
-
-        kw = (keyword or "").strip().lower()
-        if kw:
-            lessons = [
-                l for l in lessons
-                if kw in json.dumps(l, ensure_ascii=False).lower()
-            ]
 
         lessons_out = []
         for l in lessons[:30]:
             course_obj = l.get("course") or {}
             teachers = [
-                t.get("name", "")
+                t.get("name") or t.get("nameZh") or
+                ((t.get("person") or {}).get("nameZh") if isinstance(t.get("person"), dict) else "")
                 for t in (l.get("teacherAssignmentList") or [])
                 if isinstance(t, dict)
             ]
             open_dept = l.get("openDepartment")
+            course_type = l.get("courseType")
             lessons_out.append({
                 "code": l.get("code") or course_obj.get("code", ""),
                 "course_name": l.get("courseName") or course_obj.get("nameZh", ""),
                 "credits": course_obj.get("credits", ""),
-                "course_type": l.get("courseTypeName") or "",
+                "course_type": l.get("courseTypeName") or (course_type.get("nameZh", "") if isinstance(course_type, dict) else ""),
                 "teachers": [t for t in teachers if t],
                 "schedule": l.get("scheduleText") or "",
                 "open_department": open_dept.get("nameZh") if isinstance(open_dept, dict) else (open_dept or ""),
             })
-        return {
+        result = {
             "student_id": sid,
             "keyword": keyword or "",
             "lessons": lessons_out,
             "count": len(lessons_out),
-            "total": len(lessons),
+            "total": total,
+            "truncated": truncated or len(lessons) > len(lessons_out),
+            "matched_at_least": matched_at_least,
             "source": "jw_lesson_search",
         }
+        if result["truncated"]:
+            result["message"] = (f"当前展示 {len(lessons_out)} 条教学班；学校匹配总数为 {total}。"
+                                 if total is not None else
+                                 f"当前展示 {len(lessons_out)} 条教学班，已确认至少匹配 {matched_at_least} 条；完整总数尚未确认，请缩小关键词。")
+        return result
     except Exception as e:
-        log.warning(f"全校开课查询失败 (student_id={sid}, keyword={keyword}): {e}")
+        log.warning("全校开课查询失败 (%s)", type(e).__name__)
         return {"student_id": sid, "lessons": [], "count": 0,
                 "source": "fallback", "message": "全校开课查询暂不可用，请稍后重试"}

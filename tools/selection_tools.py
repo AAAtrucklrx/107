@@ -8,7 +8,7 @@
 2. evaluate_selection_pressure —— 退补选压力评估：学分总量 vs 上限、冲突、每日负荷、
                                    模拟退课/加课（无排课数据的课程如实标注，不臆造）
 
-数据源：student_courses 本地缓存（fallback 语义，与 course_tools 一致带来源标识）；
+数据源：当前学期教务课表，失败时仅使用同学期缓存（与 course_tools 共用来源标识）；
 未登录返回 locked 提示。评课库/缓存无推荐课程排课信息，候选课无数据时如实说明。
 """
 
@@ -42,20 +42,24 @@ def _load_selections(student_id: str) -> tuple[list[dict] | None, str, str]:
 
     返回 (courses, source, message)；未登录时 courses=None, source="locked"。
     """
-    from tools.course_tools import _is_locked
+    from tools.course_tools import _is_locked, query_schedule
     if _is_locked(student_id):
         return None, "locked", "需登录教务系统后获取个人选课数据"
-    rows = _db().query(
-        "SELECT * FROM student_courses WHERE student_id = ?", (student_id,))
+    schedule = query_schedule.invoke({"student_id": student_id})
+    source = schedule.get("source") or "unavailable"
+    message = schedule.get("message") or ""
+    if source not in {"real", "course_cache", "demo_fixture"}:
+        return None, source, message or "无法确认当前学期课表，暂不计算选课冲突或压力"
+    rows = schedule.get("courses") or []
     courses = [{
         "course_name": r.get("course_name", ""),
         "teacher": r.get("teacher", ""),
         "credits": r.get("credits") or 0,
         "time": r.get("time", ""),
         "location": r.get("location", ""),
-        "semester": r.get("semester", ""),
+        "semester": r.get("semester") or schedule.get("semester", ""),
     } for r in rows]
-    return courses, "fallback", "本地缓存选课/课表数据，仅供参考"
+    return courses, source, message
 
 
 def _match_names(courses: list[dict], names: list[str]) -> tuple[list[dict], list[str]]:
@@ -235,7 +239,7 @@ def check_course_conflict(student_id: str = None, course_names: list[str] = None
         "time_incomplete": incomplete,
         "missing": missing,
         "source": source,
-        "message": message if source == "fallback" else "",
+        "message": message,
         "note": "周次不重叠不算冲突；周次未知按重叠保守判定（已标注）。"
                 "时间不全/无排课数据的课程无法参与精确检测",
     }
@@ -317,7 +321,7 @@ def evaluate_selection_pressure(student_id: str = None, add_courses: list[str] =
         "adds_pending": adds_pending,
         "suggestions": suggestions,
         "source": source,
-        "message": message if source == "fallback" else "",
+        "message": message,
         "note": "学分上限为参考值（默认 30），最终以教务系统为准；"
                 "加课模拟仅对已有排课数据的课程有效，其余如实标注待查证",
     }

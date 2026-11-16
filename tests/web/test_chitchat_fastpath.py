@@ -52,7 +52,7 @@ def test_compose_chitchat_uses_template_without_llm(monkeypatch) -> None:
     state["candidates_found"] = True
     out = compose(state)
     assert called["count"] == 0
-    assert "小蜗" in out["answer"]
+    assert "小蛙助手" in out["answer"]
 
 
 def test_compose_non_chitchat_does_not_use_greeting_template(monkeypatch) -> None:

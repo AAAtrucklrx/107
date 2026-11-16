@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 from contextlib import asynccontextmanager, suppress
 from typing import Any
 
@@ -14,7 +15,8 @@ from starlette.middleware.cors import CORSMiddleware
 
 from xiaowo_web import __version__
 from xiaowo_web.academic import AcademicService
-from xiaowo_web.api.routers import academic, admin, auth, campus, chat, conversations, feedback, review, system
+from xiaowo_web.api.routers import academic, admin, auth, campus, chat, conversations, data, feedback, review, system
+from services.personal_resource_cache import PersonalResourceCache, configure_personal_cache, current_cache
 from xiaowo_web.auth.cas import CasProvider, ExistingCasProvider
 from xiaowo_web.auth.service import AuthService
 from xiaowo_web.auth.mobile import MOBILE_ORIGINS, MobileAuth, bearer_token
@@ -25,6 +27,7 @@ from xiaowo_web.campus.demo import ensure_demo_campus_tool_seed
 from xiaowo_web.errors import ApiError, api_error_handler
 from xiaowo_web.knowledge.semantic_cache import SemanticCache
 from xiaowo_web.evidence.clients import (BaiduSearchClient, BochaWebSearchClient, Crawl4AiClient, SearxngClient, SidecarHealthProvider)
+from xiaowo_web.evidence.sidecar_client import NodeFetchClient, NodeSearchClient
 from xiaowo_web.evidence.extractor import StructuredClaimExtractor
 from xiaowo_web.evidence.pipeline import EvidencePipeline
 from xiaowo_web.evidence.rewrite import QueryRewriter
@@ -59,6 +62,8 @@ def create_app(
     resolved_campus_tool_store = campus_tool_store or CampusToolStore(resolved_settings)
     auth_service = AuthService(resolved_settings, store)
     mobile_service = MobileAuth(resolved_settings) if resolved_settings.mobile_auth_enabled else None
+    personal_cache = (PersonalResourceCache(resolved_settings.app_db_path, resolved_settings.data_key)
+                      if resolved_settings.data_key else None)
     resolved_health_provider = sidecar_health_provider
     evidence_pipeline = None
     resolved_runner = runner
@@ -77,7 +82,12 @@ def create_app(
             defer_cache_write=bool(resolved_settings.web_search_enabled),
         )
         if resolved_settings.web_search_enabled:
-            if resolved_settings.search_provider == "bocha":
+            if resolved_settings.web_sidecar_enabled:
+                search_client = NodeSearchClient(
+                    resolved_settings.web_sidecar_url,
+                    timeout=resolved_settings.web_sidecar_search_timeout_seconds,
+                )
+            elif resolved_settings.search_provider == "bocha":
                 search_client = BochaWebSearchClient(
                     resolved_settings.bocha_api_key,
                     base_url=resolved_settings.bocha_base_url,
@@ -94,14 +104,20 @@ def create_app(
                     resolved_settings.searxng_url,
                     timeout=resolved_settings.search_timeout_seconds,
                 )
-            crawl_client = Crawl4AiClient(
-                resolved_settings.crawl4ai_url,
-                timeout=max(
-                    0.1,
-                    resolved_settings.evidence_timeout_seconds
-                    - resolved_settings.search_timeout_seconds,
-                ),
-            )
+            if resolved_settings.web_sidecar_enabled:
+                crawl_client = NodeFetchClient(
+                    resolved_settings.web_sidecar_url,
+                    timeout=resolved_settings.web_sidecar_fetch_timeout_seconds,
+                )
+            else:
+                crawl_client = Crawl4AiClient(
+                    resolved_settings.crawl4ai_url,
+                    timeout=max(
+                        0.1,
+                        resolved_settings.evidence_timeout_seconds
+                        - resolved_settings.search_timeout_seconds,
+                    ),
+                )
             evidence_pipeline = EvidencePipeline(
                 resolved_settings,
                 search_client,
@@ -112,10 +128,10 @@ def create_app(
                     probe_timeout_seconds=resolved_settings.evidence_extractor_probe_timeout_seconds,
                 ),
                 rewriter=QueryRewriter(),
-                wechat=WechatClient(),
+                wechat=None if resolved_settings.web_sidecar_enabled else WechatClient(),
             )
             shadow_comparer = None
-            if resolved_settings.shadow_compare_enabled:
+            if resolved_settings.shadow_compare_enabled and not resolved_settings.web_sidecar_enabled:
                 # Phase 2 影子对比（2026-09-17）：独立 sqlite，默认关
                 from xiaowo_web.evidence.shadow import ShadowComparer, ShadowStore
 
@@ -145,6 +161,8 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
+        previous_cache = current_cache()
+        configure_personal_cache(personal_cache)
         store.initialize()
         if mobile_service is not None:
             mobile_service.initialize()
@@ -158,26 +176,39 @@ def create_app(
         ):
             ensure_demo_review_seed(resolved_review_store)
         store.recover_interrupted_runs()
-        async def prune_mobile_credentials():
+        def prune_retained_data():
+            store.prune_expired()
+            if personal_cache is not None:
+                personal_cache.prune()
+            if mobile_service is not None:
+                mobile_service.prune()
+
+        await asyncio.to_thread(prune_retained_data)
+
+        async def prune_retained_data_periodically():
             while True:
                 await asyncio.sleep(60)
-                await asyncio.to_thread(mobile_service.prune)
-        mobile_cleanup = asyncio.create_task(prune_mobile_credentials()) if mobile_service is not None else None
+                try:
+                    await asyncio.to_thread(prune_retained_data)
+                except Exception as exc:
+                    logging.getLogger(__name__).error('Data retention cleanup failed: %s', type(exc).__name__)
+        cleanup = asyncio.create_task(prune_retained_data_periodically())
         try:
             yield
         finally:
-            if mobile_cleanup is not None:
-                mobile_cleanup.cancel()
-                with suppress(asyncio.CancelledError):
-                    await mobile_cleanup
+            cleanup.cancel()
+            with suppress(asyncio.CancelledError):
+                await cleanup
             await chat_manager.close()
+            configure_personal_cache(previous_cache)
 
     app = FastAPI(
-        title="小蜗 Web API",
+        title="小蛙助手 API",
         version=__version__,
-        docs_url="/api/docs" if resolved_settings.environment.value == "development" else None,
+        docs_url=("/api/docs" if resolved_settings.environment.value == "development"
+                  and not resolved_settings.api_only else None),
         redoc_url=None,
-        openapi_url="/api/openapi.json",
+        openapi_url=None if resolved_settings.api_only else "/api/openapi.json",
         lifespan=lifespan,
     )
     app.state.settings = resolved_settings
@@ -185,6 +216,7 @@ def create_app(
     app.state.review_store = resolved_review_store
     app.state.auth_service = auth_service
     app.state.mobile_auth = mobile_service
+    app.state.personal_cache = personal_cache
     app.state.chat_manager = chat_manager
     app.state.cas_provider = cas_provider or ExistingCasProvider()
     app.state.sidecar_health_provider = resolved_health_provider
@@ -218,6 +250,7 @@ def create_app(
     async def inject_jw_session(request, call_next):
         token = None
         guard_token = None
+        client = None
         try:
             if request.url.path.startswith("/api/") and request.headers.get("authorization") is not None:
                 # Any Authorization header selects the bearer branch, even if invalid.
@@ -237,10 +270,14 @@ def create_app(
 
                 guard_token = set_access_guard(require_live_mobile_session)
                 client = client_from_verified_payload(resolved[1]) if resolved else None
+                if client is not None:
+                    from xiaowo_web.auth.mobile_connections import attach_connection_reporter
+                    attach_connection_reporter(client, mobile_service, raw, resolved[1])
                 request.state.jw_identity = resolved[0].profile if client is not None else {}
                 request.state.jw_session = client is not None
                 token = set_client(client)
-            elif request.url.path.startswith("/api/") and request.cookies.get("xiaowo_jw"):
+            elif (not resolved_settings.api_only and request.url.path.startswith("/api/")
+                  and request.cookies.get("xiaowo_jw")):
                 from services.jw_session import client_from_request, set_client
 
                 client = client_from_request(request)
@@ -256,6 +293,11 @@ def create_app(
                         request.state.jw_identity = {}
             return await call_next(request)
         finally:
+            if client is not None:
+                reporter = getattr(client, '_xiaowo_connection_report', None)
+                if reporter is not None:
+                    await asyncio.to_thread(reporter, client)
+                client.session.close()
             if token is not None:
                 from services.jw_session import reset_client
 
@@ -287,10 +329,13 @@ def create_app(
     prefix = "/api/v1"
     app.include_router(system.router, prefix=prefix)
     app.include_router(auth.router, prefix=prefix)
+    if not resolved_settings.api_only:
+        app.include_router(auth.browser_router, prefix=prefix)
     app.include_router(mobile_auth.router, prefix=prefix)
     app.include_router(conversations.router, prefix=prefix)
     app.include_router(chat.router, prefix=prefix)
     app.include_router(academic.router, prefix=prefix)
+    app.include_router(data.router, prefix=prefix)
     app.include_router(campus.router, prefix=prefix)
     app.include_router(review.router, prefix=prefix)
     app.include_router(feedback.router, prefix=prefix)
@@ -298,7 +343,7 @@ def create_app(
 
     frontend_dist = PROJECT_ROOT / "frontend" / "dist"
     assets_dir = frontend_dist / "assets"
-    if (frontend_dist / "index.html").is_file():
+    if not resolved_settings.api_only and (frontend_dist / "index.html").is_file():
         if assets_dir.is_dir():
             app.mount("/assets", StaticFiles(directory=assets_dir), name="frontend-assets")
 

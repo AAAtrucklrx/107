@@ -86,6 +86,7 @@ def test_legacy_table_gets_kind_and_limitations_columns(tmp_path) -> None:
     cache = SemanticCache(path, embedder=_fake_embedder(), threshold=0.5)
     hit = cache.lookup(Q, "demo", now=2001.0)
     assert hit is not None and hit["kind"] == "local" and hit["limitations"] == []
+    assert hit["policy_version"] == 0, "Migrated old rows retain unknown provenance and cannot be served by the runner."
     # 新写入必须带上新列
     assert cache.store("学生证补办", "新答案", "demo", kind="web", limitations=["x"]) is True
     assert cache.lookup("学生证补办", "demo")["kind"] == "web"
@@ -261,6 +262,10 @@ class _StubCache:
 
 
 def _hit(payload: dict) -> AnswerBundle:
+    # These tests exercise restoring approved hits; unversioned legacy rows are
+    # rejected separately by test_semantic_cache_boundaries.
+    from xiaowo_web.chat.cache_policy import CACHE_POLICY_VERSION
+    payload = {"policy_version": CACHE_POLICY_VERSION, **payload}
     runner = LegacyQaRunner(run_qa_func=lambda *_a, **_k: {}, semantic_cache=_StubCache(payload))
     return asyncio.run(runner.run(_request()))
 

@@ -13,17 +13,22 @@ from typing import Any, Callable, Protocol
 from urllib.parse import urlsplit, urlunsplit
 
 from xiaowo_web.chat.models import AnswerBundle, QaRunRequest
+from xiaowo_web.chat.cache_policy import (
+    CACHE_POLICY_VERSION, PERSONAL_TOOLS, answer_allows_cache, cached_answer_is_safe,
+    request_allows_cache, tools_allow_cache, tool_data_scope,
+)
 from xiaowo_web.evidence.trust import SourceTrustStore
+from xiaowo_web.evidence.excerpts import public_excerpt
+from agents.qa.domain import is_pure_greeting
+from xiaowo_web.chat.privacy import is_personal_query
 
 
 _URL_PATTERN = re.compile(r"https?://[^\s<>\]】)）]+", re.IGNORECASE)
 _INLINE_CITATION = re.compile(r"\[\d+\]")
-# 时效词（2026-09-04：此类问题的回答会过期 → 不入语义缓存）
-_TIME_SENSITIVE = re.compile(r"(?:最新|最近|近期|近日|最近几天|今天|现在|当前|截至|刚刚|本周|本月|今年|目前|现行|还有效吗)")
 
 # ── 闲聊入口快路径（2026-09-03：短问候句走模板，跳过知识库检索与整个 QA 图） ──
 _CHITCHAT_WORDS_CACHE: tuple[str, ...] | None = None
-_CHITCHAT_REPLY = "你好呀！我是小蜗，科大校园智能助手，有什么可以帮你？"
+_CHITCHAT_REPLY = "你好呀！我是小蛙助手，科大校园智能助手，有什么可以帮你？"
 
 
 def _chitchat_words() -> tuple[str, ...]:
@@ -41,11 +46,8 @@ def _chitchat_words() -> tuple[str, ...]:
 
 
 def is_chitchat_query(question: str) -> bool:
-    """闲聊判定：仅当问题短（≤12 字）且含问候特征词（避免误判真实问题）。"""
-    q = (question or "").strip().lower()
-    if not q or len(q) > 12:
-        return False
-    return any(word in q for word in _chitchat_words())
+    """全句匹配纯问候；带实际任务的句子不走模板。"""
+    return is_pure_greeting(question)
 
 
 def chitchat_reply() -> AnswerBundle:
@@ -57,6 +59,7 @@ def chitchat_reply() -> AnswerBundle:
             "status": "confirmed", "evidence": [],
         }],
         sources=[], limitations=[], terminal_reason="local_answer",
+        retrieval={"conversation_complete": True, "completion_reason": "conversation_complete", "web_attempted": False},
     )
 _TOOL_TITLES = {
     "query_schedule": "个人课表",
@@ -77,8 +80,10 @@ _TOOL_TITLES = {
     "check_course_conflict": "独立课表冲突检查",
     "evaluate_selection_pressure": "退补选压力评估",
     "render_link": "校园官方入口",
-    "query_activities": "青春科大公开活动",
-    "search_faq": "小蜗校园知识库",
+    "query_activities": "青春科大可报名活动",
+    "get_my_young_overview": "青春科大本人五育",
+    "get_my_young_pending": "青春科大本人待参与活动",
+    "search_faq": "小蛙助手校园知识库",
 }
 _RESULT_COLLECTION_KEYS = frozenset({
     "activities", "conflicts", "courses", "data", "events", "exams", "grades",
@@ -90,19 +95,13 @@ _RESULT_METADATA_KEYS = frozenset({
 })
 
 
-_PERSONAL_TOOLS = frozenset({
-    "query_schedule", "query_daily_schedule", "query_grade", "calc_gpa", "query_exam",
-    "query_course_selection", "get_my_program", "get_program_progress", "plan_semester",
-    "import_schedule",
-    # 日程类同样是个人数据：用它答出来的话绝不能进共享语义缓存（2026-09-18 补）
-    "get_week_view", "get_day_view", "add_event", "check_conflict",
-})
+_PERSONAL_TOOLS = PERSONAL_TOOLS
 
 
 def _used_personal_tools(tool_results: list[dict]) -> bool:
     """本轮回答是否消费了个人数据工具结果——个人化回答禁止写语义缓存。"""
     for r in tool_results or []:
-        if isinstance(r, dict) and str(r.get("tool") or "") in _PERSONAL_TOOLS and r.get("status") == "done":
+        if isinstance(r, dict) and str(r.get("tool") or "") in _PERSONAL_TOOLS:
             return True
     return False
 
@@ -142,6 +141,10 @@ def _tool_result_is_usable(entry: dict[str, Any]) -> bool:
     if entry.get("status") != "done" or not isinstance(entry.get("result"), dict):
         return False
     result = entry["result"]
+    if result.get("outcome") in {"ok", "empty", "partial"}:
+        return True
+    if result.get("outcome") in {"auth_required", "unavailable", "unsupported"}:
+        return False
     if result.get("error") or result.get("success") is False or result.get("found") is False:
         return False
     present_collections = [key for key in _RESULT_COLLECTION_KEYS if key in result]
@@ -181,7 +184,7 @@ def _candidate_records(
         title = str(candidate.get("title") or candidate.get("subcategory") or "本地知识片段").strip()
         relevance = _score(candidate.get("score"))
         source_id = "local-" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]
-        institution = str(candidate.get("institution") or (decision.institution if decision else "") or "小蜗本地知识库")
+        institution = str(candidate.get("institution") or (decision.institution if decision else "") or "小蛙助手本地知识库")
         level = str(candidate.get("source_level") or candidate.get("level") or (decision.level if decision else "local_curated"))
         tags = list(candidate.get("tags") or ())
         if candidate.get("namespace") == "demo" and "demo" not in tags:
@@ -199,6 +202,10 @@ def _candidate_records(
             "tags": tags,
             "relevance_score": relevance,
         }
+        if candidate.get("scope") != "account" and "personal" not in tags:
+            source.update(public_excerpt(candidate.get("content")))
+            if source.get("excerpt"):
+                source["excerpt_kind"] = "local_chunk"
         evidence = {
             "source_id": source_id,
             "evidence_type": "local",
@@ -230,11 +237,11 @@ def _tool_records(tool_results: list[dict[str, Any]]) -> list[tuple[dict[str, An
             continue
         seen.add(identity)
         source_label = str(result.get("source") or "").strip()
-        cached = source_label.casefold() in {"fallback", "cache", "cached"} or "缓存" in source_label
+        cached = source_label.casefold() in {"fallback", "cache", "cached", "personal_cache", "course_cache"} or "缓存" in source_label
         institution = (
             source_label
             if source_label and source_label.casefold() not in {"real", "fallback", "cache", "cached"}
-            else ("小蜗本地缓存" if cached else "小蜗校园数据工具")
+            else ("小蛙助手本地缓存" if cached else "小蛙助手校园数据工具")
         )
         source_id = "tool-" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]
         source = {
@@ -250,7 +257,8 @@ def _tool_records(tool_results: list[dict[str, Any]]) -> list[tuple[dict[str, An
             # 2026-09-18：带出**工具名**，下游才能区分"公开工具结果"（教师评价/课程对比/
             # 空教室…可以进联网合并）与"个人数据"（成绩/课表/考试…绝不外带）
             "tool": tool_name,
-            "tags": ["personal"] if tool_name not in {"render_link", "query_activities", "search_faq"} else [],
+            "scope": tool_data_scope(tool_name, result),
+            "tags": ["personal"] if tool_data_scope(tool_name, result) == "account" else [],
         }
         evidence = {
             "source_id": source_id,
@@ -325,17 +333,17 @@ class LegacyQaRunner:
         # 闲聊入口快路径：问候/道谢等短句直接模板回应，跳过批准索引检索与 QA 图
         if is_chitchat_query(request.question):
             return chitchat_reply()
-        # 语义缓存查询：公共知识问题命中时直接返回历史答案（毫秒级）。
-        # 个人化回答不写缓存（见下方写入条件），但读缓存对全员开放——
-        # 公共问题的答案与提问者身份无关。
+        # Shared-cache eligibility must be checked before lookup, so old answers
+        # cannot bypass live tools, current authorization or conversation context.
         namespace = "demo" if request.principal.auth_mode == "demo" else "production"
+        cache_eligible = request_allows_cache(request)
         cached = None
-        if self._semantic_cache is not None:
+        if self._semantic_cache is not None and cache_eligible:
             try:
                 cached = self._semantic_cache.lookup(request.question, namespace)
             except Exception:
                 cached = None  # 缓存层任何异常都旁路，不影响主链路
-        if cached is not None:
+        if cached is not None and cached_answer_is_safe(cached):
             if request.emit_stage is not None:
                 request.emit_stage("缓存命中", f"⚡ 语义缓存命中（相似度 {cached['score']}）")
             # 2026-09-17 修 P1-3：还原**原始来源**（缓存里现在会存 sources）。
@@ -433,6 +441,7 @@ class LegacyQaRunner:
         call = partial(runner, request.question, **call_args)
         loop = asyncio.get_running_loop()
         from services.jw_session import in_thread_context
+        local_started = loop.time()
         result = dict(await loop.run_in_executor(self._executor, in_thread_context(call)))
         merged_candidates: list[dict[str, Any]] = []
         seen_candidates: set[str] = set()
@@ -451,6 +460,22 @@ class LegacyQaRunner:
             merged_candidates.append(candidate)
         result["candidates"] = merged_candidates
         result["candidates_found"] = bool(result.get("candidates_found") or approved_found)
+        # Public discovery composition uses only recommendation tool evidence.
+        # Keep retrieval metadata aligned with the evidence actually consumed,
+        # including approved candidates merged above after QA has returned.
+        discovery_results = result.get("tool_results") or []
+        discovery_only = bool(discovery_results) and all(
+            isinstance(entry, dict)
+            and entry.get("tool") == "recommend_courses"
+            and isinstance(entry.get("result"), dict)
+            and entry["result"].get("mode") == "discovery"
+            and entry["result"].get("source") != "exact_course"
+            for entry in discovery_results
+        )
+        if discovery_only:
+            result["candidates"] = []
+            result["candidates_found"] = False
+            approved_limitations = []
         answer = str(result.get("answer") or result.get("clarify_question") or "").strip()
         if not answer:
             answer = "暂时没有形成可用回答。"
@@ -476,6 +501,10 @@ class LegacyQaRunner:
                 "decision": str(entry.get("decision") or "retrieve"),
                 "reason": str(entry.get("reason") or "").strip(),
             })
+        private_run = is_personal_query(request.question) or any((entry.get("result") or {}).get("scope") == "account" for entry in tool_results)
+        if private_run:
+            for thought in thoughts:
+                thought["reason"] = "根据当前账号工具状态处理本次查询。"
         thoughts.sort(key=lambda item: (item["round"], len(str(item["reason"]))))
         tool_records = _tool_records(tool_results)
         candidate_records = _candidate_records(candidates, self._trust_store)
@@ -483,10 +512,36 @@ class LegacyQaRunner:
         # 结构信号（见 AnswerBundle.retrieval 的说明）：只把**可靠**的判据往外传，
         # 相关度分数一并带上仅供排查，切勿用于判定。
         retrieval_signal: dict[str, Any] = {
+            "effective_query": str(result.get("effective_query") or request.question),
+            "public_query": str(result.get("public_query") or ""),
+            "clarification_needed": bool(result.get("clarification_needed") or result.get("clarify_question")),
             "candidates_found": bool(result.get("candidates_found")),
             "candidate_count": len(candidates or []),
+            "generation_degraded": bool(result.get("error")),
+            "conversation_complete": bool(result.get("conversation_complete")) and not tool_results and not result.get("error"),
             "tool_used": bool(tool_records),
+            "tool_outcomes": [{"tool": str(entry.get("tool") or ""),
+                               "outcome": str((entry.get("result") or {}).get("outcome") or ("error" if entry.get("status") == "error" else "legacy")),
+                               "scope": tool_data_scope(str(entry.get("tool") or ""), entry.get("result") or {}),
+                               "complete": (entry.get("result") or {}).get("complete"),
+                               "retryable": (entry.get("result") or {}).get("retryable", False)}
+                              for entry in tool_results],
+            "young_tasks": list(result.get("young_tasks") or []),
+            "phase_timings_ms": {"classify_retrieve": result.get("parse_ms"),
+                                 "local_qa": round((loop.time() - local_started) * 1000, 2)},
+            "fallback_reason": "local_tool_outcome" if any((entry.get("result") or {}).get("outcome") for entry in tool_results) else "local_answer",
+            # Failed tools may have no source record. Keep the safety decision
+            # when EvidenceAwareRunner owns the final cache write.
+            "cache_eligible": cache_eligible and tools_allow_cache(tool_results),
         }
+        tasks = set(result.get("young_tasks") or [])
+        if "rules" in tasks and not result.get("candidates_found") and not any(
+            entry.get("tool") == "search_faq" and (entry.get("result") or {}).get("found")
+            for entry in tool_results
+        ):
+            retrieval_signal["unanswered_public_tasks"] = ["young_rules"]
+        retrieval_signal["tool_timings_ms"] = [{"tool": entry.get("tool"), "elapsed_ms": entry.get("elapsed_ms")}
+                                                for entry in tool_results if entry.get("elapsed_ms") is not None]
         try:
             retrieval_signal["top_score"] = round(
                 max((float(c.get("score") or 0) for c in (candidates or [])), default=0.0), 4
@@ -509,6 +564,9 @@ class LegacyQaRunner:
             claim_kind = "recommendation"
         else:
             claim_kind = "factual"
+        if claim_kind == "chitchat" and not tool_records and not result.get("candidates_found"):
+            # Unmatched knowledge candidates are not sources for a conversation.
+            sources, evidence = [], []
         # 2026-09-04：链路降级（LLM 不可用/返回空等 error）不算确认，
         # 防止降级内容被当作证据并写入语义缓存
         claim_status = (
@@ -518,6 +576,7 @@ class LegacyQaRunner:
         )
         claim = {
             "claim_id": "c1",
+            "verification_scope": "answer",
             "text": answer,
             "kind": claim_kind,
             "status": claim_status,
@@ -545,8 +604,9 @@ class LegacyQaRunner:
             and self._semantic_cache is not None
             and claim_status == "confirmed"
             and not result.get("error")
-            and not _TIME_SENSITIVE.search(request.question)
+            and retrieval_signal["cache_eligible"]
             and not _used_personal_tools(tool_results)
+            and answer_allows_cache(answer, sources, result.get("structured"))
         ):
             try:
                 self._semantic_cache.store(
@@ -556,6 +616,7 @@ class LegacyQaRunner:
                     sources=list(sources),   # P1-3：连来源一起存，命中时还原
                     kind="local",
                     limitations=list(limitations),
+                    policy_version=CACHE_POLICY_VERSION,
                 )
             except Exception:
                 pass  # 缓存写入失败不影响回答
@@ -573,7 +634,7 @@ class LegacyQaRunner:
                 else None
             ),
             intent_top3=list(result.get("intent_top3") or []),
-            rewritten_query=str(result.get("rewritten_query") or ""),
+            rewritten_query="" if private_run else str(result.get("rewritten_query") or ""),
             rewrite_ms=result.get("rewrite_ms"),
             rewrite_fallback=result.get("rewrite_fallback"),
             cache_source_hashes=source_hashes,

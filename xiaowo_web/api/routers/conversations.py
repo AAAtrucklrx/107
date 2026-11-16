@@ -67,6 +67,7 @@ async def delete_conversation(
     request: Request,
     principal: Annotated[Principal, Depends(require_mutation)],
 ) -> dict:
+    request.app.state.chat_manager.cancel_history(principal, conversation_id)
     if not request.app.state.store.delete_conversation(conversation_id, _history_owner(principal)):
         raise ApiError(404, "CONVERSATION_NOT_FOUND", "没有找到该会话。")
     return {"deleted": True}
@@ -77,5 +78,6 @@ async def delete_all_conversations(
     request: Request,
     principal: Annotated[Principal, Depends(require_mutation)],
 ) -> dict:
+    request.app.state.chat_manager.cancel_history(principal)
     count = request.app.state.store.delete_all_conversations(_history_owner(principal))
     return {"deleted": count}

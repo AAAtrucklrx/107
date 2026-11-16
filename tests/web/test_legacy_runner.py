@@ -153,7 +153,7 @@ def test_chitchat_question_skips_qa_pipeline() -> None:
         runner.close()
 
     assert calls["count"] == 0
-    assert "小蜗" in answer.markdown
+    assert "小蛙助手" in answer.markdown
     assert answer.claims[0]["kind"] == "chitchat"
     assert answer.claims[0]["status"] == "confirmed"
     assert answer.sources == []
