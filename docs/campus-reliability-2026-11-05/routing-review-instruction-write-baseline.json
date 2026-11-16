@@ -1,0 +1,32 @@
+{
+  "source": "before",
+  "created_at": "2026-11-05T14:09:39.903220+00:00",
+  "query": "怎么在我的日程里添加一个活动？",
+  "rows": [
+    {
+      "round": 1,
+      "decision": "call_tool",
+      "calls": [
+        {
+          "tool": "query_activities",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "decision": "compose",
+      "calls": []
+    },
+    {
+      "round": 3,
+      "decision": "compose",
+      "calls": []
+    }
+  ],
+  "mode": "Synthetic decision-only; no tool execution",
+  "source_sha256": {
+    "agents/qa/domain.py": "162d7c92dce8155b568d9221c822073326684638c6144f043d3cfae490daf0dc",
+    "agents/qa/nodes.py": "8e2eaa1558e12775f2eae05f8059545378165048b0411494045ac81b5cbee780"
+  }
+}

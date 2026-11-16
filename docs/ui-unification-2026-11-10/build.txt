@@ -1,0 +1,89 @@
+
+> xiaowo-workbench@0.1.0 build
+> tsc -b && vite build
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 2268 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                         0.85 kB │ gzip:   0.47 kB
+dist/assets/lt.1c8ba56c4cd96839.5-19HK1z_j.woff2        8.50 kB
+dist/assets/lt.246f7ce5260e8e3e.3-fMqUYPn-.woff2       23.34 kB
+dist/assets/lt.c77fd348439af20e.1-oQvm6kWE.woff2       23.59 kB
+dist/assets/lt.e4bf938f700cee4e.4-BOfdla1z.woff2       24.83 kB
+dist/assets/lt.0ac29c0be305bc1f.2-CLeykce0.woff2       28.02 kB
+dist/assets/lt.a6a7c6e600ff19f0.0-C8fvtmz-.woff2       30.72 kB
+dist/assets/cs.2f934f6a30be65c8.0-Dh_VAZbO.woff2       49.49 kB
+dist/assets/cs.cff9af74f3741baf.1-CvAKNDkm.woff2       60.11 kB
+dist/assets/cs.0a2bcde63f0ee024.2-CYE8Y5Wo.woff2       66.58 kB
+dist/assets/cs.b9dd9990c4e70f2d.3-OItIKwWJ.woff2       68.48 kB
+dist/assets/cs.77ad5100083db1de.4-cQhYmBzx.woff2       70.16 kB
+dist/assets/cs.e851aa7736638ddf.49-Ct4Bq1Jp.woff2      71.46 kB
+dist/assets/cs.420808337216d98a.5-DFHOnDeH.woff2       72.42 kB
+dist/assets/cs.1dbe1c54c0ad524b.6-ec_mMiqe.woff2       75.64 kB
+dist/assets/cs.ed58b14505caca5a.7-luYzuAkb.woff2       78.22 kB
+dist/assets/cs.6f2593f221c73e6a.9-DUc8nBWX.woff2       78.49 kB
+dist/assets/cs.0c0c93c6a76b948c.8-DkBE_Wy5.woff2       78.60 kB
+dist/assets/cs.6ac14e3b704c950f.10-DCrr426E.woff2      79.17 kB
+dist/assets/cs.141da5f0dc12316c.12-BRIaoXlU.woff2      81.50 kB
+dist/assets/cs.af8da91ea228d8ab.11-L102rh0p.woff2      81.80 kB
+dist/assets/cs.c41a65c89ff7abe2.13-BzondNcj.woff2      81.83 kB
+dist/assets/cs.6ffdd5493465a1ff.16-Cu564lI_.woff2      81.90 kB
+dist/assets/cs.095a221022c600d3.15-CXGIAxwQ.woff2      82.05 kB
+dist/assets/cs.e84f7cf1ae448570.17-J7WuErvy.woff2      82.48 kB
+dist/assets/cs.64e92d707619091c.14-BDM9ZNVr.woff2      82.64 kB
+dist/assets/cs.676016cc32fdd564.20-eg42l5cR.woff2      84.03 kB
+dist/assets/cs.a71630d21ac638b5.23-DvUq5r32.woff2      84.24 kB
+dist/assets/cs.7b4b64f28d8f845a.21-DemeEOxI.woff2      84.82 kB
+dist/assets/cs.52d1f6ea493e9986.25-CRI0IZGD.woff2      86.54 kB
+dist/assets/cs.310709743b8ca816.28-Ccg1MjXI.woff2      86.77 kB
+dist/assets/cs.5b904a0fa6f4effd.18-I5cCw9ZS.woff2      86.79 kB
+dist/assets/cs.ffafe949cb5fc0d4.27-DgpcZ2kG.woff2      86.89 kB
+dist/assets/cs.bce8f5e6414f421c.22-7jxNmflU.woff2      86.94 kB
+dist/assets/cs.110c877f86ac5d85.26-bJt5ti2G.woff2      88.58 kB
+dist/assets/cs.bed5a9f90c41657c.30-BRRVApmh.woff2      88.98 kB
+dist/assets/cs.4c4e12ac93f9ad70.19-B7ZGePqo.woff2      89.48 kB
+dist/assets/cs.4d27a9d86130a78f.29-ewCZ8AEc.woff2      90.63 kB
+dist/assets/cs.cfab7f2372445257.24-BGjcxqxA.woff2      90.66 kB
+dist/assets/cs.00e5e326abdd742f.32-BBLqA9Dv.woff2      91.90 kB
+dist/assets/cs.9429c3c224ecc664.31-CulQvUC4.woff2      94.40 kB
+dist/assets/cs.cccfe8627a70856c.34-DGpvqxzt.woff2      96.52 kB
+dist/assets/cs.6ca1c59e5f9c131e.33-BZli7i9Z.woff2      96.70 kB
+dist/assets/cs.07049c65c3675ff8.36-D85GF0ry.woff2      97.48 kB
+dist/assets/cs.4f183c581c5241b8.35-B-IyTAZC.woff2      98.40 kB
+dist/assets/cs.63f8a16ecec3548a.37-u-UORq8j.woff2      99.80 kB
+dist/assets/cs.b4dc7107cc4fed1a.47-CL3_0Rzs.woff2      99.90 kB
+dist/assets/cs.3436af72e50c93db.38-BUaalFNq.woff2     101.38 kB
+dist/assets/cs.e7c824f4f29bda10.40-DlPl_L8S.woff2     102.04 kB
+dist/assets/cs.674a7eef87c03f30.45-CXI5KDak.woff2     103.16 kB
+dist/assets/cs.cf03b249f24d5a05.44-CqgyuHNW.woff2     103.34 kB
+dist/assets/cs.5a57e2c0f0e251c3.46-w8K-hXll.woff2     104.81 kB
+dist/assets/cs.79f31a96df0d4ce6.42-KldxnHre.woff2     105.49 kB
+dist/assets/cs.879a7489d2d98db2.39-Bk47-Mf_.woff2     105.91 kB
+dist/assets/cs.b5194d6a46db5ca6.43-DV0tVlvh.woff2     106.36 kB
+dist/assets/cs.2063412ee3302e36.41-DBghmzwJ.woff2     108.82 kB
+dist/assets/cs.22023aabe95a5c44.48-CpaTO549.woff2     109.78 kB
+dist/assets/naiwa-main-YCZ5mjkq.png                   230.75 kB
+dist/assets/moorland-dark-CNX2Xqn9.png              2,286.41 kB
+dist/assets/naiwa-laugh-hub-B6FJa2QU.gif            2,964.19 kB
+dist/assets/cloud-leisure-CEEphP97.png             10,087.43 kB
+dist/assets/RenderedAnswer-BoXZUg4c.css                 2.76 kB │ gzip:   0.78 kB
+dist/assets/CampusWorkspace-CCaEIbBl.css               13.68 kB │ gzip:   2.63 kB
+dist/assets/AcademicWorkspace-CsvAJatN.css             31.19 kB │ gzip:   4.72 kB
+dist/assets/index-Diz3EZrw.css                        295.36 kB │ gzip:  69.32 kB
+dist/assets/arrow-up-right-CS3bqhaU.js                  0.15 kB │ gzip:   0.15 kB
+dist/assets/clock-3-Dwsb-pbZ.js                         0.15 kB │ gzip:   0.15 kB
+dist/assets/external-link-CMbiwINv.js                   0.24 kB │ gzip:   0.18 kB
+dist/assets/rolldown-runtime-hePW80VL.js                0.71 kB │ gzip:   0.42 kB
+dist/assets/web-8K4FRA3O.js                             0.76 kB │ gzip:   0.35 kB
+dist/assets/web-_J_2fWpE.js                             1.10 kB │ gzip:   0.53 kB
+dist/assets/AdminToolsWorkspace-K4P_QdlJ.js            13.62 kB │ gzip:   4.18 kB
+dist/assets/ReviewWorkspace-C9M09f37.js                31.74 kB │ gzip:   9.79 kB
+dist/assets/CampusWorkspace-D1mcwW9z.js                37.89 kB │ gzip:  12.01 kB
+dist/assets/react-vendor-D0Ec-185.js                  189.60 kB │ gzip:  59.61 kB
+dist/assets/AcademicWorkspace-sbS9CTL5.js             256.39 kB │ gzip:  75.75 kB
+dist/assets/index-Ct5v--qa.js                         293.18 kB │ gzip:  96.70 kB
+dist/assets/RenderedAnswer-CDfEJ18h.js                343.38 kB │ gzip: 105.47 kB
+
+✓ built in 1.23s

@@ -1,0 +1,35 @@
+{
+  "backend_full": {
+    "passed": 1926,
+    "failed": 0,
+    "seconds": 124.94,
+    "log": "backend-full-final.log"
+  },
+  "associated_after_legacy_fix": {
+    "passed": 15,
+    "failed": 0,
+    "seconds": 8.26,
+    "log": "backend-associated.log"
+  },
+  "frontend_cache_related": {
+    "passed": 56,
+    "failed": 0
+  },
+  "environment": {
+    "dotenv_disabled": true,
+    "proxy_environment_removed": [
+      "ALL_PROXY",
+      "all_proxy",
+      "HTTP_PROXY",
+      "http_proxy",
+      "HTTPS_PROXY",
+      "https_proxy",
+      "NO_PROXY",
+      "no_proxy"
+    ],
+    "llm_and_embedding_credentials": "synthetic only",
+    "llm_and_embedding_base": "http://127.0.0.1:9/v1"
+  },
+  "deployment_record": "../real-mobile-compact-2026-11-07/deployment.json",
+  "real_school_account_acceptance": false
+}

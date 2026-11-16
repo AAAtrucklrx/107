@@ -1,0 +1,7 @@
+{
+  "result": "deployed",
+  "code_files": 9,
+  "backup": "/var/backups/xiaowa-encrypted/releases/academic-124-20261029T094912Z.tar.gcm",
+  "live": 200,
+  "hashes_match": true
+}

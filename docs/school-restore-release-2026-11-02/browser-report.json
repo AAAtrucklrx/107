@@ -1,0 +1,30 @@
+{
+  "syntheticOnly": true,
+  "scenarios": [
+    {
+      "schoolFailure": false,
+      "counts": {
+        "/config/public": 1,
+        "/auth/mobile/session": 1,
+        "/conversations": 2,
+        "/auth/mobile/connections/check": 1,
+        "/academic/schedule": 1,
+        "/academic/overview": 2,
+        "/campus/activities": 1,
+        "/academic/young": 1
+      }
+    },
+    {
+      "schoolFailure": true,
+      "counts": {
+        "/config/public": 2,
+        "/auth/mobile/session": 2,
+        "/conversations": 2,
+        "/auth/mobile/connections/check": 2,
+        "/campus/activities": 1,
+        "/academic/young": 1
+      }
+    }
+  ],
+  "errors": []
+}

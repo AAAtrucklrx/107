@@ -1,0 +1,152 @@
+{
+  "dataset": "public read-only SQLite snapshot",
+  "network_calls": 0,
+  "private_data_used": false,
+  "comment_content_exported": false,
+  "rated_pages": 5509,
+  "cases": [
+    {
+      "case": "water",
+      "mode": "discovery",
+      "public_candidates": 5509,
+      "returned_courses": 5,
+      "identified_returned_courses": 5,
+      "anonymous_ms": 1342.69,
+      "synthetic_identity_ms": 400.59,
+      "passed": true
+    },
+    {
+      "case": "easy",
+      "mode": "discovery",
+      "public_candidates": 5509,
+      "returned_courses": 5,
+      "identified_returned_courses": 5,
+      "anonymous_ms": 486.75,
+      "synthetic_identity_ms": 416.3,
+      "passed": true
+    },
+    {
+      "case": "grading",
+      "mode": "discovery",
+      "public_candidates": 5509,
+      "returned_courses": 5,
+      "identified_returned_courses": 5,
+      "anonymous_ms": 480.8,
+      "synthetic_identity_ms": 408.41,
+      "passed": true
+    },
+    {
+      "case": "art",
+      "mode": "discovery",
+      "public_candidates": 71,
+      "returned_courses": 5,
+      "identified_returned_courses": 5,
+      "anonymous_ms": 299.9,
+      "synthetic_identity_ms": 321.25,
+      "passed": true
+    },
+    {
+      "case": "music",
+      "mode": "discovery",
+      "public_candidates": 11,
+      "returned_courses": 5,
+      "identified_returned_courses": 5,
+      "anonymous_ms": 293.9,
+      "synthetic_identity_ms": 293.87,
+      "passed": true
+    },
+    {
+      "case": "culture",
+      "mode": "discovery",
+      "public_candidates": 104,
+      "returned_courses": 5,
+      "identified_returned_courses": 5,
+      "anonymous_ms": 369.27,
+      "synthetic_identity_ms": 303.34,
+      "passed": true
+    },
+    {
+      "case": "general_elective",
+      "mode": "discovery",
+      "public_candidates": 554,
+      "returned_courses": 5,
+      "identified_returned_courses": 5,
+      "anonymous_ms": 307.99,
+      "synthetic_identity_ms": 313.01,
+      "passed": true
+    },
+    {
+      "case": "outside_plan",
+      "mode": "discovery",
+      "public_candidates": 5509,
+      "returned_courses": 5,
+      "identified_returned_courses": 5,
+      "anonymous_ms": 409.57,
+      "synthetic_identity_ms": 455.26,
+      "passed": true
+    },
+    {
+      "case": "exclude_professional",
+      "mode": "discovery",
+      "public_candidates": 3343,
+      "returned_courses": 5,
+      "identified_returned_courses": 5,
+      "anonymous_ms": 377.95,
+      "synthetic_identity_ms": 363.94,
+      "passed": true
+    },
+    {
+      "case": "exclude_general",
+      "mode": "discovery",
+      "public_candidates": 4955,
+      "returned_courses": 5,
+      "identified_returned_courses": 5,
+      "anonymous_ms": 441.53,
+      "synthetic_identity_ms": 388.93,
+      "passed": true
+    },
+    {
+      "case": "program_only",
+      "mode": "program_plan",
+      "public_candidates": 0,
+      "returned_courses": 0,
+      "identified_returned_courses": 5,
+      "anonymous_ms": 395.74,
+      "synthetic_identity_ms": 387.0,
+      "passed": true
+    },
+    {
+      "case": "teacher_only",
+      "mode": "discovery",
+      "public_candidates": 554,
+      "returned_courses": 0,
+      "identified_returned_courses": 0,
+      "anonymous_ms": 329.37,
+      "synthetic_identity_ms": 286.49,
+      "passed": true
+    },
+    {
+      "case": "attendance_only",
+      "mode": "discovery",
+      "public_candidates": 554,
+      "returned_courses": 5,
+      "identified_returned_courses": 5,
+      "anonymous_ms": 309.59,
+      "synthetic_identity_ms": 309.09,
+      "passed": true
+    },
+    {
+      "case": "no_preferences",
+      "mode": "unspecified",
+      "clarification_required": true
+    },
+    {
+      "case": "multi_turn_reset",
+      "mode": "discovery",
+      "returned_courses": 5,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "timing_note": "First case includes cold evidence cache; later cases reuse public cached evidence. Timings are local, not a service-level guarantee."
+}

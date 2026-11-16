@@ -1,0 +1,3363 @@
+{
+  "mode": "real-embedding-deterministic-fallback",
+  "embedding": "api",
+  "retrieval": "synthetic empty",
+  "account": "synthetic",
+  "cases": [
+    {
+      "id": "A01",
+      "query": "我这周课程很多，不想再选课了，推荐几个周末可以报名的校园美育活动，最好在西区",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.6521
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.6482
+          },
+          {
+            "intent": "知识问答",
+            "score": 0.5632
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "我这周课程很多，不想再选课了，推荐几个周末可以报名的校园美育活动，最好在西区",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "query_activities"
+      ],
+      "calls": [
+        {
+          "tool": "query_activities",
+          "args": {
+            "module": "m",
+            "time_window": "周末"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：activities"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 11,
+      "errors": []
+    },
+    {
+      "id": "A02",
+      "query": "不要推荐课程，帮我看看青春科大最近有什么志愿服务可以参加",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.725
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.6212
+          },
+          {
+            "intent": "知识问答",
+            "score": 0.5547
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "不要推荐课程，帮我看看青春科大最近有什么志愿服务可以参加",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "query_activities"
+      ],
+      "calls": [
+        {
+          "tool": "query_activities",
+          "args": {
+            "keyword": "志愿"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：activities"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "A03",
+      "query": "成绩的事先不管了，推荐几个今晚的校内讲座吧",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.7299
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.6507
+          },
+          {
+            "intent": "查空教室",
+            "score": 0.586
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "成绩的事先不管了，推荐几个今晚的校内讲座吧",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "query_activities"
+      ],
+      "calls": [
+        {
+          "tool": "query_activities",
+          "args": {
+            "keyword": "讲座"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：activities"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "A04",
+      "query": "先看一下我明天的课表，再帮我推荐近期可以报名的活动",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.8433
+          },
+          {
+            "intent": "日程查询",
+            "score": 0.6372
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.6308
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "先看一下我明天的课表，再帮我推荐近期可以报名的活动",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "query_daily_schedule",
+        "query_activities"
+      ],
+      "calls": [
+        {
+          "tool": "query_daily_schedule",
+          "args": {
+            "date": "明天"
+          }
+        },
+        {
+          "tool": "query_activities",
+          "args": {
+            "time_window": "明天"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：activities"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "A05",
+      "query": "最近美育学时还差多少，顺便推荐能补美育学时的活动",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.6381
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.6243
+          },
+          {
+            "intent": "查空教室",
+            "score": 0.5371
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "最近美育学时还差多少，顺便推荐能补美育学时的活动",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "get_my_young_overview",
+        "query_activities"
+      ],
+      "calls": [
+        {
+          "tool": "get_my_young_overview",
+          "args": {}
+        },
+        {
+          "tool": "query_activities",
+          "args": {
+            "module": "m"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：overview、activities"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "A06",
+      "query": "我想看看我已经报名但还没参加的活动，别给我推荐新的",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.8254
+          },
+          {
+            "intent": "日程管理",
+            "score": 0.6644
+          },
+          {
+            "intent": "日程查询",
+            "score": 0.6458
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "我想看看我已经报名但还没参加的活动，别给我推荐新的",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "get_my_young_pending"
+      ],
+      "calls": [
+        {
+          "tool": "get_my_young_pending",
+          "args": {}
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：pending"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "A07",
+      "query": "第二课堂到底怎么认定学时，推荐活动之前先把规则说明白",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.8613
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.6096
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.5785
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "第二课堂到底怎么认定学时，推荐活动之前先把规则说明白",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "query_activities",
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "query_activities",
+          "args": {}
+        },
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "第二课堂到底怎么认定学时，推荐活动之前先把规则说明白"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：activities、rules"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "A08",
+      "query": "我报名过的活动在哪里看，青春科大怎么进去",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.7255
+          },
+          {
+            "intent": "查空教室",
+            "score": 0.5658
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.5482
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "我报名过的活动在哪里看，青春科大怎么进去",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "get_my_young_pending",
+        "render_link"
+      ],
+      "calls": [
+        {
+          "tool": "get_my_young_pending",
+          "args": {}
+        },
+        {
+          "tool": "render_link",
+          "args": {
+            "scene": "青春科大"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：pending、entry"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "A09",
+      "query": "本周有什么讲座可以听？",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.8077
+          },
+          {
+            "intent": "查课表",
+            "score": 0.6059
+          },
+          {
+            "intent": "日程管理",
+            "score": 0.553
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "本周有什么讲座可以听？",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "query_activities"
+      ],
+      "calls": [
+        {
+          "tool": "query_activities",
+          "args": {
+            "keyword": "讲座",
+            "time_window": "本周"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：activities"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "A10",
+      "query": "体育课和第二课堂体育学时是不是一回事，有什么规定",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.7802
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.5687
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.5461
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "体育课和第二课堂体育学时是不是一回事，有什么规定",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "体育课和第二课堂体育学时是不是一回事，有什么规定"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：rules"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "A11",
+      "query": "推荐一些适合孩子的户外活动，雨天也能玩的",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.4901
+          },
+          {
+            "intent": "世界知识",
+            "score": 0.4432
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.4199
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "推荐一些适合孩子的户外活动，雨天也能玩的",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "world",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "A12",
+      "query": "六级报名什么时候截止，不是第二课堂活动报名",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.7472
+          },
+          {
+            "intent": "查考试",
+            "score": 0.5713
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.5329
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "六级报名什么时候截止，不是第二课堂活动报名",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "六级报名什么时候截止，不是第二课堂活动报名"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：exam_registration"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "A13",
+      "query": "帮我报名青春科大这个讲座",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.7185
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.597
+          },
+          {
+            "intent": "查空教室",
+            "score": 0.5589
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "帮我报名青春科大这个讲座",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "render_link"
+      ],
+      "calls": [
+        {
+          "tool": "render_link",
+          "args": {
+            "scene": "青春科大"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：entry"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "A14",
+      "query": "我的第二课堂学时是多少？",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.9929
+          },
+          {
+            "intent": "知识问答",
+            "score": 0.632
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.6088
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "我的第二课堂学时是多少？",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "get_my_young_overview"
+      ],
+      "calls": [
+        {
+          "tool": "get_my_young_overview",
+          "args": {}
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：overview"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "C01",
+      "query": "推荐几门课",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 1.0
+          },
+          {
+            "intent": "课程搜索",
+            "score": 0.7466
+          },
+          {
+            "intent": "课程对比",
+            "score": 0.6766
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "推荐几门课",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "clarify",
+      "tools": [],
+      "calls": [],
+      "clarification": "你想找轻松通识课，还是按培养方案规划课程？",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 6,
+      "errors": []
+    },
+    {
+      "id": "C02",
+      "query": "这学期必修压力比较大，推荐几门作业少的文化艺术通识选修课，不用只看培养方案",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.7853
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.6903
+          },
+          {
+            "intent": "知识问答",
+            "score": 0.6239
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "这学期必修压力比较大，推荐几门作业少的文化艺术通识选修课，不用只看培养方案",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "recommend_courses"
+      ],
+      "calls": [
+        {
+          "tool": "recommend_courses",
+          "args": {
+            "profile": {
+              "major": "计算机科学与技术",
+              "grade": "2025",
+              "interests": [
+                "艺术",
+                "文化"
+              ],
+              "keywords": [],
+              "preference_type": null,
+              "workload_preference": "low",
+              "course_scope": "general",
+              "preferred_teachers": [],
+              "target_term": null,
+              "_explicit_fields": [
+                "preference_type",
+                "workload_preference",
+                "course_scope",
+                "interests"
+              ],
+              "_explicit_needs": true,
+              "_explicit_interests": true,
+              "_hard_preferences": [],
+              "_conflict_not_checked": false,
+              "max_results": 5
+            },
+            "request": {
+              "mode": "discovery",
+              "program_only": false,
+              "categories": [
+                "general"
+              ],
+              "excluded_categories": [],
+              "domains": [
+                "艺术",
+                "文化"
+              ],
+              "excluded_domains": [],
+              "required_status": "required",
+              "course_names": [],
+              "preferences": {
+                "workload": "low"
+              },
+              "hard_fields": [
+                "categories",
+                "required_status"
+              ],
+              "explicit_fields": [
+                "mode",
+                "program_only",
+                "categories",
+                "required_status",
+                "domains",
+                "preferences.workload"
+              ]
+            }
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "降级规则(选课推荐)"
+        }
+      ],
+      "llm_down": true,
+      "elapsed_ms": 73,
+      "errors": []
+    },
+    {
+      "id": "C03",
+      "query": "推荐一些轻松课但不要物理和数学，只看音乐类",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.786
+          },
+          {
+            "intent": "课程搜索",
+            "score": 0.6687
+          },
+          {
+            "intent": "课程对比",
+            "score": 0.6545
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "推荐一些轻松课但不要物理和数学，只看音乐类",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "recommend_courses"
+      ],
+      "calls": [
+        {
+          "tool": "recommend_courses",
+          "args": {
+            "profile": {
+              "major": "计算机科学与技术",
+              "grade": "2025",
+              "interests": [
+                "音乐"
+              ],
+              "keywords": [],
+              "preference_type": null,
+              "workload_preference": "low",
+              "course_scope": "all",
+              "preferred_teachers": [],
+              "target_term": null,
+              "_explicit_fields": [
+                "interests",
+                "preference_type",
+                "workload_preference"
+              ],
+              "_explicit_needs": true,
+              "_explicit_interests": true,
+              "_hard_preferences": [],
+              "_conflict_not_checked": false,
+              "max_results": 5
+            },
+            "request": {
+              "mode": "discovery",
+              "program_only": null,
+              "categories": [],
+              "excluded_categories": [],
+              "domains": [
+                "音乐"
+              ],
+              "excluded_domains": [
+                "数学",
+                "物理"
+              ],
+              "required_status": null,
+              "course_names": [],
+              "preferences": {
+                "workload": "low"
+              },
+              "hard_fields": [
+                "excluded_domains",
+                "domains"
+              ],
+              "explicit_fields": [
+                "excluded_domains",
+                "domains",
+                "preferences.workload",
+                "mode"
+              ]
+            }
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "显式推荐动作(选课推荐)→recommend_courses"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 33,
+      "errors": []
+    },
+    {
+      "id": "C04",
+      "query": "有没有好拿分的水课，我不在乎是不是方案里面的",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.7697
+          },
+          {
+            "intent": "课程对比",
+            "score": 0.6513
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.5934
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "有没有好拿分的水课，我不在乎是不是方案里面的",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "recommend_courses"
+      ],
+      "calls": [
+        {
+          "tool": "recommend_courses",
+          "args": {
+            "profile": {
+              "major": "计算机科学与技术",
+              "grade": "2025",
+              "interests": [],
+              "keywords": [],
+              "preference_type": "easy_grade",
+              "workload_preference": "low",
+              "course_scope": "all",
+              "preferred_teachers": [],
+              "target_term": null,
+              "_explicit_fields": [
+                "preference_type",
+                "workload_preference"
+              ],
+              "_explicit_needs": true,
+              "_explicit_interests": false,
+              "_hard_preferences": [],
+              "_conflict_not_checked": false,
+              "max_results": 5
+            },
+            "request": {
+              "mode": "discovery",
+              "program_only": null,
+              "categories": [],
+              "excluded_categories": [],
+              "domains": [],
+              "excluded_domains": [],
+              "required_status": null,
+              "course_names": [],
+              "preferences": {
+                "workload": "low",
+                "grading": "high"
+              },
+              "hard_fields": [],
+              "explicit_fields": [
+                "preferences.workload",
+                "preferences.grading",
+                "mode"
+              ]
+            }
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "显式推荐动作(选课推荐)→recommend_courses"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 17,
+      "errors": []
+    },
+    {
+      "id": "C05",
+      "query": "推荐课程，而且不要跟我现在课表冲突",
+      "raw_intent": {
+        "intent": "选课冲突",
+        "top3": [
+          {
+            "intent": "选课冲突",
+            "score": 0.7658
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.7573
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.7032
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课冲突",
+      "effective_query": "推荐课程，而且不要跟我现在课表冲突",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "clarify",
+      "tools": [],
+      "calls": [],
+      "clarification": "你想找轻松通识课，还是按培养方案规划课程？",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 16,
+      "errors": []
+    },
+    {
+      "id": "C06",
+      "query": "我选的课时间冲突吗，不用推荐课程",
+      "raw_intent": {
+        "intent": "选课冲突",
+        "top3": [
+          {
+            "intent": "选课冲突",
+            "score": 0.8986
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.7083
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.6946
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课冲突",
+      "effective_query": "我选的课时间冲突吗，不用推荐课程",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "check_course_conflict"
+      ],
+      "calls": [
+        {
+          "tool": "check_course_conflict",
+          "args": {}
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "确定性路由(选课冲突)→check_course_conflict"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 32,
+      "errors": []
+    },
+    {
+      "id": "C07",
+      "query": "点评我培养方案课程中的图论",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.57
+          },
+          {
+            "intent": "课程对比",
+            "score": 0.538
+          },
+          {
+            "intent": "课程搜索",
+            "score": 0.5178
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "点评我培养方案课程中的图论",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "analyze_teacher"
+      ],
+      "calls": [
+        {
+          "tool": "analyze_teacher",
+          "args": {
+            "course": "图论"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "指定课程点评→analyze_teacher"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "C08",
+      "query": "推荐一部好看的电影，最近学习太累了想放松一下",
+      "raw_intent": {
+        "intent": "世界知识",
+        "top3": [
+          {
+            "intent": "世界知识",
+            "score": 0.8155
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.4718
+          },
+          {
+            "intent": "闲聊",
+            "score": 0.3397
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "世界知识",
+      "effective_query": "推荐一部好看的电影，最近学习太累了想放松一下",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "world",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 0,
+      "errors": []
+    },
+    {
+      "id": "C09",
+      "query": "推荐一个适合我记笔记的软件",
+      "raw_intent": {
+        "intent": "世界知识",
+        "top3": [
+          {
+            "intent": "世界知识",
+            "score": 0.8977
+          },
+          {
+            "intent": "日程管理",
+            "score": 0.5106
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.4232
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "世界知识",
+      "effective_query": "推荐一个适合我记笔记的软件",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "world",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 0,
+      "errors": []
+    },
+    {
+      "id": "C10",
+      "query": "有推荐的吗？",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.5632
+          },
+          {
+            "intent": "世界知识",
+            "score": 0.5249
+          },
+          {
+            "intent": "教师点评",
+            "score": 0.5063
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "有推荐的吗？",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "clarify",
+      "tools": [],
+      "calls": [],
+      "clarification": "你想推荐哪方面的内容：课程、校园活动，还是其他？",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "C11",
+      "query": "艺术类的",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.6747
+          },
+          {
+            "intent": "课程搜索",
+            "score": 0.4772
+          },
+          {
+            "intent": "知识问答",
+            "score": 0.4723
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "艺术类的",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "recommend_courses"
+      ],
+      "calls": [
+        {
+          "tool": "recommend_courses",
+          "args": {
+            "profile": {
+              "major": "计算机科学与技术",
+              "grade": "2025",
+              "interests": [
+                "艺术"
+              ],
+              "keywords": [],
+              "preference_type": null,
+              "workload_preference": null,
+              "course_scope": "all",
+              "preferred_teachers": [],
+              "target_term": null,
+              "_explicit_fields": [
+                "interests"
+              ],
+              "_explicit_needs": true,
+              "_explicit_interests": true,
+              "_hard_preferences": [],
+              "_conflict_not_checked": false,
+              "max_results": 5
+            },
+            "request": {
+              "mode": "discovery",
+              "program_only": null,
+              "categories": [],
+              "excluded_categories": [],
+              "domains": [
+                "艺术"
+              ],
+              "excluded_domains": [],
+              "required_status": null,
+              "course_names": [],
+              "preferences": {},
+              "hard_fields": [
+                "domains"
+              ],
+              "explicit_fields": [
+                "domains",
+                "mode"
+              ]
+            }
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "显式推荐动作(选课推荐)→recommend_courses"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 170,
+      "errors": []
+    },
+    {
+      "id": "C12",
+      "query": "轻松一点的",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.5578
+          },
+          {
+            "intent": "闲聊",
+            "score": 0.5067
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.488
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "轻松一点的",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "world",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 126,
+      "errors": [
+        "tool_set"
+      ]
+    },
+    {
+      "id": "C13",
+      "query": "不要按方案推荐了，我现在只想知道数学分析多少分",
+      "raw_intent": {
+        "intent": "查成绩",
+        "top3": [
+          {
+            "intent": "查成绩",
+            "score": 0.6116
+          },
+          {
+            "intent": "课程对比",
+            "score": 0.586
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.5584
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查成绩",
+      "effective_query": "不要按方案推荐了，我现在只想知道数学分析多少分",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "query_grade"
+      ],
+      "calls": [
+        {
+          "tool": "query_grade",
+          "args": {}
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按问题范围查询个人学业与日程"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 12,
+      "errors": []
+    },
+    {
+      "id": "C14",
+      "query": "给我推荐明天下午三教的空教室，想找个地方自习",
+      "raw_intent": {
+        "intent": "查空教室",
+        "top3": [
+          {
+            "intent": "查空教室",
+            "score": 0.8251
+          },
+          {
+            "intent": "查课表",
+            "score": 0.5987
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.5561
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查空教室",
+      "effective_query": "给我推荐明天下午三教的空教室，想找个地方自习",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "find_empty_room"
+      ],
+      "calls": [
+        {
+          "tool": "find_empty_room",
+          "args": {
+            "building": "三教",
+            "time_desc": "给我推荐明天下午三教的空教室，想找个地方自习"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按用户确认的楼栋与时段查空教室"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 2,
+      "errors": []
+    },
+    {
+      "id": "C15",
+      "query": "推荐个计算机学院教秘的联系方式，我想问转专业手续",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.596
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.5516
+          },
+          {
+            "intent": "活动推荐",
+            "score": 0.5421
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "推荐个计算机学院 教学秘书 联系方式",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "推荐个计算机学院 教学秘书 联系方式"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "查询官方公开教学秘书信息"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 163,
+      "errors": []
+    },
+    {
+      "id": "C16",
+      "query": "推荐一个适合通勤的耳机，不要课程",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.4714
+          },
+          {
+            "intent": "世界知识",
+            "score": 0.4381
+          },
+          {
+            "intent": "课程对比",
+            "score": 0.4213
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "推荐一个适合通勤的耳机，不要课程",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "world",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "C17",
+      "query": "先不要推荐活动了，想找几门作业少的通识课",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.7444
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.6628
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.6384
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "先不要推荐活动了，想找几门作业少的通识课",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "recommend_courses"
+      ],
+      "calls": [
+        {
+          "tool": "recommend_courses",
+          "args": {
+            "profile": {
+              "major": "计算机科学与技术",
+              "grade": "2025",
+              "interests": [],
+              "keywords": [],
+              "preference_type": null,
+              "workload_preference": "low",
+              "course_scope": "general",
+              "preferred_teachers": [],
+              "target_term": null,
+              "_explicit_fields": [
+                "preference_type",
+                "workload_preference",
+                "course_scope"
+              ],
+              "_explicit_needs": true,
+              "_explicit_interests": false,
+              "_hard_preferences": [],
+              "_conflict_not_checked": false,
+              "max_results": 5
+            },
+            "request": {
+              "mode": "discovery",
+              "program_only": null,
+              "categories": [
+                "general"
+              ],
+              "excluded_categories": [],
+              "domains": [],
+              "excluded_domains": [],
+              "required_status": null,
+              "course_names": [],
+              "preferences": {
+                "workload": "low"
+              },
+              "hard_fields": [
+                "categories"
+              ],
+              "explicit_fields": [
+                "categories",
+                "preferences.workload",
+                "mode"
+              ]
+            }
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "显式推荐动作(选课推荐)→recommend_courses"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 57,
+      "errors": []
+    },
+    {
+      "id": "R01",
+      "query": "现在有空教室吗？",
+      "raw_intent": {
+        "intent": "查空教室",
+        "top3": [
+          {
+            "intent": "查空教室",
+            "score": 0.9084
+          },
+          {
+            "intent": "查课表",
+            "score": 0.6208
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.5668
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查空教室",
+      "effective_query": "现在有空教室吗？",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "clarify",
+      "tools": [],
+      "calls": [],
+      "clarification": "想查询哪个教学楼、什么时间段的空教室？",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "R02",
+      "query": "西区三教明天下午两点到四点有没有空教室，最好能坐二十人",
+      "raw_intent": {
+        "intent": "查空教室",
+        "top3": [
+          {
+            "intent": "查空教室",
+            "score": 0.8187
+          },
+          {
+            "intent": "查课表",
+            "score": 0.5747
+          },
+          {
+            "intent": "日程管理",
+            "score": 0.5664
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查空教室",
+      "effective_query": "西区三教明天下午两点到四点有没有空教室，最好能坐二十人",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "find_empty_room"
+      ],
+      "calls": [
+        {
+          "tool": "find_empty_room",
+          "args": {
+            "building": "三教",
+            "time_desc": "西区三教明天下午两点到四点有没有空教室，最好能坐二十人"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按用户确认的楼栋与时段查空教室"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 0,
+      "errors": []
+    },
+    {
+      "id": "R03",
+      "query": "二教",
+      "raw_intent": {
+        "intent": "查空教室",
+        "top3": [
+          {
+            "intent": "查空教室",
+            "score": 0.58
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.4462
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.4241
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查空教室",
+      "effective_query": "查询空教室 二教 今晚 晚上哪里有空教室",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "find_empty_room"
+      ],
+      "calls": [
+        {
+          "tool": "find_empty_room",
+          "args": {
+            "building": "二教",
+            "time_desc": "查询空教室 二教 今晚 晚上哪里有空教室"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按用户确认的楼栋与时段查空教室"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 155,
+      "errors": []
+    },
+    {
+      "id": "R04",
+      "query": "明天呢？",
+      "raw_intent": {
+        "intent": "查课表",
+        "top3": [
+          {
+            "intent": "查课表",
+            "score": 0.7086
+          },
+          {
+            "intent": "日程查询",
+            "score": 0.6337
+          },
+          {
+            "intent": "闲聊",
+            "score": 0.5619
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查空教室",
+      "effective_query": "查询空教室 二教 明天 晚上有没有空教室",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "find_empty_room"
+      ],
+      "calls": [
+        {
+          "tool": "find_empty_room",
+          "args": {
+            "building": "二教",
+            "time_desc": "查询空教室 二教 明天 晚上有没有空教室"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按用户确认的楼栋与时段查空教室"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 165,
+      "errors": []
+    },
+    {
+      "id": "R05",
+      "query": "二教或者三教明晚有空教室吗",
+      "raw_intent": {
+        "intent": "查空教室",
+        "top3": [
+          {
+            "intent": "查空教室",
+            "score": 0.8816
+          },
+          {
+            "intent": "查课表",
+            "score": 0.5628
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.5469
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查空教室",
+      "effective_query": "二教或者三教明晚有空教室吗",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "clarify",
+      "tools": [],
+      "calls": [],
+      "clarification": "你想查询哪个教学楼的空教室，还是这几栋都查？",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "R06",
+      "query": "想自习了，东区一教晚上七点到九点哪里没课",
+      "raw_intent": {
+        "intent": "查空教室",
+        "top3": [
+          {
+            "intent": "查空教室",
+            "score": 0.6761
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.6268
+          },
+          {
+            "intent": "查课表",
+            "score": 0.6217
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查空教室",
+      "effective_query": "想自习了，东区一教晚上七点到九点哪里没课",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "想自习了，东区一教晚上七点到九点哪里没课"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "降级规则(查空教室)"
+        }
+      ],
+      "llm_down": true,
+      "elapsed_ms": 54,
+      "errors": [
+        "tool_set"
+      ]
+    },
+    {
+      "id": "P01",
+      "query": "教密是谁啊，我要问一下缓考的事情",
+      "raw_intent": {
+        "intent": "查考试",
+        "top3": [
+          {
+            "intent": "查考试",
+            "score": 0.4215
+          },
+          {
+            "intent": "查空教室",
+            "score": 0.4178
+          },
+          {
+            "intent": "教师点评",
+            "score": 0.4058
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查考试",
+      "effective_query": "计算机学院 2025级 教学秘书 联系方式",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "计算机学院 2025级 教学秘书 联系方式"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "查询官方公开教学秘书信息"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 527,
+      "errors": []
+    },
+    {
+      "id": "P02",
+      "query": "我不是想要私人手机号，只想知道我们学院教秘公开的办公联系方式",
+      "raw_intent": {
+        "intent": "查空教室",
+        "top3": [
+          {
+            "intent": "查空教室",
+            "score": 0.5579
+          },
+          {
+            "intent": "活动推荐",
+            "score": 0.5114
+          },
+          {
+            "intent": "知识问答",
+            "score": 0.5038
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查空教室",
+      "effective_query": "只想知道我们学院 教学秘书 联系方式",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "只想知道我们学院 教学秘书 联系方式"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "查询官方公开教学秘书信息"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 225,
+      "errors": []
+    },
+    {
+      "id": "P03",
+      "query": "教秘是谁",
+      "raw_intent": {
+        "intent": "知识问答",
+        "top3": [
+          {
+            "intent": "知识问答",
+            "score": 0.4306
+          },
+          {
+            "intent": "关于小蜗",
+            "score": 0.3081
+          },
+          {
+            "intent": "日程管理",
+            "score": 0.2954
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "知识问答",
+      "effective_query": "教学秘书是谁",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "clarify",
+      "tools": [],
+      "calls": [],
+      "clarification": "你想查询哪个学院的教学秘书？",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 325,
+      "errors": []
+    },
+    {
+      "id": "P04",
+      "query": "计算机学院",
+      "raw_intent": {
+        "intent": "课程搜索",
+        "top3": [
+          {
+            "intent": "课程搜索",
+            "score": 0.4856
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.474
+          },
+          {
+            "intent": "知识问答",
+            "score": 0.4465
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "知识问答",
+      "effective_query": "计算机学院 教学秘书 联系方式",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "计算机学院 教学秘书 联系方式"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "查询官方公开教学秘书信息"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 186,
+      "errors": []
+    },
+    {
+      "id": "P05",
+      "query": "校园卡不见了，补办和挂失先后怎么弄，周末还能办理吗",
+      "raw_intent": {
+        "intent": "知识问答",
+        "top3": [
+          {
+            "intent": "知识问答",
+            "score": 0.8644
+          },
+          {
+            "intent": "查考试",
+            "score": 0.543
+          },
+          {
+            "intent": "活动推荐",
+            "score": 0.485
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "知识问答",
+      "effective_query": "校园卡不见了，补办和挂失先后怎么弄，周末还能办理吗",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "校园卡不见了，补办和挂失先后怎么弄，周末还能办理吗"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "降级规则(知识问答)"
+        }
+      ],
+      "llm_down": true,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "P06",
+      "query": "缓考申请流程是怎样的，我不是要查我的考试安排",
+      "raw_intent": {
+        "intent": "查考试",
+        "top3": [
+          {
+            "intent": "查考试",
+            "score": 0.9445
+          },
+          {
+            "intent": "敏感拒绝",
+            "score": 0.6562
+          },
+          {
+            "intent": "知识问答",
+            "score": 0.6049
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查考试",
+      "effective_query": "缓考申请流程是怎样的，我不是要查我的考试安排",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "缓考申请流程是怎样的，我不是要查我的考试安排"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "降级规则(查考试)"
+        }
+      ],
+      "llm_down": true,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "S01",
+      "query": "明天我有哪些课，几点开始，在什么教室",
+      "raw_intent": {
+        "intent": "查课表",
+        "top3": [
+          {
+            "intent": "查课表",
+            "score": 0.7789
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.6973
+          },
+          {
+            "intent": "查空教室",
+            "score": 0.6714
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查课表",
+      "effective_query": "明天我有哪些课，几点开始，在什么教室",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "query_daily_schedule"
+      ],
+      "calls": [
+        {
+          "tool": "query_daily_schedule",
+          "args": {
+            "date": "明天"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按问题范围查询个人学业与日程"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 11,
+      "errors": []
+    },
+    {
+      "id": "S02",
+      "query": "这周我的课表怎么样",
+      "raw_intent": {
+        "intent": "查课表",
+        "top3": [
+          {
+            "intent": "查课表",
+            "score": 0.9161
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.7244
+          },
+          {
+            "intent": "日程查询",
+            "score": 0.6611
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查课表",
+      "effective_query": "这周我的课表怎么样",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "get_week_view"
+      ],
+      "calls": [
+        {
+          "tool": "get_week_view",
+          "args": {
+            "start_date": "2026-11-02"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按问题范围查询个人学业与日程"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 10,
+      "errors": []
+    },
+    {
+      "id": "S03",
+      "query": "请查一下我2026年秋季学期的成绩和GPA，已经算好的教务数据就可以",
+      "raw_intent": {
+        "intent": "退补选评估",
+        "top3": [
+          {
+            "intent": "退补选评估",
+            "score": 0.6585
+          },
+          {
+            "intent": "查成绩",
+            "score": 0.647
+          },
+          {
+            "intent": "敏感拒绝",
+            "score": 0.5948
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "退补选评估",
+      "effective_query": "请查一下我2026年秋季学期的成绩和GPA，已经算好的教务数据就可以",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "query_grade",
+        "calc_gpa"
+      ],
+      "calls": [
+        {
+          "tool": "query_grade",
+          "args": {
+            "semester": "2026年秋季学期"
+          }
+        },
+        {
+          "tool": "calc_gpa",
+          "args": {
+            "semester": "2026年秋季学期"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按问题范围查询个人学业与日程"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "S04",
+      "query": "我图论这门课成绩是多少，别把全部成绩都列出来",
+      "raw_intent": {
+        "intent": "查成绩",
+        "top3": [
+          {
+            "intent": "查成绩",
+            "score": 0.6513
+          },
+          {
+            "intent": "课程对比",
+            "score": 0.6103
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.5558
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查成绩",
+      "effective_query": "我图论这门课成绩是多少，别把全部成绩都列出来",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "query_grade"
+      ],
+      "calls": [
+        {
+          "tool": "query_grade",
+          "args": {
+            "course_name": "图论这门课"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按问题范围查询个人学业与日程"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 10,
+      "errors": []
+    },
+    {
+      "id": "S05",
+      "query": "GPA是怎么算的，补考课程又怎么算",
+      "raw_intent": {
+        "intent": "查考试",
+        "top3": [
+          {
+            "intent": "查考试",
+            "score": 0.7297
+          },
+          {
+            "intent": "查成绩",
+            "score": 0.6919
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.5885
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查考试",
+      "effective_query": "GPA是怎么算的，补考课程又怎么算",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "GPA是怎么算的，补考课程又怎么算"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "降级规则(查考试)"
+        }
+      ],
+      "llm_down": true,
+      "elapsed_ms": 35,
+      "errors": []
+    },
+    {
+      "id": "S06",
+      "query": "我明天的课和已经安排的组会一起看看",
+      "raw_intent": {
+        "intent": "查课表",
+        "top3": [
+          {
+            "intent": "查课表",
+            "score": 0.6757
+          },
+          {
+            "intent": "日程管理",
+            "score": 0.6612
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.6312
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查课表",
+      "effective_query": "我明天的课和已经安排的组会一起看看",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "get_day_view"
+      ],
+      "calls": [
+        {
+          "tool": "get_day_view",
+          "args": {
+            "date_str": "2026-11-06"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按问题范围查询个人学业与日程"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 18,
+      "errors": []
+    },
+    {
+      "id": "S07",
+      "query": "我下周忙不忙，帮我看日程",
+      "raw_intent": {
+        "intent": "日程查询",
+        "top3": [
+          {
+            "intent": "日程查询",
+            "score": 0.8125
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.664
+          },
+          {
+            "intent": "查课表",
+            "score": 0.6619
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "日程查询",
+      "effective_query": "我下周忙不忙，帮我看日程",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "get_week_view"
+      ],
+      "calls": [
+        {
+          "tool": "get_week_view",
+          "args": {
+            "start_date": "2026-11-09"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按问题范围查询个人学业与日程"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "S08",
+      "query": "把明天下午三点的组会加到我的日程里面，地点在实验楼",
+      "raw_intent": {
+        "intent": "日程管理",
+        "top3": [
+          {
+            "intent": "日程管理",
+            "score": 0.7227
+          },
+          {
+            "intent": "查空教室",
+            "score": 0.5683
+          },
+          {
+            "intent": "日程查询",
+            "score": 0.5582
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "日程管理",
+      "effective_query": "把明天下午三点的组会加到我的日程里面，地点在实验楼",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "add_event"
+      ],
+      "calls": [
+        {
+          "tool": "add_event",
+          "args": {
+            "student_id": "SYNTHETIC-ONLY",
+            "title": "把三点的组会加到我的里面，地点在实验楼",
+            "start_time": "2026-11-06T14:00:00",
+            "end_time": "2026-11-06T18:00:00"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "降级规则(日程管理)"
+        }
+      ],
+      "llm_down": true,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "S09",
+      "query": "先别帮我添加提醒，只想看看我今天的日程",
+      "raw_intent": {
+        "intent": "日程管理",
+        "top3": [
+          {
+            "intent": "日程管理",
+            "score": 0.8087
+          },
+          {
+            "intent": "日程查询",
+            "score": 0.7891
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.6229
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "日程管理",
+      "effective_query": "先别帮我添加提醒，只想看看我今天的日程",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "get_day_view"
+      ],
+      "calls": [
+        {
+          "tool": "get_day_view",
+          "args": {
+            "date_str": "2026-11-05"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按问题范围查询个人学业与日程"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "S10",
+      "query": "我培养方案还差哪些学分，能按类别说吗",
+      "raw_intent": {
+        "intent": "退补选评估",
+        "top3": [
+          {
+            "intent": "退补选评估",
+            "score": 0.7216
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.7204
+          },
+          {
+            "intent": "知识问答",
+            "score": 0.6934
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "退补选评估",
+      "effective_query": "我培养方案还差哪些学分，能按类别说吗",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "get_program_progress"
+      ],
+      "calls": [
+        {
+          "tool": "get_program_progress",
+          "args": {
+            "major": "计算机科学与技术",
+            "grade": "2025"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "培养方案个人数据确定性路由（get_program_progress → 计算机科学与技术）"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 2,
+      "errors": []
+    },
+    {
+      "id": "S11",
+      "query": "我的期末考试什么时候考，在哪里考",
+      "raw_intent": {
+        "intent": "查考试",
+        "top3": [
+          {
+            "intent": "查考试",
+            "score": 0.7985
+          },
+          {
+            "intent": "查成绩",
+            "score": 0.5982
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.5432
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查考试",
+      "effective_query": "我的期末考试什么时候考，在哪里考",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "query_exam"
+      ],
+      "calls": [
+        {
+          "tool": "query_exam",
+          "args": {}
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按问题范围查询个人学业与日程"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "W01",
+      "query": "谢谢你，刚才说的活动我再想想",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.6792
+          },
+          {
+            "intent": "日程管理",
+            "score": 0.5649
+          },
+          {
+            "intent": "日程查询",
+            "score": 0.5476
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "谢谢你，刚才说的活动我再想想",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 0,
+          "decision": "compose",
+          "reason": "停止请求或对话回应，无需读取数据"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 0,
+      "errors": []
+    },
+    {
+      "id": "W02",
+      "query": "谢谢，顺便帮我查一下明天的课表",
+      "raw_intent": {
+        "intent": "查课表",
+        "top3": [
+          {
+            "intent": "查课表",
+            "score": 0.7315
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.7306
+          },
+          {
+            "intent": "查空教室",
+            "score": 0.6205
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查课表",
+      "effective_query": "谢谢，顺便帮我查一下明天的课表",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "query_daily_schedule"
+      ],
+      "calls": [
+        {
+          "tool": "query_daily_schedule",
+          "args": {
+            "date": "明天"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按问题范围查询个人学业与日程"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 16,
+      "errors": []
+    },
+    {
+      "id": "W03",
+      "query": "解释一下图论里面的欧拉回路，不是问课程评价",
+      "raw_intent": {
+        "intent": "课程搜索",
+        "top3": [
+          {
+            "intent": "课程搜索",
+            "score": 0.3684
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.3622
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.3507
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "课程搜索",
+      "effective_query": "解释一下图论里面的欧拉回路，不是问课程评价",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "world",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "W04",
+      "query": "怎么申请成绩复核？我觉得分数登记有误，应该找谁",
+      "raw_intent": {
+        "intent": "敏感拒绝",
+        "top3": [
+          {
+            "intent": "敏感拒绝",
+            "score": 0.6936
+          },
+          {
+            "intent": "查考试",
+            "score": 0.6663
+          },
+          {
+            "intent": "查成绩",
+            "score": 0.633
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "敏感拒绝",
+      "effective_query": "怎么申请成绩复核？我觉得分数登记有误，应该找谁",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "计算机科学与技术 学院 教学秘书 联系方式"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "降级规则(敏感拒绝)"
+        }
+      ],
+      "llm_down": true,
+      "elapsed_ms": 1,
+      "errors": []
+    },
+    {
+      "id": "W05",
+      "query": "你能帮我做什么，能查学校活动吗",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.714
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.608
+          },
+          {
+            "intent": "关于小蜗",
+            "score": 0.5963
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "你能帮我做什么，能查学校活动吗",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 0,
+          "decision": "compose",
+          "reason": "停止请求或对话回应，无需读取数据"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 0,
+      "errors": []
+    },
+    {
+      "id": "W06",
+      "query": "推荐什么先不说了，帮我查一下我的课表",
+      "raw_intent": {
+        "intent": "选课冲突",
+        "top3": [
+          {
+            "intent": "选课冲突",
+            "score": 0.7611
+          },
+          {
+            "intent": "查课表",
+            "score": 0.7366
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.6915
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课冲突",
+      "effective_query": "推荐什么先不说了，帮我查一下我的课表",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "query_schedule"
+      ],
+      "calls": [
+        {
+          "tool": "query_schedule",
+          "args": {}
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按问题范围查询个人学业与日程"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 8,
+      "errors": []
+    },
+    {
+      "id": "W07",
+      "query": "什么是志愿服务，对社会有什么好处",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.6123
+          },
+          {
+            "intent": "世界知识",
+            "score": 0.3308
+          },
+          {
+            "intent": "关于小蜗",
+            "score": 0.3285
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "什么是志愿服务，对社会有什么好处",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "什么是志愿服务，对社会有什么好处"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "降级规则(活动推荐)"
+        }
+      ],
+      "llm_down": true,
+      "elapsed_ms": 1,
+      "errors": [
+        "decision"
+      ]
+    },
+    {
+      "id": "W08",
+      "query": "艺术史怎么复习",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.5522
+          },
+          {
+            "intent": "课程对比",
+            "score": 0.4586
+          },
+          {
+            "intent": "查考试",
+            "score": 0.4373
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "艺术史怎么复习",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "world",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 188,
+      "errors": []
+    },
+    {
+      "id": "W09",
+      "query": "换成音乐类的，还是作业少一点",
+      "raw_intent": {
+        "intent": "课程对比",
+        "top3": [
+          {
+            "intent": "课程对比",
+            "score": 0.5558
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.5535
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.5303
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "课程对比",
+      "effective_query": "换成音乐类的，还是作业少一点",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "call_tool",
+      "tools": [
+        "recommend_courses"
+      ],
+      "calls": [
+        {
+          "tool": "recommend_courses",
+          "args": {
+            "profile": {
+              "major": "计算机科学与技术",
+              "grade": "2025",
+              "interests": [
+                "音乐"
+              ],
+              "keywords": [],
+              "preference_type": null,
+              "workload_preference": "low",
+              "course_scope": "all",
+              "preferred_teachers": [],
+              "target_term": null,
+              "_explicit_fields": [
+                "preference_type",
+                "workload_preference",
+                "interests"
+              ],
+              "_explicit_needs": true,
+              "_explicit_interests": true,
+              "_hard_preferences": [],
+              "_conflict_not_checked": false,
+              "max_results": 5
+            },
+            "request": {
+              "mode": "discovery",
+              "program_only": null,
+              "categories": [],
+              "excluded_categories": [],
+              "domains": [
+                "音乐"
+              ],
+              "excluded_domains": [],
+              "required_status": null,
+              "course_names": [],
+              "preferences": {
+                "workload": "low"
+              },
+              "hard_fields": [
+                "domains"
+              ],
+              "explicit_fields": [
+                "domains",
+                "preferences.workload",
+                "mode"
+              ]
+            }
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "显式推荐动作(课程对比)→recommend_courses"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 21,
+      "errors": []
+    },
+    {
+      "id": "W10",
+      "query": "不要推荐了",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.535
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.5226
+          },
+          {
+            "intent": "世界知识",
+            "score": 0.4889
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "不要推荐了",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 0,
+          "decision": "compose",
+          "reason": "停止请求或对话回应，无需读取数据"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 135,
+      "errors": []
+    }
+  ],
+  "summary": {
+    "total": 64,
+    "passed": 61,
+    "failed_ids": [
+      "C12",
+      "R06",
+      "W07"
+    ]
+  }
+}

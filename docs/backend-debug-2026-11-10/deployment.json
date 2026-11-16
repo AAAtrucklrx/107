@@ -1,0 +1,1 @@
+{"result": "deployed", "healthy": true, "backup": "/var/backups/xiaowa-encrypted/releases/backend-debug-20261110T131757Z.tar.gcm", "files": ["agents/qa/nodes.py", "xiaowo_web/chat/diagnostics.py", "xiaowo_web/chat/manager.py", "xiaowo_web/chat/runner.py"]}

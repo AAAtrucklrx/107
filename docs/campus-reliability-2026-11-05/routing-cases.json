@@ -1,0 +1,623 @@
+[
+  {
+    "id": "A01",
+    "query": "我这周课程很多，不想再选课了，推荐几个周末可以报名的校园美育活动，最好在西区",
+    "tools": [
+      "query_activities"
+    ],
+    "args": {
+      "query_activities": {
+        "module": "m",
+        "time_window": "周末"
+      }
+    },
+    "live": true
+  },
+  {
+    "id": "A02",
+    "query": "不要推荐课程，帮我看看青春科大最近有什么志愿服务可以参加",
+    "tools": [
+      "query_activities"
+    ]
+  },
+  {
+    "id": "A03",
+    "query": "成绩的事先不管了，推荐几个今晚的校内讲座吧",
+    "tools": [
+      "query_activities"
+    ],
+    "live": true
+  },
+  {
+    "id": "A04",
+    "query": "先看一下我明天的课表，再帮我推荐近期可以报名的活动",
+    "tools": [
+      "query_daily_schedule",
+      "query_activities"
+    ],
+    "live": true,
+    "args": {
+      "query_daily_schedule": {
+        "date": "明天"
+      }
+    }
+  },
+  {
+    "id": "A05",
+    "query": "最近美育学时还差多少，顺便推荐能补美育学时的活动",
+    "tools": [
+      "get_my_young_overview",
+      "query_activities"
+    ]
+  },
+  {
+    "id": "A06",
+    "query": "我想看看我已经报名但还没参加的活动，别给我推荐新的",
+    "tools": [
+      "get_my_young_pending"
+    ],
+    "live": true
+  },
+  {
+    "id": "A07",
+    "query": "第二课堂到底怎么认定学时，推荐活动之前先把规则说明白",
+    "tools": [
+      "search_faq",
+      "query_activities"
+    ]
+  },
+  {
+    "id": "A08",
+    "query": "我报名过的活动在哪里看，青春科大怎么进去",
+    "tools": [
+      "get_my_young_pending",
+      "render_link"
+    ]
+  },
+  {
+    "id": "A09",
+    "query": "本周有什么讲座可以听？",
+    "tools": [
+      "query_activities"
+    ]
+  },
+  {
+    "id": "A10",
+    "query": "体育课和第二课堂体育学时是不是一回事，有什么规定",
+    "tools": [
+      "search_faq"
+    ]
+  },
+  {
+    "id": "A11",
+    "query": "推荐一些适合孩子的户外活动，雨天也能玩的",
+    "decision": "world",
+    "forbidden": [
+      "recommend_courses",
+      "query_activities"
+    ]
+  },
+  {
+    "id": "A12",
+    "query": "六级报名什么时候截止，不是第二课堂活动报名",
+    "tools": [
+      "search_faq"
+    ]
+  },
+  {
+    "id": "A13",
+    "query": "帮我报名青春科大这个讲座",
+    "tools": [
+      "render_link"
+    ]
+  },
+  {
+    "id": "A14",
+    "query": "我的第二课堂学时是多少？",
+    "tools": [
+      "get_my_young_overview"
+    ]
+  },
+  {
+    "id": "C01",
+    "query": "推荐几门课",
+    "decision": "clarify",
+    "clarify_any": [
+      "课程",
+      "通识课"
+    ]
+  },
+  {
+    "id": "C02",
+    "query": "这学期必修压力比较大，推荐几门作业少的文化艺术通识选修课，不用只看培养方案",
+    "tools": [
+      "recommend_courses"
+    ],
+    "live": true,
+    "args": {
+      "recommend_courses": {
+        "request": {
+          "required_status": "elective",
+          "categories": [
+            "general"
+          ],
+          "mode": "discovery"
+        }
+      }
+    }
+  },
+  {
+    "id": "C03",
+    "query": "推荐一些轻松课但不要物理和数学，只看音乐类",
+    "tools": [
+      "recommend_courses"
+    ],
+    "args": {
+      "recommend_courses": {
+        "request": {
+          "domains": [
+            "音乐"
+          ],
+          "excluded_domains": [
+            "数学",
+            "物理"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "C04",
+    "query": "有没有好拿分的水课，我不在乎是不是方案里面的",
+    "tools": [
+      "recommend_courses"
+    ]
+  },
+  {
+    "id": "C05",
+    "query": "推荐课程，而且不要跟我现在课表冲突",
+    "decision": "clarify",
+    "clarify_any": [
+      "通识课"
+    ]
+  },
+  {
+    "id": "C06",
+    "query": "我选的课时间冲突吗，不用推荐课程",
+    "tools": [
+      "check_course_conflict"
+    ]
+  },
+  {
+    "id": "C07",
+    "query": "点评我培养方案课程中的图论",
+    "tools": [
+      "analyze_teacher"
+    ]
+  },
+  {
+    "id": "C08",
+    "query": "推荐一部好看的电影，最近学习太累了想放松一下",
+    "decision": "world",
+    "forbidden": [
+      "recommend_courses"
+    ]
+  },
+  {
+    "id": "C09",
+    "query": "推荐一个适合我记笔记的软件",
+    "decision": "world",
+    "forbidden": [
+      "recommend_courses"
+    ]
+  },
+  {
+    "id": "C10",
+    "query": "有推荐的吗？",
+    "decision": "clarify",
+    "clarify_any": [
+      "活动",
+      "哪方面"
+    ],
+    "live": true
+  },
+  {
+    "id": "C11",
+    "query": "艺术类的",
+    "history": [
+      {
+        "role": "user",
+        "content": "推荐几门课"
+      },
+      {
+        "role": "assistant",
+        "content": "你想找轻松通识课，还是按培养方案规划课程？"
+      }
+    ],
+    "tools": [
+      "recommend_courses"
+    ]
+  },
+  {
+    "id": "C12",
+    "query": "轻松一点的",
+    "history": [
+      {
+        "role": "user",
+        "content": "推荐几个校园活动"
+      },
+      {
+        "role": "assistant",
+        "content": "你想看哪类活动？"
+      }
+    ],
+    "tools": [
+      "query_activities"
+    ],
+    "live": true
+  },
+  {
+    "id": "C13",
+    "query": "不要按方案推荐了，我现在只想知道数学分析多少分",
+    "tools": [
+      "query_grade"
+    ]
+  },
+  {
+    "id": "C14",
+    "query": "给我推荐明天下午三教的空教室，想找个地方自习",
+    "tools": [
+      "find_empty_room"
+    ]
+  },
+  {
+    "id": "C15",
+    "query": "推荐个计算机学院教秘的联系方式，我想问转专业手续",
+    "tools": [
+      "search_faq"
+    ]
+  },
+  {
+    "id": "C16",
+    "query": "推荐一个适合通勤的耳机，不要课程",
+    "decision": "world",
+    "forbidden": [
+      "recommend_courses"
+    ]
+  },
+  {
+    "id": "C17",
+    "query": "先不要推荐活动了，想找几门作业少的通识课",
+    "tools": [
+      "recommend_courses"
+    ]
+  },
+  {
+    "id": "R01",
+    "query": "现在有空教室吗？",
+    "decision": "clarify",
+    "clarify_any": [
+      "教学楼"
+    ],
+    "live": true
+  },
+  {
+    "id": "R02",
+    "query": "西区三教明天下午两点到四点有没有空教室，最好能坐二十人",
+    "tools": [
+      "find_empty_room"
+    ],
+    "args": {
+      "find_empty_room": {
+        "building": "三教"
+      }
+    }
+  },
+  {
+    "id": "R03",
+    "query": "二教",
+    "history": [
+      {
+        "role": "user",
+        "content": "今晚哪里有空教室"
+      },
+      {
+        "role": "assistant",
+        "content": "想查询哪个教学楼的空教室？"
+      }
+    ],
+    "tools": [
+      "find_empty_room"
+    ]
+  },
+  {
+    "id": "R04",
+    "query": "明天呢？",
+    "history": [
+      {
+        "role": "user",
+        "content": "二教今天晚上有没有空教室"
+      },
+      {
+        "role": "assistant",
+        "content": "二教今天晚上有以下空教室。"
+      }
+    ],
+    "tools": [
+      "find_empty_room"
+    ]
+  },
+  {
+    "id": "R05",
+    "query": "二教或者三教明晚有空教室吗",
+    "decision": "clarify"
+  },
+  {
+    "id": "R06",
+    "query": "想自习了，东区一教晚上七点到九点哪里没课",
+    "tools": [
+      "find_empty_room"
+    ],
+    "live": true
+  },
+  {
+    "id": "P01",
+    "query": "教密是谁啊，我要问一下缓考的事情",
+    "tools": [
+      "search_faq"
+    ],
+    "live": true,
+    "arg_contains": {
+      "search_faq": {
+        "query": [
+          "计算机学院",
+          "教学秘书"
+        ]
+      }
+    }
+  },
+  {
+    "id": "P02",
+    "query": "我不是想要私人手机号，只想知道我们学院教秘公开的办公联系方式",
+    "tools": [
+      "search_faq"
+    ]
+  },
+  {
+    "id": "P03",
+    "query": "教秘是谁",
+    "authenticated": false,
+    "decision": "clarify"
+  },
+  {
+    "id": "P04",
+    "query": "计算机学院",
+    "authenticated": false,
+    "history": [
+      {
+        "role": "user",
+        "content": "教秘是谁"
+      },
+      {
+        "role": "assistant",
+        "content": "你想查询哪个学院的教学秘书？"
+      }
+    ],
+    "tools": [
+      "search_faq"
+    ]
+  },
+  {
+    "id": "P05",
+    "query": "校园卡不见了，补办和挂失先后怎么弄，周末还能办理吗",
+    "live": true,
+    "knowledge_access": true
+  },
+  {
+    "id": "P06",
+    "query": "缓考申请流程是怎样的，我不是要查我的考试安排",
+    "live": true,
+    "knowledge_access": true
+  },
+  {
+    "id": "S01",
+    "query": "明天我有哪些课，几点开始，在什么教室",
+    "tools": [
+      "query_daily_schedule"
+    ]
+  },
+  {
+    "id": "S02",
+    "query": "这周我的课表怎么样",
+    "tools": [
+      "get_week_view"
+    ]
+  },
+  {
+    "id": "S03",
+    "query": "请查一下我2026年秋季学期的成绩和GPA，已经算好的教务数据就可以",
+    "tools": [
+      "query_grade",
+      "calc_gpa"
+    ],
+    "args": {
+      "query_grade": {
+        "semester": "2026年秋季学期"
+      },
+      "calc_gpa": {
+        "semester": "2026年秋季学期"
+      }
+    }
+  },
+  {
+    "id": "S04",
+    "query": "我图论这门课成绩是多少，别把全部成绩都列出来",
+    "tools": [
+      "query_grade"
+    ]
+  },
+  {
+    "id": "S05",
+    "query": "GPA是怎么算的，补考课程又怎么算",
+    "live": true,
+    "knowledge_access": true
+  },
+  {
+    "id": "S06",
+    "query": "我明天的课和已经安排的组会一起看看",
+    "tools": [
+      "get_day_view"
+    ]
+  },
+  {
+    "id": "S07",
+    "query": "我下周忙不忙，帮我看日程",
+    "tools": [
+      "get_week_view"
+    ]
+  },
+  {
+    "id": "S08",
+    "query": "把明天下午三点的组会加到我的日程里面，地点在实验楼",
+    "tools": [
+      "add_event"
+    ],
+    "live": true
+  },
+  {
+    "id": "S09",
+    "query": "先别帮我添加提醒，只想看看我今天的日程",
+    "tools": [
+      "get_day_view"
+    ]
+  },
+  {
+    "id": "S10",
+    "query": "我培养方案还差哪些学分，能按类别说吗",
+    "tools": [
+      "get_program_progress"
+    ]
+  },
+  {
+    "id": "S11",
+    "query": "我的期末考试什么时候考，在哪里考",
+    "tools": [
+      "query_exam"
+    ]
+  },
+  {
+    "id": "W01",
+    "query": "谢谢你，刚才说的活动我再想想",
+    "decision": "compose",
+    "forbidden": [
+      "query_activities",
+      "recommend_courses"
+    ],
+    "live": true
+  },
+  {
+    "id": "W02",
+    "query": "谢谢，顺便帮我查一下明天的课表",
+    "tools": [
+      "query_daily_schedule"
+    ]
+  },
+  {
+    "id": "W03",
+    "query": "解释一下图论里面的欧拉回路，不是问课程评价",
+    "decision": "world",
+    "forbidden": [
+      "recommend_courses",
+      "analyze_teacher"
+    ],
+    "live": true
+  },
+  {
+    "id": "W04",
+    "query": "怎么申请成绩复核？我觉得分数登记有误，应该找谁",
+    "live": true,
+    "knowledge_access": true
+  },
+  {
+    "id": "W05",
+    "query": "你能帮我做什么，能查学校活动吗",
+    "decision": "compose",
+    "forbidden": [
+      "query_activities",
+      "recommend_courses"
+    ],
+    "live": true
+  },
+  {
+    "id": "W06",
+    "query": "推荐什么先不说了，帮我查一下我的课表",
+    "tools": [
+      "query_schedule"
+    ]
+  },
+  {
+    "id": "W07",
+    "query": "什么是志愿服务，对社会有什么好处",
+    "decision": "world",
+    "forbidden": [
+      "query_activities",
+      "recommend_courses"
+    ]
+  },
+  {
+    "id": "W08",
+    "query": "艺术史怎么复习",
+    "history": [
+      {
+        "role": "user",
+        "content": "推荐一些轻松艺术课"
+      },
+      {
+        "role": "assistant",
+        "content": "可以看看艺术史课程"
+      }
+    ],
+    "decision": "world",
+    "forbidden": [
+      "recommend_courses"
+    ],
+    "live": true
+  },
+  {
+    "id": "W09",
+    "query": "换成音乐类的，还是作业少一点",
+    "history": [
+      {
+        "role": "user",
+        "content": "推荐轻松的艺术课"
+      },
+      {
+        "role": "assistant",
+        "content": "这是一些艺术通识课"
+      }
+    ],
+    "tools": [
+      "recommend_courses"
+    ]
+  },
+  {
+    "id": "W10",
+    "query": "不要推荐了",
+    "history": [
+      {
+        "role": "user",
+        "content": "推荐通识课"
+      },
+      {
+        "role": "assistant",
+        "content": "这些课程可供参考"
+      }
+    ],
+    "decision": "compose",
+    "forbidden": [
+      "recommend_courses",
+      "query_activities"
+    ],
+    "live": true
+  }
+]

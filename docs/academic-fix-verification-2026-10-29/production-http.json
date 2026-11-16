@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "session": "verified_authorized_account"
+    },
+    {
+      "http_schedule": {
+        "status": 200,
+        "owner_matches": true,
+        "source": "real",
+        "stale": false,
+        "has_time": true,
+        "grade_contract": null,
+        "limitations_count": 0
+      }
+    },
+    {
+      "http_courses": {
+        "status": 200,
+        "owner_matches": true,
+        "source": "real",
+        "stale": false,
+        "has_time": true,
+        "grade_contract": 2,
+        "limitations_count": 0
+      }
+    },
+    {
+      "http_overview": {
+        "status": 200,
+        "owner_matches": true,
+        "source": "real",
+        "stale": false,
+        "has_time": true,
+        "grade_contract": 2,
+        "limitations_count": 0
+      }
+    },
+    {
+      "http_program": {
+        "status": 200,
+        "owner_matches": true,
+        "source": "personal",
+        "stale": null,
+        "has_time": true,
+        "grade_contract": 2,
+        "limitations_count": 0
+      }
+    },
+    {
+      "http_grade_comparison": {
+        "all_official_metrics_equal": true,
+        "row_count_matches": true
+      }
+    },
+    {
+      "http_force_refresh": {
+        "status": 200,
+        "timestamp_advanced": true,
+        "not_stale": true
+      }
+    },
+    {
+      "http_schedule": {
+        "course_count": 11,
+        "meeting_count": 25,
+        "calendar_source": "jw",
+        "week_start_day": 0,
+        "total_weeks": 20,
+        "unknown_courses": 1
+      }
+    },
+    {
+      "original_device": "still_authorized"
+    }
+  ],
+  "contains_personal_values": false
+}

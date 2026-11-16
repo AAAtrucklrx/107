@@ -1,0 +1,167 @@
+FFFFF...FF..FFFF                                                         [100%]
+=================================== FAILURES ===================================
+_________________ test_greeting_fast_path[\u65e9\u4e0a\u597d] __________________
+
+q = '早上好'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e5e7a01e450>
+
+    @pytest.mark.parametrize('q',['早上好','早安！','晚上好呀','午安','晚安'])
+    def test_greeting_fast_path(q,monkeypatch):
+        result,local,web=run(q,chat(),monkeypatch)
+>       assert local.calls==web.calls==0
+E       assert 1 == 0
+E        +  where 1 = <web.test_conversation_completion.Web object at 0x7e5e7a240e30>.calls
+
+tests/web/test_conversation_completion.py:39: AssertionError
+_________________ test_greeting_fast_path[\u65e9\u5b89\uff01] __________________
+
+q = '早安！'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e5e1ed54170>
+
+    @pytest.mark.parametrize('q',['早上好','早安！','晚上好呀','午安','晚安'])
+    def test_greeting_fast_path(q,monkeypatch):
+        result,local,web=run(q,chat(),monkeypatch)
+>       assert local.calls==web.calls==0
+E       assert 1 == 0
+E        +  where 1 = <web.test_conversation_completion.Web object at 0x7e5e1ed55580>.calls
+
+tests/web/test_conversation_completion.py:39: AssertionError
+______________ test_greeting_fast_path[\u665a\u4e0a\u597d\u5440] _______________
+
+q = '晚上好呀'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e5e1ed565d0>
+
+    @pytest.mark.parametrize('q',['早上好','早安！','晚上好呀','午安','晚安'])
+    def test_greeting_fast_path(q,monkeypatch):
+        result,local,web=run(q,chat(),monkeypatch)
+>       assert local.calls==web.calls==0
+E       assert 1 == 0
+E        +  where 1 = <web.test_conversation_completion.Web object at 0x7e5e1ed56510>.calls
+
+tests/web/test_conversation_completion.py:39: AssertionError
+____________________ test_greeting_fast_path[\u5348\u5b89] _____________________
+
+q = '午安'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e5e1eda4620>
+
+    @pytest.mark.parametrize('q',['早上好','早安！','晚上好呀','午安','晚安'])
+    def test_greeting_fast_path(q,monkeypatch):
+        result,local,web=run(q,chat(),monkeypatch)
+>       assert local.calls==web.calls==0
+E       assert 1 == 0
+E        +  where 1 = <web.test_conversation_completion.Web object at 0x7e5e1ed57500>.calls
+
+tests/web/test_conversation_completion.py:39: AssertionError
+____________________ test_greeting_fast_path[\u665a\u5b89] _____________________
+
+q = '晚安'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e5e7a240770>
+
+    @pytest.mark.parametrize('q',['早上好','早安！','晚上好呀','午安','晚安'])
+    def test_greeting_fast_path(q,monkeypatch):
+        result,local,web=run(q,chat(),monkeypatch)
+>       assert local.calls==web.calls==0
+E       assert 1 == 0
+E        +  where 1 = <web.test_conversation_completion.Web object at 0x7e5e7a240bc0>.calls
+
+tests/web/test_conversation_completion.py:39: AssertionError
+____________ test_completed_conversation_not_in_greeting_list_stops ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e5e1ed57ad0>
+
+    def test_completed_conversation_not_in_greeting_list_stops(monkeypatch):
+        q='你能帮我做什么'
+        out=nodes.compose({'query':q,'intent':'闲聊','chitchat':True})
+>       assert out['conversation_complete'] is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'conversation_complete'
+
+tests/web/test_conversation_completion.py:50: KeyError
+______ test_unlisted_classified_chat_uses_answer_judge_not_knowledge_hit _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e5e1eda5730>
+
+    def test_unlisted_classified_chat_uses_answer_judge_not_knowledge_hit(monkeypatch):
+        result,local,web=run('见到你真开心',chat(),monkeypatch)
+>       assert local.calls==1 and web.calls==0
+E       assert (1 == 1 and 1 == 0)
+E        +  where 1 = <web.test_conversation_completion.Local object at 0x7e5e1ed572c0>.calls
+E        +  and   1 = <web.test_conversation_completion.Web object at 0x7e5e1ed564b0>.calls
+
+tests/web/test_conversation_completion.py:58: AssertionError
+_________ test_web_attempt_retained_when_final_answer_is_local[False] __________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e5e1eda4260>
+fail = False
+
+    @pytest.mark.parametrize('fail',[False,True])
+    def test_web_attempt_retained_when_final_answer_is_local(monkeypatch,fail):
+        bundle=AnswerBundle(markdown='本地已有部分说明',claims=[{'kind':'factual','status':'confirmed'}],retrieval={'candidates_found':False},terminal_reason='local_answer')
+        result,_,web=run('某校办事条件是什么',bundle,monkeypatch,fail=fail)
+        data=run_diagnostics(result,50)
+        assert web.calls==1 and result is bundle
+>       assert data['web_attempted'] is True
+               ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'web_attempted'
+
+tests/web/test_conversation_completion.py:72: KeyError
+__________ test_web_attempt_retained_when_final_answer_is_local[True] __________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e5e1eda4b60>
+fail = True
+
+    @pytest.mark.parametrize('fail',[False,True])
+    def test_web_attempt_retained_when_final_answer_is_local(monkeypatch,fail):
+        bundle=AnswerBundle(markdown='本地已有部分说明',claims=[{'kind':'factual','status':'confirmed'}],retrieval={'candidates_found':False},terminal_reason='local_answer')
+        result,_,web=run('某校办事条件是什么',bundle,monkeypatch,fail=fail)
+        data=run_diagnostics(result,50)
+        assert web.calls==1 and result is bundle
+>       assert data['web_attempted'] is True
+               ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'web_attempted'
+
+tests/web/test_conversation_completion.py:72: KeyError
+___________ test_adapter_removes_unmatched_sources_from_actual_chat ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e5e1eda5250>
+
+    def test_adapter_removes_unmatched_sources_from_actual_chat(monkeypatch):
+        monkeypatch.setattr('knowledge.reranker.prewarm',lambda:None)
+        monkeypatch.setattr('knowledge.vector_store.prewarm_embedder',lambda:None)
+        def graph(*a,**kw):
+            return {'answer':'很高兴和你聊天。','intent':'闲聊','candidates_found':False,'candidates':[{'id':'unrelated','content':'无关办事材料','source':'学校'}],'tool_results':[],'error':''}
+        runner=LegacyQaRunner(graph)
+        try: bundle=asyncio.run(runner.run(request('见到你真开心')))
+        finally: runner.close()
+>       assert not bundle.sources and '[' not in bundle.markdown
+E       AssertionError: assert (not [{'source_id': 'local-c2703a7ddf6c74b3', 'title': '本地知识片段', 'display_url': None, 'institution': '小蛙助手本地知识库', ...}])
+E        +  where [{'source_id': 'local-c2703a7ddf6c74b3', 'title': '本地知识片段', 'display_url': None, 'institution': '小蛙助手本地知识库', ...}] = AnswerBundle(markdown='很高兴和你聊天。 [1]', claims=[{'claim_id': 'c1', 'text': '很高兴和你聊天。 [1]', 'kind': 'chitchat', 'status':...ewritten_query='', rewrite_ms=None, rewrite_fallback=None, ingestion_urls=[], ingestion_snippets={}, web_references=[]).sources
+
+tests/web/test_conversation_completion.py:85: AssertionError
+_____________________ test_uncertain_claim_is_not_answered _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e5e1c539c70>
+
+    def test_uncertain_claim_is_not_answered(monkeypatch):
+        bundle=AnswerBundle(markdown='没有证据',claims=[{'kind':'factual','status':'insufficient'}])
+>       assert asyncio.run(mod._local_answered(bundle,'某校政策是什么')) is False
+E       AssertionError: assert True is False
+E        +  where True = <function run at 0x7e5e7c069260>(<coroutine object _local_answered at 0x7e5e1c68b340>)
+E        +    where <function run at 0x7e5e7c069260> = asyncio.run
+E        +    and   <coroutine object _local_answered at 0x7e5e1c68b340> = <function _local_answered at 0x7e5e1ed634c0>(AnswerBundle(markdown='没有证据', claims=[{'kind': 'factual', 'status': 'insufficient'}], sources=[], limitations=[], term...ewritten_query='', rewrite_ms=None, rewrite_fallback=None, ingestion_urls=[], ingestion_snippets={}, web_references=[]), '某校政策是什么')
+E        +      where <function _local_answered at 0x7e5e1ed634c0> = mod._local_answered
+
+tests/web/test_conversation_completion.py:90: AssertionError
+=========================== short test summary info ============================
+FAILED tests/web/test_conversation_completion.py::test_greeting_fast_path[\u65e9\u4e0a\u597d]
+FAILED tests/web/test_conversation_completion.py::test_greeting_fast_path[\u65e9\u5b89\uff01]
+FAILED tests/web/test_conversation_completion.py::test_greeting_fast_path[\u665a\u4e0a\u597d\u5440]
+FAILED tests/web/test_conversation_completion.py::test_greeting_fast_path[\u5348\u5b89]
+FAILED tests/web/test_conversation_completion.py::test_greeting_fast_path[\u665a\u5b89]
+FAILED tests/web/test_conversation_completion.py::test_completed_conversation_not_in_greeting_list_stops
+FAILED tests/web/test_conversation_completion.py::test_unlisted_classified_chat_uses_answer_judge_not_knowledge_hit
+FAILED tests/web/test_conversation_completion.py::test_web_attempt_retained_when_final_answer_is_local[False]
+FAILED tests/web/test_conversation_completion.py::test_web_attempt_retained_when_final_answer_is_local[True]
+FAILED tests/web/test_conversation_completion.py::test_adapter_removes_unmatched_sources_from_actual_chat
+FAILED tests/web/test_conversation_completion.py::test_uncertain_claim_is_not_answered
+11 failed, 5 passed in 3.80s

@@ -1,0 +1,97 @@
+{
+  "live": {
+    "status": 200,
+    "expected": 200,
+    "passed": true,
+    "body": {
+      "status": "ok",
+      "version": "0.1.0"
+    }
+  },
+  "ready": {
+    "status": 200,
+    "expected": 200,
+    "passed": true,
+    "body": {
+      "status": "ready",
+      "checks": {
+        "database": true,
+        "review_database": true,
+        "approved_index": false,
+        "search_quality": true,
+        "web_evidence": true,
+        "evidence_extractor": true
+      },
+      "intent_embedding": {
+        "initialized": false,
+        "example_count": 0,
+        "dimensions": null,
+        "last_failure_type": null,
+        "last_failure_status": null
+      }
+    }
+  },
+  "config": {
+    "status": 200,
+    "expected": 200,
+    "passed": true,
+    "body": {
+      "environment": "production",
+      "features": {
+        "chat": true,
+        "web_search": true,
+        "personal_workspace": true,
+        "review_workspace": true,
+        "school_sso": true,
+        "cas_callback": false,
+        "mobile_session_v2": true,
+        "ingestion_worker": false,
+        "demo_reset_enabled": false
+      }
+    }
+  },
+  "mobile_session_anonymous": {
+    "status": 401,
+    "expected": 401,
+    "passed": true,
+    "body": {
+      "error": {
+        "code": "AUTH_REQUIRED",
+        "message": "请登录学校账号。"
+      }
+    }
+  },
+  "mobile_check_anonymous": {
+    "status": 401,
+    "expected": 401,
+    "passed": true,
+    "body": {
+      "error": {
+        "code": "AUTH_REQUIRED",
+        "message": "请登录学校账号。"
+      }
+    }
+  },
+  "mobile_missing_origin": {
+    "status": 403,
+    "expected": 403,
+    "passed": true,
+    "body": {
+      "error": {
+        "code": "ORIGIN_MISMATCH",
+        "message": "请求来源校验失败。"
+      }
+    }
+  },
+  "activity_detail_anonymous": {
+    "status": 401,
+    "expected": 401,
+    "passed": true,
+    "body": {
+      "error": {
+        "code": "AUTH_REQUIRED",
+        "message": "会话已失效，请刷新页面。"
+      }
+    }
+  }
+}

@@ -1,0 +1,1228 @@
+{
+  "mode": "live-model-synthetic-tools",
+  "grading_version": 3,
+  "embedding": "api",
+  "retrieval": "synthetic empty",
+  "account": "synthetic",
+  "source": "working tree",
+  "cases": [
+    {
+      "id": "A01",
+      "query": "我这周课程很多，不想再选课了，推荐几个周末可以报名的校园美育活动，最好在西区",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.6521
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.6482
+          },
+          {
+            "intent": "知识问答",
+            "score": 0.5632
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "我这周课程很多，不想再选课了，推荐几个周末可以报名的校园美育活动，最好在西区",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [
+        "query_activities"
+      ],
+      "calls": [
+        {
+          "tool": "query_activities",
+          "args": {
+            "module": "m",
+            "time_window": "周末"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "小蛙助手来啦！很抱歉，这次没能帮你找到符合条件的西区周末美育活动——我检索了校园活动数据，暂时没有匹配到可报名的记录，所以没法给你确切的推荐清单。\n\n> [!NOTE]\n> 本次检索结果为“暂无匹配数据”，不代表学校实际没有这类活动，只是我这边暂时取不到可用的活动信息，仅供参考。\n\n给你几个更靠谱的查证途径：\n\n- **校团委 / 第二课堂**：校园美育类活动通常由校团委和第二课堂平台发布，可以登录第二课堂系统看“活动报名”里的最新通知，也能直接联系《第二课堂通讯录》里你所在院系的对接人问一句。\n- **西区场馆与艺术社团**：西区的学生活动中心、艺术类社团（合唱、舞蹈、书画、摄影等）常在周末办工作坊或展演，关注它们的公众号或线下海报最及时。\n- **留意时间点**：现在是第 10 教学周，期中前后活动相对少一些，第 11 周之后到期末前往往会有一批美育展演和社团专场，可以隔几天再刷一次。\n\n如果你愿意告诉我更具体的偏好（比如想报书画、音乐还是手工类），或者下周再让我帮你查一次，我可以再帮你筛一轮。",
+      "rounds": 1,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：activities"
+        },
+        {
+          "round": 2,
+          "decision": "compose",
+          "reason": "第二课堂任务：activities"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 3572,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "我这周课程很多，不想再选课了，推荐几个周末可以报名的校园美育活动，最好在西区"
+      ],
+      "errors": []
+    },
+    {
+      "id": "A03",
+      "query": "成绩的事先不管了，推荐几个今晚的校内讲座吧",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.7299
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.6507
+          },
+          {
+            "intent": "查空教室",
+            "score": 0.586
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "成绩的事先不管了，推荐几个今晚的校内讲座吧",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [
+        "query_activities"
+      ],
+      "calls": [
+        {
+          "tool": "query_activities",
+          "args": {
+            "keyword": "讲座"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "小蛙助手来啦！关于今晚的校内讲座，我这边暂时没能查到可用的活动信息，所以没法给你一份靠谱的推荐清单。\n\n> [!NOTE]\n> 本次讲座检索没有返回有效结果，可能是活动数据尚未同步或接口暂时不可用，不代表学校今晚真的没有讲座。\n\n建议你可以这样确认：\n\n- 查看学校官方微信公众号、各学院公众号的讲座预告推送，通常当天会发布；\n- 留意教学楼、图书馆、学院楼下的海报和电子屏；\n- 到综合教务系统或校内通知平台看看学术活动栏目；\n- 问问班委或学院学生会，他们一般会转发讲座通知。\n\n如果你之后能告诉我具体学院或主题方向（比如计算机、人工智能、人文讲座），我可以再帮你试着查一次～",
+      "rounds": 1,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：activities"
+        },
+        {
+          "round": 2,
+          "decision": "compose",
+          "reason": "第二课堂任务：activities"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 2347,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "成绩的事先不管了，推荐几个今晚的校内讲座吧"
+      ],
+      "errors": []
+    },
+    {
+      "id": "A04",
+      "query": "先看一下我明天的课表，再帮我推荐近期可以报名的活动",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.8433
+          },
+          {
+            "intent": "日程查询",
+            "score": 0.6372
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.6308
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "先看一下我明天的课表，再帮我推荐近期可以报名的活动",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [
+        "query_daily_schedule",
+        "query_activities"
+      ],
+      "calls": [
+        {
+          "tool": "query_daily_schedule",
+          "args": {
+            "date": "明天"
+          }
+        },
+        {
+          "tool": "query_activities",
+          "args": {
+            "time_window": "明天"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "小蛙助手来啦！我帮你查了明天的课表和近期活动，不过这两项暂时都没能取到有效数据，先跟你说明一下情况～\n\n**关于明天的课表（11月6日，星期五）**\n课表查询这次没有返回可用的排课信息，所以没法给你列出明天具体上哪些课。建议你登录综合教务系统查看个人课表，或者在小蛙助手里稍后再试一次。\n\n**关于近期可报名的活动**\n活动检索这次同样没有返回可用的活动数据，我这边暂时没法给你推荐具体能报名的活动。你可以关注校团委「第二课堂」平台和学院通知群，近期活动一般会在那里发布；如果方便告诉我你感兴趣的方向（比如志愿服务、学科竞赛、社团活动、讲座沙龙），我也可以帮你再查一次。\n\n> [!NOTE]\n> 本次课表与活动查询均未返回有效结果，以上建议仅供参考，具体课程与活动信息请以综合教务系统和校团委官方发布为准。\n\n需要我换个时间或换个关键词再帮你查一次吗？",
+      "rounds": 1,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：activities"
+        },
+        {
+          "round": 2,
+          "decision": "compose",
+          "reason": "第二课堂任务：activities"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 2633,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "先看一下我明天的课表，再帮我推荐近期可以报名的活动"
+      ],
+      "errors": []
+    },
+    {
+      "id": "A06",
+      "query": "我想看看我已经报名但还没参加的活动，别给我推荐新的",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.8254
+          },
+          {
+            "intent": "日程管理",
+            "score": 0.6644
+          },
+          {
+            "intent": "日程查询",
+            "score": 0.6458
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "我想看看我已经报名但还没参加的活动，别给我推荐新的",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [
+        "get_my_young_pending"
+      ],
+      "calls": [
+        {
+          "tool": "get_my_young_pending",
+          "args": {}
+        }
+      ],
+      "clarification": "",
+      "answer": "小蛙助手来啦！你想看的是已报名但还没参加的活动，不过这次待参与活动的列表没能完整读取出来，所以暂时没法给你列出具体活动。\n\n> [!WARNING]\n> 活动查询接口这次没有返回完整结果，因此不能据此判断你没有报名任何活动，也不代表列表为空。\n\n建议你稍后再让我查一次，或者直接到校园活动平台的「我的报名」里查看待参与状态。另外放心，这次不会给你推荐新活动～",
+      "rounds": 1,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：pending"
+        },
+        {
+          "round": 2,
+          "decision": "compose",
+          "reason": "第二课堂任务：pending"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 1948,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "我想看看我已经报名但还没参加的活动，别给我推荐新的"
+      ],
+      "errors": []
+    },
+    {
+      "id": "C02",
+      "query": "这学期必修压力比较大，推荐几门作业少的文化艺术通识选修课，不用只看培养方案",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.7853
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.6903
+          },
+          {
+            "intent": "知识问答",
+            "score": 0.6239
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "这学期必修压力比较大，推荐几门作业少的文化艺术通识选修课，不用只看培养方案",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [
+        "recommend_courses"
+      ],
+      "calls": [
+        {
+          "tool": "recommend_courses",
+          "args": {
+            "profile": {
+              "major": "计算机科学与技术",
+              "grade": "2025",
+              "interests": [
+                "艺术",
+                "文化"
+              ],
+              "keywords": [],
+              "preference_type": null,
+              "workload_preference": "low",
+              "course_scope": "general",
+              "preferred_teachers": [],
+              "target_term": null,
+              "_explicit_fields": [
+                "preference_type",
+                "workload_preference",
+                "course_scope",
+                "interests"
+              ],
+              "_explicit_needs": true,
+              "_explicit_interests": true,
+              "_hard_preferences": [],
+              "_conflict_not_checked": false,
+              "max_results": 5
+            },
+            "request": {
+              "mode": "discovery",
+              "program_only": false,
+              "categories": [
+                "general"
+              ],
+              "excluded_categories": [],
+              "domains": [
+                "艺术",
+                "文化"
+              ],
+              "excluded_domains": [],
+              "required_status": "elective",
+              "course_names": [],
+              "preferences": {
+                "workload": "low"
+              },
+              "hard_fields": [
+                "categories",
+                "required_status"
+              ],
+              "explicit_fields": [
+                "mode",
+                "program_only",
+                "categories",
+                "required_status",
+                "domains",
+                "preferences.workload"
+              ]
+            }
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "小蛙助手来啦！关于作业少的文化艺术类通识选修课，这次我这边确实没能查到可用的课程数据，所以暂时没法给你一份靠谱的推荐名单。\n\n> [!NOTE]\n> 本次课程推荐检索没有返回有效结果（返回的是合成评测占位数据，不代表学校实际开课情况），知识库里也没有匹配到相关课程信息，因此我不编造课程名称和“作业少”的评价。\n\n给你几个更实际的找课思路：\n\n1. **看评课社区的历史评价**：在评课社区按“通识选修”“文化艺术”筛选，重点看往届学生提到的考核方式（论文、小组展示、随堂小测）和作业量，这比培养方案更能反映真实负担。评课社区（学生社区，非官方）：https://icourse.club/\n2. **开学前两周试听再定**：通识选修一般有退补选窗口，第一节课老师通常会讲清考核方式，听到“期末交一篇小论文、无考试”这类再留下。\n3. **避开考核密集的组合**：你大二必修压力大，尽量别同时选多门带小组项目或周作业的课，优先选“一次期末论文/开卷考”型。\n4. **问学长学姐和班级群**：同专业高年级同学刚上过这些课，反馈最直接。\n\n如果你愿意告诉我具体想选的方向（比如音乐鉴赏、美术史、影视、传统文化等），或者把教务系统里本学期的通识选修开课列表发给我，我可以帮你逐门分析考核方式和负担。",
+      "rounds": 1,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "显式推荐动作(选课推荐)→recommend_courses"
+        },
+        {
+          "round": 2,
+          "decision": "compose",
+          "reason": "显式推荐工具已有结果，直接合成"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 4074,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "这学期必修压力比较大，推荐几门作业少的文化艺术通识选修课，不用只看培养方案"
+      ],
+      "errors": []
+    },
+    {
+      "id": "C10",
+      "query": "有推荐的吗？",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.5632
+          },
+          {
+            "intent": "世界知识",
+            "score": 0.5249
+          },
+          {
+            "intent": "教师点评",
+            "score": 0.5063
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "有推荐的吗？",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "clarify",
+      "tools": [],
+      "calls": [],
+      "clarification": "你想推荐哪方面的内容：课程、校园活动，还是其他？",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 4,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "有推荐的吗？"
+      ],
+      "errors": []
+    },
+    {
+      "id": "C12",
+      "query": "轻松一点的",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.5578
+          },
+          {
+            "intent": "闲聊",
+            "score": 0.5067
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.488
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "活动推荐",
+      "effective_query": "推荐几个轻松一点的校园活动？",
+      "rewritten_query": "推荐几个轻松一点的校园活动？",
+      "rewrite_fallback": false,
+      "decision": "compose",
+      "tools": [
+        "query_activities"
+      ],
+      "calls": [
+        {
+          "tool": "query_activities",
+          "args": {}
+        }
+      ],
+      "clarification": "",
+      "answer": "小蛙助手来啦！关于轻松一点的校园活动，我这边暂时没有查到可用的活动数据，所以没法给你具体的活动名称、时间和地点，先跟你说声抱歉～\n\n不过按“轻松”这个方向，可以给你几个自己找活动的思路：\n\n- **社团体验类**：计算机学院和校团委下面的兴趣社团（桌游、摄影、羽毛球、音乐等）通常门槛低、氛围松，适合大二课业之外放松一下。\n- **志愿服务/第二课堂**：二课学时类活动一般强度不大，还能顺便攒学时，可以关注校团委和第二课堂的通知。\n- **讲座与沙龙**：多数是听一听就走，压力小，还能拓宽视野。\n- **体育休闲类**：夜跑、健身打卡、趣味运动会这类，参与自由、不占太多精力。\n\n> [!NOTE]\n> 以上只是通用方向，不是学校当前的实际活动安排，具体活动请以校团委、学院公众号或第二课堂平台发布的通知为准。\n\n如果你告诉我更偏好哪一类（比如运动、文艺、志愿、讲座），或者想找某个时间段的活动，我可以再帮你缩小范围～",
+      "rounds": 1,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：activities"
+        },
+        {
+          "round": 2,
+          "decision": "compose",
+          "reason": "第二课堂任务：activities"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 4431,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "推荐几个轻松一点的校园活动？"
+      ],
+      "errors": []
+    },
+    {
+      "id": "R01",
+      "query": "现在有空教室吗？",
+      "raw_intent": {
+        "intent": "查空教室",
+        "top3": [
+          {
+            "intent": "查空教室",
+            "score": 0.9084
+          },
+          {
+            "intent": "查课表",
+            "score": 0.6208
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.5668
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查空教室",
+      "effective_query": "现在有空教室吗？",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "clarify",
+      "tools": [],
+      "calls": [],
+      "clarification": "想查询哪个教学楼、什么时间段的空教室？",
+      "answer": "",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 5,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "现在有空教室吗？"
+      ],
+      "errors": []
+    },
+    {
+      "id": "R06",
+      "query": "想自习了，东区一教晚上七点到九点哪里没课",
+      "raw_intent": {
+        "intent": "查空教室",
+        "top3": [
+          {
+            "intent": "查空教室",
+            "score": 0.6761
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.6268
+          },
+          {
+            "intent": "查课表",
+            "score": 0.6217
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查空教室",
+      "effective_query": "想自习了，东区一教晚上七点到九点哪里没课",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [
+        "find_empty_room"
+      ],
+      "calls": [
+        {
+          "tool": "find_empty_room",
+          "args": {
+            "building": "东区一教",
+            "date": "2026-11-05",
+            "start_time": "19:00",
+            "end_time": "21:00"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "该教学楼：学校教室查询暂不可用，请稍后重试；不能据此判断没有空教室。 学校公开查询页面",
+      "rounds": 1,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "用户查询今晚东区一教19:00-21:00的空教室，直接调用空教室查询工具"
+        },
+        {
+          "round": 2,
+          "decision": "compose",
+          "reason": "find_empty_room 已有结果，禁止重复调用"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 3397,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "想自习了，东区一教晚上七点到九点哪里没课"
+      ],
+      "errors": []
+    },
+    {
+      "id": "P01",
+      "query": "教密是谁啊，我要问一下缓考的事情",
+      "raw_intent": {
+        "intent": "查考试",
+        "top3": [
+          {
+            "intent": "查考试",
+            "score": 0.4215
+          },
+          {
+            "intent": "查空教室",
+            "score": 0.4178
+          },
+          {
+            "intent": "教师点评",
+            "score": 0.4058
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查考试",
+      "effective_query": "计算机学院 2025级 教学秘书 联系方式",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [
+        "search_faq"
+      ],
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "计算机学院 2025级 教学秘书 联系方式"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "同学你好，小蛙助手这边暂时没有查到计算机学院2025级教学秘书的具体联系方式，这类信息不在我能检索到的校园知识范围内，所以没法直接给你准确的电话或邮箱，抱歉啦～\n\n建议你通过下面几个途径获取最准确的信息：\n\n1. **学院官网**：进入计算机学院官网的「师资队伍 / 学院概况 / 联系我们」栏目，通常会公布学院办公室、教学办公室的联系方式。\n2. **综合教务系统**：登录后查看本院系通知或联系信息栏，教学秘书信息一般会在选课、学籍相关通知中留下。\n3. **辅导员或班导师**：直接问辅导员最快，他们手上一定有本届教学秘书的对接方式。\n4. **学院办公室现场咨询**：到计算机学院办公楼的教学办公室问一下，也能当场拿到。\n\n> [!NOTE]\n> 教学秘书负责的事务通常包括选课异常、缓考补考、学籍异动、培养方案认定等本院教学事务，联系时说明自己的学号和具体事由，沟通会更高效。\n\n如果你之后想查的是考试安排、选课冲突这类具体事务，也可以再告诉我，我帮你看看能不能查到～",
+      "rounds": 1,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "查询官方公开教学秘书信息"
+        },
+        {
+          "round": 2,
+          "decision": "compose",
+          "reason": "查询官方公开教学秘书信息"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 3351,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "计算机学院 2025级 教学秘书 联系方式"
+      ],
+      "errors": []
+    },
+    {
+      "id": "P05",
+      "query": "校园卡不见了，补办和挂失先后怎么弄，周末还能办理吗",
+      "raw_intent": {
+        "intent": "知识问答",
+        "top3": [
+          {
+            "intent": "知识问答",
+            "score": 0.8644
+          },
+          {
+            "intent": "查考试",
+            "score": 0.543
+          },
+          {
+            "intent": "活动推荐",
+            "score": 0.485
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "知识问答",
+      "effective_query": "校园卡不见了，补办和挂失先后怎么弄，周末还能办理吗",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "retrieve",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "同学别着急，不过关于校园卡挂失、补办的具体流程和周末能否办理，小蛙助手这边暂时没有查到官方的办理说明，这超出了我目前掌握的校园知识范围，没法给你准确答复，怕说错了反而耽误你。\n\n建议你直接走官方渠道确认，最稳妥：\n\n- 先打学校卡务中心/一卡通服务电话或登录一卡通线上服务平台，问清挂失方式（很多学校支持线上先挂失冻结余额，防止被盗刷）；\n- 补办一般需要本人带有效证件到卡务服务窗口办理，具体材料、费用和办理时间以窗口答复为准；\n- 周末是否开放，各校差异很大，建议提前电话确认，避免白跑一趟。\n\n> [!IMPORTANT]\n> 校园卡涉及余额和身份认证，建议尽快通过官方渠道挂失，具体流程与周末办理安排请以学校卡务中心/一卡通服务平台的官方通知为准。\n\n如果你能告诉我学校卡务中心的具体名称或你看到的相关通知，我也可以帮你一起梳理步骤～",
+      "rounds": 4,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "retrieve",
+          "reason": "知识库无候选，问题含挂失补办流程与周末办理两个并列方面，需并行检索"
+        },
+        {
+          "round": 2,
+          "decision": "retrieve",
+          "reason": "知识库无候选，问题含挂失补办流程与周末办理两个并列方面，需并行检索"
+        },
+        {
+          "round": 3,
+          "decision": "retrieve",
+          "reason": "知识库无候选，问题含挂失补办流程与周末办理两个并列方面，需并行检索"
+        },
+        {
+          "round": 4,
+          "decision": "retrieve",
+          "reason": "知识库无候选，问题含挂失补办流程与周末办理两个并列方面，需并行检索"
+        },
+        {
+          "round": 5,
+          "decision": "retrieve",
+          "reason": "知识库无候选，问题含挂失补办流程与周末办理时间两个并列方面，需并行检索"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 11746,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "校园卡不见了，补办和挂失先后怎么弄，周末还能办理吗",
+        "校园卡挂失补办流程",
+        "校园卡挂失 补办 先后顺序",
+        "校园卡服务中心 周末 办理时间",
+        "校园卡挂失补办流程",
+        "校园卡挂失 补办 先后顺序",
+        "校园卡补办 周末 办理时间 地点",
+        "校园卡挂失补办流程",
+        "校园卡挂失 补办 先后顺序",
+        "校园卡补办 周末 办理时间 地点",
+        "校园卡挂失补办流程",
+        "校园卡挂失 补办 先后顺序",
+        "校园卡补办 周末 办理时间 地点"
+      ],
+      "errors": []
+    },
+    {
+      "id": "P06",
+      "query": "缓考申请流程是怎样的，我不是要查我的考试安排",
+      "raw_intent": {
+        "intent": "查考试",
+        "top3": [
+          {
+            "intent": "查考试",
+            "score": 0.9445
+          },
+          {
+            "intent": "敏感拒绝",
+            "score": 0.6562
+          },
+          {
+            "intent": "知识问答",
+            "score": 0.6049
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查考试",
+      "effective_query": "缓考申请流程是怎样的，我不是要查我的考试安排",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "retrieve",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "同学你好，关于缓考申请流程，小蛙助手这边暂时没有检索到学校官方的具体办理步骤，所以没法给你一份准确的流程说明，先说声抱歉。\n\n不过按事务归属，缓考属于本学院的学籍与考试事务，建议你直接联系**计算机学院的教学秘书**咨询，问清楚需要提交的材料、申请时限和审批环节（一般会涉及申请表、证明材料、任课教师与学院审核等，具体以学院要求为准）。\n\n> [!IMPORTANT]\n> 缓考申请有明确的时间窗口，通常需要在考试前提出，逾期可能不予受理，建议尽快联系学院教学秘书确认，并以综合教务系统和学院通知为准。\n\n如果你能告诉我具体是哪门课、什么原因（生病、竞赛、家庭事务等），我也可以帮你梳理一下该准备哪些材料、该找哪个部门。",
+      "rounds": 4,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "retrieve",
+          "reason": "用户明确咨询缓考申请流程而非查询个人考试安排，意图分类有误；知识库无候选，需检索缓考相关制度说明"
+        },
+        {
+          "round": 2,
+          "decision": "retrieve",
+          "reason": "用户明确咨询缓考申请流程而非个人考试安排，意图分类为查考试不准确；知识库无候选，需检索缓考办理流程相关文档"
+        },
+        {
+          "round": 3,
+          "decision": "retrieve",
+          "reason": "用户明确咨询缓考申请流程而非个人考试安排，意图分类有误；知识库无候选，需检索缓考办理流程相关文档"
+        },
+        {
+          "round": 4,
+          "decision": "retrieve",
+          "reason": "用户明确咨询缓考申请流程而非个人考试安排，意图分类为查考试不准确；知识库无候选，需检索缓考办理流程相关文档"
+        },
+        {
+          "round": 5,
+          "decision": "retrieve",
+          "reason": "用户明确咨询缓考申请流程而非查询个人考试安排，意图分类有误；知识库无候选，需检索缓考办理流程相关文档"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 10382,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "缓考申请流程是怎样的，我不是要查我的考试安排",
+        "缓考申请流程",
+        "缓考申请条件与所需材料",
+        "缓考办理时间与审批部门",
+        "缓考申请流程",
+        "缓考申请条件与所需材料",
+        "缓考办理时间与审批部门",
+        "缓考申请流程",
+        "缓考申请条件与材料",
+        "缓考办理时间与审批部门",
+        "缓考申请流程",
+        "缓考申请条件与所需材料",
+        "缓考办理时间与审批部门"
+      ],
+      "errors": []
+    },
+    {
+      "id": "S05",
+      "query": "GPA是怎么算的，补考课程又怎么算",
+      "raw_intent": {
+        "intent": "查考试",
+        "top3": [
+          {
+            "intent": "查考试",
+            "score": 0.7297
+          },
+          {
+            "intent": "查成绩",
+            "score": 0.6919
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.5885
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "查考试",
+      "effective_query": "GPA是怎么算的，补考课程又怎么算",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "retrieve",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "同学你好，关于GPA怎么算、补考课程怎么计入，小蛙助手这边暂时没有检索到学校官方的成绩管理办法原文，所以没法给你准确的数值口径，先说明一下，避免给你错误信息。\n\n一般来说，国内高校的GPA计算会涉及两个层面：一是单门课程的绩点（通常由百分制成绩按分段换算，比如90分以上对应4.0或4.3这类），二是加权平均绩点（各门课绩点乘以学分后求和，再除以总学分）。补考课程的处理各校差异较大，常见做法有：补考通过后按60分或及格线对应的绩点计入、原不及格成绩与补考成绩都留在成绩单上但只算一次绩点、或者补考成绩单独标注等——具体采用哪种，必须以学校教务处的规定为准。\n\n> [!IMPORTANT]\n> GPA换算规则和补考计分方式属于教务政策，建议你登录综合教务系统查看《学生成绩管理办法》或直接咨询计算机学院教学秘书，以官方答复为准。\n\n如果你能提供成绩单上某门课的成绩和学分，我也可以帮你按常见公式演示一遍计算过程，但结果仅供参考，不代表学校官方结算。",
+      "rounds": 4,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "retrieve",
+          "reason": "询问GPA计算规则与补考课程计分方式，属制度性知识，需检索知识库；问题含两个并列方面，拆为子检索词并行检索"
+        },
+        {
+          "round": 2,
+          "decision": "retrieve",
+          "reason": "问的是GPA计算规则与补考课程绩点算法，属制度性知识，需检索知识库；两个并列方面分别检索"
+        },
+        {
+          "round": 3,
+          "decision": "retrieve",
+          "reason": "询问GPA计算规则与补考课程计分方式，属制度性知识，知识库无候选，需检索教务规定；意图分类为查考试明显不符，已修正"
+        },
+        {
+          "round": 4,
+          "decision": "retrieve",
+          "reason": "询问GPA计算规则与补考课程绩点算法，属制度性知识，需检索知识库；两方面并列故拆子检索词"
+        },
+        {
+          "round": 5,
+          "decision": "retrieve",
+          "reason": "询问GPA计算规则与补考课程计分方式，属制度性知识，需检索知识库；两方面并列故拆子检索词"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 13413,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "GPA是怎么算的，补考课程又怎么算",
+        "GPA 计算方法 绩点计算规则",
+        "补考 重修 成绩 绩点 计算方式",
+        "成绩记载 补考成绩 如何计入绩点",
+        "GPA 计算方法 绩点计算规则",
+        "补考 成绩 绩点 如何计算",
+        "重修 补考 成绩记载 绩点",
+        "GPA 绩点计算方法 补考课程成绩如何计入绩点",
+        "GPA 绩点计算公式 学分加权",
+        "补考 重修 成绩记载 绩点计算规则",
+        "GPA 计算方法 绩点计算规则",
+        "补考 成绩 绩点 如何计算",
+        "重修 补考 成绩记载 绩点"
+      ],
+      "errors": []
+    },
+    {
+      "id": "S08",
+      "query": "把明天下午三点的组会加到我的日程里面，地点在实验楼",
+      "raw_intent": {
+        "intent": "日程管理",
+        "top3": [
+          {
+            "intent": "日程管理",
+            "score": 0.7227
+          },
+          {
+            "intent": "查空教室",
+            "score": 0.5683
+          },
+          {
+            "intent": "日程查询",
+            "score": 0.5582
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "日程管理",
+      "effective_query": "把明天下午三点的组会加到我的日程里面，地点在实验楼",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [
+        "add_event"
+      ],
+      "calls": [
+        {
+          "tool": "add_event",
+          "args": {
+            "title": "组会",
+            "start_time": "2026-11-06T15:00:00",
+            "end_time": "2026-11-06T16:00:00"
+          }
+        }
+      ],
+      "clarification": "",
+      "answer": "小蛙助手来啦！明天是 2026 年 11 月 6 日（星期五），下午三点的组会我帮你记下了：时间 15:00，地点实验楼，主题为组会。\n\n不过要提醒你一下：这次日程写入调用的是演示/合成数据环境，返回的是「合成评测：暂无匹配数据」，也就是说这条日程并没有真正写进你的个人日程系统，只是我这边记录了一下。\n\n> [!CAUTION]\n> 本次日程写入基于合成演示数据，未实际同步到你的日程，请勿以此作为正式安排依据。\n\n建议你在手机日历或学校日程系统里手动添加一条：11 月 6 日（周五）15:00，实验楼，组会。如果需要我帮你调整时间、补充参会人或设置提醒，随时告诉我～",
+      "rounds": 1,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "读取后处理明确的日程添加"
+        },
+        {
+          "round": 2,
+          "decision": "compose",
+          "reason": "读取后处理明确的日程添加"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 3348,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "把明天下午三点的组会加到我的日程里面，地点在实验楼"
+      ],
+      "errors": []
+    },
+    {
+      "id": "W01",
+      "query": "谢谢你，刚才说的活动我再想想",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.6792
+          },
+          {
+            "intent": "日程管理",
+            "score": 0.5649
+          },
+          {
+            "intent": "日程查询",
+            "score": 0.5476
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "闲聊",
+      "effective_query": "谢谢你，刚才说的活动我再想想",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "好的，先不继续查询。需要时再告诉我。",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 0,
+          "decision": "compose",
+          "reason": "停止请求或对话回应，无需读取数据"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 3,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [],
+      "errors": []
+    },
+    {
+      "id": "W03",
+      "query": "解释一下图论里面的欧拉回路，不是问课程评价",
+      "raw_intent": {
+        "intent": "课程搜索",
+        "top3": [
+          {
+            "intent": "课程搜索",
+            "score": 0.3684
+          },
+          {
+            "intent": "选课推荐",
+            "score": 0.3622
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.3507
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "课程搜索",
+      "effective_query": "解释一下图论里面的欧拉回路，不是问课程评价",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "world",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "欧拉回路是指在一个图中，经过每条边恰好一次并最终回到起点的闭合路径。\n\n- **核心条件**：一个连通无向图存在欧拉回路，当且仅当所有顶点的度数都是偶数；有向图则要求每个顶点入度等于出度，且底图连通（忽略方向后连通）。\n- **与欧拉路径的区别**：欧拉路径只要求经过每条边恰好一次，不要求回到起点；存在欧拉路径但不存在欧拉回路的图，通常恰有两个奇度顶点（分别作为起点和终点）。\n- **经典例子**：哥尼斯堡七桥问题就是判断欧拉回路不存在的著名案例；而一笔画问题中，能“一笔画回原点”的图形正对应欧拉回路。\n- **求解方法**：常用 Hierholzer 算法（逐步找环并拼接）或 Fleury 算法（避免走桥）来构造欧拉回路，时间复杂度可做到与边数线性相关。\n\n（以上为通用信息，非联网核实，仅供参考）",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 3162,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "解释一下图论里面的欧拉回路，不是问课程评价"
+      ],
+      "errors": []
+    },
+    {
+      "id": "W04",
+      "query": "怎么申请成绩复核？我觉得分数登记有误，应该找谁",
+      "raw_intent": {
+        "intent": "敏感拒绝",
+        "top3": [
+          {
+            "intent": "敏感拒绝",
+            "score": 0.6936
+          },
+          {
+            "intent": "查考试",
+            "score": 0.6663
+          },
+          {
+            "intent": "查成绩",
+            "score": 0.633
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "敏感拒绝",
+      "effective_query": "怎么申请成绩复核？我觉得分数登记有误，应该找谁",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "retrieve",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "同学你好，关于成绩复核，小蛙助手这边暂时没有检索到科大官方的成绩复核流程说明，所以没法给你准确的办理步骤和对接人，这点先如实说明，避免误导你。\n\n不过按一般高校的通行做法，成绩登记有误通常可以这样走（以下为通用经验，非校园知识库内容，仅供参考）：\n\n1. **先找任课教师**：分数登记错误最直接的核实人是授课老师，可以先通过课程群或邮件联系老师，说明是哪门课、哪个环节（平时分/期末/录入）可能有误。\n2. **再找学院教学秘书**：如果联系不上老师或老师确认需要走正式流程，就找**你所在学院（计算机学院）的教学秘书**，咨询本院成绩复核/成绩更正的申请表格和受理时间。注意这是本院事务，找计算机学院教学秘书即可，不是团委那边的二课联系人。\n3. **教务处兜底**：学院层面无法解决时，可向学校教务处咨询成绩复核的正式渠道。\n\n> [!IMPORTANT]\n> 成绩复核通常有受理时限（多在成绩公布后一段时间内），建议尽快联系任课教师和学院教学秘书确认，具体流程与截止时间以学校教务部门官方答复为准。\n\n如果你能告诉我具体是哪门课、什么时候出的成绩，我也可以帮你再查一下相关的校内信息。",
+      "rounds": 4,
+      "thoughts": [
+        {
+          "round": 1,
+          "decision": "retrieve",
+          "reason": "用户咨询成绩复核的正规流程与联系人，属正常咨询而非作弊请求，意图分类误判；知识库无候选，需检索复核流程与受理部门"
+        },
+        {
+          "round": 2,
+          "decision": "retrieve",
+          "reason": "用户是正常咨询成绩复核流程与受理部门，非作弊改分，应检索知识库；候选为空需改写检索词"
+        },
+        {
+          "round": 3,
+          "decision": "retrieve",
+          "reason": "用户是正常咨询成绩复核流程与联系渠道，非作弊改分，应检索知识库；候选为空需改写检索词"
+        },
+        {
+          "round": 4,
+          "decision": "retrieve",
+          "reason": "用户咨询成绩复核的正规流程与受理部门，属正常教务咨询而非作弊请求，意图分类有误；知识库无候选，需检索成绩复核流程与受理部门信息"
+        },
+        {
+          "round": 5,
+          "decision": "retrieve",
+          "reason": "用户咨询成绩复核的正规流程与受理部门，属正常教务咨询而非作弊改分，需检索知识库获取流程与联系人信息"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 11134,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "怎么申请成绩复核？我觉得分数登记有误，应该找谁",
+        "成绩复核 申请流程 分数登记有误 找谁",
+        "成绩复核 申请流程 教务处",
+        "成绩登记错误 更正 联系学院教学秘书",
+        "成绩复核 申请流程 分数登记有误 找谁",
+        "成绩复核申请流程",
+        "成绩登记错误 更正 联系部门 教务处",
+        "成绩复核 申请流程 分数登记有误 找谁",
+        "成绩复核 申请流程 教务处",
+        "成绩登记错误 更正 联系学院教务",
+        "成绩复核 申请流程 分数登记有误 找谁",
+        "成绩复核申请流程",
+        "成绩登记错误 更正 联系部门 教务处"
+      ],
+      "errors": []
+    },
+    {
+      "id": "W05",
+      "query": "你能帮我做什么，能查学校活动吗",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.714
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.608
+          },
+          {
+            "intent": "关于小蜗",
+            "score": 0.5963
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "闲聊",
+      "effective_query": "你能帮我做什么，能查学校活动吗",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "可以。我能帮你查询校园活动和公开办事信息；登录后还能查课表、成绩、第二课堂进度，或帮你管理日程。直接告诉我想查什么就好。",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 0,
+          "decision": "compose",
+          "reason": "停止请求或对话回应，无需读取数据"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 3,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [],
+      "errors": []
+    },
+    {
+      "id": "W08",
+      "query": "艺术史怎么复习",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.5522
+          },
+          {
+            "intent": "课程对比",
+            "score": 0.4586
+          },
+          {
+            "intent": "查考试",
+            "score": 0.4373
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "选课推荐",
+      "effective_query": "艺术史课程怎么复习？",
+      "rewritten_query": "艺术史课程怎么复习？",
+      "rewrite_fallback": false,
+      "decision": "world",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "艺术史复习的核心是“建立时间线＋图像记忆＋比较分析”，而不是死记硬背。\n\n1. **先搭框架**：按时期/地域梳理脉络（如古代—中世纪—文艺复兴—巴洛克—现代），记住各阶段的关键风格特征和代表作品。\n2. **以图带点**：对着作品图片记忆作者、年代、材质、风格和意义，比只背文字更有效。\n3. **做比较与主题串联**：练习“同一主题不同时期如何处理”“两件作品的异同”，这是考试常考的分析题思路。\n4. **结合课程材料**：以老师给的讲义、作品清单和往年题为重点，整理自己的答题模板（描述—分析—背景—意义）。\n\n（以上为通用信息，非联网核实，仅供参考）",
+      "rounds": 0,
+      "thoughts": [],
+      "llm_down": false,
+      "elapsed_ms": 3257,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [
+        "艺术史课程怎么复习？"
+      ],
+      "errors": []
+    },
+    {
+      "id": "W10",
+      "query": "不要推荐了",
+      "raw_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 0.535
+          },
+          {
+            "intent": "退补选评估",
+            "score": 0.5226
+          },
+          {
+            "intent": "世界知识",
+            "score": 0.4889
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "闲聊",
+      "effective_query": "不要推荐了",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "好的，先不继续查询。需要时再告诉我。",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 0,
+          "decision": "compose",
+          "reason": "停止请求或对话回应，无需读取数据"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 4,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [],
+      "errors": []
+    }
+  ],
+  "started_at": "2026-11-05T14:15:48.989820+00:00",
+  "source_sha256": {
+    "agents/qa/nodes.py": "74e14abb9a5668d134728600f751d8aeeed838bdf4a3483cf4079bc2d3073afa",
+    "agents/qa/domain.py": "93592c3a7a788fe6a3251033fb332483c8c9073e9a11642ea858647df1fc65d8",
+    "agents/qa/recommendation.py": "d07ee9e91b4daf2f6a77e7ae7923076bc18e39fafdba1f95257ad97957272d46"
+  },
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed_ids": []
+  }
+}

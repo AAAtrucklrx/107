@@ -1,0 +1,4 @@
+{"official_pending_schedule": {"pending_contract_valid": true, "pending_courses": 1, "official_unscheduled_lessons": 1, "pending_set_equals_official": true, "pending_has_no_confirmed_activities": true, "pending_identity_fields_equal": true, "nonempty_original_note_preserved": true, "empty_original_note_has_reason": true, "no_invented_pending_meetings": true}}
+{"classroom_direct_snapshot": {"status": "no_free_rooms", "live_occupancy_verified": true, "result_matches_snapshot": true, "known_rooms": 13, "occupied_rooms": 13, "expected_free_rooms": 0, "returned_rooms": 0}}
+{"retained_device": {"still_authorized": true, "modified": false}}
+{"supplement": {"passed": true, "qa_runs": 0, "new_app_tokens": 0, "new_conversations": 0}}

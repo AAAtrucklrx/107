@@ -1,0 +1,18 @@
+{
+  "status": "ready",
+  "checks": {
+    "database": true,
+    "review_database": true,
+    "approved_index": false,
+    "search_quality": true,
+    "web_evidence": true,
+    "evidence_extractor": true
+  },
+  "intent_embedding": {
+    "initialized": true,
+    "example_count": 116,
+    "dimensions": 1024,
+    "last_failure_type": null,
+    "last_failure_status": null
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "accepted": true,
+  "backend_tests_passed": 1624,
+  "frontend_tests_passed": 328,
+  "initial_http_qa_runs": 4,
+  "initial_test_assumption_corrected": "Unscheduled official lessons belong in pending rows; exact upstream set and notes verified in the supplement.",
+  "data_supplement_passed": true,
+  "secretary_final_passed": true,
+  "secretary_test_assumption_corrected": "Addressing the current user is allowed; reconstructed public query excludes name and student ID.",
+  "all_temporary_conversations_and_tokens_cleaned": true,
+  "retained_device_authorized": true,
+  "production_embedding_initialized": true,
+  "example_count": 116,
+  "dimensions": 1024,
+  "apk_installed_version": "1.2.5"
+}

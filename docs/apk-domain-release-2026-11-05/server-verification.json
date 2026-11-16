@@ -1,0 +1,190 @@
+{
+  "checked_at_utc": "2026-11-05T15:33:09.429998+00:00",
+  "target": "150.158.32.37",
+  "server": {
+    "services": {
+      "nginx": "active",
+      "xiaowo-web": "active",
+      "xiaowo-web-sidecar": "active",
+      "xiaowo-certbot-renew.timer": "active"
+    },
+    "certbot_timer": {
+      "Unit": "xiaowo-certbot-renew.service",
+      "NextElapseUSecRealtime": "Fri 2026-11-06 00:11:05 CST",
+      "LastTriggerUSec": "Thu 2026-11-05 20:00:01 CST",
+      "Persistent": "yes"
+    },
+    "certificates": {
+      "xiaowa-domain": {
+        "not_after_utc": "2027-02-03T13:45:31+00:00",
+        "not_after_china": "2027-02-03T21:45:31+08:00",
+        "dns_sans": [
+          "www.xn--fiqy8y78zk5k.com",
+          "xn--fiqy8y78zk5k.com"
+        ],
+        "ip_sans": []
+      },
+      "150.158.32.37": {
+        "not_after_utc": "2026-11-09T23:08:40+00:00",
+        "not_after_china": "2026-11-10T07:08:40+08:00",
+        "dns_sans": [],
+        "ip_sans": [
+          "150.158.32.37"
+        ]
+      }
+    },
+    "frontend_exists": false,
+    "quarantine_directories": [],
+    "backend_non_api": {
+      "/": 404,
+      "/profile": 404,
+      "/academic": 404,
+      "/assets/index.js": 404,
+      "/naiwa/test.png": 404
+    }
+  },
+  "public_https": {
+    "xn--fiqy8y78zk5k.com": {
+      "/api/v1/health/live": {
+        "transport_ok": true,
+        "status": 200,
+        "tls_verify_result": 0,
+        "content_type": "application/json",
+        "healthy_json": true
+      },
+      "/": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "text/plain"
+      },
+      "/profile": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "text/plain"
+      },
+      "/academic": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "text/plain"
+      },
+      "/assets/index.js": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "application/javascript"
+      },
+      "/naiwa/test.png": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "image/png"
+      }
+    },
+    "www.xn--fiqy8y78zk5k.com": {
+      "/api/v1/health/live": {
+        "transport_ok": true,
+        "status": 200,
+        "tls_verify_result": 0,
+        "content_type": "application/json",
+        "healthy_json": true
+      },
+      "/": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "text/plain"
+      },
+      "/profile": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "text/plain"
+      },
+      "/academic": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "text/plain"
+      },
+      "/assets/index.js": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "application/javascript"
+      },
+      "/naiwa/test.png": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "image/png"
+      }
+    },
+    "150.158.32.37": {
+      "/api/v1/health/live": {
+        "transport_ok": true,
+        "status": 200,
+        "tls_verify_result": 0,
+        "content_type": "application/json",
+        "healthy_json": true
+      },
+      "/": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "text/plain"
+      },
+      "/profile": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "text/plain"
+      },
+      "/academic": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "text/plain"
+      },
+      "/assets/index.js": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "application/javascript"
+      },
+      "/naiwa/test.png": {
+        "transport_ok": true,
+        "status": 410,
+        "tls_verify_result": 0,
+        "content_type": "image/png"
+      }
+    }
+  },
+  "http01_public": {
+    "xn--fiqy8y78zk5k.com": {
+      "transport_ok": true,
+      "status": 200,
+      "tls_verify_result": null,
+      "content_type": "text/plain",
+      "exact_body_match": true
+    },
+    "www.xn--fiqy8y78zk5k.com": {
+      "transport_ok": true,
+      "status": 200,
+      "tls_verify_result": null,
+      "content_type": "text/plain",
+      "exact_body_match": true
+    },
+    "150.158.32.37": {
+      "transport_ok": true,
+      "status": 200,
+      "tls_verify_result": null,
+      "content_type": "text/plain",
+      "exact_body_match": true
+    }
+  },
+  "http01_probe_file_removed": true,
+  "passed": true
+}

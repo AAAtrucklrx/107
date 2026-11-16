@@ -1,0 +1,42 @@
+{
+  "checked_files": 17,
+  "matched": true,
+  "local": {
+    "agents/qa/nodes.py": "560554fa8c0fa97ae26406218465c7765d6468e787b3bb88a684d6a7ab2ad7af",
+    "services/cas_client.py": "25eb073dde9f1dfacb088707f44d775900bfa6a4be288674b33450c34b200486",
+    "services/personal_resource_cache.py": "9c828f1056d4ecdcdc900caf036295d36402718289dcd4762c6d550f9c54c980",
+    "services/grade_sheet.py": "e355559a2182b1aec73ad77d0f911621d9381b7b9e53518030e9ed05e230b657",
+    "tools/course_tools.py": "62c85810876e216fd627b91b45016d5f92d4e31176d7eb611ee45c54333017ad",
+    "tools/schedule_tools.py": "54caa2ae459a19cb30c17be2f859b16c2ca430777d0e00ca3bdae4e66b59f471",
+    "utils/schedule_normalize.py": "f33060be5a94e73fdfbe18a7086c948de3d1d7490b0e1d9dddd831f8e076bdd9",
+    "xiaowo_web/academic/service.py": "5f6033c071b65a49007cb2e695631dbe3d1ff75d52fa34b796a95b65c568b08c",
+    "xiaowo_web/api/routers/academic.py": "08a49a5a8ab82890c7128480ff6cfb65900bee69f6fe04c0ee5b0693b08da39d",
+    "agents/qa/graph.py": "e4105791eb135744d2f1513ee7ef3b7349d7316aec4baf135b9ea3731a1013e7",
+    "agents/qa/intents.py": "68feec9824d0190e61e87cf47321de6b7e8699edcdf38a6d640b356b056954fb",
+    "agents/qa/domain.py": "fe71035debeff891aac85aa0c148a268d21c21fce81237a996ed836da0d9eb66",
+    "xiaowo_web/chat/runner.py": "da9cbe962666e3c075a408ece36b4d5870cc0eee4d1fe776a8da05ac34842ba6",
+    "xiaowo_web/chat/manager.py": "de885c84991b9731b8aed5eb0038f5bdbc847651870512d5432f3450c0fb2ec3",
+    "xiaowo_web/evidence/runner.py": "c747d8dc9f4cd16c49b4d4da3de36c0bd8871efe7bdaed3dc50083f916808f31",
+    "xiaowo_web/evidence/pipeline.py": "947b4fe06b8bcd9d5358d5793cb8771a109a4536acfbf681ee2108903e9ca213",
+    "xiaowo_web/chat/cache_policy.py": "5b9520a0acd30345b9b8a95816ec1cf9188116582e7514c64208a7f19cf6cc38"
+  },
+  "server": {
+    "agents/qa/nodes.py": "560554fa8c0fa97ae26406218465c7765d6468e787b3bb88a684d6a7ab2ad7af",
+    "services/cas_client.py": "25eb073dde9f1dfacb088707f44d775900bfa6a4be288674b33450c34b200486",
+    "services/personal_resource_cache.py": "9c828f1056d4ecdcdc900caf036295d36402718289dcd4762c6d550f9c54c980",
+    "services/grade_sheet.py": "e355559a2182b1aec73ad77d0f911621d9381b7b9e53518030e9ed05e230b657",
+    "tools/course_tools.py": "62c85810876e216fd627b91b45016d5f92d4e31176d7eb611ee45c54333017ad",
+    "tools/schedule_tools.py": "54caa2ae459a19cb30c17be2f859b16c2ca430777d0e00ca3bdae4e66b59f471",
+    "utils/schedule_normalize.py": "f33060be5a94e73fdfbe18a7086c948de3d1d7490b0e1d9dddd831f8e076bdd9",
+    "xiaowo_web/academic/service.py": "5f6033c071b65a49007cb2e695631dbe3d1ff75d52fa34b796a95b65c568b08c",
+    "xiaowo_web/api/routers/academic.py": "08a49a5a8ab82890c7128480ff6cfb65900bee69f6fe04c0ee5b0693b08da39d",
+    "agents/qa/graph.py": "e4105791eb135744d2f1513ee7ef3b7349d7316aec4baf135b9ea3731a1013e7",
+    "agents/qa/intents.py": "68feec9824d0190e61e87cf47321de6b7e8699edcdf38a6d640b356b056954fb",
+    "agents/qa/domain.py": "fe71035debeff891aac85aa0c148a268d21c21fce81237a996ed836da0d9eb66",
+    "xiaowo_web/chat/runner.py": "da9cbe962666e3c075a408ece36b4d5870cc0eee4d1fe776a8da05ac34842ba6",
+    "xiaowo_web/chat/manager.py": "de885c84991b9731b8aed5eb0038f5bdbc847651870512d5432f3450c0fb2ec3",
+    "xiaowo_web/evidence/runner.py": "c747d8dc9f4cd16c49b4d4da3de36c0bd8871efe7bdaed3dc50083f916808f31",
+    "xiaowo_web/evidence/pipeline.py": "947b4fe06b8bcd9d5358d5793cb8771a109a4536acfbf681ee2108903e9ca213",
+    "xiaowo_web/chat/cache_policy.py": "5b9520a0acd30345b9b8a95816ec1cf9188116582e7514c64208a7f19cf6cc38"
+  }
+}

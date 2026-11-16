@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-01",
+  "scope": "read-only diagnosis; no production changes or deployment",
+  "source_hashes": {
+    "agents/qa/nodes.py": "46507a6aa7efb5fc6a64935f02d82e963a7b9cadc0e01ec1c1dcccf4dc2b43e8",
+    "agents/qa/intents.py": "68feec9824d0190e61e87cf47321de6b7e8699edcdf38a6d640b356b056954fb",
+    "tools/advisor_tools.py": "126de1d5e83f9fbdc53d73ad435f92eab07ef1b342a6106f0a68f88f03ab1aa3",
+    "tools/_program_resolve.py": "5543fa071f185b4c3f5abb04cb6028cdf85415c6cb62bf97e662130c8f51a1ab",
+    "database/schema_course.sql": "a18efd84e93088a0b11e5def36c6c5efb6271d63eca54e2002f7cb6e6b683064",
+    "data/course_data.db": "a8cdbaba2b7e042de9258ba277513578ed530e61f669d21796005355efe3bb04"
+  },
+  "production_hash_match": "150.158.32.37:/opt/xiaowo; all listed files matched by read-only SSH",
+  "baseline_tests": {
+    "command": ".venv-local/bin/python -m pytest tests/web/test_recommend_keyword.py tests/web/test_exact_course_listing.py tests/web/test_program_course_review_routing.py -q",
+    "result": "62 passed in 4.29s"
+  },
+  "limits": [
+    "no online embedding/LLM final-answer validation",
+    "no real personal grades or school session accessed",
+    "public-data reproductions use synthetic academic profile"
+  ]
+}

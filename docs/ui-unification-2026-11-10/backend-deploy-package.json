@@ -1,0 +1,36 @@
+{
+  "stage": "/tmp/xiaowa-ui-source-stage-7j3rkoek",
+  "archive": "/tmp/xiaowa-ui-source-stage-7j3rkoek.tar.gz",
+  "archive_sha256": "dc5c732196c4639d7de04a926cddba946f5e06e5a829c4a1feee72225ca2740a",
+  "script_sha256": "2a3d21783feae493fb1fed7f38298125da4978029c7d1c5706f435842e6f07f0",
+  "existing_deploy_script_unchanged": true,
+  "new_module_baseline": null,
+  "runtime_files": [
+    "xiaowo_web/chat/manager.py",
+    "xiaowo_web/chat/runner.py",
+    "xiaowo_web/evidence/excerpts.py",
+    "xiaowo_web/evidence/pipeline.py"
+  ],
+  "deployed": false,
+  "remote_baseline_check": {
+    "checked_at": "2026-11-10T14:46:35.392088+00:00",
+    "host": "ubuntu@150.158.32.37",
+    "root": "/opt/xiaowo",
+    "sha256": {
+      "xiaowo_web/chat/manager.py": "e85ada1c1275fe498d027485fef642d7b3ad4e10dd41cd625856bc35a7e5a0fa",
+      "xiaowo_web/chat/runner.py": "9a3ab3590b4e86405990d3727b9c6495a79cb308f7a9509114fcf0ab327fe267",
+      "xiaowo_web/evidence/excerpts.py": null,
+      "xiaowo_web/evidence/pipeline.py": "947b4fe06b8bcd9d5358d5793cb8771a109a4536acfbf681ee2108903e9ca213"
+    },
+    "all_match": true,
+    "new_module_absent": true,
+    "read_only": true
+  },
+  "validation": [
+    "All staged Python files compile.",
+    "Staged runtime hashes equal reviewed hashes and current workspace bytes.",
+    "Isolated absent-file/new-install/rollback-removal and existing-file restore passed.",
+    "Old deploy script hash unchanged."
+  ],
+  "backup_aad": "xiaowa-ui-source-v1"
+}

@@ -1,0 +1,54 @@
+{
+  "health": {
+    "live": {
+      "http_status": 200,
+      "body": {
+        "status": "ok",
+        "version": "0.1.0"
+      }
+    },
+    "ready": {
+      "http_status": 200,
+      "body": {
+        "status": "ready",
+        "checks": {
+          "database": true,
+          "review_database": true,
+          "approved_index": false,
+          "search_quality": true,
+          "web_evidence": true,
+          "evidence_extractor": true
+        },
+        "intent_embedding": {
+          "initialized": false,
+          "example_count": 0,
+          "dimensions": null,
+          "last_failure_type": null,
+          "last_failure_status": null
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "terminal": "answer.completed",
+      "stages": [
+        "正在检索本地资料",
+        "已理解问题：意图「查空教室」",
+        "✅ find_empty_room 已获取结果",
+        "✅ find_empty_room 已获取结果",
+        "✅ find_empty_room 已获取结果",
+        "正在生成回答"
+      ],
+      "tables": [],
+      "mentions_all_buildings": true,
+      "explains_network_restriction": true,
+      "provides_official_link": true,
+      "no_fake_zero_rooms": true,
+      "no_search_replacement": true,
+      "answer": "二教：学校公开查询接口限制了当前服务器的校外访问，本次未取得占用数据。可在校园网络打开[学校公开查询](https://catalog.ustc.edu.cn/query/classroom)查询；不能据此判断没有空教室。\n\n三教：学校公开查询接口限制了当前服务器的校外访问，本次未取得占用数据。可在校园网络打开[学校公开查询](https://catalog.ustc.edu.cn/query/classroom)查询；不能据此判断没有空教室。\n\n五教：学校公开查询接口限制了当前服务器的校外访问，本次未取得占用数据。可在校园网络打开[学校公开查询](https://catalog.ustc.edu.cn/query/classroom)查询；不能据此判断没有空教室。"
+    }
+  ],
+  "logout_status": 200,
+  "revoked_session_status": 401
+}

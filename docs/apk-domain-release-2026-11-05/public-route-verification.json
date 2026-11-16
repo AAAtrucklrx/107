@@ -1,0 +1,94 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/docs",
+    "status": 404,
+    "expected": 404,
+    "set_cookie": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/openapi.json",
+    "status": 404,
+    "expected": 404,
+    "set_cookie": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/cas/login",
+    "status": 404,
+    "expected": 404,
+    "set_cookie": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/cas/callback",
+    "status": 404,
+    "expected": 404,
+    "set_cookie": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/jw-wiring",
+    "status": 404,
+    "expected": 404,
+    "set_cookie": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/demo",
+    "status": 404,
+    "expected": 404,
+    "set_cookie": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/sso_cookie",
+    "status": 405,
+    "expected": 405,
+    "set_cookie": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/session",
+    "status": 401,
+    "expected": 401,
+    "set_cookie": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/mobile/authorize",
+    "status": 405,
+    "expected": 405,
+    "set_cookie": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/mobile/exchange",
+    "status": 405,
+    "expected": 405,
+    "set_cookie": false
+  },
+  {
+    "path": "/api/v1/health/ready",
+    "status": 200,
+    "body": {
+      "status": "ready",
+      "checks": {
+        "database": true,
+        "review_database": true,
+        "approved_index": false,
+        "search_quality": true,
+        "web_evidence": true,
+        "evidence_extractor": true
+      },
+      "intent_embedding": {
+        "initialized": true,
+        "example_count": 125,
+        "dimensions": 1024,
+        "last_failure_type": null,
+        "last_failure_status": null
+      }
+    }
+  }
+]

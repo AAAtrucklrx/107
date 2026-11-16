@@ -1,0 +1,27 @@
+{
+  "scope": "read-only investigation; previously authorized account only; no credential values or personal records exported",
+  "device": { "package": "cn.xiaowo.app", "versionName": "1.3.2", "versionCode": 11 },
+  "user_reproduction": "Close/swipe away and reopen; identity remains; message says temporarily unable to sync and showing local data",
+  "journal_events": [
+    { "time_utc": "2026-11-01T15:38:41.199707+00:00", "path": "/api/v1/auth/mobile/session", "status": 200 },
+    { "time_utc": "2026-11-01T15:38:41.571962+00:00", "event": "school_session_probe", "status": 302 },
+    { "time_utc": "2026-11-01T15:38:41.676569+00:00", "path": "/api/v1/auth/mobile/connections/check", "status": 503 }
+  ],
+  "after_reopen": {
+    "observed_at_utc": "2026-11-01T15:44:13.973937+00:00",
+    "revoked": false,
+    "revision": 2,
+    "jw_status": "connected",
+    "jw_checked_age_minutes": 5.54,
+    "sso_cookie_present": true,
+    "jw_cookie_present": true,
+    "idle_remaining_days": 29.97,
+    "absolute_remaining_days": 89.97
+  },
+  "limits": [
+    "Journal events are matched by reproduction time and endpoint sequence, not a persisted per-request correlation ID.",
+    "The school redirect target and reconnect failure reason were not logged; cannot distinguish an unrecognized initial redirect from a later SSO recovery error.",
+    "Stored connected state and Cookie presence do not prove the school currently accepts the session.",
+    "No diagnostic request using the user's school credentials was made by this audit; the observed school request was initiated by the user's app reproduction."
+  ]
+}

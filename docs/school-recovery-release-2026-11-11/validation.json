@@ -1,0 +1,56 @@
+{
+  "version": "1.3.13",
+  "versionCode": 22,
+  "apk": "mobile/artifacts/xiaowa-1.3.13-release.apk",
+  "bytes": 48183001,
+  "sha256": "71bbde3d95a639f99b7f5a8a560d3073bbf28c94d4a87bcc097f85d3e9492e7a",
+  "frontend": {
+    "files": 52,
+    "tests": 580,
+    "failed": 0
+  },
+  "unit_tests": {
+    "android_product": {
+      "tests": 55,
+      "failures": 0,
+      "errors": 0
+    },
+    "isolated_jvm": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "build_config_tests": 3,
+  "device": {
+    "characterization_passed": 3,
+    "production_session_passed": 9,
+    "latest_full_suite_compiled": 30,
+    "latest_full_suite_executed": true,
+    "latest_full_suite_passed": 30,
+    "latest_full_suite_failures": 0,
+    "latest_full_suite_errors": 0,
+    "latest_full_suite_skipped": 0
+  },
+  "signed_apk_verified": true,
+  "production_cover_install": true,
+  "currently_installed": "1.3.13/code22",
+  "backend_changed": false,
+  "git_committed": false,
+  "installed_at_device_local": "2026-11-11 15:18:26",
+  "post_install": {
+    "cold_launch": "ok",
+    "hot_launch": "ok",
+    "existing_identity_visible": true,
+    "existing_history_visible": true,
+    "personal_cache_entries_visible": 6,
+    "jw_connection_ui": "connected",
+    "young_connection_ui": "connected",
+    "saved_password_setting": "disabled (preserved)",
+    "revalidation_banner_visible": false,
+    "school_process_lingering": false,
+    "matching_android_runtime_errors": 0,
+    "test_packages_removed": true,
+    "real_school_expiry_forced": false
+  }
+}

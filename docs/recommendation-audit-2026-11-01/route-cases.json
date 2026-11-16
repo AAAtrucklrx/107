@@ -1,0 +1,3685 @@
+{
+  "method": "Real pure routing/extraction functions; sqlite enforced mode=ro immutable; network disabled; authenticated profile and personal loaders entirely synthetic. keyword_fallback_intent is NOT a live embedding result.",
+  "cases": [
+    {
+      "query": "推荐几门水课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 8
+          },
+          {
+            "intent": "世界知识",
+            "score": 3
+          },
+          {
+            "intent": "知识问答",
+            "score": 2
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": "easy_grade",
+                "workload_preference": "low",
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "preference_type",
+                  "workload_preference"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": "easy_grade",
+          "workload_preference": "low",
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "有没有水课",
+      "explicit_recommendation": false,
+      "keyword_fallback_intent": {
+        "intent": "选课冲突",
+        "top3": [
+          {
+            "intent": "选课冲突",
+            "score": 5
+          },
+          {
+            "intent": "活动推荐",
+            "score": 4
+          },
+          {
+            "intent": "查课表",
+            "score": 2
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": null,
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": "easy_grade",
+          "workload_preference": "low",
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "有哪些轻松课",
+      "explicit_recommendation": false,
+      "keyword_fallback_intent": {
+        "intent": "课程搜索",
+        "top3": [
+          {
+            "intent": "课程搜索",
+            "score": 6
+          },
+          {
+            "intent": "教师点评",
+            "score": 6
+          },
+          {
+            "intent": "知识问答",
+            "score": 5
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": null,
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": "easy_grade",
+          "workload_preference": "low",
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "有什么水课推荐",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 6
+          },
+          {
+            "intent": "查考试",
+            "score": 5
+          },
+          {
+            "intent": "选课推荐",
+            "score": 5
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": "easy_grade",
+                "workload_preference": "low",
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "preference_type",
+                  "workload_preference"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": "easy_grade",
+          "workload_preference": "low",
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "轻松一点的艺术课推荐",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 5
+          },
+          {
+            "intent": "世界知识",
+            "score": 5
+          },
+          {
+            "intent": "课程对比",
+            "score": 3
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": "easy_grade",
+                "workload_preference": "low",
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "preference_type",
+                  "workload_preference"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": "easy_grade",
+          "workload_preference": "low",
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐音乐类课程",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 4
+          },
+          {
+            "intent": "课程搜索",
+            "score": 3
+          },
+          {
+            "intent": "世界知识",
+            "score": 3
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [],
+        "_explicit_needs": false,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": null,
+          "workload_preference": null,
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": false,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐一些文化类课程",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "世界知识",
+        "top3": [
+          {
+            "intent": "世界知识",
+            "score": 5
+          },
+          {
+            "intent": "课程搜索",
+            "score": 4
+          },
+          {
+            "intent": "选课推荐",
+            "score": 4
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [],
+        "_explicit_needs": false,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": null,
+          "workload_preference": null,
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": false,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐一些通识课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 8
+          },
+          {
+            "intent": "世界知识",
+            "score": 5
+          },
+          {
+            "intent": "课程搜索",
+            "score": 2
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "general",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "course_scope"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "general",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "course_scope"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": null,
+          "workload_preference": null,
+          "course_scope": "general",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐一些通识选修课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 7
+          },
+          {
+            "intent": "世界知识",
+            "score": 5
+          },
+          {
+            "intent": "课程搜索",
+            "score": 2
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "elective",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "course_scope"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "elective",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "course_scope"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": null,
+          "workload_preference": null,
+          "course_scope": "elective",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐全校范围的轻松课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 4
+          },
+          {
+            "intent": "世界知识",
+            "score": 4
+          },
+          {
+            "intent": "知识问答",
+            "score": 2
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": "easy_grade",
+                "workload_preference": "low",
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "preference_type",
+                  "workload_preference"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": "easy_grade",
+          "workload_preference": "low",
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐培养方案以外的艺术通识课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 8
+          },
+          {
+            "intent": "世界知识",
+            "score": 4
+          },
+          {
+            "intent": "查课表",
+            "score": 2
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "general",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "course_scope"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "get_my_program",
+            "args": {
+              "major": "计算机科学与技术",
+              "grade": "2025"
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "培养方案个人数据确定性路由（get_my_program → 计算机科学与技术）"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": null,
+          "workload_preference": null,
+          "course_scope": "general",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "不要按我的培养方案推荐，推荐全校轻松课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 10
+          },
+          {
+            "intent": "活动推荐",
+            "score": 4
+          },
+          {
+            "intent": "世界知识",
+            "score": 4
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "get_my_program",
+            "args": {
+              "major": "计算机科学与技术",
+              "grade": "2025"
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "培养方案个人数据确定性路由（get_my_program → 计算机科学与技术）"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": "easy_grade",
+          "workload_preference": "low",
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐不要必修的课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 4
+          },
+          {
+            "intent": "世界知识",
+            "score": 4
+          },
+          {
+            "intent": "查课表",
+            "score": 3
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "required",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "course_scope"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "required",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "course_scope"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": null,
+          "workload_preference": null,
+          "course_scope": "required",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐不要专业课的轻松课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 5
+          },
+          {
+            "intent": "世界知识",
+            "score": 4
+          },
+          {
+            "intent": "课程对比",
+            "score": 4
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": "easy_grade",
+                "workload_preference": "low",
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "preference_type",
+                  "workload_preference"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": "easy_grade",
+          "workload_preference": "low",
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐只要选修课，不要必修",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 5
+          },
+          {
+            "intent": "退补选评估",
+            "score": 3
+          },
+          {
+            "intent": "世界知识",
+            "score": 3
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "required",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "course_scope"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "required",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "course_scope"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": null,
+          "workload_preference": null,
+          "course_scope": "required",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "只要艺术类轻松课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 2
+          },
+          {
+            "intent": "退补选评估",
+            "score": 2
+          },
+          {
+            "intent": "查课表",
+            "score": 1
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [
+          "workload_preference"
+        ],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": "easy_grade",
+                "workload_preference": "low",
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "preference_type",
+                  "workload_preference"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [
+                  "workload_preference"
+                ],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": "easy_grade",
+          "workload_preference": "low",
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [
+            "workload_preference"
+          ],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐轻松的历史课，只要王老师",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 4
+          },
+          {
+            "intent": "教师点评",
+            "score": 4
+          },
+          {
+            "intent": "世界知识",
+            "score": 4
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [
+          "历史"
+        ],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [
+          "只要王"
+        ],
+        "target_term": null,
+        "_explicit_fields": [
+          "interests",
+          "preference_type",
+          "workload_preference",
+          "preferred_teachers"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": true,
+        "_hard_preferences": [
+          "interests",
+          "workload_preference",
+          "preferred_teachers"
+        ],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [
+                  "历史"
+                ],
+                "keywords": [],
+                "preference_type": "easy_grade",
+                "workload_preference": "low",
+                "course_scope": "all",
+                "preferred_teachers": [
+                  "只要王"
+                ],
+                "target_term": null,
+                "_explicit_fields": [
+                  "interests",
+                  "preference_type",
+                  "workload_preference",
+                  "preferred_teachers"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": true,
+                "_hard_preferences": [
+                  "interests",
+                  "workload_preference",
+                  "preferred_teachers"
+                ],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [
+            "历史"
+          ],
+          "keywords": [],
+          "preference_type": "easy_grade",
+          "workload_preference": "low",
+          "course_scope": "all",
+          "preferred_teachers": [
+            "只要王"
+          ],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": true,
+          "_hard_preferences": [
+            "interests",
+            "workload_preference",
+            "preferred_teachers"
+          ],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐几门课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 9
+          },
+          {
+            "intent": "课程搜索",
+            "score": 3
+          },
+          {
+            "intent": "选课冲突",
+            "score": 3
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [],
+        "_explicit_needs": false,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": null,
+          "workload_preference": null,
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": false,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐一些哲学课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "世界知识",
+        "top3": [
+          {
+            "intent": "世界知识",
+            "score": 5
+          },
+          {
+            "intent": "选课推荐",
+            "score": 4
+          },
+          {
+            "intent": "知识问答",
+            "score": 2
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [],
+        "_explicit_needs": false,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": null,
+          "workload_preference": null,
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": false,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐没有专业门槛的课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 5
+          },
+          {
+            "intent": "选课冲突",
+            "score": 4
+          },
+          {
+            "intent": "活动推荐",
+            "score": 4
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [],
+        "_explicit_needs": false,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": null,
+          "workload_preference": null,
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": false,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "别推荐物理，想要音乐课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 4
+          },
+          {
+            "intent": "世界知识",
+            "score": 3
+          },
+          {
+            "intent": "退补选评估",
+            "score": 2
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [
+          "物理"
+        ],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "interests"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": true,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [
+                  "物理"
+                ],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "interests"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": true,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [
+            "物理"
+          ],
+          "keywords": [],
+          "preference_type": null,
+          "workload_preference": null,
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": true,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "推荐别太轻松的课，我想挑战一下",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "世界知识",
+        "top3": [
+          {
+            "intent": "世界知识",
+            "score": 5
+          },
+          {
+            "intent": "课程对比",
+            "score": 5
+          },
+          {
+            "intent": "课程搜索",
+            "score": 4
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": "learn_hard",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": "learn_hard",
+                "workload_preference": "low",
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "preference_type",
+                  "workload_preference"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": "learn_hard",
+          "workload_preference": "low",
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "不要水课，想学到东西",
+      "explicit_recommendation": false,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 2
+          },
+          {
+            "intent": "选课冲突",
+            "score": 2
+          },
+          {
+            "intent": "退补选评估",
+            "score": 2
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": "learn_hard",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": null,
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": "learn_hard",
+          "workload_preference": "low",
+          "course_scope": "all",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    },
+    {
+      "query": "不必局限于我的专业，推荐选修课",
+      "explicit_recommendation": true,
+      "keyword_fallback_intent": {
+        "intent": "选课推荐",
+        "top3": [
+          {
+            "intent": "选课推荐",
+            "score": 6
+          },
+          {
+            "intent": "选课冲突",
+            "score": 4
+          },
+          {
+            "intent": "活动推荐",
+            "score": 4
+          }
+        ],
+        "method": "keyword"
+      },
+      "profile": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "elective",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "course_scope"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": "计算机科学与技术",
+                "grade": "2025",
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "elective",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "course_scope"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "enriched_args": {
+        "profile": {
+          "major": "计算机科学与技术",
+          "grade": "2025",
+          "interests": [],
+          "keywords": [],
+          "preference_type": null,
+          "workload_preference": null,
+          "course_scope": "elective",
+          "preferred_teachers": [],
+          "target_term": null,
+          "_explicit_needs": true,
+          "_explicit_interests": false,
+          "_hard_preferences": [],
+          "_conflict_not_checked": false,
+          "max_results": 5,
+          "_personal_program_expected": true,
+          "taken_courses": [
+            "合成已修课程"
+          ],
+          "gpa": 3.8,
+          "current_year_index": 2
+        },
+        "personal_tree": {
+          "children": [],
+          "_synthetic": true
+        }
+      },
+      "personal_loads_called": [
+        "taken_courses",
+        "gpa",
+        "personal_tree"
+      ]
+    }
+  ],
+  "extra_cases": [
+    {
+      "query": "艺术课推荐",
+      "profile": {
+        "major": null,
+        "grade": null,
+        "interests": [],
+        "keywords": [
+          "艺术"
+        ],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "keywords"
+        ],
+        "_explicit_needs": false,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [
+                  "艺术"
+                ],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "keywords"
+                ],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "fallback": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [
+                  "艺术"
+                ],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "keywords"
+                ],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      }
+    },
+    {
+      "query": "文化课推荐",
+      "profile": {
+        "major": null,
+        "grade": null,
+        "interests": [],
+        "keywords": [
+          "文化"
+        ],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "keywords"
+        ],
+        "_explicit_needs": false,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [
+                  "文化"
+                ],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "keywords"
+                ],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "fallback": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [
+                  "文化"
+                ],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "keywords"
+                ],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      }
+    },
+    {
+      "query": "音乐课推荐",
+      "profile": {
+        "major": null,
+        "grade": null,
+        "interests": [],
+        "keywords": [
+          "音乐"
+        ],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "keywords"
+        ],
+        "_explicit_needs": false,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [
+                  "音乐"
+                ],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "keywords"
+                ],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "fallback": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [
+                  "音乐"
+                ],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "keywords"
+                ],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      }
+    },
+    {
+      "query": "哲学课推荐",
+      "profile": {
+        "major": null,
+        "grade": null,
+        "interests": [],
+        "keywords": [
+          "哲学"
+        ],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "keywords"
+        ],
+        "_explicit_needs": false,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [
+                  "哲学"
+                ],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "keywords"
+                ],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "fallback": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [
+                  "哲学"
+                ],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "keywords"
+                ],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      }
+    },
+    {
+      "query": "推荐艺术课",
+      "profile": {
+        "major": null,
+        "grade": null,
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [],
+        "_explicit_needs": false,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "fallback": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      }
+    },
+    {
+      "query": "推荐文化课",
+      "profile": {
+        "major": null,
+        "grade": null,
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [],
+        "_explicit_needs": false,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "fallback": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      }
+    },
+    {
+      "query": "推荐音乐课",
+      "profile": {
+        "major": null,
+        "grade": null,
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [],
+        "_explicit_needs": false,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "fallback": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      }
+    },
+    {
+      "query": "推荐哲学课",
+      "profile": {
+        "major": null,
+        "grade": null,
+        "interests": [],
+        "keywords": [],
+        "preference_type": null,
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [],
+        "_explicit_needs": false,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "fallback": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [],
+                "preference_type": null,
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [],
+                "_explicit_needs": false,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      }
+    },
+    {
+      "query": "好拿分的课有哪些",
+      "profile": {
+        "major": null,
+        "grade": null,
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": null,
+      "fallback": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "search_faq",
+            "args": {
+              "query": "好拿分的课有哪些"
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "降级规则(选课推荐)"
+          }
+        ]
+      }
+    },
+    {
+      "query": "有没有好拿分的课",
+      "profile": {
+        "major": null,
+        "grade": null,
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": null,
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [],
+                "preference_type": "easy_grade",
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "preference_type"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "fallback": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [],
+                "preference_type": "easy_grade",
+                "workload_preference": null,
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "preference_type"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      }
+    },
+    {
+      "query": "有什么轻松课",
+      "profile": {
+        "major": null,
+        "grade": null,
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [],
+                "preference_type": "easy_grade",
+                "workload_preference": "low",
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "preference_type",
+                  "workload_preference"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      },
+      "fallback": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "recommend_courses",
+            "args": {
+              "profile": {
+                "major": null,
+                "grade": null,
+                "interests": [],
+                "keywords": [],
+                "preference_type": "easy_grade",
+                "workload_preference": "low",
+                "course_scope": "all",
+                "preferred_teachers": [],
+                "target_term": null,
+                "_explicit_fields": [
+                  "preference_type",
+                  "workload_preference"
+                ],
+                "_explicit_needs": true,
+                "_explicit_interests": false,
+                "_hard_preferences": [],
+                "_conflict_not_checked": false,
+                "max_results": 5
+              }
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "显式推荐动作(选课推荐)→recommend_courses"
+          }
+        ]
+      }
+    },
+    {
+      "query": "想选几门水课",
+      "profile": {
+        "major": null,
+        "grade": null,
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": null,
+      "fallback": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "search_faq",
+            "args": {
+              "query": "想选几门水课"
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "降级规则(选课推荐)"
+          }
+        ]
+      }
+    },
+    {
+      "query": "水课有哪些",
+      "profile": {
+        "major": null,
+        "grade": null,
+        "interests": [],
+        "keywords": [],
+        "preference_type": "easy_grade",
+        "workload_preference": "low",
+        "course_scope": "all",
+        "preferred_teachers": [],
+        "target_term": null,
+        "_explicit_fields": [
+          "preference_type",
+          "workload_preference"
+        ],
+        "_explicit_needs": true,
+        "_explicit_interests": false,
+        "_hard_preferences": [],
+        "_conflict_not_checked": false,
+        "max_results": 5
+      },
+      "direct_route": null,
+      "fallback": {
+        "decision": "call_tool",
+        "tool_calls": [
+          {
+            "tool": "search_faq",
+            "args": {
+              "query": "水课有哪些"
+            }
+          }
+        ],
+        "thought_log": [
+          {
+            "round": 1,
+            "decision": "call_tool",
+            "reason": "降级规则(选课推荐)"
+          }
+        ]
+      }
+    }
+  ],
+  "anonymous_no_preferences": {
+    "decision": "call_tool",
+    "tool_calls": [
+      {
+        "tool": "recommend_courses",
+        "args": {
+          "profile": {
+            "major": null,
+            "grade": null,
+            "interests": [],
+            "keywords": [],
+            "preference_type": null,
+            "workload_preference": null,
+            "course_scope": "all",
+            "preferred_teachers": [],
+            "target_term": null,
+            "_explicit_fields": [],
+            "_explicit_needs": false,
+            "_explicit_interests": false,
+            "_hard_preferences": [],
+            "_conflict_not_checked": false,
+            "max_results": 5
+          }
+        }
+      }
+    ],
+    "thought_log": [
+      {
+        "round": 1,
+        "decision": "call_tool",
+        "reason": "显式推荐动作(选课推荐)→recommend_courses"
+      }
+    ]
+  },
+  "explicit_unlimited_with_stale_required": {
+    "profile": {
+      "course_scope": "required",
+      "_hard_preferences": [
+        "interests"
+      ]
+    }
+  },
+  "followups": [
+    {
+      "query": "换成文化艺术类的课程",
+      "should_rewrite": false,
+      "effective_query": "换成文化艺术类的课程"
+    },
+    {
+      "query": "不要专业课，其他都可以",
+      "should_rewrite": true,
+      "effective_query": "不要专业课，其他都可以"
+    },
+    {
+      "query": "艺术类的呢",
+      "should_rewrite": true,
+      "effective_query": "艺术类的呢"
+    },
+    {
+      "query": "换成轻松一点的课",
+      "should_rewrite": true,
+      "effective_query": "换成轻松一点的课"
+    },
+    {
+      "query": "只要选修的",
+      "should_rewrite": true,
+      "effective_query": "只要选修的"
+    }
+  ]
+}

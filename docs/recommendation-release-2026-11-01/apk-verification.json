@@ -1,0 +1,14 @@
+{
+  "version": "1.3.3",
+  "version_code": 12,
+  "bytes": 39002097,
+  "sha256": "22fc4eb8062537b450211f4c42a762df1793e515aef7d5ee1d41816fd287f46b",
+  "build_config": {
+    "mode": "debug",
+    "apiBase": "https://150.158.32.37/api/v1"
+  },
+  "valid_signature": true,
+  "same_certificate_as_1_3_2": true,
+  "unexpected_private_assets": [],
+  "physical_device_test": "not performed this release"
+}

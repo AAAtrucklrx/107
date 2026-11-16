@@ -1,0 +1,10 @@
+{
+  "result": "deployed",
+  "healthy": true,
+  "backup": "/var/backups/xiaowa-encrypted/releases/ui-source-20261110T144759Z.tar.gcm",
+  "backup_aad": "xiaowa-ui-source-v1",
+  "runtime_files": ["xiaowo_web/chat/manager.py", "xiaowo_web/chat/runner.py", "xiaowo_web/evidence/excerpts.py", "xiaowo_web/evidence/pipeline.py"],
+  "frontend_deployed": false,
+  "apk_built": false,
+  "live_validation": "live-smoke.jsonl"
+}

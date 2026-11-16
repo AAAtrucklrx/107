@@ -1,0 +1,4563 @@
+{
+  "method": {
+    "data": "local public data/course_data.db",
+    "sha256": "a8cdbaba2b7e042de9258ba277513578ed530e61f669d21796005355efe3bb04",
+    "network": "blocked",
+    "db": "mode=ro and query_only",
+    "identity": "synthetic major/year and synthetic taken list; no student records",
+    "date": "2026-11-01",
+    "comments": "not read; _top_reviews stubbed"
+  },
+  "cases": [
+    {
+      "label": "chat_default5_low_synthetic_major",
+      "input": {
+        "max_results": 5,
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "workload_preference": "low"
+      },
+      "total_candidates": 82,
+      "groups": {
+        "required": 2,
+        "elective": 3,
+        "exploratory": 0
+      },
+      "program_context": {
+        "matched": true,
+        "source": "generic",
+        "name": "计算机科学与技术专业培养方案",
+        "course_count": 85,
+        "rated_course_count": 82,
+        "unrated_course_count": 3,
+        "taken_courses_known": false,
+        "target_term": null
+      },
+      "profile_note": {
+        "name": "冲分保绩",
+        "desc": "给分好、难度低优先",
+        "auto": false,
+        "source": "explicit",
+        "needs": {
+          "interests": [],
+          "course_scope": "all",
+          "workload_preference": "low",
+          "preferred_teachers": [],
+          "target_term": null
+        }
+      },
+      "limitations": [
+        "未取得完整已修课程记录，无法确认所有必修缺口或排除全部已修课。",
+        "培养方案中有 3 门课程缺少评课映射，未参与评分排序。"
+      ],
+      "recommendations": [
+        {
+          "name": "中国近现代史纲要",
+          "rating_avg": 9.4,
+          "rate_count": 24,
+          "dims": {
+            "avg": {
+              "难度": 9.7,
+              "作业": 9.6,
+              "给分": 8.8,
+              "收获": 7.2
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.9539,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.936,
+            "adjusted_rating": 8.81
+          },
+          "recommendation_score": 0.9539
+        },
+        {
+          "name": "大学生心理学",
+          "rating_avg": 9.0,
+          "rate_count": 48,
+          "dims": {
+            "avg": {
+              "难度": 9.0,
+              "作业": 9.2,
+              "给分": 9.1,
+              "收获": 6.8
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.9409,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.907,
+            "adjusted_rating": 8.68
+          },
+          "recommendation_score": 0.9409
+        },
+        {
+          "name": "面向科学问题求解的编程实践",
+          "rating_avg": 9.6,
+          "rate_count": 25,
+          "dims": {
+            "avg": {
+              "难度": 7.6,
+              "作业": 9.3,
+              "给分": 9.2,
+              "收获": 7.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.9275,
+            "program_status": "elective",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.898,
+            "adjusted_rating": 8.94
+          },
+          "recommendation_score": 0.9275
+        },
+        {
+          "name": "面向对象程序设计",
+          "rating_avg": 7.0,
+          "rate_count": 4,
+          "dims": {
+            "avg": {
+              "难度": 6.5,
+              "作业": 8.0,
+              "给分": 10.0,
+              "收获": 3.0
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.8016,
+            "program_status": "elective",
+            "urgency": "next",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.793,
+            "adjusted_rating": 7.0
+          },
+          "recommendation_score": 0.8016
+        },
+        {
+          "name": "计算机导论",
+          "rating_avg": 8.0,
+          "rate_count": 2,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 8.0,
+              "收获": 2.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.7926,
+            "program_status": "elective",
+            "urgency": "same_year",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.928,
+            "adjusted_rating": 7.2
+          },
+          "recommendation_score": 0.7926
+        }
+      ]
+    },
+    {
+      "label": "chat_default5_low_general_synthetic_major",
+      "input": {
+        "max_results": 5,
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "workload_preference": "low",
+        "course_scope": "general"
+      },
+      "total_candidates": 1,
+      "groups": {
+        "required": 0,
+        "elective": 1,
+        "exploratory": 0
+      },
+      "program_context": {
+        "matched": true,
+        "source": "generic",
+        "name": "计算机科学与技术专业培养方案",
+        "course_count": 85,
+        "rated_course_count": 82,
+        "unrated_course_count": 3,
+        "taken_courses_known": false,
+        "target_term": null
+      },
+      "profile_note": {
+        "name": "冲分保绩",
+        "desc": "给分好、难度低优先",
+        "auto": false,
+        "source": "explicit",
+        "needs": {
+          "interests": [],
+          "course_scope": "general",
+          "workload_preference": "low",
+          "preferred_teachers": [],
+          "target_term": null
+        }
+      },
+      "limitations": [
+        "未取得完整已修课程记录，无法确认所有必修缺口或排除全部已修课。",
+        "培养方案中有 3 门课程缺少评课映射，未参与评分排序。"
+      ],
+      "recommendations": [
+        {
+          "name": "数据科学导论",
+          "rating_avg": 8.8,
+          "rate_count": 5,
+          "dims": {
+            "avg": {
+              "难度": 5.1,
+              "作业": 2.9,
+              "给分": 9.2,
+              "收获": 7.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很多",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.6075,
+            "program_status": "elective",
+            "urgency": "same_year",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.489,
+            "adjusted_rating": 7.69
+          },
+          "recommendation_score": 0.6075
+        }
+      ]
+    },
+    {
+      "label": "low_no_program",
+      "input": {
+        "workload_preference": "low"
+      },
+      "total_candidates": 288,
+      "groups": null,
+      "program_context": {
+        "matched": false,
+        "source": "unavailable",
+        "name": null,
+        "taken_courses_known": false
+      },
+      "profile_note": {
+        "name": "冲分保绩",
+        "desc": "给分好、难度低优先",
+        "auto": false,
+        "source": "explicit",
+        "needs": {
+          "interests": [],
+          "course_scope": "all",
+          "workload_preference": "low",
+          "preferred_teachers": [],
+          "target_term": null
+        }
+      },
+      "limitations": [
+        "未提供专业或未定位到对应培养方案，本次仅按用户需求与评课数据排序。",
+        "未取得完整已修课程记录，无法确认所有必修缺口或排除全部已修课。"
+      ],
+      "recommendations": [
+        {
+          "name": "大学物理II",
+          "rating_avg": 10.0,
+          "rate_count": 34,
+          "dims": {
+            "avg": {
+              "难度": 9.0,
+              "作业": 9.8,
+              "给分": 9.9,
+              "收获": 8.8
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9559,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.963,
+            "adjusted_rating": 9.43
+          },
+          "recommendation_score": 0.9559
+        },
+        {
+          "name": "速写技法",
+          "rating_avg": 10.0,
+          "rate_count": 19,
+          "dims": {
+            "avg": {
+              "难度": 9.4,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 9.4
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9548,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.978,
+            "adjusted_rating": 9.11
+          },
+          "recommendation_score": 0.9548
+        },
+        {
+          "name": "大学英语",
+          "rating_avg": 10.0,
+          "rate_count": 14,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 7.1
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9512,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.984,
+            "adjusted_rating": 8.91
+          },
+          "recommendation_score": 0.9512
+        },
+        {
+          "name": "科学、技术与工程导论",
+          "rating_avg": 10.0,
+          "rate_count": 11,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 4.5
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.9435,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.981,
+            "adjusted_rating": 8.74
+          },
+          "recommendation_score": 0.9435
+        },
+        {
+          "name": "马克思恩格斯列宁经典著作选读",
+          "rating_avg": 10.0,
+          "rate_count": 11,
+          "dims": {
+            "avg": {
+              "难度": 9.7,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 10.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9404,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.976,
+            "adjusted_rating": 8.74
+          },
+          "recommendation_score": 0.9404
+        },
+        {
+          "name": "源于动物的人类疫病",
+          "rating_avg": 10.0,
+          "rate_count": 10,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 9.6
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9403,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.98,
+            "adjusted_rating": 8.67
+          },
+          "recommendation_score": 0.9403
+        },
+        {
+          "name": "城市与文化遗产",
+          "rating_avg": 10.0,
+          "rate_count": 11,
+          "dims": {
+            "avg": {
+              "难度": 9.7,
+              "作业": 10.0,
+              "给分": 9.6,
+              "收获": 8.9
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9368,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.971,
+            "adjusted_rating": 8.74
+          },
+          "recommendation_score": 0.9368
+        },
+        {
+          "name": "日常交流英语",
+          "rating_avg": 10.0,
+          "rate_count": 8,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 10.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9329,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.978,
+            "adjusted_rating": 8.5
+          },
+          "recommendation_score": 0.9329
+        },
+        {
+          "name": "化学与艺术-手工印染",
+          "rating_avg": 10.0,
+          "rate_count": 8,
+          "dims": {
+            "avg": {
+              "难度": 9.6,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 10.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9286,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.971,
+            "adjusted_rating": 8.5
+          },
+          "recommendation_score": 0.9286
+        },
+        {
+          "name": "数字图像处理A",
+          "rating_avg": 10.0,
+          "rate_count": 7,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 9.4
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9284,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.976,
+            "adjusted_rating": 8.4
+          },
+          "recommendation_score": 0.9284
+        }
+      ]
+    },
+    {
+      "label": "low_synthetic_major",
+      "input": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "workload_preference": "low"
+      },
+      "total_candidates": 82,
+      "groups": {
+        "required": 4,
+        "elective": 6,
+        "exploratory": 0
+      },
+      "program_context": {
+        "matched": true,
+        "source": "generic",
+        "name": "计算机科学与技术专业培养方案",
+        "course_count": 85,
+        "rated_course_count": 82,
+        "unrated_course_count": 3,
+        "taken_courses_known": false,
+        "target_term": null
+      },
+      "profile_note": {
+        "name": "冲分保绩",
+        "desc": "给分好、难度低优先",
+        "auto": false,
+        "source": "explicit",
+        "needs": {
+          "interests": [],
+          "course_scope": "all",
+          "workload_preference": "low",
+          "preferred_teachers": [],
+          "target_term": null
+        }
+      },
+      "limitations": [
+        "未取得完整已修课程记录，无法确认所有必修缺口或排除全部已修课。",
+        "培养方案中有 3 门课程缺少评课映射，未参与评分排序。"
+      ],
+      "recommendations": [
+        {
+          "name": "中国近现代史纲要",
+          "rating_avg": 9.4,
+          "rate_count": 24,
+          "dims": {
+            "avg": {
+              "难度": 9.7,
+              "作业": 9.6,
+              "给分": 8.8,
+              "收获": 7.2
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.9539,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.936,
+            "adjusted_rating": 8.81
+          },
+          "recommendation_score": 0.9539
+        },
+        {
+          "name": "大学生心理学",
+          "rating_avg": 9.0,
+          "rate_count": 48,
+          "dims": {
+            "avg": {
+              "难度": 9.0,
+              "作业": 9.2,
+              "给分": 9.1,
+              "收获": 6.8
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.9409,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.907,
+            "adjusted_rating": 8.68
+          },
+          "recommendation_score": 0.9409
+        },
+        {
+          "name": "军事技能",
+          "rating_avg": 9.3,
+          "rate_count": 7,
+          "dims": {
+            "avg": {
+              "难度": 9.0,
+              "作业": 9.5,
+              "给分": 8.9,
+              "收获": 7.7
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9303,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.911,
+            "adjusted_rating": 8.07
+          },
+          "recommendation_score": 0.9303
+        },
+        {
+          "name": "习近平新时代中国特色社会主义思想概论",
+          "rating_avg": 8.2,
+          "rate_count": 8,
+          "dims": {
+            "avg": {
+              "难度": 9.1,
+              "作业": 10.0,
+              "给分": 8.9,
+              "收获": 5.5
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.9294,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.934,
+            "adjusted_rating": 7.62
+          },
+          "recommendation_score": 0.9294
+        },
+        {
+          "name": "面向科学问题求解的编程实践",
+          "rating_avg": 9.6,
+          "rate_count": 25,
+          "dims": {
+            "avg": {
+              "难度": 7.6,
+              "作业": 9.3,
+              "给分": 9.2,
+              "收获": 7.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.9275,
+            "program_status": "elective",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.898,
+            "adjusted_rating": 8.94
+          },
+          "recommendation_score": 0.9275
+        },
+        {
+          "name": "面向对象程序设计",
+          "rating_avg": 7.0,
+          "rate_count": 4,
+          "dims": {
+            "avg": {
+              "难度": 6.5,
+              "作业": 8.0,
+              "给分": 10.0,
+              "收获": 3.0
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.8016,
+            "program_status": "elective",
+            "urgency": "next",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.793,
+            "adjusted_rating": 7.0
+          },
+          "recommendation_score": 0.8016
+        },
+        {
+          "name": "计算机导论",
+          "rating_avg": 8.0,
+          "rate_count": 2,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 8.0,
+              "收获": 2.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.7926,
+            "program_status": "elective",
+            "urgency": "same_year",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.928,
+            "adjusted_rating": 7.2
+          },
+          "recommendation_score": 0.7926
+        },
+        {
+          "name": "数理方程B",
+          "rating_avg": 8.1,
+          "rate_count": 7,
+          "dims": {
+            "avg": {
+              "难度": 5.5,
+              "作业": 5.2,
+              "给分": 6.7,
+              "收获": 6.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "中等",
+              "给分": "一般",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.7204,
+            "program_status": "elective",
+            "urgency": "next",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.582,
+            "adjusted_rating": 7.53
+          },
+          "recommendation_score": 0.7204
+        },
+        {
+          "name": "运筹学基础",
+          "rating_avg": 6.5,
+          "rate_count": 52,
+          "dims": {
+            "avg": {
+              "难度": 7.3,
+              "作业": 5.7,
+              "给分": 6.4,
+              "收获": 5.5
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "中等",
+              "给分": "一般",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.713,
+            "program_status": "elective",
+            "urgency": "next",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.618,
+            "adjusted_rating": 6.6
+          },
+          "recommendation_score": 0.713
+        },
+        {
+          "name": "人工智能安全",
+          "rating_avg": 9.8,
+          "rate_count": 4,
+          "dims": {
+            "avg": {
+              "难度": 9.1,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 7.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.7029,
+            "program_status": "elective",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.956,
+            "adjusted_rating": 7.92
+          },
+          "recommendation_score": 0.7029
+        }
+      ]
+    },
+    {
+      "label": "low_general_no_program",
+      "input": {
+        "workload_preference": "low",
+        "course_scope": "general"
+      },
+      "total_candidates": 109,
+      "groups": null,
+      "program_context": {
+        "matched": false,
+        "source": "unavailable",
+        "name": null,
+        "taken_courses_known": false
+      },
+      "profile_note": {
+        "name": "冲分保绩",
+        "desc": "给分好、难度低优先",
+        "auto": false,
+        "source": "explicit",
+        "needs": {
+          "interests": [],
+          "course_scope": "general",
+          "workload_preference": "low",
+          "preferred_teachers": [],
+          "target_term": null
+        }
+      },
+      "limitations": [
+        "未提供专业或未定位到对应培养方案，本次仅按用户需求与评课数据排序。",
+        "未取得完整已修课程记录，无法确认所有必修缺口或排除全部已修课。"
+      ],
+      "recommendations": [
+        {
+          "name": "大学物理II",
+          "rating_avg": 10.0,
+          "rate_count": 34,
+          "dims": {
+            "avg": {
+              "难度": 9.0,
+              "作业": 9.8,
+              "给分": 9.9,
+              "收获": 8.8
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9559,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.963,
+            "adjusted_rating": 9.43
+          },
+          "recommendation_score": 0.9559
+        },
+        {
+          "name": "速写技法",
+          "rating_avg": 10.0,
+          "rate_count": 19,
+          "dims": {
+            "avg": {
+              "难度": 9.4,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 9.4
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9548,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.978,
+            "adjusted_rating": 9.11
+          },
+          "recommendation_score": 0.9548
+        },
+        {
+          "name": "大学英语",
+          "rating_avg": 10.0,
+          "rate_count": 14,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 7.1
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9512,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.984,
+            "adjusted_rating": 8.91
+          },
+          "recommendation_score": 0.9512
+        },
+        {
+          "name": "科学、技术与工程导论",
+          "rating_avg": 10.0,
+          "rate_count": 11,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 4.5
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.9435,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.981,
+            "adjusted_rating": 8.74
+          },
+          "recommendation_score": 0.9435
+        },
+        {
+          "name": "源于动物的人类疫病",
+          "rating_avg": 10.0,
+          "rate_count": 10,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 9.6
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9403,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.98,
+            "adjusted_rating": 8.67
+          },
+          "recommendation_score": 0.9403
+        },
+        {
+          "name": "城市与文化遗产",
+          "rating_avg": 10.0,
+          "rate_count": 11,
+          "dims": {
+            "avg": {
+              "难度": 9.7,
+              "作业": 10.0,
+              "给分": 9.6,
+              "收获": 8.9
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9368,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.971,
+            "adjusted_rating": 8.74
+          },
+          "recommendation_score": 0.9368
+        },
+        {
+          "name": "化学与艺术-手工印染",
+          "rating_avg": 10.0,
+          "rate_count": 8,
+          "dims": {
+            "avg": {
+              "难度": 9.6,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 10.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9286,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.971,
+            "adjusted_rating": 8.5
+          },
+          "recommendation_score": 0.9286
+        },
+        {
+          "name": "批判性思维与英语沟通",
+          "rating_avg": 10.0,
+          "rate_count": 18,
+          "dims": {
+            "avg": {
+              "难度": 9.6,
+              "作业": 9.2,
+              "给分": 9.8,
+              "收获": 8.9
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9249,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.934,
+            "adjusted_rating": 9.08
+          },
+          "recommendation_score": 0.9249
+        },
+        {
+          "name": "英语交流进阶II",
+          "rating_avg": 10.0,
+          "rate_count": 7,
+          "dims": {
+            "avg": {
+              "难度": 9.5,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 9.4
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9235,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.969,
+            "adjusted_rating": 8.4
+          },
+          "recommendation_score": 0.9235
+        },
+        {
+          "name": "生物学之美",
+          "rating_avg": 10.0,
+          "rate_count": 6,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 8.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9233,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.974,
+            "adjusted_rating": 8.29
+          },
+          "recommendation_score": 0.9233
+        }
+      ]
+    },
+    {
+      "label": "low_general_synthetic_major",
+      "input": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "workload_preference": "low",
+        "course_scope": "general"
+      },
+      "total_candidates": 1,
+      "groups": {
+        "required": 0,
+        "elective": 1,
+        "exploratory": 0
+      },
+      "program_context": {
+        "matched": true,
+        "source": "generic",
+        "name": "计算机科学与技术专业培养方案",
+        "course_count": 85,
+        "rated_course_count": 82,
+        "unrated_course_count": 3,
+        "taken_courses_known": false,
+        "target_term": null
+      },
+      "profile_note": {
+        "name": "冲分保绩",
+        "desc": "给分好、难度低优先",
+        "auto": false,
+        "source": "explicit",
+        "needs": {
+          "interests": [],
+          "course_scope": "general",
+          "workload_preference": "low",
+          "preferred_teachers": [],
+          "target_term": null
+        }
+      },
+      "limitations": [
+        "未取得完整已修课程记录，无法确认所有必修缺口或排除全部已修课。",
+        "培养方案中有 3 门课程缺少评课映射，未参与评分排序。"
+      ],
+      "recommendations": [
+        {
+          "name": "数据科学导论",
+          "rating_avg": 8.8,
+          "rate_count": 5,
+          "dims": {
+            "avg": {
+              "难度": 5.1,
+              "作业": 2.9,
+              "给分": 9.2,
+              "收获": 7.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很多",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.6075,
+            "program_status": "elective",
+            "urgency": "same_year",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.489,
+            "adjusted_rating": 7.69
+          },
+          "recommendation_score": 0.6075
+        }
+      ]
+    },
+    {
+      "label": "low_art_no_program",
+      "input": {
+        "interests": [
+          "艺术"
+        ],
+        "workload_preference": "low"
+      },
+      "total_candidates": 342,
+      "groups": null,
+      "program_context": {
+        "matched": false,
+        "source": "unavailable",
+        "name": null,
+        "taken_courses_known": false
+      },
+      "profile_note": {
+        "name": "冲分保绩",
+        "desc": "给分好、难度低优先",
+        "auto": false,
+        "source": "explicit",
+        "needs": {
+          "interests": [
+            "艺术"
+          ],
+          "course_scope": "all",
+          "workload_preference": "low",
+          "preferred_teachers": [],
+          "target_term": null
+        }
+      },
+      "limitations": [
+        "未提供专业或未定位到对应培养方案，本次仅按用户需求与评课数据排序。",
+        "未取得完整已修课程记录，无法确认所有必修缺口或排除全部已修课。"
+      ],
+      "recommendations": [
+        {
+          "name": "西方油画艺术赏析",
+          "rating_avg": 9.8,
+          "rate_count": 39,
+          "dims": {
+            "avg": {
+              "难度": 9.7,
+              "作业": 9.9,
+              "给分": 9.2,
+              "收获": 8.9
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9698,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.969,
+            "adjusted_rating": 9.34
+          },
+          "recommendation_score": 0.9698
+        },
+        {
+          "name": "化学与艺术-手工印染",
+          "rating_avg": 10.0,
+          "rate_count": 8,
+          "dims": {
+            "avg": {
+              "难度": 9.6,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 10.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9408,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.971,
+            "adjusted_rating": 8.5
+          },
+          "recommendation_score": 0.9408
+        },
+        {
+          "name": "歌唱艺术",
+          "rating_avg": 8.6,
+          "rate_count": 41,
+          "dims": {
+            "avg": {
+              "难度": 9.3,
+              "作业": 10.0,
+              "给分": 8.5,
+              "收获": 7.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.9272,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.941,
+            "adjusted_rating": 8.31
+          },
+          "recommendation_score": 0.9272
+        },
+        {
+          "name": "当代科技艺术",
+          "rating_avg": 8.7,
+          "rate_count": 46,
+          "dims": {
+            "avg": {
+              "难度": 9.3,
+              "作业": 9.1,
+              "给分": 9.0,
+              "收获": 7.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.9251,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.905,
+            "adjusted_rating": 8.48
+          },
+          "recommendation_score": 0.9251
+        },
+        {
+          "name": "中国胡琴艺术实践",
+          "rating_avg": 10.0,
+          "rate_count": 5,
+          "dims": {
+            "avg": {
+              "难度": 7.2,
+              "作业": 9.3,
+              "给分": 10.0,
+              "收获": 10.0
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9106,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.892,
+            "adjusted_rating": 8.15
+          },
+          "recommendation_score": 0.9106
+        },
+        {
+          "name": "影视艺术导论",
+          "rating_avg": 9.4,
+          "rate_count": 5,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 9.3,
+              "给分": 9.2,
+              "收获": 10.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9086,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.918,
+            "adjusted_rating": 7.92
+          },
+          "recommendation_score": 0.9086
+        },
+        {
+          "name": "信息安全的艺术",
+          "rating_avg": 9.7,
+          "rate_count": 6,
+          "dims": {
+            "avg": {
+              "难度": 8.2,
+              "作业": 8.8,
+              "给分": 9.3,
+              "收获": 8.7
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9056,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.872,
+            "adjusted_rating": 8.14
+          },
+          "recommendation_score": 0.9056
+        },
+        {
+          "name": "艺术与审美",
+          "rating_avg": 10.0,
+          "rate_count": 1,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 2.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.8975,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.96,
+            "adjusted_rating": 7.33
+          },
+          "recommendation_score": 0.8975
+        },
+        {
+          "name": "新媒体视觉艺术：从数字影像到AI绘画",
+          "rating_avg": 8.5,
+          "rate_count": 6,
+          "dims": {
+            "avg": {
+              "难度": 9.4,
+              "作业": 9.4,
+              "给分": 9.2,
+              "收获": 8.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.8973,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.912,
+            "adjusted_rating": 7.64
+          },
+          "recommendation_score": 0.8973
+        },
+        {
+          "name": "表达技巧与朗诵艺术",
+          "rating_avg": 8.7,
+          "rate_count": 6,
+          "dims": {
+            "avg": {
+              "难度": 8.2,
+              "作业": 9.4,
+              "给分": 8.0,
+              "收获": 7.3
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "一般",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.8919,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.877,
+            "adjusted_rating": 7.71
+          },
+          "recommendation_score": 0.8919
+        }
+      ]
+    },
+    {
+      "label": "low_art_synthetic_major",
+      "input": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [
+          "艺术"
+        ],
+        "workload_preference": "low"
+      },
+      "total_candidates": 105,
+      "groups": {
+        "required": 4,
+        "elective": 4,
+        "exploratory": 2
+      },
+      "program_context": {
+        "matched": true,
+        "source": "generic",
+        "name": "计算机科学与技术专业培养方案",
+        "course_count": 85,
+        "rated_course_count": 82,
+        "unrated_course_count": 3,
+        "taken_courses_known": false,
+        "target_term": null
+      },
+      "profile_note": {
+        "name": "冲分保绩",
+        "desc": "给分好、难度低优先",
+        "auto": false,
+        "source": "explicit",
+        "needs": {
+          "interests": [
+            "艺术"
+          ],
+          "course_scope": "all",
+          "workload_preference": "low",
+          "preferred_teachers": [],
+          "target_term": null
+        }
+      },
+      "limitations": [
+        "未取得完整已修课程记录，无法确认所有必修缺口或排除全部已修课。",
+        "培养方案中有 3 门课程缺少评课映射，未参与评分排序。"
+      ],
+      "recommendations": [
+        {
+          "name": "中国近现代史纲要",
+          "rating_avg": 9.4,
+          "rate_count": 24,
+          "dims": {
+            "avg": {
+              "难度": 9.7,
+              "作业": 9.6,
+              "给分": 8.8,
+              "收获": 7.2
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.7419,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.936,
+            "adjusted_rating": 8.81
+          },
+          "recommendation_score": 0.7419
+        },
+        {
+          "name": "大学生心理学",
+          "rating_avg": 9.0,
+          "rate_count": 48,
+          "dims": {
+            "avg": {
+              "难度": 9.0,
+              "作业": 9.2,
+              "给分": 9.1,
+              "收获": 6.8
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.7356,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.907,
+            "adjusted_rating": 8.68
+          },
+          "recommendation_score": 0.7356
+        },
+        {
+          "name": "军事技能",
+          "rating_avg": 9.3,
+          "rate_count": 7,
+          "dims": {
+            "avg": {
+              "难度": 9.0,
+              "作业": 9.5,
+              "给分": 8.9,
+              "收获": 7.7
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.7239,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.911,
+            "adjusted_rating": 8.07
+          },
+          "recommendation_score": 0.7239
+        },
+        {
+          "name": "习近平新时代中国特色社会主义思想概论",
+          "rating_avg": 8.2,
+          "rate_count": 8,
+          "dims": {
+            "avg": {
+              "难度": 9.1,
+              "作业": 10.0,
+              "给分": 8.9,
+              "收获": 5.5
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.7179,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.934,
+            "adjusted_rating": 7.62
+          },
+          "recommendation_score": 0.7179
+        },
+        {
+          "name": "面向科学问题求解的编程实践",
+          "rating_avg": 9.6,
+          "rate_count": 25,
+          "dims": {
+            "avg": {
+              "难度": 7.6,
+              "作业": 9.3,
+              "给分": 9.2,
+              "收获": 7.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.6661,
+            "program_status": "elective",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.898,
+            "adjusted_rating": 8.94
+          },
+          "recommendation_score": 0.6661
+        },
+        {
+          "name": "面向对象程序设计",
+          "rating_avg": 7.0,
+          "rate_count": 4,
+          "dims": {
+            "avg": {
+              "难度": 6.5,
+              "作业": 8.0,
+              "给分": 10.0,
+              "收获": 3.0
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.5709,
+            "program_status": "elective",
+            "urgency": "next",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.793,
+            "adjusted_rating": 7.0
+          },
+          "recommendation_score": 0.5709
+        },
+        {
+          "name": "数理方程B",
+          "rating_avg": 8.1,
+          "rate_count": 7,
+          "dims": {
+            "avg": {
+              "难度": 5.5,
+              "作业": 5.2,
+              "给分": 6.7,
+              "收获": 6.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "中等",
+              "给分": "一般",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.5508,
+            "program_status": "elective",
+            "urgency": "next",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.582,
+            "adjusted_rating": 7.53
+          },
+          "recommendation_score": 0.5508
+        },
+        {
+          "name": "程序设计进阶与实践",
+          "rating_avg": 5.4,
+          "rate_count": 29,
+          "dims": {
+            "avg": {
+              "难度": 5.3,
+              "作业": 5.1,
+              "给分": 7.6,
+              "收获": 5.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "中等",
+              "给分": "一般",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.5331,
+            "program_status": "elective",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.561,
+            "adjusted_rating": 5.76
+          },
+          "recommendation_score": 0.5331
+        },
+        {
+          "name": "西方油画艺术赏析",
+          "rating_avg": 9.8,
+          "rate_count": 39,
+          "dims": {
+            "avg": {
+              "难度": 9.7,
+              "作业": 9.9,
+              "给分": 9.2,
+              "收获": 8.9
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9698,
+            "program_status": "outside",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.969,
+            "adjusted_rating": 9.34
+          },
+          "recommendation_score": 0.9698
+        },
+        {
+          "name": "化学与艺术-手工印染",
+          "rating_avg": 10.0,
+          "rate_count": 8,
+          "dims": {
+            "avg": {
+              "难度": 9.6,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 10.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9408,
+            "program_status": "outside",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.971,
+            "adjusted_rating": 8.5
+          },
+          "recommendation_score": 0.9408
+        }
+      ]
+    },
+    {
+      "label": "low_general_art_synthetic_major",
+      "input": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [
+          "艺术"
+        ],
+        "workload_preference": "low",
+        "course_scope": "general"
+      },
+      "total_candidates": 20,
+      "groups": {
+        "required": 0,
+        "elective": 1,
+        "exploratory": 9
+      },
+      "program_context": {
+        "matched": true,
+        "source": "generic",
+        "name": "计算机科学与技术专业培养方案",
+        "course_count": 85,
+        "rated_course_count": 82,
+        "unrated_course_count": 3,
+        "taken_courses_known": false,
+        "target_term": null
+      },
+      "profile_note": {
+        "name": "冲分保绩",
+        "desc": "给分好、难度低优先",
+        "auto": false,
+        "source": "explicit",
+        "needs": {
+          "interests": [
+            "艺术"
+          ],
+          "course_scope": "general",
+          "workload_preference": "low",
+          "preferred_teachers": [],
+          "target_term": null
+        }
+      },
+      "limitations": [
+        "未取得完整已修课程记录，无法确认所有必修缺口或排除全部已修课。",
+        "培养方案中有 3 门课程缺少评课映射，未参与评分排序。"
+      ],
+      "recommendations": [
+        {
+          "name": "数据科学导论",
+          "rating_avg": 8.8,
+          "rate_count": 5,
+          "dims": {
+            "avg": {
+              "难度": 5.1,
+              "作业": 2.9,
+              "给分": 9.2,
+              "收获": 7.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很多",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.465,
+            "program_status": "elective",
+            "urgency": "same_year",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.489,
+            "adjusted_rating": 7.69
+          },
+          "recommendation_score": 0.465
+        },
+        {
+          "name": "西方油画艺术赏析",
+          "rating_avg": 9.8,
+          "rate_count": 39,
+          "dims": {
+            "avg": {
+              "难度": 9.7,
+              "作业": 9.9,
+              "给分": 9.2,
+              "收获": 8.9
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9698,
+            "program_status": "outside",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.969,
+            "adjusted_rating": 9.34
+          },
+          "recommendation_score": 0.9698
+        },
+        {
+          "name": "化学与艺术-手工印染",
+          "rating_avg": 10.0,
+          "rate_count": 8,
+          "dims": {
+            "avg": {
+              "难度": 9.6,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 10.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9408,
+            "program_status": "outside",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.971,
+            "adjusted_rating": 8.5
+          },
+          "recommendation_score": 0.9408
+        },
+        {
+          "name": "歌唱艺术",
+          "rating_avg": 8.6,
+          "rate_count": 41,
+          "dims": {
+            "avg": {
+              "难度": 9.3,
+              "作业": 10.0,
+              "给分": 8.5,
+              "收获": 7.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.9272,
+            "program_status": "outside",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.941,
+            "adjusted_rating": 8.31
+          },
+          "recommendation_score": 0.9272
+        },
+        {
+          "name": "当代科技艺术",
+          "rating_avg": 8.7,
+          "rate_count": 46,
+          "dims": {
+            "avg": {
+              "难度": 9.3,
+              "作业": 9.1,
+              "给分": 9.0,
+              "收获": 7.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.9251,
+            "program_status": "outside",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.905,
+            "adjusted_rating": 8.48
+          },
+          "recommendation_score": 0.9251
+        },
+        {
+          "name": "中国胡琴艺术实践",
+          "rating_avg": 10.0,
+          "rate_count": 5,
+          "dims": {
+            "avg": {
+              "难度": 7.2,
+              "作业": 9.3,
+              "给分": 10.0,
+              "收获": 10.0
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.9106,
+            "program_status": "outside",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.892,
+            "adjusted_rating": 8.15
+          },
+          "recommendation_score": 0.9106
+        },
+        {
+          "name": "艺术与审美",
+          "rating_avg": 10.0,
+          "rate_count": 1,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 2.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.8975,
+            "program_status": "outside",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.96,
+            "adjusted_rating": 7.33
+          },
+          "recommendation_score": 0.8975
+        },
+        {
+          "name": "表达技巧与朗诵艺术",
+          "rating_avg": 8.7,
+          "rate_count": 6,
+          "dims": {
+            "avg": {
+              "难度": 8.2,
+              "作业": 9.4,
+              "给分": 8.0,
+              "收获": 7.3
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "一般",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.8919,
+            "program_status": "outside",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.877,
+            "adjusted_rating": 7.71
+          },
+          "recommendation_score": 0.8919
+        },
+        {
+          "name": "民族管弦乐艺术的科学、文化与实践",
+          "rating_avg": 9.4,
+          "rate_count": 7,
+          "dims": {
+            "avg": {
+              "难度": 6.5,
+              "作业": 8.5,
+              "给分": 8.3,
+              "收获": 8.3
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.8914,
+            "program_status": "outside",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.811,
+            "adjusted_rating": 8.13
+          },
+          "recommendation_score": 0.8914
+        },
+        {
+          "name": "陶瓷艺术鉴赏与制作",
+          "rating_avg": 10.0,
+          "rate_count": 2,
+          "dims": {
+            "avg": {
+              "难度": 6.5,
+              "作业": 10.0,
+              "给分": 8.0,
+              "收获": 10.0
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "一般",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.8888,
+            "program_status": "outside",
+            "urgency": "future",
+            "matched_interests": [
+              "艺术"
+            ],
+            "matched_teachers": [],
+            "interest_score": 1.0,
+            "preference_score": 0.882,
+            "adjusted_rating": 7.6
+          },
+          "recommendation_score": 0.8888
+        }
+      ]
+    },
+    {
+      "label": "low_elective_art_synthetic_major",
+      "input": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "interests": [
+          "艺术"
+        ],
+        "workload_preference": "low",
+        "course_scope": "elective"
+      },
+      "total_candidates": 42,
+      "groups": {
+        "required": 0,
+        "elective": 10,
+        "exploratory": 0
+      },
+      "program_context": {
+        "matched": true,
+        "source": "generic",
+        "name": "计算机科学与技术专业培养方案",
+        "course_count": 85,
+        "rated_course_count": 82,
+        "unrated_course_count": 3,
+        "taken_courses_known": false,
+        "target_term": null
+      },
+      "profile_note": {
+        "name": "冲分保绩",
+        "desc": "给分好、难度低优先",
+        "auto": false,
+        "source": "explicit",
+        "needs": {
+          "interests": [
+            "艺术"
+          ],
+          "course_scope": "elective",
+          "workload_preference": "low",
+          "preferred_teachers": [],
+          "target_term": null
+        }
+      },
+      "limitations": [
+        "未取得完整已修课程记录，无法确认所有必修缺口或排除全部已修课。",
+        "培养方案中有 3 门课程缺少评课映射，未参与评分排序。",
+        "指定方向未命中足够候选，已回退到更宽的评课候选池。"
+      ],
+      "recommendations": [
+        {
+          "name": "面向科学问题求解的编程实践",
+          "rating_avg": 9.6,
+          "rate_count": 25,
+          "dims": {
+            "avg": {
+              "难度": 7.6,
+              "作业": 9.3,
+              "给分": 9.2,
+              "收获": 7.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.6661,
+            "program_status": "elective",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.898,
+            "adjusted_rating": 8.94
+          },
+          "recommendation_score": 0.6661
+        },
+        {
+          "name": "面向对象程序设计",
+          "rating_avg": 7.0,
+          "rate_count": 4,
+          "dims": {
+            "avg": {
+              "难度": 6.5,
+              "作业": 8.0,
+              "给分": 10.0,
+              "收获": 3.0
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.5709,
+            "program_status": "elective",
+            "urgency": "next",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.793,
+            "adjusted_rating": 7.0
+          },
+          "recommendation_score": 0.5709
+        },
+        {
+          "name": "数理方程B",
+          "rating_avg": 8.1,
+          "rate_count": 7,
+          "dims": {
+            "avg": {
+              "难度": 5.5,
+              "作业": 5.2,
+              "给分": 6.7,
+              "收获": 6.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "中等",
+              "给分": "一般",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.5508,
+            "program_status": "elective",
+            "urgency": "next",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.582,
+            "adjusted_rating": 7.53
+          },
+          "recommendation_score": 0.5508
+        },
+        {
+          "name": "程序设计进阶与实践",
+          "rating_avg": 5.4,
+          "rate_count": 29,
+          "dims": {
+            "avg": {
+              "难度": 5.3,
+              "作业": 5.1,
+              "给分": 7.6,
+              "收获": 5.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "中等",
+              "给分": "一般",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.5331,
+            "program_status": "elective",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.561,
+            "adjusted_rating": 5.76
+          },
+          "recommendation_score": 0.5331
+        },
+        {
+          "name": "运筹学基础",
+          "rating_avg": 6.5,
+          "rate_count": 52,
+          "dims": {
+            "avg": {
+              "难度": 7.3,
+              "作业": 5.7,
+              "给分": 6.4,
+              "收获": 5.5
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "中等",
+              "给分": "一般",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.5331,
+            "program_status": "elective",
+            "urgency": "next",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.618,
+            "adjusted_rating": 6.6
+          },
+          "recommendation_score": 0.5331
+        },
+        {
+          "name": "计算机导论",
+          "rating_avg": 8.0,
+          "rate_count": 2,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 8.0,
+              "收获": 2.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.5224,
+            "program_status": "elective",
+            "urgency": "same_year",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.928,
+            "adjusted_rating": 7.2
+          },
+          "recommendation_score": 0.5224
+        },
+        {
+          "name": "复变函数B",
+          "rating_avg": 10.0,
+          "rate_count": 1,
+          "dims": {
+            "avg": {
+              "难度": 6.5,
+              "作业": 6.5,
+              "给分": 6.0,
+              "收获": 6.0
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "中等",
+              "给分": "一般",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.4824,
+            "program_status": "elective",
+            "urgency": "same_year",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.655,
+            "adjusted_rating": 7.33
+          },
+          "recommendation_score": 0.4824
+        },
+        {
+          "name": "国产算力平台创新实践",
+          "rating_avg": 1.5,
+          "rate_count": 2,
+          "dims": {
+            "avg": {
+              "难度": 3.0,
+              "作业": 2.0,
+              "给分": 6.0,
+              "收获": 4.0
+            },
+            "mode": {
+              "难度": "困难",
+              "作业": "很多",
+              "给分": "一般",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.4705,
+            "program_status": "elective",
+            "urgency": "next",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.334,
+            "adjusted_rating": 5.9
+          },
+          "recommendation_score": 0.4705
+        },
+        {
+          "name": "数据科学导论",
+          "rating_avg": 8.8,
+          "rate_count": 5,
+          "dims": {
+            "avg": {
+              "难度": 5.1,
+              "作业": 2.9,
+              "给分": 9.2,
+              "收获": 7.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很多",
+              "给分": "超好",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.465,
+            "program_status": "elective",
+            "urgency": "same_year",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.489,
+            "adjusted_rating": 7.69
+          },
+          "recommendation_score": 0.465
+        },
+        {
+          "name": "人工智能安全",
+          "rating_avg": 9.8,
+          "rate_count": 4,
+          "dims": {
+            "avg": {
+              "难度": 9.1,
+              "作业": 10.0,
+              "给分": 10.0,
+              "收获": 7.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.4247,
+            "program_status": "elective",
+            "urgency": "future",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.956,
+            "adjusted_rating": 7.92
+          },
+          "recommendation_score": 0.4247
+        }
+      ]
+    },
+    {
+      "label": "low_synthetic_taken_professional",
+      "input": {
+        "major": "计算机科学与技术",
+        "grade": "2025",
+        "workload_preference": "low",
+        "taken_courses": [
+          "计算机程序设计",
+          "数学分析(B1)",
+          "线性代数(B1)"
+        ]
+      },
+      "total_candidates": 79,
+      "groups": {
+        "required": 4,
+        "elective": 6,
+        "exploratory": 0
+      },
+      "program_context": {
+        "matched": true,
+        "source": "generic",
+        "name": "计算机科学与技术专业培养方案",
+        "course_count": 85,
+        "rated_course_count": 82,
+        "unrated_course_count": 3,
+        "taken_courses_known": true,
+        "target_term": null
+      },
+      "profile_note": {
+        "name": "冲分保绩",
+        "desc": "给分好、难度低优先",
+        "auto": false,
+        "source": "explicit",
+        "needs": {
+          "interests": [
+            "计算机",
+            "程序设计",
+            "数学分析",
+            "线性代数"
+          ],
+          "course_scope": "all",
+          "workload_preference": "low",
+          "preferred_teachers": [],
+          "target_term": null
+        }
+      },
+      "limitations": [
+        "培养方案中有 3 门课程缺少评课映射，未参与评分排序。"
+      ],
+      "recommendations": [
+        {
+          "name": "系统程序设计基础",
+          "rating_avg": 6.5,
+          "rate_count": 2,
+          "dims": {
+            "avg": {
+              "难度": 8.2,
+              "作业": 8.2,
+              "给分": 8.0,
+              "收获": 6.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.769,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [
+              "程序设计"
+            ],
+            "matched_teachers": [],
+            "interest_score": 0.362,
+            "preference_score": 0.801,
+            "adjusted_rating": 6.9
+          },
+          "recommendation_score": 0.769
+        },
+        {
+          "name": "数学分析(B2)",
+          "rating_avg": 9.0,
+          "rate_count": 11,
+          "dims": {
+            "avg": {
+              "难度": 6.5,
+              "作业": 7.0,
+              "给分": 7.8,
+              "收获": 8.2
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "中等",
+              "给分": "一般",
+              "收获": "很多"
+            }
+          },
+          "match": {
+            "score": 0.7593,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [
+              "数学分析"
+            ],
+            "matched_teachers": [],
+            "interest_score": 0.25,
+            "preference_score": 0.725,
+            "adjusted_rating": 8.16
+          },
+          "recommendation_score": 0.7593
+        },
+        {
+          "name": "代数结构",
+          "rating_avg": 6.5,
+          "rate_count": 40,
+          "dims": {
+            "avg": {
+              "难度": 6.2,
+              "作业": 8.5,
+              "给分": 7.1,
+              "收获": 6.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "一般",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.7018,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.113,
+            "preference_score": 0.763,
+            "adjusted_rating": 6.6
+          },
+          "recommendation_score": 0.7018
+        },
+        {
+          "name": "中国近现代史纲要",
+          "rating_avg": 9.4,
+          "rate_count": 24,
+          "dims": {
+            "avg": {
+              "难度": 9.7,
+              "作业": 9.6,
+              "给分": 8.8,
+              "收获": 7.2
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.7419,
+            "program_status": "required",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.936,
+            "adjusted_rating": 8.81
+          },
+          "recommendation_score": 0.7419
+        },
+        {
+          "name": "面向科学问题求解的编程实践",
+          "rating_avg": 9.6,
+          "rate_count": 25,
+          "dims": {
+            "avg": {
+              "难度": 7.6,
+              "作业": 9.3,
+              "给分": 9.2,
+              "收获": 7.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.6988,
+            "program_status": "elective",
+            "urgency": "overdue",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.113,
+            "preference_score": 0.898,
+            "adjusted_rating": 8.94
+          },
+          "recommendation_score": 0.6988
+        },
+        {
+          "name": "面向对象程序设计",
+          "rating_avg": 7.0,
+          "rate_count": 4,
+          "dims": {
+            "avg": {
+              "难度": 6.5,
+              "作业": 8.0,
+              "给分": 10.0,
+              "收获": 3.0
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.6764,
+            "program_status": "elective",
+            "urgency": "next",
+            "matched_interests": [
+              "程序设计"
+            ],
+            "matched_teachers": [],
+            "interest_score": 0.362,
+            "preference_score": 0.793,
+            "adjusted_rating": 7.0
+          },
+          "recommendation_score": 0.6764
+        },
+        {
+          "name": "程序设计进阶与实践",
+          "rating_avg": 5.4,
+          "rate_count": 29,
+          "dims": {
+            "avg": {
+              "难度": 5.3,
+              "作业": 5.1,
+              "给分": 7.6,
+              "收获": 5.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "中等",
+              "给分": "一般",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.6386,
+            "program_status": "elective",
+            "urgency": "overdue",
+            "matched_interests": [
+              "程序设计"
+            ],
+            "matched_teachers": [],
+            "interest_score": 0.362,
+            "preference_score": 0.561,
+            "adjusted_rating": 5.76
+          },
+          "recommendation_score": 0.6386
+        },
+        {
+          "name": "计算机导论",
+          "rating_avg": 8.0,
+          "rate_count": 2,
+          "dims": {
+            "avg": {
+              "难度": 10.0,
+              "作业": 10.0,
+              "给分": 8.0,
+              "收获": 2.0
+            },
+            "mode": {
+              "难度": "简单",
+              "作业": "很少",
+              "给分": "超好",
+              "收获": "没有"
+            }
+          },
+          "match": {
+            "score": 0.5952,
+            "program_status": "elective",
+            "urgency": "same_year",
+            "matched_interests": [
+              "计算机"
+            ],
+            "matched_teachers": [],
+            "interest_score": 0.25,
+            "preference_score": 0.928,
+            "adjusted_rating": 7.2
+          },
+          "recommendation_score": 0.5952
+        },
+        {
+          "name": "运筹学基础",
+          "rating_avg": 6.5,
+          "rate_count": 52,
+          "dims": {
+            "avg": {
+              "难度": 7.3,
+              "作业": 5.7,
+              "给分": 6.4,
+              "收获": 5.5
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "中等",
+              "给分": "一般",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.5659,
+            "program_status": "elective",
+            "urgency": "next",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.113,
+            "preference_score": 0.618,
+            "adjusted_rating": 6.6
+          },
+          "recommendation_score": 0.5659
+        },
+        {
+          "name": "数理方程B",
+          "rating_avg": 8.1,
+          "rate_count": 7,
+          "dims": {
+            "avg": {
+              "难度": 5.5,
+              "作业": 5.2,
+              "给分": 6.7,
+              "收获": 6.6
+            },
+            "mode": {
+              "难度": "中等",
+              "作业": "中等",
+              "给分": "一般",
+              "收获": "一般"
+            }
+          },
+          "match": {
+            "score": 0.5508,
+            "program_status": "elective",
+            "urgency": "next",
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.582,
+            "adjusted_rating": 7.53
+          },
+          "recommendation_score": 0.5508
+        }
+      ]
+    }
+  ],
+  "pretruncation": {
+    "all_rated_pages": 5509,
+    "all_unique_course_names": 2069,
+    "sql_broad_limit": 400,
+    "sql_focus_limit": 250,
+    "raw400_rating_min": 10.0,
+    "raw400_rating_max": 10.0,
+    "raw400_le2_reviews": 106,
+    "broad_unique_after_dedupe": 288,
+    "top20_lowworkload_missing_from_broad": 10,
+    "missing_top20_examples": [
+      {
+        "name": "交响乐赏析",
+        "rating_avg": 9.693181818181818,
+        "rating_count": 88,
+        "diff_avg": 9.721590909090908,
+        "hw_avg": 9.920454545454545,
+        "score_avg": 9.402298850574713,
+        "gain_avg": 7.909090909090909,
+        "rank": {
+          "score": 0.9648,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.975,
+          "adjusted_rating": 9.47
+        }
+      },
+      {
+        "name": "西方油画艺术赏析",
+        "rating_avg": 9.820512820512821,
+        "rating_count": 39,
+        "diff_avg": 9.73076923076923,
+        "hw_avg": 9.91025641025641,
+        "score_avg": 9.179487179487179,
+        "gain_avg": 8.871794871794872,
+        "rank": {
+          "score": 0.9567,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.969,
+          "adjusted_rating": 9.34
+        }
+      },
+      {
+        "name": "拓展训练II",
+        "rating_avg": 9.785714285714286,
+        "rating_count": 28,
+        "diff_avg": 9.25,
+        "hw_avg": 9.875,
+        "score_avg": 9.857142857142858,
+        "gain_avg": 9.571428571428571,
+        "rank": {
+          "score": 0.9495,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.967,
+          "adjusted_rating": 9.17
+        }
+      },
+      {
+        "name": "社会心理学",
+        "rating_avg": 9.866666666666667,
+        "rating_count": 60,
+        "diff_avg": 9.241666666666667,
+        "hw_avg": 9.475,
+        "score_avg": 9.533333333333333,
+        "gain_avg": 8.333333333333334,
+        "rank": {
+          "score": 0.9482,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.946,
+          "adjusted_rating": 9.53
+        }
+      },
+      {
+        "name": "日本社会文化解读(双语课程)",
+        "rating_avg": 9.523809523809524,
+        "rating_count": 42,
+        "diff_avg": 9.583333333333334,
+        "hw_avg": 9.916666666666666,
+        "score_avg": 9.047619047619047,
+        "gain_avg": 8.095238095238095,
+        "rank": {
+          "score": 0.9443,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.962,
+          "adjusted_rating": 9.12
+        }
+      },
+      {
+        "name": "气象与摄影",
+        "rating_avg": 9.842105263157896,
+        "rating_count": 19,
+        "diff_avg": 9.447368421052632,
+        "hw_avg": 10.0,
+        "score_avg": 9.368421052631579,
+        "gain_avg": 9.578947368421053,
+        "rank": {
+          "score": 0.9437,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.967,
+          "adjusted_rating": 9.0
+        }
+      },
+      {
+        "name": "现代信息技术概览",
+        "rating_avg": 9.857142857142858,
+        "rating_count": 14,
+        "diff_avg": 10.0,
+        "hw_avg": 10.0,
+        "score_avg": 9.428571428571429,
+        "gain_avg": 8.0,
+        "rank": {
+          "score": 0.9415,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.974,
+          "adjusted_rating": 8.82
+        }
+      },
+      {
+        "name": "社会主义发展史",
+        "rating_avg": 9.533333333333333,
+        "rating_count": 15,
+        "diff_avg": 10.0,
+        "hw_avg": 10.0,
+        "score_avg": 9.714285714285714,
+        "gain_avg": 4.933333333333334,
+        "rank": {
+          "score": 0.9369,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.975,
+          "adjusted_rating": 8.65
+        }
+      },
+      {
+        "name": "计算机视觉",
+        "rating_avg": 9.833333333333334,
+        "rating_count": 12,
+        "diff_avg": 9.708333333333334,
+        "hw_avg": 10.0,
+        "score_avg": 9.0,
+        "gain_avg": 6.666666666666667,
+        "rank": {
+          "score": 0.9292,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.961,
+          "adjusted_rating": 8.7
+        }
+      },
+      {
+        "name": "金融衍生品",
+        "rating_avg": 9.714285714285714,
+        "rating_count": 14,
+        "diff_avg": 8.25,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 8.0,
+        "rank": {
+          "score": 0.926,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.955,
+          "adjusted_rating": 8.73
+        }
+      }
+    ],
+    "existing_top10": [
+      {
+        "name": "大学物理II",
+        "rating_avg": 10.0,
+        "rating_count": 34,
+        "diff_avg": 8.970588235294118,
+        "hw_avg": 9.794117647058824,
+        "score_avg": 9.882352941176471,
+        "gain_avg": 8.823529411764707,
+        "rank": {
+          "score": 0.9559,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.963,
+          "adjusted_rating": 9.43
+        }
+      },
+      {
+        "name": "速写技法",
+        "rating_avg": 10.0,
+        "rating_count": 19,
+        "diff_avg": 9.447368421052632,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 9.368421052631579,
+        "rank": {
+          "score": 0.9548,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.978,
+          "adjusted_rating": 9.11
+        }
+      },
+      {
+        "name": "大学英语",
+        "rating_avg": 10.0,
+        "rating_count": 14,
+        "diff_avg": 10.0,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 7.142857142857143,
+        "rank": {
+          "score": 0.9512,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.984,
+          "adjusted_rating": 8.91
+        }
+      },
+      {
+        "name": "科学、技术与工程导论",
+        "rating_avg": 10.0,
+        "rating_count": 11,
+        "diff_avg": 10.0,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 4.545454545454546,
+        "rank": {
+          "score": 0.9435,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.981,
+          "adjusted_rating": 8.74
+        }
+      },
+      {
+        "name": "马克思恩格斯列宁经典著作选读",
+        "rating_avg": 10.0,
+        "rating_count": 11,
+        "diff_avg": 9.681818181818182,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 10.0,
+        "rank": {
+          "score": 0.9404,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.976,
+          "adjusted_rating": 8.74
+        }
+      },
+      {
+        "name": "源于动物的人类疫病",
+        "rating_avg": 10.0,
+        "rating_count": 10,
+        "diff_avg": 10.0,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 9.6,
+        "rank": {
+          "score": 0.9403,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.98,
+          "adjusted_rating": 8.67
+        }
+      },
+      {
+        "name": "城市与文化遗产",
+        "rating_avg": 10.0,
+        "rating_count": 11,
+        "diff_avg": 9.681818181818182,
+        "hw_avg": 10.0,
+        "score_avg": 9.636363636363637,
+        "gain_avg": 8.909090909090908,
+        "rank": {
+          "score": 0.9368,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.971,
+          "adjusted_rating": 8.74
+        }
+      },
+      {
+        "name": "日常交流英语",
+        "rating_avg": 10.0,
+        "rating_count": 8,
+        "diff_avg": 10.0,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 10.0,
+        "rank": {
+          "score": 0.9329,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.978,
+          "adjusted_rating": 8.5
+        }
+      },
+      {
+        "name": "化学与艺术-手工印染",
+        "rating_avg": 10.0,
+        "rating_count": 8,
+        "diff_avg": 9.5625,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 10.0,
+        "rank": {
+          "score": 0.9286,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.971,
+          "adjusted_rating": 8.5
+        }
+      },
+      {
+        "name": "数字图像处理A",
+        "rating_avg": 10.0,
+        "rating_count": 7,
+        "diff_avg": 10.0,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 9.428571428571429,
+        "rank": {
+          "score": 0.9284,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.976,
+          "adjusted_rating": 8.4
+        }
+      }
+    ],
+    "diagnostic_unlimited_top10": [
+      {
+        "name": "交响乐赏析",
+        "rating_avg": 9.693181818181818,
+        "rating_count": 88,
+        "diff_avg": 9.721590909090908,
+        "hw_avg": 9.920454545454545,
+        "score_avg": 9.402298850574713,
+        "gain_avg": 7.909090909090909,
+        "rank": {
+          "score": 0.9648,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.975,
+          "adjusted_rating": 9.47
+        }
+      },
+      {
+        "name": "西方油画艺术赏析",
+        "rating_avg": 9.820512820512821,
+        "rating_count": 39,
+        "diff_avg": 9.73076923076923,
+        "hw_avg": 9.91025641025641,
+        "score_avg": 9.179487179487179,
+        "gain_avg": 8.871794871794872,
+        "rank": {
+          "score": 0.9567,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.969,
+          "adjusted_rating": 9.34
+        }
+      },
+      {
+        "name": "大学物理II",
+        "rating_avg": 10.0,
+        "rating_count": 34,
+        "diff_avg": 8.970588235294118,
+        "hw_avg": 9.794117647058824,
+        "score_avg": 9.882352941176471,
+        "gain_avg": 8.823529411764707,
+        "rank": {
+          "score": 0.9559,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.963,
+          "adjusted_rating": 9.43
+        }
+      },
+      {
+        "name": "速写技法",
+        "rating_avg": 10.0,
+        "rating_count": 19,
+        "diff_avg": 9.447368421052632,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 9.368421052631579,
+        "rank": {
+          "score": 0.9548,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.978,
+          "adjusted_rating": 9.11
+        }
+      },
+      {
+        "name": "大学英语",
+        "rating_avg": 10.0,
+        "rating_count": 14,
+        "diff_avg": 10.0,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 7.142857142857143,
+        "rank": {
+          "score": 0.9512,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.984,
+          "adjusted_rating": 8.91
+        }
+      },
+      {
+        "name": "拓展训练II",
+        "rating_avg": 9.785714285714286,
+        "rating_count": 28,
+        "diff_avg": 9.25,
+        "hw_avg": 9.875,
+        "score_avg": 9.857142857142858,
+        "gain_avg": 9.571428571428571,
+        "rank": {
+          "score": 0.9495,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.967,
+          "adjusted_rating": 9.17
+        }
+      },
+      {
+        "name": "社会心理学",
+        "rating_avg": 9.866666666666667,
+        "rating_count": 60,
+        "diff_avg": 9.241666666666667,
+        "hw_avg": 9.475,
+        "score_avg": 9.533333333333333,
+        "gain_avg": 8.333333333333334,
+        "rank": {
+          "score": 0.9482,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.946,
+          "adjusted_rating": 9.53
+        }
+      },
+      {
+        "name": "日本社会文化解读(双语课程)",
+        "rating_avg": 9.523809523809524,
+        "rating_count": 42,
+        "diff_avg": 9.583333333333334,
+        "hw_avg": 9.916666666666666,
+        "score_avg": 9.047619047619047,
+        "gain_avg": 8.095238095238095,
+        "rank": {
+          "score": 0.9443,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.962,
+          "adjusted_rating": 9.12
+        }
+      },
+      {
+        "name": "气象与摄影",
+        "rating_avg": 9.842105263157896,
+        "rating_count": 19,
+        "diff_avg": 9.447368421052632,
+        "hw_avg": 10.0,
+        "score_avg": 9.368421052631579,
+        "gain_avg": 9.578947368421053,
+        "rank": {
+          "score": 0.9437,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.967,
+          "adjusted_rating": 9.0
+        }
+      },
+      {
+        "name": "科学、技术与工程导论",
+        "rating_avg": 10.0,
+        "rating_count": 11,
+        "diff_avg": 10.0,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 4.545454545454546,
+        "rank": {
+          "score": 0.9435,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.981,
+          "adjusted_rating": 8.74
+        }
+      }
+    ]
+  },
+  "page_preselection": {
+    "course_count_with_gap_ge_008": 135,
+    "examples": [
+      {
+        "selected_highest_rating": {
+          "name": "拓扑学(H)",
+          "rating_avg": 10.0,
+          "rating_count": 1,
+          "diff_avg": 3.0,
+          "hw_avg": 2.0,
+          "score_avg": 0.0,
+          "gain_avg": 10.0,
+          "rank": {
+            "score": 0.4874,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.355,
+            "adjusted_rating": 7.33
+          }
+        },
+        "better_low_workload_page": {
+          "name": "拓扑学(H)",
+          "rating_avg": 9.25,
+          "rating_count": 12,
+          "diff_avg": 6.208333333333333,
+          "hw_avg": 8.833333333333334,
+          "score_avg": 8.666666666666666,
+          "gain_avg": 8.666666666666666,
+          "rank": {
+            "score": 0.8345,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.834,
+            "adjusted_rating": 8.35
+          }
+        },
+        "score_gap": 0.3471
+      },
+      {
+        "selected_highest_rating": {
+          "name": "数学实验",
+          "rating_avg": 10.0,
+          "rating_count": 1,
+          "diff_avg": 3.0,
+          "hw_avg": 2.0,
+          "score_avg": 10.0,
+          "gain_avg": 10.0,
+          "rank": {
+            "score": 0.5264,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.415,
+            "adjusted_rating": 7.33
+          }
+        },
+        "better_low_workload_page": {
+          "name": "数学实验",
+          "rating_avg": 9.0,
+          "rating_count": 5,
+          "diff_avg": 9.3,
+          "hw_avg": 9.3,
+          "score_avg": 8.4,
+          "gain_avg": 6.0,
+          "rank": {
+            "score": 0.8527,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.894,
+            "adjusted_rating": 7.77
+          }
+        },
+        "score_gap": 0.3263
+      },
+      {
+        "selected_highest_rating": {
+          "name": "信息论A",
+          "rating_avg": 9.666666666666666,
+          "rating_count": 3,
+          "diff_avg": 3.0,
+          "hw_avg": 2.0,
+          "score_avg": 10.0,
+          "gain_avg": 10.0,
+          "rank": {
+            "score": 0.544,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.421,
+            "adjusted_rating": 7.73
+          }
+        },
+        "better_low_workload_page": {
+          "name": "信息论A",
+          "rating_avg": 8.5,
+          "rating_count": 4,
+          "diff_avg": 6.5,
+          "hw_avg": 10.0,
+          "score_avg": 9.0,
+          "gain_avg": 6.0,
+          "rank": {
+            "score": 0.8443,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.895,
+            "adjusted_rating": 7.5
+          }
+        },
+        "score_gap": 0.3003
+      },
+      {
+        "selected_highest_rating": {
+          "name": "传热的基本原理",
+          "rating_avg": 9.5,
+          "rating_count": 2,
+          "diff_avg": 8.25,
+          "hw_avg": 2.0,
+          "score_avg": 6.0,
+          "gain_avg": 8.0,
+          "rank": {
+            "score": 0.5461,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.436,
+            "adjusted_rating": 7.5
+          }
+        },
+        "better_low_workload_page": {
+          "name": "传热的基本原理",
+          "rating_avg": 9.0,
+          "rating_count": 1,
+          "diff_avg": 6.5,
+          "hw_avg": 10.0,
+          "score_avg": 10.0,
+          "gain_avg": 10.0,
+          "rank": {
+            "score": 0.8416,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.906,
+            "adjusted_rating": 7.22
+          }
+        },
+        "score_gap": 0.2955
+      },
+      {
+        "selected_highest_rating": {
+          "name": "管理学概论",
+          "rating_avg": 10.0,
+          "rating_count": 1,
+          "diff_avg": 10.0,
+          "hw_avg": 2.0,
+          "score_avg": 10.0,
+          "gain_avg": 6.0,
+          "rank": {
+            "score": 0.5947,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.52,
+            "adjusted_rating": 7.33
+          }
+        },
+        "better_low_workload_page": {
+          "name": "管理学概论",
+          "rating_avg": 7.0,
+          "rating_count": 1,
+          "diff_avg": 10.0,
+          "hw_avg": 10.0,
+          "score_avg": 10.0,
+          "gain_avg": 6.0,
+          "rank": {
+            "score": 0.8658,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.955,
+            "adjusted_rating": 7.0
+          }
+        },
+        "score_gap": 0.2711
+      },
+      {
+        "selected_highest_rating": {
+          "name": "数字图像处理",
+          "rating_avg": 10.0,
+          "rating_count": 2,
+          "diff_avg": 4.75,
+          "hw_avg": 4.25,
+          "score_avg": 10.0,
+          "gain_avg": 10.0,
+          "rank": {
+            "score": 0.6358,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.569,
+            "adjusted_rating": 7.6
+          }
+        },
+        "better_low_workload_page": {
+          "name": "数字图像处理",
+          "rating_avg": 9.6,
+          "rating_count": 10,
+          "diff_avg": 8.6,
+          "hw_avg": 10.0,
+          "score_avg": 8.0,
+          "gain_avg": 9.2,
+          "rank": {
+            "score": 0.8972,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.926,
+            "adjusted_rating": 8.44
+          }
+        },
+        "score_gap": 0.2614
+      },
+      {
+        "selected_highest_rating": {
+          "name": "模拟与数字电路",
+          "rating_avg": 10.0,
+          "rating_count": 1,
+          "diff_avg": 3.0,
+          "hw_avg": 2.0,
+          "score_avg": 10.0,
+          "gain_avg": 6.0,
+          "rank": {
+            "score": 0.5264,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.415,
+            "adjusted_rating": 7.33
+          }
+        },
+        "better_low_workload_page": {
+          "name": "模拟与数字电路",
+          "rating_avg": 9.339285714285714,
+          "rating_count": 56,
+          "diff_avg": 5.875,
+          "hw_avg": 6.589285714285714,
+          "score_avg": 9.214285714285714,
+          "gain_avg": 8.214285714285714,
+          "rank": {
+            "score": 0.7875,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.724,
+            "adjusted_rating": 9.05
+          }
+        },
+        "score_gap": 0.2611
+      },
+      {
+        "selected_highest_rating": {
+          "name": "信息安全",
+          "rating_avg": 10.0,
+          "rating_count": 1,
+          "diff_avg": 6.5,
+          "hw_avg": 2.0,
+          "score_avg": 10.0,
+          "gain_avg": 10.0,
+          "rank": {
+            "score": 0.5605,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.468,
+            "adjusted_rating": 7.33
+          }
+        },
+        "better_low_workload_page": {
+          "name": "信息安全",
+          "rating_avg": 9.25,
+          "rating_count": 4,
+          "diff_avg": 8.25,
+          "hw_avg": 8.25,
+          "score_avg": 10.0,
+          "gain_avg": 9.0,
+          "rank": {
+            "score": 0.8197,
+            "program_status": "unscoped",
+            "urgency": "future",
+            "urgency_rank": 3,
+            "matched_interests": [],
+            "matched_teachers": [],
+            "interest_score": 0.0,
+            "preference_score": 0.844,
+            "adjusted_rating": 7.75
+          }
+        },
+        "score_gap": 0.2592
+      }
+    ],
+    "build_item_20_selected_page_dimension_consistency": true
+  },
+  "auto_interest_isolation": {
+    "profile": {
+      "workload_preference": "low",
+      "preference_type": "easy_grade",
+      "_explicit_preference": true,
+      "_explicit_needs": true,
+      "interests": [
+        "计算机",
+        "数学分析",
+        "线性代数"
+      ],
+      "_auto_interests": true,
+      "_explicit_interests": false
+    },
+    "without_auto_top10": [
+      {
+        "name": "交响乐赏析",
+        "rating_avg": 9.693181818181818,
+        "rating_count": 88,
+        "diff_avg": 9.721590909090908,
+        "hw_avg": 9.920454545454545,
+        "score_avg": 9.402298850574713,
+        "gain_avg": 7.909090909090909,
+        "rank": {
+          "score": 0.9648,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.975,
+          "adjusted_rating": 9.47
+        }
+      },
+      {
+        "name": "西方油画艺术赏析",
+        "rating_avg": 9.820512820512821,
+        "rating_count": 39,
+        "diff_avg": 9.73076923076923,
+        "hw_avg": 9.91025641025641,
+        "score_avg": 9.179487179487179,
+        "gain_avg": 8.871794871794872,
+        "rank": {
+          "score": 0.9567,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.969,
+          "adjusted_rating": 9.34
+        }
+      },
+      {
+        "name": "大学物理II",
+        "rating_avg": 10.0,
+        "rating_count": 34,
+        "diff_avg": 8.970588235294118,
+        "hw_avg": 9.794117647058824,
+        "score_avg": 9.882352941176471,
+        "gain_avg": 8.823529411764707,
+        "rank": {
+          "score": 0.9559,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.963,
+          "adjusted_rating": 9.43
+        }
+      },
+      {
+        "name": "速写技法",
+        "rating_avg": 10.0,
+        "rating_count": 19,
+        "diff_avg": 9.447368421052632,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 9.368421052631579,
+        "rank": {
+          "score": 0.9548,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.978,
+          "adjusted_rating": 9.11
+        }
+      },
+      {
+        "name": "大学英语",
+        "rating_avg": 10.0,
+        "rating_count": 14,
+        "diff_avg": 10.0,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 7.142857142857143,
+        "rank": {
+          "score": 0.9512,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.984,
+          "adjusted_rating": 8.91
+        }
+      },
+      {
+        "name": "拓展训练II",
+        "rating_avg": 9.785714285714286,
+        "rating_count": 28,
+        "diff_avg": 9.25,
+        "hw_avg": 9.875,
+        "score_avg": 9.857142857142858,
+        "gain_avg": 9.571428571428571,
+        "rank": {
+          "score": 0.9495,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.967,
+          "adjusted_rating": 9.17
+        }
+      },
+      {
+        "name": "社会心理学",
+        "rating_avg": 9.866666666666667,
+        "rating_count": 60,
+        "diff_avg": 9.241666666666667,
+        "hw_avg": 9.475,
+        "score_avg": 9.533333333333333,
+        "gain_avg": 8.333333333333334,
+        "rank": {
+          "score": 0.9482,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.946,
+          "adjusted_rating": 9.53
+        }
+      },
+      {
+        "name": "日本社会文化解读(双语课程)",
+        "rating_avg": 9.523809523809524,
+        "rating_count": 42,
+        "diff_avg": 9.583333333333334,
+        "hw_avg": 9.916666666666666,
+        "score_avg": 9.047619047619047,
+        "gain_avg": 8.095238095238095,
+        "rank": {
+          "score": 0.9443,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.962,
+          "adjusted_rating": 9.12
+        }
+      },
+      {
+        "name": "气象与摄影",
+        "rating_avg": 9.842105263157896,
+        "rating_count": 19,
+        "diff_avg": 9.447368421052632,
+        "hw_avg": 10.0,
+        "score_avg": 9.368421052631579,
+        "gain_avg": 9.578947368421053,
+        "rank": {
+          "score": 0.9437,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.967,
+          "adjusted_rating": 9.0
+        }
+      },
+      {
+        "name": "科学、技术与工程导论",
+        "rating_avg": 10.0,
+        "rating_count": 11,
+        "diff_avg": 10.0,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 4.545454545454546,
+        "rank": {
+          "score": 0.9435,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [],
+          "matched_teachers": [],
+          "interest_score": 0.0,
+          "preference_score": 0.981,
+          "adjusted_rating": 8.74
+        }
+      }
+    ],
+    "with_auto_top10": [
+      {
+        "name": "计算机程序设计A",
+        "rating_avg": 10.0,
+        "rating_count": 33,
+        "diff_avg": 6.5,
+        "hw_avg": 8.803030303030303,
+        "score_avg": 9.878787878787879,
+        "gain_avg": 9.878787878787879,
+        "rank": {
+          "score": 0.6695,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [
+            "计算机"
+          ],
+          "matched_teachers": [],
+          "interest_score": 0.333,
+          "preference_score": 0.871,
+          "adjusted_rating": 9.41
+        }
+      },
+      {
+        "name": "计算机视觉",
+        "rating_avg": 9.833333333333334,
+        "rating_count": 12,
+        "diff_avg": 9.708333333333334,
+        "hw_avg": 10.0,
+        "score_avg": 9.0,
+        "gain_avg": 6.666666666666667,
+        "rank": {
+          "score": 0.6652,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [
+            "计算机"
+          ],
+          "matched_teachers": [],
+          "interest_score": 0.333,
+          "preference_score": 0.961,
+          "adjusted_rating": 8.7
+        }
+      },
+      {
+        "name": "计算机控制工程",
+        "rating_avg": 9.6,
+        "rating_count": 15,
+        "diff_avg": 8.366666666666667,
+        "hw_avg": 10.0,
+        "score_avg": 9.733333333333333,
+        "gain_avg": 7.333333333333333,
+        "rank": {
+          "score": 0.6629,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [
+            "计算机"
+          ],
+          "matched_teachers": [],
+          "interest_score": 0.333,
+          "preference_score": 0.952,
+          "adjusted_rating": 8.7
+        }
+      },
+      {
+        "name": "计算机导论",
+        "rating_avg": 9.25,
+        "rating_count": 16,
+        "diff_avg": 9.34375,
+        "hw_avg": 10.0,
+        "score_avg": 9.5,
+        "gain_avg": 7.25,
+        "rank": {
+          "score": 0.658,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [
+            "计算机"
+          ],
+          "matched_teachers": [],
+          "interest_score": 0.333,
+          "preference_score": 0.96,
+          "adjusted_rating": 8.5
+        }
+      },
+      {
+        "name": "高级计算机网络",
+        "rating_avg": 10.0,
+        "rating_count": 7,
+        "diff_avg": 7.0,
+        "hw_avg": 10.0,
+        "score_avg": 9.428571428571429,
+        "gain_avg": 7.142857142857143,
+        "rank": {
+          "score": 0.6458,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [
+            "计算机"
+          ],
+          "matched_teachers": [],
+          "interest_score": 0.333,
+          "preference_score": 0.922,
+          "adjusted_rating": 8.4
+        }
+      },
+      {
+        "name": "计算机程序设计",
+        "rating_avg": 10.0,
+        "rating_count": 5,
+        "diff_avg": 7.9,
+        "hw_avg": 10.0,
+        "score_avg": 10.0,
+        "gain_avg": 9.2,
+        "rank": {
+          "score": 0.6414,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [
+            "计算机"
+          ],
+          "matched_teachers": [],
+          "interest_score": 0.333,
+          "preference_score": 0.941,
+          "adjusted_rating": 8.15
+        }
+      },
+      {
+        "name": "计算机图形学前沿",
+        "rating_avg": 10.0,
+        "rating_count": 5,
+        "diff_avg": 7.2,
+        "hw_avg": 10.0,
+        "score_avg": 9.2,
+        "gain_avg": 8.4,
+        "rank": {
+          "score": 0.6363,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [
+            "计算机"
+          ],
+          "matched_teachers": [],
+          "interest_score": 0.333,
+          "preference_score": 0.918,
+          "adjusted_rating": 8.15
+        }
+      },
+      {
+        "name": "线性代数(B1)",
+        "rating_avg": 10.0,
+        "rating_count": 6,
+        "diff_avg": 5.333333333333333,
+        "hw_avg": 10.0,
+        "score_avg": 8.666666666666666,
+        "gain_avg": 9.333333333333334,
+        "rank": {
+          "score": 0.6331,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [
+            "线性代数"
+          ],
+          "matched_teachers": [],
+          "interest_score": 0.333,
+          "preference_score": 0.884,
+          "adjusted_rating": 8.29
+        }
+      },
+      {
+        "name": "计算机系统详解",
+        "rating_avg": 9.073170731707316,
+        "rating_count": 41,
+        "diff_avg": 6.158536585365853,
+        "hw_avg": 8.048780487804878,
+        "score_avg": 7.560975609756097,
+        "gain_avg": 8.048780487804878,
+        "rank": {
+          "score": 0.6247,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [
+            "计算机"
+          ],
+          "matched_teachers": [],
+          "interest_score": 0.333,
+          "preference_score": 0.779,
+          "adjusted_rating": 8.73
+        }
+      },
+      {
+        "name": "计算机组成原理",
+        "rating_avg": 9.419354838709678,
+        "rating_count": 31,
+        "diff_avg": 5.483870967741935,
+        "hw_avg": 7.193548387096774,
+        "score_avg": 8.96774193548387,
+        "gain_avg": 8.064516129032258,
+        "rank": {
+          "score": 0.6237,
+          "program_status": "unscoped",
+          "urgency": "future",
+          "urgency_rank": 3,
+          "matched_interests": [
+            "计算机"
+          ],
+          "matched_teachers": [],
+          "interest_score": 0.333,
+          "preference_score": 0.746,
+          "adjusted_rating": 8.92
+        }
+      }
+    ],
+    "formula_interest_weight": 0.6470588235294118,
+    "formula_lowworkload_weight": 0.3529411764705882
+  }
+}

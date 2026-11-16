@@ -1,0 +1,105 @@
+{
+  "created_at": "2026-11-05T14:13:54.175732+00:00",
+  "mode": "Synthetic decisions and supplied empty tool results only; no tool execution",
+  "source_sha256": {
+    "agents/qa/domain.py": "93592c3a7a788fe6a3251033fb332483c8c9073e9a11642ea858647df1fc65d8",
+    "agents/qa/recommendation.py": "d07ee9e91b4daf2f6a77e7ae7923076bc18e39fafdba1f95257ad97957272d46",
+    "agents/qa/nodes.py": "74e14abb9a5668d134728600f751d8aeeed838bdf4a3483cf4079bc2d3073afa"
+  },
+  "checks": {
+    "read_then_write": {
+      "query": "先查一下我的成绩，再把明天下午三点组会添加到日程",
+      "rows": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "calls": [
+            {
+              "tool": "query_grade",
+              "args": {}
+            }
+          ],
+          "clarification": ""
+        },
+        {
+          "round": 2,
+          "decision": "call_tool",
+          "calls": [
+            {
+              "tool": "add_event",
+              "args": {
+                "student_id": "SYNTHETIC-ONLY",
+                "title": "组会",
+                "start_time": "2026-11-06T15:00:00",
+                "end_time": "2026-11-06T16:00:00"
+              }
+            }
+          ],
+          "clarification": ""
+        },
+        {
+          "round": 3,
+          "decision": "compose",
+          "calls": [],
+          "clarification": ""
+        }
+      ]
+    },
+    "explicit_course": {
+      "query": "解释一下图论里的欧拉回路，顺便查一下我图论的成绩",
+      "calls": [
+        {
+          "tool": "query_grade",
+          "args": {
+            "course_name": "图论"
+          }
+        }
+      ]
+    },
+    "how_to": {
+      "query": "怎么在我的日程里添加一个活动？",
+      "rows": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "calls": [
+            {
+              "tool": "query_activities",
+              "args": {}
+            }
+          ],
+          "clarification": ""
+        },
+        {
+          "round": 2,
+          "decision": "compose",
+          "calls": [],
+          "clarification": ""
+        }
+      ]
+    },
+    "missing_time": {
+      "query": "帮我把组会添加到我的日程",
+      "rows": [
+        {
+          "round": 1,
+          "decision": "clarify",
+          "calls": [],
+          "clarification": "这件日程安排在哪一天、什么时间？"
+        }
+      ]
+    },
+    "missing_clock": {
+      "query": "把明天组会加入我的日程",
+      "rows": [
+        {
+          "round": 1,
+          "decision": "clarify",
+          "calls": [],
+          "clarification": "这件日程安排在哪一天、什么时间？"
+        }
+      ]
+    }
+  },
+  "status": "passed"
+}

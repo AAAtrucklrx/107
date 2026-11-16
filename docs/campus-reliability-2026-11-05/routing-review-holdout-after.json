@@ -1,0 +1,296 @@
+{
+  "mode": "synthetic parse and deterministic think; no embedding/model/tool/network execution",
+  "source": "after",
+  "cases": [
+    {
+      "id": "H01",
+      "query": "不用推荐课程了但帮我查一下本学期成绩",
+      "classification": "查成绩",
+      "active_text": "",
+      "world": false,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "direct_tools": [
+        "search_faq"
+      ],
+      "direct_decision": "call_tool",
+      "direct_thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "降级规则(查成绩)"
+        }
+      ],
+      "clarification": null,
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "不用推荐课程了但帮我查一下本学期成绩"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "query": "先查一下我的成绩，再把明天下午三点组会添加到日程",
+      "classification": "查成绩",
+      "active_text": "先查一下我的成绩，再把明天下午三点组会添加到日程",
+      "world": false,
+      "decision": "call_tool",
+      "tools": [
+        "add_event"
+      ],
+      "direct_tools": [
+        "add_event"
+      ],
+      "direct_decision": "call_tool",
+      "direct_thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "降级规则(日程管理)"
+        }
+      ],
+      "clarification": null,
+      "calls": [
+        {
+          "tool": "add_event",
+          "args": {
+            "student_id": "SYNTHETIC-ONLY",
+            "title": "先查一下我的成绩，再把三点组会到",
+            "start_time": "2026-11-06T14:00:00",
+            "end_time": "2026-11-06T18:00:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "query": "解释一下图论里的欧拉回路，顺便查一下我图论的成绩",
+      "classification": "查成绩",
+      "active_text": "解释一下图论里的欧拉回路，顺便查一下我图论的成绩",
+      "world": true,
+      "decision": null,
+      "tools": [],
+      "direct_tools": [
+        "query_grade"
+      ],
+      "direct_decision": "call_tool",
+      "direct_thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "按问题范围查询个人学业与日程"
+        }
+      ],
+      "clarification": null,
+      "calls": []
+    },
+    {
+      "id": "H04",
+      "query": "我成绩还没出，推荐几个校园活动",
+      "classification": "活动推荐",
+      "active_text": "我成绩还没出，推荐几个校园活动",
+      "world": false,
+      "decision": "call_tool",
+      "tools": [
+        "query_grade",
+        "query_activities"
+      ],
+      "direct_tools": [
+        "query_grade",
+        "query_activities"
+      ],
+      "direct_decision": "call_tool",
+      "direct_thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：activities"
+        }
+      ],
+      "clarification": null,
+      "calls": [
+        {
+          "tool": "query_grade",
+          "args": {}
+        },
+        {
+          "tool": "query_activities",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "query": "不要推荐作业多的课",
+      "classification": "选课推荐",
+      "active_text": "",
+      "world": false,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "direct_tools": [
+        "search_faq"
+      ],
+      "direct_decision": "call_tool",
+      "direct_thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "降级规则(选课推荐)"
+        }
+      ],
+      "clarification": null,
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "不要推荐作业多的课"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "query": "不用推荐新活动但帮我看看已经报名的活动",
+      "classification": "活动推荐",
+      "active_text": "",
+      "world": false,
+      "decision": "call_tool",
+      "tools": [
+        "search_faq"
+      ],
+      "direct_tools": [
+        "search_faq"
+      ],
+      "direct_decision": "call_tool",
+      "direct_thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "降级规则(活动推荐)"
+        }
+      ],
+      "clarification": null,
+      "calls": [
+        {
+          "tool": "search_faq",
+          "args": {
+            "query": "不用推荐新活动但帮我看看已经报名的活动"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "query": "推荐几门通识课，再推荐两个校园讲座",
+      "classification": "选课推荐",
+      "active_text": "推荐几门通识课，再推荐两个校园讲座",
+      "world": false,
+      "decision": "call_tool",
+      "tools": [
+        "query_activities"
+      ],
+      "direct_tools": [
+        "query_activities"
+      ],
+      "direct_decision": "call_tool",
+      "direct_thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "第二课堂任务：activities"
+        }
+      ],
+      "clarification": null,
+      "calls": [
+        {
+          "tool": "query_activities",
+          "args": {
+            "keyword": "讲座"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "query": "我喜欢看电影，推荐几门艺术通识课",
+      "classification": "选课推荐",
+      "active_text": "我喜欢看电影，推荐几门艺术通识课",
+      "world": false,
+      "decision": "call_tool",
+      "tools": [
+        "recommend_courses"
+      ],
+      "direct_tools": [
+        "recommend_courses"
+      ],
+      "direct_decision": "call_tool",
+      "direct_thoughts": [
+        {
+          "round": 1,
+          "decision": "call_tool",
+          "reason": "显式推荐动作(选课推荐)→recommend_courses"
+        }
+      ],
+      "clarification": null,
+      "calls": [
+        {
+          "tool": "recommend_courses",
+          "args": {
+            "profile": {
+              "major": "计算机科学与技术",
+              "grade": "2025",
+              "interests": [
+                "艺术"
+              ],
+              "keywords": [],
+              "preference_type": null,
+              "workload_preference": null,
+              "course_scope": "general",
+              "preferred_teachers": [],
+              "target_term": null,
+              "_explicit_fields": [
+                "course_scope",
+                "interests"
+              ],
+              "_explicit_needs": true,
+              "_explicit_interests": true,
+              "_hard_preferences": [],
+              "_conflict_not_checked": false,
+              "max_results": 5
+            },
+            "request": {
+              "mode": "discovery",
+              "program_only": null,
+              "categories": [
+                "general"
+              ],
+              "excluded_categories": [],
+              "domains": [
+                "艺术"
+              ],
+              "excluded_domains": [],
+              "required_status": null,
+              "course_names": [],
+              "preferences": {},
+              "hard_fields": [
+                "categories"
+              ],
+              "explicit_fields": [
+                "categories",
+                "domains",
+                "mode"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

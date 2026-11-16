@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "source_lessons": 1,
+  "teacher_schedule_lines": 2,
+  "structured_courses": 1,
+  "week_9_events": 2,
+  "incorrect_self_conflicts": [
+    true,
+    true
+  ],
+  "source_files_match_server": true,
+  "installed_version": "1.2.3"
+}

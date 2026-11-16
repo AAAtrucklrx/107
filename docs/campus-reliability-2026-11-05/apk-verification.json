@@ -1,0 +1,21 @@
+{
+  "apk": "mobile/artifacts/xiaowa-1.3.5-debug.apk",
+  "version": "1.3.5",
+  "versionCode": 14,
+  "bytes": 39008213,
+  "sha256": "cee8270bdfff7035f3b182bf56c387f0b412440df872f086bc7d5d6f29b80bd9",
+  "certificate_sha256": "d69536a1eb923ef1bdec984c3c7db74ea9688113c169998f78e2df44b5b12a1d",
+  "sameCertificateAs1_3_4": true,
+  "mobileBuild": {
+    "mode": "debug",
+    "apiBase": "https://150.158.32.37/api/v1"
+  },
+  "forbiddenBundledFiles": [],
+  "nativeUnit": {
+    "tests": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "deviceTestsRun": false
+}

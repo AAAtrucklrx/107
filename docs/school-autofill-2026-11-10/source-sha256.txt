@@ -1,0 +1,17 @@
+005135d7ec849434f14ffaccc2a621b2f49301a76d503f87afcc5ca443658c15  mobile/android/app/src/main/java/cn/xiaowo/app/SchoolLoginPlugin.java
+4cd1faa005936abcf7422a71e5dd48174ff6ba9f2a6080af21a27e48f05615ba  mobile/android/app/src/main/java/cn/xiaowo/app/SchoolPageLoadState.java
+9d10c68b5be53efe9a39bd8fea0190fb187dd86ec719d7763d77dc19046f4e49  mobile/android/app/src/main/java/cn/xiaowo/app/SchoolProcessClient.java
+72101e994827be3c6842c4eb522cf0b6ea6820129974001ba2ac0264faddf2ce  mobile/android/app/src/main/java/cn/xiaowo/app/SchoolCredentialPolicy.java
+6ae9084d9f3ebf9502c75c79193c44ec0b810c42f0f66c4e699efb20af97f2e0  mobile/android/app/src/main/java/cn/xiaowo/app/SchoolProtocol.java
+a6e3fb0a21fde57b7d2489e7b895cc7028a730b1730e98d8394eb585a69240fb  mobile/android/app/src/main/java/cn/xiaowo/app/SchoolProfileFiles.java
+0e622dbbd8660db5cebb1f698112e32162927c8f85efa09614aed6409429762d  mobile/android/app/src/main/java/cn/xiaowo/app/SchoolCookiesPlugin.java
+7d2b18d9d3ddaacdc694e42b98376897ff2f098fd7d4d8791b47d2d374b0877f  mobile/android/app/src/main/java/cn/xiaowo/app/SchoolSessionService.java
+e47a9c223b8e0be375a12c9eda74bf514f8168c28b30642f4909ea80c1abdf31  mobile/android/app/src/main/java/cn/xiaowo/app/SchoolPolicy.java
+aedbbaf4d30511cc95909f572a382ebe99011d86d635cad1608263618933bb80  mobile/android/app/src/main/java/cn/xiaowo/app/SchoolAutofillScript.java
+e328efd4cf91648e6385b6181e42fe06f2c6740ac7e82940550c3b078614bc37  mobile/android/app/src/main/java/cn/xiaowo/app/SchoolLoginActivity.java
+877f6daca2b0911509cfa8b19150ce1eecbbe055fec812e15738ac4b629062ca  mobile/android/app/src/main/java/cn/xiaowo/app/SchoolCredentialVault.java
+8d958dd01d9916772b9a581a22ebafc1bc316cde189f9ae6fef0a86fbd793187  mobile/android/app/src/main/java/cn/xiaowo/app/SchoolAutofillState.java
+8d7209c20125a3828ccc1c4660f8daab5ef85c952efb8a0e173e95af75870683  mobile/android/app/src/main/res/raw/school_autofill.js
+f2b482e9ba444be551c387ebdbef0946a2b9b71434469170873be062babf5713  mobile/src/login/controller.ts
+280040660c3b85cb753be481271a4b3979beccf6c588404c06f0818a4ee14819  frontend/src/lib/mobile.ts
+8a4fb7fe5e53c1761465e9a2c938cf7c2159da535a4ce8969c03b07555f114eb  frontend/src/workspaces/SchoolAutofillSetting.tsx

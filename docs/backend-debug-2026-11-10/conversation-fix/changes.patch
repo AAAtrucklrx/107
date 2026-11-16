@@ -1,0 +1,307 @@
+--- before/agents/qa/state.py
++++ after/agents/qa/state.py
+@@ -12,6 +12,7 @@
+     recommendation_request: dict  # 当前会话的显式推荐条件
+     effective_query: str  # 已确认上下文与别名归一后的任务问句
+     public_query: str  # 仅公共岗位/学院范围，不含个人标识
++    conversation_complete: bool  # Deterministic pure dialogue was actually answered
+     clarification_needed: bool  # 缺必要条件，不能由联网兜底代答
+     query: str  # 用户原始问题
+     module_signal: str  # 侧边栏模块信号（"自动判断" 或模块名，仅作软提示）
+--- before/agents/qa/domain.py
++++ after/agents/qa/domain.py
+@@ -26,7 +26,7 @@
+ def conversation_only(question: str) -> bool:
+     q = (question or "").strip()
+     return bool(re.fullmatch(r"(?:先)?(?:不要|不用|别)(?:再)?推荐(?:了|啦)?[。！!？?]*", q)
+-                or re.fullmatch(r"(?:谢谢|感谢)(?:你)?[，,]?[^。！？?]{0,30}(?:再想想|再看看|考虑一下)[。！!]*", q)
++                or re.fullmatch(r"(?:谢谢|感谢)(?:你)?[，,\s]*(?:我|我们)?(?:先)?(?:再想想|再看看|考虑一下)[。！!]*", q)
+                 or re.fullmatch(r"你(?:能|可以)帮我(?:做什么|干什么)[，,]?(?:能查学校活动吗)?[。！!？?]*", q))
+ 
+ 
+@@ -83,7 +83,7 @@
+ 
+ def is_pure_greeting(question: str) -> bool:
+     q = re.sub(r"[\s，,。.!！?？~～、]", "", (question or "").lower())
+-    return bool(re.fullmatch(r"(?:(?:你好|您好|嗨|哈喽|hello|hi|在吗|谢谢|感谢|辛苦|你是谁|拜拜|再见)(?:呀|啊|啦|了|你|您|吗)*)+", q))
++    return bool(re.fullmatch(r"(?:(?:你好|您好|早上好|早安|上午好|中午好|午安|下午好|晚上好|晚安|嗨|哈喽|hello|hi|在吗|谢谢|感谢|辛苦|你是谁|拜拜|再见)(?:呀|啊|啦|了|你|您|吗)*)+", q))
+ 
+ 
+ def requests_academic_misconduct(question: str) -> bool:
+--- before/agents/qa/nodes.py
++++ after/agents/qa/nodes.py
+@@ -2637,7 +2637,8 @@
+     if personal_field:
+         return {"answer": _personal_qa_answer(personal_field, state), "error": error, "truncated": False}
+     if state.get("chitchat") or (intent == "闲聊" and not results and not candidates_found):
+-        return {"answer": _chitchat(query), "error": error, "truncated": False}
++        return {"answer": _chitchat(query), "error": error, "truncated": False,
++                "conversation_complete": not results and (is_pure_greeting(query) or conversation_only(query))}
+ 
+     tool_summary = _build_tool_summary(results)
+     discovery_only = bool(results) and all(
+--- before/xiaowo_web/evidence/runner.py
++++ after/xiaowo_web/evidence/runner.py
+@@ -86,11 +86,12 @@
+ 
+ 只输出两个字之一：能 / 不能
+ - 回答给出了问题所问的具体信息（哪怕同时附带说明或补充）→ 能
++- 纯问候、道谢、闲聊得到恰当回应即可，不要求引用知识资料；若同时要求查事实，必须回答那部分事实。
+ - 回答只是说没查到 / 暂无 / 无法确认 / 不在范围内，或答非所问，或要求用户先登录、
+   先补充信息 → 不能
+ - 问题包含**多个并列的询问点**（如"A 和 B 分别是谁""A 的联系方式和办公地点"）时，
+   只要其中有**任何一项**没有正面回答（只说没查到 / 未收录 / 建议自行核实），就判「不能」
+-  —— 缺项必须交给联网补齐，不能因为"答出了一部分"就算答出来了
++  —— 不能因为"答出了一部分"就算答出来了。这里只判断完整性，不决定是否联网。
+ 
+ 用户问题：
+ {q}
+@@ -201,16 +202,17 @@
+ 
+     判据优先级：
+     1. **前置豁免**（直接算"答出来了"，不浪费判定调用）：
+-       - claim 未全 confirmed：本来就会被 `local_ready` 拦下，不参与；
++       - claim 未全 confirmed：返回 False，不把未知当已完成；
+        - 有 `tool_result`/`tool_cache` 来源：「考试 0 场」是工具的真实结果，联网更查不到；
+        - 问句在要用户个人数据：未登录时本地答「请登录」，联网同样拿不到。
+-    2. **结构信号（可靠但覆盖窄）**：`retrieval["candidates_found"] is False`
++    2. 已明确完成的纯对话直接结束；仅被分类为闲聊的答案仍需语义判定。
++    3. **事实问答结构信号（可靠但覆盖窄）**：`retrieval["candidates_found"] is False`
+        → 知识库压根没召回材料。
+-    3. **LLM 判定（主判据）**：见 `_llm_judge_answered`。
+-    4. **措辞（兜底）**：仅当判定器不可用时。
++    4. **LLM 判定（主判据）**：见 `_llm_judge_answered`。
++    5. **事实答案措辞（兜底）**：仅当判定器不可用时。
+     """
+     if not (bundle.claims and all(c.get("status") == "confirmed" for c in bundle.claims)):
+-        return True
++        return False
+     if any((s.get("level") or "") in {"tool_result", "tool_cache"} for s in (bundle.sources or [])):
+         # 工具结果确实权威，但它**只覆盖自己那部分**：多并列问句（"X 的评价，还有 X 的实验室"）
+         # 里工具只答了一半时不能据此认定"答出来了"——否则判定器根本不会被调用、永不联网
+@@ -220,6 +222,12 @@
+     if _needs_personal_data(question, bundle.markdown or ""):
+         return True
+     retrieval = getattr(bundle, "retrieval", None) or {}
++    # A classified conversation does not require knowledge evidence. A label alone
++    # still cannot prove that a mixed factual request was answered.
++    if all(c.get("kind") == "chitchat" for c in bundle.claims):
++        if retrieval.get("conversation_complete") is True:
++            return True
++        return await asyncio.to_thread(_llm_judge_answered, question, bundle.markdown or "") is True
+     if retrieval and retrieval.get("candidates_found") is False:
+         return False
+     judged = await asyncio.to_thread(_llm_judge_answered, question, bundle.markdown or "")
+@@ -477,7 +485,17 @@
+     async def run(self, request: QaRunRequest) -> AnswerBundle:
+         # 2026-09-18：先让内层决定答案（本地/联网/合并），拿到**最终** bundle 再写缓存
+         bundle = await self._run_inner(request)
++        bundle.retrieval.setdefault("web_attempted", False)
+         self._cache_final(request, bundle)
++        return bundle
++
++    async def _public_answer(self, question: str, **kwargs) -> AnswerBundle:
++        started = asyncio.get_running_loop().time()
++        bundle = await self.pipeline.answer(question, **kwargs)
++        bundle.retrieval["web_attempted"] = True
++        bundle.retrieval["completion_reason"] = "web_result"
++        bundle.retrieval.setdefault("phase_timings_ms", {})["public_evidence"] = round(
++            (asyncio.get_running_loop().time() - started) * 1000, 2)
+         return bundle
+ 
+     async def _run_inner(self, request: QaRunRequest) -> AnswerBundle:
+@@ -485,15 +503,21 @@
+         if is_chitchat_query(request.question):
+             return chitchat_reply()
+         if request.effective_mode == "local":
+-            return await self.local_runner.run(request)
++            bundle = await self.local_runner.run(request)
++            bundle.retrieval.setdefault("completion_reason", "local_mode")
++            return bundle
+         personal_query = is_personal_query(request.question)
+         if personal_query and "rules" not in young_tasks(request.question):
+-            return await self.local_runner.run(request)
++            bundle = await self.local_runner.run(request)
++            bundle.retrieval["completion_reason"] = "private_boundary"
++            return bundle
+         private_followup = bool(getattr(request, "history_context_private", False))
+         if private_followup and request.effective_mode == "web":
+-            return await self.local_runner.run(request)
++            bundle = await self.local_runner.run(request)
++            bundle.retrieval["completion_reason"] = "private_boundary"
++            return bundle
+         if request.effective_mode == "web" and not personal_query:
+-            return await self.pipeline.answer(
++            return await self._public_answer(
+                 request.question,
+                 profile=request.principal.profile,
+                 on_stage=request.emit_stage,
+@@ -513,14 +537,22 @@
+         effective_query = str(signal.get("effective_query") or request.question)
+         public_query = str(signal.get("public_query") or effective_query)
+         if signal.get("clarification_needed"):
++            local.retrieval["completion_reason"] = "clarification_needed"
++            return local
++        if (signal.get("conversation_complete") is True and local.markdown.strip()
++                and not signal.get("tool_outcomes") and not signal.get("unanswered_public_tasks")
++                and local.claims and all(c.get("kind") == "chitchat" and c.get("status") == "confirmed" for c in local.claims)):
++            local.retrieval["completion_reason"] = "conversation_complete"
+             return local
+         if private_followup or (is_personal_query(effective_query) and "rules" not in young_tasks(effective_query)):
++            local.retrieval["completion_reason"] = "private_boundary"
+             return local
+         # 2026-09-18：**联网**缓存命中直接复用 —— 它当初就是"核实过能答"的答案，且 TTL
+         # 仅 30 分钟；不短路的话，cache 命中的 claims 是 generated → local_ready 为 False
+         # → 又跑一遍联网，缓存等于白存（实测 6.2s 重跑并写出重复条目）。
+         # local 类命中不短路：它可能是"未收录"的半成品，仍需判定器决定要不要联网补。
+         if getattr(local, "cache_kind", "") == "web":
++            local.retrieval["completion_reason"] = "web_cache"
+             return local
+         outcomes = (local.retrieval or {}).get("tool_outcomes") or []
+         account_result = any(item.get("scope") == "account" for item in outcomes)
+@@ -528,6 +560,7 @@
+         if outcomes and not public_tasks and (account_result or all(
+                 item.get("outcome") in {"ok", "empty", "partial", "auth_required", "unavailable", "unsupported"}
+                 for item in outcomes)):
++            local.retrieval["completion_reason"] = "tool_terminal"
+             return local
+         # 未登录 + 问句需要个人数据/校园工具 → 联网无从补足，本地的「请登录」才是权威答案。
+         # 否则 local_ready 判 False（"请登录"类 claim 天然是 insufficient）会把这份好答案
+@@ -542,6 +575,7 @@
+             note = "未登录：你的课程、成绩与培养方案需登录统一身份认证后读取。"
+             if note not in local.limitations:
+                 local.limitations.append(note)
++            local.retrieval["completion_reason"] = "login_required"
+             return local
+         # 本地可答判定：全部 claim 均 confirmed 即可（无论 kind）。
+         local_ready = bool(local.claims) and all(
+@@ -557,6 +591,7 @@
+         # 但"答了个没有"不算答出来：那种情况正是该联网的时候（2026-09-16 修）。
+         # 时效问句用本地内容时如实标注，并指向「联网核实」这个出口。
+         if local_ready and not public_tasks and await _local_answered(local, effective_query):
++            local.retrieval["completion_reason"] = "local_answer_sufficient"
+             if _CURRENT_TERMS.search(effective_query) and not has_tool_source:
+                 note = ("以上依据已收录的校内资料，可能不是最新；可使用「联网核实」核对变动。")
+                 if note not in local.limitations:
+@@ -567,10 +602,13 @@
+         # "世界知识"改成"联网"；返回 False/None（不需要联网 / 判定器不可用）都保持原判。
+         world_query = await asyncio.to_thread(_is_world_query, public_query)
+         if world_query and not await asyncio.to_thread(_llm_judge_needs_web, public_query):
+-            return await self._world_answer_async(public_query)
++            bundle = await self._world_answer_async(public_query)
++            bundle.retrieval["completion_reason"] = "world_answer"
++            return bundle
+ 
+         # 本地答不出 → 串行联网兜底（不再预起：预起会在本地可答时白烧一次联网调用）
+         _web_started = asyncio.get_running_loop().time()
++        local.retrieval["web_attempted"] = True
+         # 2026-09-18：本地只答了一半的复合问题，联网时要把本地已确认内容带进去当基础，
+         # 否则联网合成会把本地那半段整段覆盖掉（实测：教秘信息丢失）
+         local_hint = None if account_result else _local_merge_hint(local)
+@@ -579,7 +617,7 @@
+         public_question = ("中国科学技术大学第二课堂学分与学时认定规则"
+                            if public_tasks else public_query)
+         try:
+-            web = await self.pipeline.answer(
++            web = await self._public_answer(
+                 public_question,
+                 profile={} if account_result else request.principal.profile,
+                 on_stage=request.emit_stage, rounds_limit=1,
+@@ -589,11 +627,16 @@
+             raise
+         except Exception:
+             local.retrieval["fallback_reason"] = "public_evidence_unavailable"
++            local.retrieval["completion_reason"] = "web_error_local_fallback"
+             local.retrieval.setdefault("phase_timings_ms", {})["public_evidence"] = round((asyncio.get_running_loop().time() - _web_started) * 1000, 2)
+             if "联网查询暂时不可用，已保留本次校内查询结果。" not in local.limitations:
+                 local.limitations.append("联网查询暂时不可用，已保留本次校内查询结果。")
+             return local
+-        web.retrieval.setdefault("phase_timings_ms", {})["public_evidence"] = round((asyncio.get_running_loop().time() - _web_started) * 1000, 2)
++        elapsed = round((asyncio.get_running_loop().time() - _web_started) * 1000, 2)
++        local.retrieval.setdefault("phase_timings_ms", {})["public_evidence"] = elapsed
++        web.retrieval.setdefault("phase_timings_ms", {})["public_evidence"] = elapsed
++        web.retrieval["web_attempted"] = True
++        web.retrieval["completion_reason"] = "web_result"
+         # Preserve local routing telemetry even when public evidence is final.
+         web.intent, web.intent_score, web.intent_top3 = local.intent, local.intent_score, local.intent_top3
+         web.thoughts = [*local.thoughts, *web.thoughts]
+@@ -605,6 +648,7 @@
+             _append_public_answer(local, web)
+             local.retrieval.setdefault("phase_timings_ms", {})["public_evidence"] = round((asyncio.get_running_loop().time() - _web_started) * 1000, 2)
+             local.retrieval["fallback_reason"] = "public_subtask_only"
++            local.retrieval["completion_reason"] = "public_subtask_result"
+             return local
+         if (local.retrieval or {}).get("cache_eligible") is False:
+             web.retrieval["cache_eligible"] = False
+@@ -623,6 +667,7 @@
+             and (has_tool_source or local_ready or not current)
+         )
+         if fallback_eligible:
++            local.retrieval["completion_reason"] = "web_insufficient_local_fallback"
+             if has_tool_source:
+                 warning = "联网证据不足，已回退校园数据工具结果。"
+             elif current:
+@@ -636,6 +681,7 @@
+             if local.sources and _looks_multi_part(effective_query) and (has_tool_source or local_ready) and local.markdown.strip() not in web.markdown:
+                 _append_public_answer(local, web)
+                 local.retrieval["fallback_reason"] = "preserve_local_partial"
++                local.retrieval["completion_reason"] = "preserve_local_partial"
+                 return local
+             # 合并披露：正文里既有本地已确认内容也有联网内容，必须让用户看得见
+             note = ("本答同时包含本地知识库已确认内容与联网检索内容；其中本地部分"
+--- before/xiaowo_web/chat/diagnostics.py
++++ after/xiaowo_web/chat/diagnostics.py
+@@ -6,6 +6,7 @@
+ TOOLS = frozenset("search_faq get_faq_categories query_schedule query_daily_schedule find_empty_room query_grade calc_gpa query_exam search_all_lessons search_courses get_semester_list query_course_selection query_program collect_preferences recommend_courses compare_courses analyze_teacher get_course_reviews get_my_program get_program_progress plan_semester compare_programs add_event get_day_view get_week_view check_conflict import_schedule check_course_conflict evaluate_selection_pressure render_link query_activities get_my_young_overview get_my_young_pending".split())
+ OUTCOMES = frozenset("ok empty partial auth_required unavailable unsupported error legacy".split())
+ TERMINALS = frozenset("completed local_answer cache_hit web_answer EVIDENCE_INSUFFICIENT GENERATION_TIMEOUT_PARTIAL WEB_DISABLED WEB_UNAVAILABLE CRAWL_BLOCKED web_evidence_conflict web_evidence_reference web_evidence_confirmed AI_GENERATED".split())
++COMPLETIONS = frozenset("conversation_complete clarification_needed local_answer_sufficient web_result web_error_local_fallback web_insufficient_local_fallback local_mode private_boundary web_cache tool_terminal login_required world_answer public_subtask_result preserve_local_partial".split())
+ PHASES = frozenset("classify_retrieve local_qa public_evidence search fetch compose".split())
+ 
+ 
+@@ -29,6 +30,8 @@
+     return {"schema_version": 1,
+             "intent": bundle.intent if bundle.intent in INTENTS else "unknown",
+             "terminal_reason": bundle.terminal_reason if bundle.terminal_reason in TERMINALS else "unknown",
++            "completion_reason": signal.get("completion_reason") if signal.get("completion_reason") in COMPLETIONS else None,
++            "web_attempted": signal.get("web_attempted") if type(signal.get("web_attempted")) is bool else None,
+             "cache_kind": bundle.cache_kind if bundle.cache_kind in {"local", "web"} else None,
+             "candidate_count": _number(signal.get("candidate_count")),
+             "candidates_found": signal.get("candidates_found") if type(signal.get("candidates_found")) is bool else None,
+--- before/xiaowo_web/chat/runner.py
++++ after/xiaowo_web/chat/runner.py
+@@ -45,7 +45,7 @@
+ 
+ 
+ def is_chitchat_query(question: str) -> bool:
+-    """闲聊判定：仅当问题短（≤12 字）且含问候特征词（避免误判真实问题）。"""
++    """全句匹配纯问候；带实际任务的句子不走模板。"""
+     return is_pure_greeting(question)
+ 
+ 
+@@ -58,6 +58,7 @@
+             "status": "confirmed", "evidence": [],
+         }],
+         sources=[], limitations=[], terminal_reason="local_answer",
++        retrieval={"conversation_complete": True, "completion_reason": "conversation_complete", "web_attempted": False},
+     )
+ _TOOL_TITLES = {
+     "query_schedule": "个人课表",
+@@ -512,6 +513,7 @@
+             "candidates_found": bool(result.get("candidates_found")),
+             "candidate_count": len(candidates or []),
+             "generation_degraded": bool(result.get("error")),
++            "conversation_complete": bool(result.get("conversation_complete")) and not tool_results and not result.get("error"),
+             "tool_used": bool(tool_records),
+             "tool_outcomes": [{"tool": str(entry.get("tool") or ""),
+                                "outcome": str((entry.get("result") or {}).get("outcome") or ("error" if entry.get("status") == "error" else "legacy")),
+@@ -557,6 +559,9 @@
+             claim_kind = "recommendation"
+         else:
+             claim_kind = "factual"
++        if claim_kind == "chitchat" and not tool_records and not result.get("candidates_found"):
++            # Unmatched knowledge candidates are not sources for a conversation.
++            sources, evidence = [], []
+         # 2026-09-04：链路降级（LLM 不可用/返回空等 error）不算确认，
+         # 防止降级内容被当作证据并写入语义缓存
+         claim_status = (

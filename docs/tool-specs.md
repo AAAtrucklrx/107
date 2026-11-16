@@ -1,3 +1,7 @@
+> **2026-10-28 更新：联网已切换为 DeepSeek 原生搜索 + Node HTTP 抓取。** 新服务器采用回环侧车，关闭公众号/shadow，不自动退回百度/Crawl4AI。个人查询与凭证禁止外发。当前部署、验收和限制见 [Node 联网层交付记录](node-web-sidecar-release-2026-10-28.md)。
+
+> 2026-10-29 实施更新：第二课堂问答细分为活动发现、本人五育、本人待参与、规则和入口；新增`get_my_young_overview()`与`get_my_young_pending()`，无学号参数，只用当前验证身份。工具结果携带`outcome/source/fetched_at/complete/retryable/scope`，成功空结果与失败不再转公开联网。活动推荐不再使用共享个人快照或自动记录asked/shown。个人资源改为账号/连接代次隔离的加密24小时短缓存；App v2设备续期与缓存先显示详见[正式启用记录](production-readiness-release-2026-10-29.md)。本段优先于下文历史方案。
+
 # 🐌 小蜗 — Tool 详细规格说明
 
 > 本文档逐一定义每个 Tool 的当前实现、升级方案和 Plan-and-Execute 兼容性。
@@ -48,7 +52,7 @@ query: str  # 用户自然语言问题，如 "学生证怎么补办"
 ```
 
 **已知问题**：
-- Embedding 三层降级：校内 API（`qwen3-embedding`，实测可用，4096 维）→ 本地 `shibing624/text2vec-base-chinese` → 关键词 fallback
+- Embedding：百炼 `text-embedding-v4`（1024 维），统一适配层每批最多 10 条；意图初始化 116 条分 12 批，完整成功才发布向量。服务器固定 `XIAOWO_EMBEDDING_MODE=api`，API 失败时该次意图分类明确退回关键词；不再加载本地模型。进程诊断见 `health/ready.intent_embedding`。
 - 相似度阈值按模式校准（`THRESHOLD_MAP`：api=0.42 / local=0.35 / fallback=0.25），`FAQ_SIMILARITY_THRESHOLD=0.6` 仅作未知模式兜底
 
 **Plan-and-Execute 兼容性**：
@@ -143,150 +147,45 @@ day: str = None         # 星期几，如 "周一"（可选）
 
 ### 4. find_empty_room
 
-| 项目 | 内容 |
-|------|------|
-| **所属模块** | `tools/course_tools.py` |
-| **当前状态** | ⚠️ 模拟数据（`i % 3 != 0` 随机生成空教室） |
-| **升级计划** | ★ B3 — 对接教室占用 API |
+公开教室查询，无小蛙账号登录门槛。通过官方独立教室目录与当天六类占用记录计算，不依赖学生个人课表，不生成模拟教室。
 
-**功能**：查找指定教学楼在指定时段的空教室。
+- 参数：`building` 指定教学楼，`time_desc` 指定日期和时段。支持中文钟点、官方节次、月日、本/上/下周；不明确的起止时段先补充条件。
+- `mode=range`：只有请求时窗整段无占用的房间进入 `empty_rooms`，半开区间判断相邻边界。明确“全天都空”仍按00:00–24:00判断。
+- `mode=day_overview`：普通“今天全天/一整天”列出07:50–21:55内每间教室的真实空档，整段空闲优先、其次最长连续空档。该时间轴不是开放时间。
+- `count` 是满足该查询口径的完整教室数，`displayed_count` 是返回行数；不截成10间。`fully_free_count` 是整段无占用数量，`total_rooms` 来自有来源版本的独立目录，`occupied_rooms` 是窗口内有占用的房间数。
+- 每行保留官方 `room`、`free_slots`、结构化 `free_intervals`、`fully_free`；座位/楼层只使用目录原值，不推测。
+- 可定位的异常占用只使该房间进入 `unknown_rooms`，无法确定房号则该楼无法判断。目录外房间、目录版本和警告均显式返回；仅官方页面明确忽略的三间教室行政说明不计占用。
+- 结果提供 `outcome=ok/empty/partial/unavailable/unsupported`，无结果或上游故障不会改走普通联网检索。纯空教室回答直接由计算结果生成，详情保留在可展开的数据卡。
+- 当前学校访问政策：校内网络匿名可查；云服务器校外出口返回401，已登录用户可使用自己的正常SSO连接；匿名时给出官方公开入口与校外限制说明，绝不复用其他用户Cookie。
 
-**参数**：
-```python
-building: str    # 教学楼名称，如 "三教"、"五教"
-time_desc: str   # 自然语言时间，如 "今天下午"、"周二上午"
-```
+来源：`https://catalog.ustc.edu.cn/query/classroom`；目录 `config/catalog_classrooms.json` 标注官方脚本版本、SHA-256与获取日期。占用来自 `GET /api/teach/timetable-public-all/YYYY-MM-DD`。学校更新目录时需重新核对快照，不能用占用记录替代完整教室清单。
 
-**返回值**：
-```python
-{
-    "building": "三教",
-    "time": "下午(14:00-18:00)",
-    "empty_rooms": [
-        {"room": "三教3A104", "free_slots": "14:00-17:35", "capacity": 100},
-        ...  # 最多5间
-    ],
-    "count": 3
-}
-```
-
-**降级路径说明（仅 catalog API 不可用时触发）**：
-1. 教室列表从 `student_courses` 的 location 字段提取 → 只有种子数据的教室
-2. 手动补充 4 间模拟教室（`f"{building}3A103"` 等）
-3. 空闲判断用 `i % 3 != 0` 硬编码，不真实
-4. `capacity` 用 `80 + i*20` 计算，不真实
-
-> 主路径已接入 catalog 真实教室占用 API（B3 已实施）；上述模拟逻辑仅存在于 fallback 分支，且返回结果带 `source="fallback"` 与 `message` 来源提示
-
-**★ B3 升级方案**：
-```
-真实数据源：CatalogAPI.get_timetable(date)
-API: /api/teach/timetable-public-all/{date}
-流程：
-  1. 解析 time_desc → 具体日期 + 时段
-  2. 调用 API 获取该日全校教室占用
-  3. 按 building 过滤
-  4. 取反集：该教学楼全部教室 - 被占用教室 = 空教室
-  5. 按时段过滤（上午/下午/晚上）
-
-已知限制：
-  - API 仅返回有排课的教室，不返回空教室列表
-  - 需要从排课数据中推断全部教室列表
-  - 暑假期间数据稀疏（夏季学期仅9节课）
-```
-
-**参数变更建议**：
-```python
-# 当前：building + time_desc
-# 建议新增可选参数：
-building: str = None     # 不指定则返回所有教学楼的
-date_str: str = None     # 精确日期（ISO格式），替代 time_desc 中的日期解析
-```
-
-**Plan-and-Execute 兼容性**：
-- 独立 Tool，通常不依赖其他 Step 的结果
-- 返回值中 `empty_rooms` 列表可被后续 Step 引用（如"帮我预约空教室"）
+本次修复及验收见 [2026-11-01记录](classroom-fix-2026-11-01/README.md)。
 
 ---
 
 ### 5. query_grade
 
-| 项目 | 内容 |
-|------|------|
-| **所属模块** | `tools/course_tools.py` |
-| **当前状态** | ⚠️ 模拟数据（student_grades 表仅上学期种子数据） |
-| **升级计划** | 暂保留（需登录教务系统，C阶段再对接） |
+查询当前学校身份的正式成绩单。调用 `getSemesters`、`getGradeSheetTypes`，采用学校默认的首个成绩单类型，再调用 `getGradeList`；不读取旧 `student_grades` 表。
 
-**功能**：查询学生成绩。
+参数：`student_id` 绑定当前账号；可选 `course_name` 筛选明细；`semester` 接受教务学期名、ID 或 `2025-2026-1`，默认全部学期。
 
-**参数**：
-```python
-student_id: str = None      # 学号
-course_name: str = None     # 课程名（模糊匹配）
-semester: str = None        # 学期，如 "2025-2026-1"
-```
+响应：`grade_contract_version: 2`、`transcript{id,name}`、`grades`、`overview`、`source` 与真实抓取时间。明细保留 `scoreCh → score_display`、可空 `grade_point`、`passed`、`can_see`、学期 ID、课程和教学班代码。`canSee=false` 的成绩和绩点不输出；等级制、小数、无绩点不转换为零分。
 
-**返回值**：
-```python
-{
-    "student_id": "PB20240001",
-    "grades": [
-        {"course_name": "数学分析B1", "credits": 4, "score": 88, "grade_point": 3.7, "semester": "2025-2026-1"},
-        ...
-    ],
-    "count": 6
-}
-```
-
-**内部实现**：调用 `_query_grades()` 内部函数，被 `query_grade` 和 `calc_gpa` 共用。
-
-**暂不升级原因**：
-- 成绩数据存在教务系统（https://jwxt.ustc.edu.cn），需要 CAS 认证
-- 当前种子数据足够支撑 GPA 计算和选课推荐的 Demo
-
----
+版本化加密缓存键包含账号、连接代次、成绩单类型和选中学期集。旧版仅明细缓存不能用于官方统计；失败回退保留原时间并标记 stale。
 
 ### 6. calc_gpa
 
-| 项目 | 内容 |
-|------|------|
-| **所属模块** | `tools/course_tools.py` |
-| **当前状态** | ✅ 计算逻辑正确，数据为模拟 |
-| **升级计划** | 暂保留（依赖 query_grade 的真实数据） |
+读取教务已经计算的统计，不按明细自行重算。参数同成绩查询的 `student_id`、可选 `semester`；指定学期时向学校请求相同学期范围。
 
-**功能**：计算 GPA（科大 4.3 制）。
+- `gpa`：教务 `overview.gpa`。
+- `completed_credits`：`passedCredits`，已获学分。
+- `failed_credits`：`notPassedCredits`，不及格学分。
+- `total_credits`：学校页面的总学分口径，已获加不及格学分。
+- `weighted_score` / `arithmetic_score`：学校的加权 / 算术平均分。
+- `details`：同一范围的成绩明细；官方缺失的统计为 `null`。
 
-**参数**：
-```python
-student_id: str = None  # 学号
-semester: str = None    # 学期（可选，默认全部学期累计）
-```
-
-**返回值**：
-```python
-{
-    "student_id": "PB20240001",
-    "semester": "全部学期",
-    "gpa": 3.26,
-    "total_credits": 19,
-    "details": [...]   # 原始成绩列表
-}
-```
-
-**计算逻辑**（`utils/gpa_calculator.py`）：
-```
-GPA = sum(grade_point × credits) / sum(credits)
-科大4.3制对照表（教字〔2019〕14号）：100~95→4.3, 94~90→4.0, 89~85→3.7, 84~82→3.3, 81~78→3.0, ...
-```
-
-**当前种子数据的 GPA**：
-- 数学分析B1(4学分,3.7) + 线性代数B1(3学分,4.0) + 力学(4学分,3.0)
-- + 大学英语II(2学分,3.3) + 程序设计(4学分,2.3) + 近现代史(2学分,3.7)
-- = GPA 3.26 / 19学分
-
-**Plan-and-Execute 兼容性**：
-- 返回的 `gpa` 是高频引用的 fact
-- Context 自动提取 `gpa` → 后续 Step 可用 `{step_N.gpa}` 占位
+页面、聊天结构化卡和推荐上下文共享这份正式成绩单。培养方案完成进度只匹配明确通过且可见的成绩；课程匹配进度不替代学校毕业审核。
 
 ---
 
@@ -464,10 +363,23 @@ fallback: SELECT * FROM courses WHERE name LIKE ? OR teacher LIKE ?
 | **当前状态** | ✅ 可用（icourse.club 快照：5667 个课程页 / 44418 条评论 / 632 套培养方案） |
 | **升级计划** | 按 `scripts/refresh_course_db.py` 定期刷新评课快照 |
 
-**功能**：根据本轮明确需求、培养方案、已修课程与评课数据推荐课程。登录用户优先使用本人的教务培养方案；个人方案不可用时才按已验证专业/年级降级到本地通用方案。
+**功能（2026-11-01）**：先区分公开课程发现与个人方案规划。自然语言入口统一传 `request`；“推荐几门课”等缺少需求时先反问一次，已有轻松/给分/艺术/文化/通识等偏好直接推荐。“全校随便都行”也是有效选择，不反复收集画像。
+
+- `request.mode=discovery`：从全校公开评课页筛选，不因登录身份、专业或 GPA 缩到个人方案；不额外读取个人成绩或方案。艺术文化等领域与课程名分开解析；否定类别、范围及“只要/必须”是硬约束。
+- `request.mode=program_plan`：毕业要求、已修缺口、下一学期规划等使用个人方案，缺少时可用明确标注的通用方案。明确“只看方案内”且方案不可用返回范围不可用，不擅自放宽到全校。
+- `source=exact_course`：明确课程仍保留原有完整班级直查，不变成宽泛发现。
+
+`request` 是 JSON 字典：`mode/program_only/categories/excluded_categories/domains/excluded_domains/required_status/course_names/preferences/hard_fields/explicit_fields`。偏好含 workload/grading/difficulty/attendance/assessment/prerequisites/teachers/target_term；`hard_fields` 接受 `preferences.` 前缀。后续明确表达覆盖旧偏好，换话题停止继承。
+
+发现模式加载完整有评分候选页（不再按原始总分预截400/250），先按教师页评价与独立维度排序，再合并同名页，保留 `alternative_pages`。数值维度进行样本收缩；考勤、考核、先修从有页/教师/学期来源的评论提取为 known/unknown/conflicting，不从低作业猜不点名。文本证据索引按数据库快照进程缓存；不保存评论作者画像。
+
+发现结果返回 `mode=discovery/groups=None`，每门带 `selected_page_id/evidence_summary/classification/availability_status/program_relation/eligibility_note`，清楚区分研究生元数据与本科可选资格。历史评课不等于当前开课、个人资格或学分认定。默认3门卡片预览，完整课程与证据按需展开。
+
+以下旧参数与三组返回用于兼容直接工具调用及 `program_plan`，不作为公开发现默认规则。
 
 **参数**：
 ```python
+request: dict | None = None                # 上述统一需求结构；自然语言调用必传
 profile: dict | None = None
 major: str | None = None
 grade: str | None = None
@@ -522,7 +434,7 @@ personal_tree: dict | list | None = None
 }
 ```
 
-**推荐算法**：
+**旧参数/方案规划兼容算法**：
 ```
 1. 数据边界：个人方案 > 同专业同年级通用方案 > 无方案透明降级。
 2. 硬条件：keywords / course_scope；兴趣、工作量、教师、目标学期仅在用户说“只要/必须”时升级为硬过滤。
@@ -568,7 +480,7 @@ personal_tree: dict | list | None = None
 - 已有的独立 `check_course_conflict` 保留，用于用户单独提出课表冲突检查时调用。
 
 **Plan-and-Execute 兼容性**：
-- 上层在登录上下文中注入已认证学号对应的 GPA、已修课程和个人方案树。
+- 仅方案规划入口按需求注入已认证学号对应的已修课程和个人方案树；公开发现不自动用 GPA/专业决定范围。
 - 显式推荐动作在确定性路由中优先于 embedding 首分类；仅含“选修”名词的冲突问句仍走独立冲突检查。
 
 ---
@@ -615,6 +527,8 @@ SELECT * FROM course_reviews WHERE course_name LIKE '%{course_b}%'
 ---
 
 ### 13. analyze_teacher
+
+2026-10-29：明确单课程点评（如 `点评我培养方案课程中的“图论”`）优先进入本工具的 `course` 模式，不因“培养方案”子串改查整份个人方案。该窄路由用于正常及熔断路径；不猜模糊课程，不截断明确包含完整方案的复合请求。见 [修复与验收记录](pet-feedback-course-review-2026-10-29.md)。
 
 | 项目 | 内容 |
 |------|------|
@@ -1070,6 +984,8 @@ TOOL_REGISTRY = {
 
 ### 28. query_activities（tools/activity_tools.py）
 
+> 2026-11-07 移动分类契约：浏览结果增加学校原始 `module`（d/z/t/m/l 或空/未知），`/campus/activities` DTO 与客户端完整列表缓存均保留。`category` 仍为项目类型；不得按名称猜五育。旧 provider 无该字段时返回 null，移动端归“未分类”。分类计数、分支和关键词在既有完整缓存上本地计算，不额外访问学校。
+
 | 项目 | 内容 |
 |---|---|
 | 功能 | 查询青春科大（第二课堂）当前可报名活动（实时，10 分钟 TTL 缓存） |
@@ -1127,12 +1043,12 @@ TOOL_REGISTRY = {
 | 认证 | `GET /auth/session`、`POST /auth/demo`、CAS login/callback、`POST /auth/logout` |
 | 历史 | `GET/POST /conversations`、删除单条、删除全部 |
 | 回答 | `POST /chat/runs`、`GET /chat/runs/{id}/events`、`POST /chat/runs/{id}/cancel` |
-| 学业 | `GET /academic/overview`、`/program`、`/courses`、`/schedule` |
+| 学业 | `GET /academic/overview`、`/program`、`/courses`、`/schedule`；真实学校身份另有 `/academic/young` 本人第二课堂概览 |
 | 校园 | `GET /campus/services`、`GET /campus/activities`、`GET /campus/tools`；登录用户另有工具申请、我的申请、通知与已读接口 |
 | 反馈 | `POST /answers/{id}/feedback` |
 | 管理 | `/admin` 下的校园工具申请/目录/审计，以及知识审核条目、版本、逐块批准、拒绝、撤回、复抓、发布重试、generation、来源规则建议 |
 
-SSE 只发送 `run.created`、固定枚举的 `stage.changed`、`source.found`、compose 阶段的增量正文 `answer.delta`（小段拼接，约 16 字一批）、完整句子/结构块形式的 `answer.segment`、`answer.completed`、`run.cancelled` 或稳定错误码。禁止发送思维链、提示词、工具选择理由、堆栈或凭证。`answer.segment`/`answer.completed` 为替换语义（最终段覆盖 `answer.delta` 已拼出的内容）；生成超时但已有流式正文时以 `answer.completed`（`terminal_reason=GENERATION_TIMEOUT_PARTIAL`、`truncated=true`）部分收尾，不整体失败。事件 ID 在单个 run 内单调递增，并按创建它的 principal 隔离。事件提交 SQLite 后通过进程内通知立即唤醒 SSE；每 1 秒读取 SQLite 作为多进程和漏通知兜底，不再以 0.1 秒固定轮询。
+SSE 只发送 `run.created`、固定枚举的 `stage.changed`、`source.found`、compose 阶段的增量正文 `answer.delta`（小段拼接，约 16 字一批）、完整句子/结构块形式的 `answer.segment`、`answer.completed`、`run.cancelled` 或稳定错误码。禁止发送思维链、提示词、工具选择理由、堆栈或凭证。`answer.segment`/`answer.completed` 为替换语义（最终段覆盖 `answer.delta` 已拼出的内容）；生成超时但已有流式正文时以 `answer.completed`（`terminal_reason=GENERATION_TIMEOUT_PARTIAL`、`truncated=true`）部分收尾，不整体失败。事件 ID 在单个 run 内单调递增，并按创建它的 principal 隔离。最终正文、结构卡及部分超时标记保存到既有加密历史；追问仅附最多 4000 字的有界条目引用，账户数据不进入公网查询。事件提交 SQLite 后通过进程内通知立即唤醒 SSE；每 1 秒读取 SQLite 作为多进程和漏通知兜底，不再以 0.1 秒固定轮询。
 
 ### 本地 QA 适配
 
@@ -1142,7 +1058,7 @@ SSE 只发送 `run.created`、固定枚举的 `stage.changed`、`source.found`�
 **2026-09-05 增补（事件面扩展）**：
 - **`data.table`**：结构化数据卡（成绩/课表/考试/选课/活动/空教室/培养方案/日周视图/课程搜索/课程推荐/评课对比/课程对比 **15 类**工具结果）——**工具完成即推**（先于正文，前端先行渲染）；内容 `{title, columns, rows, source_tool}`；服务端对同一张卡按**内容指纹**（sha256）抑制重复推送（2026-09-15），前端按 `title|tool|JSON(rows)` 覆盖去重。
 - **`stage.changed(action=…)`**：动作播报（"已理解问题：意图「X」/已确定并行查询：A+B/✅ A 已获取结果/信息已齐"）——匿名（不含学号/成绩/规则）；per-run 经 QaState 传递，并发 run 不串线。
-- **占位段**：run 开始即推 `answer.segment`（"小蜗正在为你整理答案…"），`answer.completed` 时前端以最终 claims 文本替换。
+- **占位段**：run 开始即推 `answer.segment`（"小蜗正在为你整理答案…"），`answer.completed` 时前端以显式 `markdown` 替换，`claims` 仅为证据元数据，不能覆盖最终正文。完成事件同时返回 `structured`；手机先显示正文，数据卡默认两条轻量预览，完整明细在详情面板中筛选、逐条展开；原始Markdown长表也默认收纳。选课卡包含时间、地点，正文不重复完整列表，明确要求的详细点评仍充分回答。模型失败时仍保留完整卡，不输出其内部大摘要。
 - **`/api/v1/campus/activities`**：新增 `time_window`（含 **今日**——北京时区锚定）与登录态注入 `student_id`（推荐引擎个性化）；活动条目含 `reason`（推荐理由）。
 - `ApprovedKnowledgeRetriever` 只读取当前 principal 命名空间在 `review.db` 标记为 active 且完整性有效的 generation；demo、anonymous/CAS 索引严格隔离。
 - 推荐侧永久不接收 `schedule_constraints`、`force_calls` 或 `pending_force_calls`；复合“推荐且不冲突”仍只推荐并提示未查课表，独立 `check_course_conflict` 保留。
@@ -1238,8 +1154,47 @@ SSE 只发送 `run.created`、固定枚举的 `stage.changed`、`source.found`�
 
 ### Android 移动会话（2026-10-24）
 
+**2026-11-10 行为更新**：学校账号密码可由用户主动勾选后在本机独立 Keystore 加密保存，后端确认同一真实学号后才落盘。原生只向精确学校 HTTPS 登录顶层页填表，一次失效最多自动尝试一次，验证码由本人完成；普通关闭保留，设置可单独忘记，明确退出/切号清除密码、学校 profile 与个人缓存。后端仍只接收既有允许名单中的学校 Cookie，不接收密码，PKCE/会话校验接口不变。设备 access/refresh 与学校连接分离，网络错误和 503 不触发自动填表。[完整约定与验收](school-autofill-2026-11-10/README.md)。以下早期版本关于“仅人工输入”和“每次关闭删除 profile”的描述已被本段及 2026-11-05 的保留规则取代。
+
 `mobile/` 以 Capacitor 复用现有 React 与问答/工具 API，不修改工具的查询或回答决策。移动认证默认关闭；启用后新增 `/auth/mobile/bootstrap`、`authorize`、`exchange`，以精确 App Origin、PKCE 单次 code 与短随机 Bearer 隔离浏览器 Cookie 会话。学校登录采用其自定义 SSO + jw service，密码和短信均在学校页面人工输入，不以本应用作为 CAS callback。
 
 后端将必要学校 Cookie 和身份加密保存在独立移动会话库；原生 Keystore 只保护小蜗令牌。`GET /auth/session` 返回验证身份，已确认学校过期返回401，暂时网络故障返回503以保留重试机会；DELETE 教务连接或 logout 撤销 token 并终止所属运行。SSE 使用 Authorization 请求头，令牌不放在 URL。无效移动 Bearer 不回退到可能并存的浏览器 Cookie。
 
+2026-10-28 调整：新发放学校登录令牌默认30天绝对有效期（配置60–2592000秒），匿名最多12小时；不自动续期，不改旧记录期限，不延长学校 Cookie 本身的有效期。客户端 ready 复用控制器刚验证的 session，只补取公共配置；显式重试仍重新验证。App 与学校登录窗口支持截图。
+
 已验证学号绑定请求级教务客户端，经过问答执行线程与并行工具线程分别克隆，ServiceContainer 优先采用当前请求客户端，避免串号。系统 WebView 临时 Cookie 落盘由用户明确接受，成功/取消/退出/下次启动执行清理；Android 设备残留检查属于发布验收，不以模拟测试替代。详见 `mobile/README.md` 与 `mobile/PRIVACY.md`。
+# 2026-10-27 工具数据来源修订
+
+- `find_empty_room`：上游故障、未知楼名、缺少占用数据、格式异常均返回明确 `error_code`，不把无法读取解释为教室空闲。检查六类占用记录（含考试），目标楼时间无效的旧整楼拒绝策略已由2026-11-01按房间隔离替代。2026-10-29 起使用独立 `parse_classroom_time_range`：精确时钟必须提供同一天完整起止时间，单时钟、跨天、多段或无效日期返回 `INVALID_TIME_RANGE` 并提示补齐，不沿用事件创建的一小时默认；上午/下午/晚上及明确全天仍支持。全角冒号、时段后空格、24 小时制和“晚上8到10点”正确归一化；楼名接受大小写、空格、全角字母和官方全称，明确并列多个楼名会逐栋查询；“或/还是”先澄清，可选择一栋或回答“都查”。
+- `get_semester_list`：上游失败返回空学期列表和空 `current_semester`；`configured_semester` 仅为本地配置参考，不是学校确认的当前学期。
+- `query_activities`：缓存命中仍保留原快照时间和降级原因，不标为实时。
+- `search_all_lessons`：按布尔属性读取 `CASClient.is_logged_in`，避免有效会话分支出现类型错误。
+
+实际连通性、部署和验收边界见 [2026-10-27 检查报告](tool-data-connectivity-2026-10-27.md)。
+
+## 2026-10-28 真实来源与缓存边界
+
+- Catalog 校外查询通过当前学校会话的正规 SSO；Young 正常 SSO 后核验本人用户名，短 token 仅留当前客户端内存。每次网络和缓存访问都检查授权，匿名不能借用他人会话。
+- 个人学期来自 JW 唯一 current 标记；课表/选课正确解析真实包装，考试使用布尔登录属性，个人方案拒绝编号 0 和空壳。真实 CAS 与 demo 来源互斥。
+- 全校开课返回 `total`、`matched_at_least`、`truncated`；四字段关键词筛选合并去重，不能把一页说成全量。
+- 共享答案 `policy_version=2` 仅由通过安全检查的 runner 写入；旧行 0/1 保留但不复用。仅匿名且无历史、无身份信息的独立公开 FAQ 可缓存；所有已登录请求都旁路，因为回答阶段会接收个人档案。个人、实时查询及带历史追问旁路，发布哈希失效语义保持。
+- 选课冲突/压力、日/周视图与日程冲突使用当前学期课表，保留手动日程，不将历史导入课程作为当前课表。课程时间缺失时不宣称完整无冲突或空闲；学期外仅标为已有日历记录。
+- 课程检索摘要保留非空缓存条目，分页摘要保留截断口径；周摘要保留缺失时间的限制，正文不能与数据卡相反。
+- 真实读取数量、公网 API / SSE、补充修复与部署记录见 [修复验收报告](tool-repair-release-2026-10-28.md)。
+
+
+## 2026-10-28 用户决定：暂停公开联网检索
+
+新服务器关闭 `XIAOWO_WEB_SEARCH_ENABLED`、`XIAOWO_INGESTION_WORKER_ENABLED`、`XIAOWO_WECHAT_ENABLED`、`XIAOWO_SHADOW_COMPARE`，停止两个 Crawl4AI 容器并设为不自动重启。普通问答仍走本地知识和校内工具，强制 web 明确返回未启用。公网配置与健康、移动 SSE 已验证；不改源码或 APK。原 .env 仅在服务器私有备份，详见 [暂停记录](联网功能暂停_2026-10-28.md)。此前抓取验收计划不再继续。
+
+## 2026-10-28 Young 本人接口与客户端缓存
+
+`GET /api/v1/academic/young` 只允许真实 CAS principal，当前请求学校客户端的学号和 Young profile.username 均须匹配。响应仅含本人五育学时/成绩、标签和待参与活动的白名单 DTO，附来源、分区状态、更新时间和完整性；不调用未隔离的管理列表，也不回退全局 token/个人 snapshot。Young 认证失败独立返回 409，不把有效的 App bearer 当作失效。
+
+App 登录验证后预取学业与 Young，成功项分别缓存，失败不能覆盖旧成功数据或冒充空列表；Android 独立 Keystore 加密持久化，单账号最多1MiB/资源最多7天，网页只保留内存。退出/换号/认证失效清理，迟到请求不能恢复旧缓存。缓存不替代认证。详见 [设计](superpowers/specs/2026-10-28-personal-cache-young.md)。
+
+## 2026-10-29 学业课表与强刷修复
+
+课表以 `/for-std/course-table/semester/{semester}/print-data/{ownDataId}` 的全学期 `activities` 为精确排课源；`get-data` 提供课程摘要和官方日期映射。`/ws/semester/get/{semester}` 提供学期起止与周日起算配置。同教学班、星期、精确周集合、时刻/节次、地点完全一致才合并共课教师；不同安排不合并。缺少结构化响应时明确标注摘要限制。
+
+`GET /academic/{overview,courses,schedule,program,young}?refresh=true` 绕过本次请求开始之前的正常缓存，复用并发读取；学校失败时保留旧数据、原始抓取时间和 stale 状态，清除缓存会取消在途同步。普通请求仍按有效期复用。详见 [验收与部署记录](academic-fix-release-2026-10-29.md)。

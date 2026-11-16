@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "deployed",
+  "target_root": "/opt/xiaowo",
+  "service": "xiaowo-web",
+  "baseline_evidence": "docs/campus-reliability-2026-11-05/deployment-manifest.json (files)",
+  "baseline_remote_rechecked": true,
+  "patch": "activity-module.patch",
+  "patch_sha256": "3e129722b3cb6ef8d4a59e0bb59c975b39c15d1edb761a793fe0239ad84f15de",
+  "files": {
+    "tools/activity_tools.py": {
+      "before_sha256": "3050e4de878badbd0066cb3cae393705c7a97729d70557e36bbc4e97d6011365",
+      "after_sha256": "6793fdcfd106f3715cd633fc15e6b4fdbe072afbe374ef866139d08c35231331"
+    },
+    "xiaowo_web/campus/service.py": {
+      "before_sha256": "f7c0c786695a24d40cec66526c08995babd56b1b5358c45268aef1903fcc5863",
+      "after_sha256": "9de0b12e06fef17030374661226886e2e9f5bdbc6fe459b24506b2163ed0b504"
+    }
+  }
+}

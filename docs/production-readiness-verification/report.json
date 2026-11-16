@@ -1,0 +1,92 @@
+{
+  "syntheticOnly": true,
+  "checks": [
+    {
+      "width": 375,
+      "theme": "light",
+      "youngLoaded": true,
+      "noOverflow": true,
+      "failureRetainsCache": true,
+      "browserNoPrivatePersistence": true,
+      "navigationReusesCache": true,
+      "personalProgramRenders": true,
+      "logoutHidesIdentity": true,
+      "dataManagement": true,
+      "offlineControls": true
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "youngLoaded": true,
+      "noOverflow": true,
+      "failureRetainsCache": true,
+      "browserNoPrivatePersistence": true,
+      "navigationReusesCache": true,
+      "personalProgramRenders": true,
+      "logoutHidesIdentity": true,
+      "dataManagement": true,
+      "offlineControls": true
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "youngLoaded": true,
+      "noOverflow": true,
+      "failureRetainsCache": true,
+      "browserNoPrivatePersistence": true,
+      "navigationReusesCache": true,
+      "personalProgramRenders": true,
+      "logoutHidesIdentity": true,
+      "dataManagement": true,
+      "offlineControls": true
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "youngLoaded": true,
+      "noOverflow": true,
+      "failureRetainsCache": true,
+      "browserNoPrivatePersistence": true,
+      "navigationReusesCache": true,
+      "personalProgramRenders": true,
+      "logoutHidesIdentity": true,
+      "dataManagement": true,
+      "offlineControls": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "youngLoaded": true,
+      "noOverflow": true,
+      "failureRetainsCache": true,
+      "browserNoPrivatePersistence": true,
+      "navigationReusesCache": true,
+      "personalProgramRenders": true,
+      "logoutHidesIdentity": true,
+      "dataManagement": true,
+      "offlineControls": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "youngLoaded": true,
+      "noOverflow": true,
+      "failureRetainsCache": true,
+      "browserNoPrivatePersistence": true,
+      "navigationReusesCache": true,
+      "personalProgramRenders": true,
+      "logoutHidesIdentity": true,
+      "dataManagement": true,
+      "offlineControls": true
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "young-375-light.png",
+    "young-375-dark.png",
+    "young-768-light.png",
+    "young-768-dark.png",
+    "young-1440-light.png",
+    "young-1440-dark.png"
+  ]
+}

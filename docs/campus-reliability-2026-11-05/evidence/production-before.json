@@ -1,0 +1,47 @@
+{
+  "health/live": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "version": "0.1.0"
+    }
+  },
+  "health/ready": {
+    "status": 200,
+    "body": {
+      "status": "ready",
+      "checks": {
+        "database": true,
+        "review_database": true,
+        "approved_index": false,
+        "search_quality": true,
+        "web_evidence": true,
+        "evidence_extractor": true
+      },
+      "intent_embedding": {
+        "initialized": true,
+        "example_count": 125,
+        "dimensions": 1024,
+        "last_failure_type": null,
+        "last_failure_status": null
+      }
+    }
+  },
+  "config/public": {
+    "status": 200,
+    "body": {
+      "environment": "production",
+      "features": {
+        "chat": true,
+        "web_search": true,
+        "personal_workspace": true,
+        "review_workspace": true,
+        "school_sso": true,
+        "cas_callback": false,
+        "mobile_session_v2": true,
+        "ingestion_worker": false,
+        "demo_reset_enabled": false
+      }
+    }
+  }
+}

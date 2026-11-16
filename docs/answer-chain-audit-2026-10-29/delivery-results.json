@@ -1,0 +1,33 @@
+{
+  "first_claim_overwrites_final_answer": {
+    "terminal": "web_evidence_confirmed",
+    "backend_markdown": "选课通知请通过教务处教学通知栏目查看，具体流程以公告为准。 [1]",
+    "claim_statuses": [
+      "insufficient",
+      "confirmed"
+    ],
+    "ui_content_on_completed": "无依据：学校将发放一万元补贴。",
+    "shows_unsupported_instead_of_safe_answer": true
+  },
+  "public_tool_lost_on_merge": {
+    "scope": "public",
+    "tags": [
+      "personal"
+    ],
+    "merge_hint": null,
+    "final_markdown": "公开实验室介绍。",
+    "local_evaluation_lost": true
+  },
+  "world_sync_blocks_event_loop": {
+    "budget_seconds": 0.06,
+    "elapsed_seconds": 0.301,
+    "heartbeat_expected_seconds": 0.04,
+    "heartbeat_actual_seconds": 0.301,
+    "outcome": "returned_after_deadline_without_timeout"
+  },
+  "partial_timeout_lost_from_history": {
+    "terminal": "GENERATION_TIMEOUT_PARTIAL",
+    "visible_delta_count": 1,
+    "history_message_count": 0
+  }
+}

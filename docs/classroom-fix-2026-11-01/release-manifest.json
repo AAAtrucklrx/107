@@ -1,0 +1,32 @@
+[
+  {
+    "path": "tools/course_tools.py",
+    "before": "84ac3b80095a02613c494f9e5aba8339928c4beeb9ba2193f790da6aac12d5d6",
+    "after": "df70794fbd849638b9b8df0774414dd8b900e71b809ec810a8ae7772294ebfca"
+  },
+  {
+    "path": "tools/api_client.py",
+    "before": "215dd7cfc1f471fae43c9fbedbb056fcd51858eb6b2a241c412ce7b90a200589",
+    "after": "c75020e4534008e1686611be488cf67ae829701159bda578d21bd8ac430693b9"
+  },
+  {
+    "path": "utils/time_parser.py",
+    "before": "6f1c5ca691f66b5e0dbce0fb728ae10fb0c9a3103bb54906125f6c82d9416c3b",
+    "after": "9eb2b39540fb79990c1b55b601260ceae64083b70632f66c9e7a99c01b513b82"
+  },
+  {
+    "path": "agents/qa/nodes.py",
+    "before": "2ef52f2f3b07fa3682009c74ef7a543322ef5b293bc0bf7304f2e4923e3dd518",
+    "after": "369e97b8722e2cef3a7ca96740b80b7a536195548f540a2ca9d496cab4d0f3c2"
+  },
+  {
+    "path": "agents/qa/routing.py",
+    "before": "6b225e3ceb83ea7ad26f906f16317781b5c39e487564a106ddfaaec152831121",
+    "after": "e652050a19e68b0757b7762b514d742401b16ffab790abf120da035db6cafa91"
+  },
+  {
+    "path": "config/catalog_classrooms.json",
+    "before": null,
+    "after": "8da744771be60237c265542466e05695a3342ec9f1fb91d351cd31fc98b73fed"
+  }
+]

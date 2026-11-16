@@ -1,0 +1,42 @@
+{
+  "official_grade_comparison": {
+    "metrics_equal": {
+      "gpa": true,
+      "completed_credits": true,
+      "failed_credits": true,
+      "weighted_score": true,
+      "arithmetic_score": true
+    },
+    "rows": 27,
+    "upstream_rows": 27,
+    "display_fields_match": true,
+    "contract": 2
+  },
+  "official_schedule_comparison": {
+    "activities": 25,
+    "unique_upstream_slots": 25,
+    "normalized_slots": 25,
+    "all_slots_match": true,
+    "unknown_courses": 1,
+    "calendar_source": "jw",
+    "total_weeks": 20,
+    "week_start_day": 0,
+    "date_map_matches": true,
+    "has_limitations": false,
+    "limitations": []
+  },
+  "reported_labs": {
+    "found": 2,
+    "unique_meeting_ids": true,
+    "counts": [
+      1,
+      1
+    ]
+  },
+  "explicit_refresh": {
+    "timestamp_advanced": true,
+    "not_stale": true,
+    "source": "real"
+  },
+  "contains_personal_values": false
+}

@@ -1,0 +1,16 @@
+server {
+    listen 80 default_server;
+    server_name _;
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/letsencrypt;
+        default_type text/plain;
+        try_files $uri =404;
+    }
+    location /api/ {
+        return 307 https://150.158.32.37$request_uri;
+    }
+    location / {
+        default_type text/plain;
+        return 410 "Web access has been discontinued. Please use the app.\n";
+    }
+}

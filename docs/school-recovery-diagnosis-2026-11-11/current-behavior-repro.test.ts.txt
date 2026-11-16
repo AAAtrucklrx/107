@@ -1,0 +1,94 @@
+import { describe, expect, test, vi } from 'vitest';
+import { webcrypto } from 'node:crypto';
+import { MobileLoginController } from '../../../mobile/src/login/controller';
+import { MobileTokenStore, type TokenBundle } from '../../../mobile/src/login/token';
+import type { SessionPayload } from '../types';
+
+vi.stubGlobal('crypto', webcrypto);
+const BASE = 'https://service.example/api/v1';
+const session = (id = 'SYNTHETIC_A', connected = false): SessionPayload => ({
+  session_version: 2,
+  principal: { id, auth_mode: 'cas', authenticated: true, profile: { id, name: '合成同学', major: '', grade: '' }, is_admin: false, review_namespace: null },
+  capabilities: { public_chat: true, server_history: true, personal_academic: true, knowledge_review: false, production_publish: false },
+  csrf_token: '', jw_session: connected, jw_identity: { student_id: id, name: '合成同学' },
+  connections: { jw: { status: connected ? 'connected' : 'reconnect_required', checked_at: 1 }, young: { status: 'unknown', checked_at: null } },
+});
+const bundle = (id = 'SYNTHETIC_A', renewed = false): TokenBundle => ({
+  session_version: 2, session: session(id, true), access_token: (renewed ? 'b' : 'a').repeat(43), refresh_token: (renewed ? 's' : 'r').repeat(43),
+  expires_at: Date.now() / 1000 + 3600, expires_in: 3600,
+  refresh_expires_at: Date.now() / 1000 + 90 * 86400, refresh_idle_expires_at: Date.now() / 1000 + 30 * 86400, offline_expires_at: Date.now() / 1000 + 30 * 86400,
+});
+function deferred<T>() {
+  let resolve!: (v: T) => void;
+  const promise = new Promise<T>((done) => { resolve = done; });
+  return { resolve, promise };
+}
+async function harness() {
+  let record: string | null = null;
+  const tokens = new MobileTokenStore({ get: async () => ({ value: null, record }), set: async (v) => { record = v.record ?? null; }, remove: async () => { record = null; } });
+  await tokens.authenticateBundle(bundle(), BASE);
+  const school = {
+    open: vi.fn(async (_options?: { automatic?: boolean; expectedStudentId?: string }) => {}),
+    close: vi.fn(async () => {}), cleanup: vi.fn(async () => {}),
+    savedAccount: vi.fn(async () => ({ enabled: true })),
+    showStatus: vi.fn(async (_options: { state: 'loading' | 'success' | 'error'; message: string; verifiedStudentId?: string }) => {}),
+  };
+  const request = vi.fn(async (path: string, _init?: RequestInit, _token?: string | null): Promise<unknown> => {
+    if (path.endsWith('/authorize')) return { code: 'synthetic-code' };
+    if (path.endsWith('/exchange')) return bundle('SYNTHETIC_A', true);
+    return session();
+  });
+  const delay = vi.fn(async (_ms: number) => {});
+  const controller = new MobileLoginController({ tokens, school, request: request as never, apiBase: BASE,
+    cookies: { getCookies: async () => ({ SOURCEID_TGC: 'synthetic-cookie' }) },
+    pkce: async () => ({ verifier: 'v'.repeat(43), challenge: 'synthetic-challenge' }), delay,
+  });
+  return { controller, tokens, school, request, delay };
+}
+
+
+describe('temporary source audit reproduction', () => {
+ test('native open failing before any password submission consumes the entire recovery episode', async () => {
+  const h=await harness();
+  h.school.open.mockRejectedValueOnce(Object.assign(new Error('not foreground yet'), {code:'LOGIN_OPEN_FAILED'}));
+  await h.controller.initialize();
+  expect(h.school.open).toHaveBeenCalledTimes(1);
+  expect(h.controller.snapshot.phase).toBe('ready');
+  expect(h.controller.snapshot.session?.connections?.jw.status).toBe('reconnect_required');
+  h.controller.setAppActive(false);h.controller.setAppActive(true);
+  await h.controller.checkConnections({force:true});
+  await h.controller.checkConnections({force:true});
+  expect(h.school.open).toHaveBeenCalledTimes(1);
+ });
+ test('failed initial foreground discovery leaves automatic restoration disabled for an otherwise ready account', async () => {
+  const h=await harness();
+  h.controller.setAppActive(false);
+  await h.controller.initialize();
+  await h.controller.checkConnections({force:true});
+  expect(h.school.savedAccount).not.toHaveBeenCalled();
+  expect(h.school.open).not.toHaveBeenCalled();
+  expect(h.controller.snapshot.session?.connections?.jw.status).toBe('reconnect_required');
+ });
+ test('UI receives reconnect-required ready before pending local presence check resolves', async () => {
+  const h=await harness();const p=deferred<{enabled:boolean}>();h.school.savedAccount.mockReturnValue(p.promise);
+  const init=h.controller.initialize();
+  await vi.waitFor(()=>expect(h.school.savedAccount).toHaveBeenCalled());
+  expect(h.controller.snapshot).toMatchObject({phase:'ready',session:{jw_session:false,connections:{jw:{status:'reconnect_required'}}}});
+  expect(h.controller.snapshot.verifying).not.toBe(true);
+  expect(h.school.open).not.toHaveBeenCalled();
+  p.resolve({enabled:true});await init;
+  expect(h.school.open).toHaveBeenCalledTimes(1);
+ });
+});
+
+// Captures the currently observed defect; this is diagnostic evidence, not expected behavior.
+test('no saved password prevents any attempt to reuse a persistent school session', async () => {
+ const h=await harness();
+ h.school.savedAccount.mockResolvedValue({enabled:false});
+ await h.controller.initialize();
+ expect(h.school.savedAccount).toHaveBeenCalled();
+ expect(h.school.open).not.toHaveBeenCalled();
+ expect(h.controller.snapshot.session?.connections?.jw.status).toBe('reconnect_required');
+ await h.controller.start();
+ expect(h.school.open).toHaveBeenCalledTimes(1);
+});

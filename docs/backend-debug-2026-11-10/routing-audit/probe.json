@@ -1,0 +1,42 @@
+[
+  {
+    "question": "你好呀",
+    "greeting_rule": true,
+    "local_calls": 0,
+    "web_calls": 0,
+    "terminal": "local_answer",
+    "timings": {}
+  },
+  {
+    "question": "早上好",
+    "greeting_rule": false,
+    "local_calls": 1,
+    "web_calls": 1,
+    "terminal": "local_answer",
+    "timings": {}
+  },
+  {
+    "question": "早安",
+    "greeting_rule": false,
+    "local_calls": 1,
+    "web_calls": 1,
+    "terminal": "local_answer",
+    "timings": {}
+  },
+  {
+    "question": "晚上好",
+    "greeting_rule": false,
+    "local_calls": 1,
+    "web_calls": 1,
+    "terminal": "local_answer",
+    "timings": {}
+  },
+  {
+    "question": "你好，查一下我的成绩",
+    "greeting_rule": false,
+    "local_calls": 1,
+    "web_calls": 0,
+    "terminal": "local_answer",
+    "timings": {}
+  }
+]

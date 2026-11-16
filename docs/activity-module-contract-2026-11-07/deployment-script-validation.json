@@ -1,0 +1,35 @@
+{
+  "mode": "isolated synthetic source copies and SQLite; systemctl/health/machine/uid replaced only in test process",
+  "results": [
+    {
+      "scenario": "success",
+      "passed": true,
+      "service_commands_simulated": 4,
+      "network_or_system_service_access": false
+    },
+    {
+      "scenario": "health_failure",
+      "passed": true,
+      "service_commands_simulated": 4,
+      "network_or_system_service_access": false
+    },
+    {
+      "scenario": "active_chat",
+      "passed": true,
+      "service_commands_simulated": 0,
+      "network_or_system_service_access": false
+    },
+    {
+      "scenario": "baseline_changed",
+      "passed": true,
+      "service_commands_simulated": 0,
+      "network_or_system_service_access": false
+    },
+    {
+      "scenario": "patch_changed",
+      "passed": true,
+      "service_commands_simulated": 0,
+      "network_or_system_service_access": false
+    }
+  ]
+}

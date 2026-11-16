@@ -1,0 +1,72 @@
+{
+  "我下周四的课表": {
+    "decision": "call_tool",
+    "tool_calls": [
+      {
+        "tool": "get_week_view",
+        "args": {
+          "start_date": "2026-11-02"
+        }
+      }
+    ]
+  },
+  "我上周的课表": {
+    "decision": "call_tool",
+    "tool_calls": [
+      {
+        "tool": "query_schedule",
+        "args": {}
+      }
+    ]
+  },
+  "我第10周的课表": {
+    "decision": "call_tool",
+    "tool_calls": [
+      {
+        "tool": "query_schedule",
+        "args": {}
+      }
+    ]
+  },
+  "我的第二课堂活动有哪些": {
+    "decision": "call_tool",
+    "tool_calls": [
+      {
+        "tool": "get_my_young_overview",
+        "args": {}
+      }
+    ]
+  },
+  "我的第二课堂学时与待参与活动": {
+    "decision": "call_tool",
+    "tool_calls": [
+      {
+        "tool": "get_my_young_pending",
+        "args": {}
+      }
+    ]
+  },
+  "two_semester_plan": [
+    [
+      {
+        "tool": "calc_gpa",
+        "args": {
+          "semester": "2025年秋季学期"
+        }
+      }
+    ],
+    "本轮并行计划重复工具 calc_gpa，已保留首个"
+  ],
+  "second_round_other_semester": [
+    [],
+    "calc_gpa 已有结果，禁止重复调用"
+  ],
+  "rewrite": {
+    "rewritten_query": "下周有哪些可报名的第二课堂活动",
+    "world_knowledge": true,
+    "faq_queries": [
+      "那下周呢"
+    ],
+    "young_route": null
+  }
+}

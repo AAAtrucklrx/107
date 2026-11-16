@@ -1,0 +1,22 @@
+{
+  "syntheticOnly": true,
+  "counts": {
+    "/config/public": 1,
+    "/auth/mobile/session": 1,
+    "/conversations": 2,
+    "/auth/mobile/connections/check": 1,
+    "/campus/activities": 2,
+    "/campus/activities/synth1": 1
+  },
+  "errors": [],
+  "passed": [
+    "cold startup does not fetch activities",
+    "reenter uses snapshot",
+    "local category filter",
+    "detail only on click",
+    "failed refresh keeps data",
+    "offline process reload restores snapshot",
+    "normal reopen retains school profile",
+    "390px no horizontal overflow"
+  ]
+}

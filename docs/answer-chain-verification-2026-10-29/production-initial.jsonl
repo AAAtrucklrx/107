@@ -1,0 +1,37 @@
+{"authorized_account": {"verified": true}}
+{"authorize": {"status": 200, "status_ok": true}}
+{"exchange": {"status": 200, "status_ok": true}}
+{"temporary_token": {"normal_v1_session": true, "distinct_from_retained_device": true}}
+{"academic_overview": {"status": 200, "status_ok": true}}
+{"academic_overview_contract": {"owner_matches": true, "account_scope": true, "not_stale": true, "fetched_at_present": true, "grade_contract_v2": true}}
+{"academic_courses": {"status": 200, "status_ok": true}}
+{"academic_courses_contract": {"owner_matches": true, "account_scope": true, "not_stale": true, "fetched_at_present": true, "grade_contract_v2": true}}
+{"academic_schedule": {"status": 200, "status_ok": true}}
+{"academic_schedule_contract": {"owner_matches": true, "account_scope": true, "not_stale": true, "fetched_at_present": true}}
+{"official_transcript": {"rows": 27, "upstream_rows": 27, "all_display_fields_equal": true, "all_five_metrics_equal": true}}
+{"official_schedule": {"activities": 25, "returned_slots": 25, "all_dates_and_times_equal": true, "week_dates_equal": true, "no_unparsed_courses": false}}
+{"temporary_conversation": {"status": 200, "status_ok": true}}
+{"classroom_missing_slots_create": {"status": 200, "status_ok": true}}
+{"classroom_missing_slots_headers": {"status": 200, "event_stream": true, "no_store": true}}
+{"classroom_missing_slots_history": {"status": 200, "status_ok": true}}
+{"classroom_missing_slots_sse": {"completed_once": true, "markdown_present": true, "segment_equals_canonical": true, "history_equals_canonical": true, "history_tables_equal_canonical": true, "streamed_tables_retained": true, "event_ids_increase": true, "not_truncated": true, "event_count": 13, "table_count": 0, "no_public_search_stage": true}}
+{"classroom_clarification": {"asks_building": true, "asks_time": true, "no_room_table": true, "no_unrequested_second_building": true}}
+{"classroom_followup_create": {"status": 200, "status_ok": true}}
+{"classroom_followup_headers": {"status": 200, "event_stream": true, "no_store": true}}
+{"classroom_followup_history": {"status": 200, "status_ok": true}}
+{"classroom_followup_sse": {"completed_once": true, "markdown_present": true, "segment_equals_canonical": true, "history_equals_canonical": true, "history_tables_equal_canonical": true, "streamed_tables_retained": true, "event_ids_increase": true, "not_truncated": true, "event_count": 49, "table_count": 0, "no_public_search_stage": true}}
+{"classroom_followup_slots": {"classroom_tool_used": true, "returned_rooms": 0, "rows_match_building": true, "rows_match_requested_window": true, "requested_date_in_range": true, "building_visible": true, "not_reasking_all_slots": true}}
+{"temporary_conversation": {"status": 200, "status_ok": true}}
+{"single_course_create": {"status": 200, "status_ok": true}}
+{"single_course_headers": {"status": 200, "event_stream": true, "no_store": true}}
+{"single_course_history": {"status": 200, "status_ok": true}}
+{"single_course_sse": {"completed_once": true, "markdown_present": true, "segment_equals_canonical": true, "history_equals_canonical": true, "history_tables_equal_canonical": true, "streamed_tables_retained": true, "event_ids_increase": true, "not_truncated": true, "event_count": 31, "table_count": 1, "no_public_search_stage": true}}
+{"official_single_course": {"returned_rows": 1, "expected_rows": 1, "table_present": true, "exact_selected_rows": true, "selected_semester_only": true, "selected_course_only": true, "table_range_mentioned": true}}
+{"semester_gpa_create": {"status": 200, "status_ok": true}}
+{"semester_gpa_headers": {"status": 200, "event_stream": true, "no_store": true}}
+{"semester_gpa_history": {"status": 200, "status_ok": true}}
+{"semester_gpa_sse": {"completed_once": true, "markdown_present": true, "segment_equals_canonical": true, "history_equals_canonical": true, "history_tables_equal_canonical": true, "streamed_tables_retained": true, "event_ids_increase": true, "not_truncated": true, "event_count": 40, "table_count": 0, "no_public_search_stage": true}}
+{"official_semester_gpa": {"official_gpa_statement_matches": true, "selected_range_mentioned": true, "official_tool_used": true}}
+{"production_embedding": {"status": 200, "ready": true, "initialized": true, "example_count": 116, "examples_are_116": true, "dimensions": 1024, "dimensions_are_1024": true, "no_recorded_failure": true}}
+{"cleanup": {"temporary_conversations": 2, "temporary_runs": 4, "temporary_records_cleaned": true, "retained_device_still_authorized": true}}
+{"acceptance": {"passed": false, "checks": 36, "qa_runs": 4}}

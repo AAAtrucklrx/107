@@ -1,0 +1,20 @@
+{
+  "status": "deployed",
+  "target": "150.158.32.37",
+  "files": [
+    "tools/activity_tools.py",
+    "xiaowo_web/campus/service.py"
+  ],
+  "baseline_verified": true,
+  "after_hashes_verified": true,
+  "active_chats_before": 0,
+  "public_live_status": 200,
+  "backup": "/var/backups/xiaowa-source/activity-module-20261106T161106645588Z.tar.gz",
+  "environment_modified": false,
+  "database_modified": false,
+  "nginx_modified": false,
+  "old_server_modified": false,
+  "public_ready_status": 200,
+  "public_website_status": 410,
+  "temporary_stage_removed": true
+}

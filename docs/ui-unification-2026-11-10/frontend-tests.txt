@@ -1,0 +1,12 @@
+
+> xiaowo-workbench@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /home/aaatrucklrx/桌面/小蜗项目/107_repo/frontend
+
+
+ Test Files  49 passed (49)
+      Tests  522 passed (522)
+   Start at  22:45:15
+   Duration  11.74s (transform 13.53s, setup 6.77s, import 35.36s, tests 59.62s, environment 47.46s)

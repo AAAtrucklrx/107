@@ -1,0 +1,15 @@
+{
+  "backend_tests": 1798,
+  "frontend_tests": 416,
+  "public_dataset_cases": 15,
+  "live_cases": 4,
+  "ui_width": 390,
+  "ui_themes": [
+    "light",
+    "dark"
+  ],
+  "ui_console_errors": 0,
+  "apk_version": "1.3.3",
+  "device_tested": false,
+  "deployment_verified": true
+}

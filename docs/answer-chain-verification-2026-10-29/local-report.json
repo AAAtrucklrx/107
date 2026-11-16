@@ -1,0 +1,77 @@
+{
+  "backend": {
+    "suite": "pytest tests/web",
+    "passed": 1624,
+    "failed": 0
+  },
+  "frontend": {
+    "files": 39,
+    "passed": 328,
+    "failed": 0,
+    "production_build": true
+  },
+  "browser": [
+    {
+      "width": 375,
+      "previewRows": 3,
+      "expandedRows": 8,
+      "historyRestored": true,
+      "finalMarkdownPreserved": true,
+      "pageOverflow": false,
+      "consoleErrors": 0,
+      "viewport": 375,
+      "documentWidth": 375,
+      "answerTop": 143.59375,
+      "tableTop": 350.390625,
+      "tableRight": 352
+    },
+    {
+      "width": 768,
+      "previewRows": 3,
+      "expandedRows": 8,
+      "historyRestored": true,
+      "finalMarkdownPreserved": true,
+      "pageOverflow": false,
+      "consoleErrors": 0,
+      "viewport": 768,
+      "documentWidth": 768,
+      "answerTop": 161.40625,
+      "tableTop": 332.375,
+      "tableRight": 734
+    }
+  ],
+  "embedding": {
+    "example_count": 116,
+    "dimensions": 1024,
+    "batches": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      6
+    ],
+    "provider": "Bailian text-embedding-v4",
+    "real_api_probe": true,
+    "classification_method": "embedding",
+    "server_process_check": "initialized_116_1024_no_failure"
+  },
+  "apk": {
+    "version": "1.2.5",
+    "version_code": 8,
+    "bytes": 38987486,
+    "sha256": "9b11252e2d8f67a078d40ec02e1b470046717c080fd60391d151b9316cceb1f4",
+    "signer_sha256": "d69536a1eb923ef1bdec984c3c7db74ea9688113c169998f78e2df44b5b12a1d",
+    "same_signer_as_1_2_4": true,
+    "adb_install": "Success",
+    "installed_version": "1.2.5",
+    "installed_version_code": 8,
+    "process_started": true
+  }
+}

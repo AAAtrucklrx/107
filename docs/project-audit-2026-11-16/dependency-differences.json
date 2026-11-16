@@ -1,0 +1,31 @@
+{
+  "local_python": "3.12.3",
+  "server_python": "3.12.3",
+  "local_package_count": 174,
+  "server_package_count": 163,
+  "package_version_differences": {
+    "fastapi": {
+      "local": "0.161.1",
+      "server": "0.162.0"
+    },
+    "onnxruntime": {
+      "local": "1.27.0",
+      "server": "1.31.0"
+    }
+  },
+  "local_only_packages": [
+    "git-filter-repo",
+    "httpcore2",
+    "httpx2",
+    "iniconfig",
+    "pluggy",
+    "protego",
+    "pytest",
+    "sentence-transformers",
+    "torch",
+    "transformers",
+    "truststore"
+  ],
+  "server_only_packages": [],
+  "local_node": "v24.20.0"
+}

@@ -1,0 +1,25 @@
+--- a/tools/activity_tools.py
++++ b/tools/activity_tools.py
+@@ -538,8 +538,9 @@
+             "id": a.id,
+             "name": a.name,
+             "organizer": a.organizer,
+             "category": a.category,
++            "module": getattr(a, "module", None),
+             "start": a.start_time,
+             "end": a.end_time,
+             "apply_start": a.apply_start,
+             "apply_end": a.apply_end,
+--- a/xiaowo_web/campus/service.py
++++ b/xiaowo_web/campus/service.py
+@@ -82,8 +82,10 @@
+                 "id": a.get("id") or (a.get("name") or ""),
+                 "title": a.get("name") or "",
+                 "name": a.get("name") or "",
+                 "category": a.get("category") or "",
++                # Five-education module comes from Young, independently of project type.
++                "module": a.get("module"),
+                 "description": str(a.get("description") or "")[:600],
+                 "location": a.get("place") or "",
+                 "start_time": a.get("start") or None,
+                 "end_time": a.get("end") or None,

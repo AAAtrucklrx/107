@@ -1,0 +1,133 @@
+--- /tmp/xiaowa-table-reply-nodes-before.py	2026-11-01 22:26:56.344274197 +0800
++++ agents/qa/nodes.py	2026-11-01 22:29:47.043523034 +0800
+@@ -2416,12 +2416,12 @@
+ - 候选片段携带官方来源（candidates_summary 中 "来源:..." 字段，通常是「官方文档标题：https://...」的行）时，在回答末尾附上一行「相关：」并给出可点击的官方网址（把 URL 用 Markdown 链接或原文展示，便于用户跳转核实）。若片段来源列为非官方，则不附链接并注明仅供参考
+ - 有工具结果时以结果为准；没有结果或全部失败时如实说明并给出建议
+ - 工具结果含"第三方工具 · XX 提供"（eco: 前缀生态工具）时：回答必须保留该提供者署名并注明"仅供参考"，不得表述为小蛙助手或官方数据
+-- 选课结果（query_course_selection）含上课时间与地点时：必须逐项列出并基于数据判断；若两门课上课时间重叠（同一天同一节次），明确指出"疑似时间冲突"并给出退改建议；不得在已有时间数据的情况下声称"无法判断冲突"
+-- 数据表格**必须用标准 GFM 表格**（`| 表头 |` 一行 + `| --- |` 分隔行 + 每行数据各自换行）；**禁止用「名称|数值」这种纯文本竖线冒充表格**（竖线不会渲染成表格，只会变成一行带竖线的文字）。已由结构化数据卡呈现的表格，正文只做解读、不要整表重复
++- 选课结果（query_course_selection）含上课时间与地点时，依据这些数据回答用户关心的问题；完整课程、时间、地点保留在数据卡，正文不逐门重复。用户询问冲突时依据工具实际给出的节次、周次及冲突结果判断，不得忽略已有时间，也不得把缺失周次当成已确认冲突
++- 只有未由结构化数据卡呈现、且回答问题确实需要列表比较时，才在正文使用标准 GFM 表格（`| 表头 |` 一行 + `| --- |` 分隔行 + 每行数据各自换行）；禁止用纯文本竖线冒充表格。已有数据卡的完整列表不在正文重复
+ - **重要限定必须用语义提示块单独成段**（GitHub Alerts 语法）：`> [!NOTE]` 注意（补充说明、样本量偏少）、`> [!WARNING]` 警告（接口不可用、已降级为本地缓存）、`> [!CAUTION]` 风险（演示或合成数据、可能误导判断）、`> [!IMPORTANT]` 重要（需去官方系统办理）。**一块只写一件事**、正文其余部分不要滥用；块内文字必须自己说清含义（颜色只是辅助，不得只靠颜色传达信息）
+ - {structured_note}
+-- 选课推荐（recommend_courses/compare_courses/analyze_teacher 结果）用**标准 GFM 表格**逐门列出（列：课程 | 教师 | 学分 | 方案学期 | 均分·样本量），表格之后逐门给出一段解读并附 5-6 条真实评论原文引用（`>` 引用块，同一作者只引一条）；同课多师用对比小节并列各老师均分与代表评论；评论引用必须是工具返回原文；工具返回了几门课就完整展示几门；严格按工具返回顺序展示，不得重排、增删或自行补充工具结果之外的课程；有分组时依次展示「必修」「方案内选修」「方向补充」，方向补充必须明确说明不在当前定位到的培养方案清单中；每门课的方案学期必须如实转述标注（「2秋」= 大二上学期，「3春」= 大三下学期），不得臆造学期，也不得把评课库历史开课学期当作方案学期
+-- **指定课程直查**（recommend_courses 返回 source=exact_course）：结果即该课程的全部班级（用**标准 GFM 表格**逐班列出：教师组合 | 评分 | 样本，评论另起 `>` 引用块），**不是培养方案推荐**；必须逐班**列全所有班级**（不得遗漏、合并或只挑高分班），班级多时每班最多引用 1 条评论；**每个班级只列一次**，已在前面列出的班级不得再次出现（禁止「已在上方列出」这类重复段）；禁止使用「必修/选修/方案学期/培养方案要求」等方案措辞；program_hint 为空时不得编造方案学期或开课学期
++- 选课推荐（recommend_courses/compare_courses/analyze_teacher 结果）默认先给选择依据、关键差异和注意点，完整课程、教师、学分、方案学期、评分与样本量由数据卡承载；不要重复完整表格，也不要默认逐门堆叠评论。用户明确要求某课程/教师点评、逐项比较或评论原文时，按所问充分解释并提供相关真实评论，不受默认摘要句数限制；评论必须来自工具返回原文、与对应老师匹配、同一作者不重复引用。完整数据保留工具原顺序，不得增删或补充不存在的课程；有分组时区分「必修」「方案内选修」「方向补充」，方向补充必须说明不在当前定位到的培养方案清单中；方案学期如实解释（「2秋」= 大二上学期，「3春」= 大三下学期），不得将评课库历史开课学期当作方案学期。没有数据卡时，正文保留用户所需的完整课程或对比数据
++- **指定课程直查**（recommend_courses 返回 source=exact_course）：结果即该课程的全部班级，**不是培养方案推荐**；完整班级数据保留于数据卡（没有数据卡时在正文列全），不得遗漏、合并或只挑高分班。正文围绕用户的问题解释班级差异，指定点评时保留针对性的分析与真实评论引用；每个班级只列一次，不重复数据卡已有整表。禁止使用「必修/选修/方案学期/培养方案要求」等方案措辞；program_hint 为空时不得编造方案学期或开课学期
+ - 不得提及未通过工具实际查询到的数据（如成绩/课表/考试），不得声称“查询不到/没有数据”，工具未查过的一律不主动提及
+ - 必修组课程是培养方案要求：展示顺序必须与工具返回一致，不得重排；只有 program_context.taken_courses_known=true 时才能称为“未修缺口”，否则必须说“方案必修参考、需确认是否已修”；不得将必修课表述为「可作备选」「可考虑退」等可选性措辞
+ - 已修数据口径：`taken_courses_known=true` 时**已修课程确实已用于匹配**，**严禁**声称"我这边没有你的已修成绩/已修记录/已修明细"或"未核验你的已修记录"（这类话会让用户以为没算过）；可以如实说明的是"已修按课程名匹配、非教务官方结算"。确实没有的数据（如实时课表、先修是否满足、个人培养方案）才可以说明缺失
+@@ -2551,7 +2551,8 @@
+     if state.get("llm_down"):
+         log.info("compose: LLM 已熔断（本轮此前失败），直接输出降级摘要")
+         return {"answer": _llm_down_answer(tool_summary, candidates_summary, results, candidates),
+-                "error": error or "LLM 不可用（熔断降级）", "truncated": False}
++                "error": error or "LLM 不可用（熔断降级）", "truncated": False,
++                "structured": _tool_to_structured(results)}
+ 
+     try:
+         llm = create_llm(temperature=0.3)
+@@ -2572,10 +2573,12 @@
+             "tool_summary": tool_summary,
+             "candidates_found": "已达到匹配阈值" if candidates_found else "未达匹配阈值",
+             "structured_note": (
+-                "重要：工具数据（成绩/课表/考试/选课/活动/培养方案/日程等）已通过下方数据表格呈现，"
+-                "正文必须只写 2-4 句要点与结论（如总数、平均绩点、注意点、推荐语）；"
+-                "严格禁止在正文中输出任何 Markdown 表格（| 分隔行）或逐条罗列表格数据。"
+-                if _tool_to_structured(results) else "本回答无结构化数据卡，请按上述规则生成正文。"
++                "重要：下方数据卡保留完整工具条目，可按需展开。正文默认写 2-4 句要点与结论，"
++                "不要重复卡片中的完整表格或逐条罗列其数据。"
++                "用户明确要求具体课程/教师点评、逐项比较、评论原文或详细解释时，应充分回答所问，"
++                "不受默认句数限制，但仍不重复完整数据卡。没有对应数据卡的信息须在正文保留。"
++                if _tool_to_structured(results) else
++                "本回答没有结构化数据卡，正文须保留回答问题所需的具体信息；必要时用标准 GFM 表格，不能让用户查看不存在的数据卡。"
+             ),
+         }
+         sink = state.get("action_sink") if isinstance(state, dict) else None
+@@ -2619,7 +2622,8 @@
+             log.warning("compose LLM 返回空回答，降级为结果格式化")
+             return {"answer": _llm_down_answer(tool_summary, candidates_summary, results, candidates,
+                                                note="LLM 返回空回答"),
+-                    "error": error or "LLM 返回空回答", "truncated": False}
++                    "error": error or "LLM 返回空回答", "truncated": False,
++                    "structured": _tool_to_structured(results)}
+         return {"answer": answer, "error": error, "truncated": truncated,
+                 "structured": _tool_to_structured(results)}
+     except Exception as e:
+@@ -2627,7 +2631,8 @@
+         from utils.llm_client import mark_llm_down_if_unreachable
+         mark_llm_down_if_unreachable(e)  # 仅连接级失败开熔断窗（读超时不动窗）
+         return {"answer": _llm_down_answer(tool_summary, candidates_summary, results, candidates),
+-                "error": error or f"LLM 不可用: {e}", "truncated": False}
++                "error": error or f"LLM 不可用: {e}", "truncated": False,
++                "structured": _tool_to_structured(results)}
+ 
+ 
+ def _classroom_result_text(entry: dict) -> str:
+@@ -2698,11 +2703,38 @@
+ 
+ def _llm_down_answer(tool_summary: str, candidates_summary: str,
+                      results: list[dict], candidates: list[dict], note: str = "") -> str:
+-    """P3-2 LLM 不可用时的合成层降级：工具摘要/候选摘要原文直出 + 顶部固定提示。
+-
+-    优先用 _build_tool_summary/_build_candidates_summary 的定制化摘要（按工具类型
+-    完整呈现），退化路径与旧 _fallback_answer 一致（无任何结果时如实说明）。
+-    """
++    """Use full data cards when available; preserve uncaptured facts and source caveats."""
++    represented = [(entry, _tool_to_structured([entry])) for entry in results]
++    if any(cards for _, cards in represented):
++        parts = ["回答整理暂时不可用，查询数据已保留，可展开下方卡片查看。"]
++        uncaptured = []
++        for entry, cards in represented:
++            if not cards:
++                uncaptured.append(entry)
++                continue
++            payload = entry.get("result") or {}
++            parts.extend(f"{card['title']}：{len(card['rows'])} 条。" for card in cards)
++            if payload.get("grade_contract_version") == 2 and isinstance(payload.get("statistics"), dict):
++                parts.extend(_official_grade_summary(payload, payload["statistics"]))
++            if entry.get("tool") == "get_program_progress":
++                if payload.get("taken_courses_known"):
++                    parts.append(f"方案必修已对应 {payload.get('required_taken')} / {payload.get('required_total')} 门；"
++                                 "按课程名匹配，最终认定以教务系统为准。")
++                else:
++                    parts.append("尚未取得已修记录，不能据此判断个人完成度或未修缺口。")
++            for key in ("message", "note"):
++                value = payload.get(key)
++                if isinstance(value, str) and value.strip():
++                    parts.append(value.strip())
++            for key in ("limitations", "warnings"):
++                values = payload.get(key)
++                if isinstance(values, list):
++                    parts.extend(value.strip() for value in values if isinstance(value, str) and value.strip())
++        if uncaptured:
++            parts.append(_build_tool_summary(uncaptured))
++        if candidates and candidates_summary.strip():
++            parts.append(candidates_summary.strip())
++        return "\n\n".join(dict.fromkeys(parts))
+     body = ""
+     # ① 无命中不倾倒：检索类工具 found=False（未达匹配阈值）时，其原始候选与
+     # 问题无关，直接进降级输出会让天马行空问题收到无关 FAQ 原文
+@@ -2875,10 +2907,11 @@
+     "query_course_selection": {
+         "title": "选课情况",
+         "items_key": "selections",
+-        "columns": ["课程", "教师", "学分", "状态"],
++        "columns": ["课程", "教师", "学分", "状态", "时间", "地点"],
+         "row": lambda r: [
+             str(r.get("course_name", "") or ""), str(r.get("teacher", "") or ""),
+             str(r.get("credits", 0) or 0), str(r.get("status", "") or "已选"),
++            str(r.get("time", "") or ""), str(r.get("location", "") or ""),
+         ],
+     },
+     "query_activities": {
+@@ -3301,7 +3334,8 @@
+             if exact:
+                 lines.append(
+                     f"【指定课程直查·共{len(req)}个班级，全部为该课程全部班级（非培养方案推荐），"
+-                    f"回答时必须逐班列全所有 {len(req)} 个班级，不得遗漏、合并同老师班级或只挑高分班；"
++                    f"全部 {len(req)} 个班级的数据由卡片完整保留，正文按问题解释，不重复整表；"
++                    f"没有对应数据卡时才在正文列全，不得遗漏、合并同老师班级或只挑高分班；"
+                     f"不得使用必修/选修/方案学期等培养方案措辞】"
+                 )
+                 _dump(req)

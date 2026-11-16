@@ -1,0 +1,28 @@
+{
+  "教密是谁": {
+    "identity_template": null,
+    "private_query": false,
+    "public_query": "SanitizedQuery(text='教密是谁', digest='d2a858e20dde697ad98bc3341085cf49d01e2e251d766a1a554e9ace2e3b9b9c', length_bucket='short')"
+  },
+  "教秘是谁": {
+    "identity_template": null,
+    "private_query": false,
+    "public_query": "SanitizedQuery(text='教秘是谁', digest='b5ce13759b9dc2d80bcb291a977316ae11b99fc26f98faa53112897dff21b6dd', length_bucket='short')"
+  },
+  "我的教秘是谁": {
+    "identity_template": "name",
+    "private_query": false,
+    "public_query": "SanitizedQuery(text='我的教秘是谁', digest='965517e1b0deb0dfb2686e6a90d17453660829d214c65ac71a360ce91dfab999', length_bucket='short')"
+  },
+  "我的教学秘书是谁": {
+    "identity_template": "name",
+    "private_query": false,
+    "public_query": "SanitizedQuery(text='我的教学秘书是谁', digest='3e78f4db8f337827869f3094ca25eaa14fe632f2c03f73d2ebce02f4098d131c', length_bucket='short')"
+  },
+  "计算机学院教秘是谁": {
+    "identity_template": null,
+    "private_query": false,
+    "public_query": "SanitizedQuery(text='计算机学院教秘是谁', digest='1477d0c2cc8ea07b288a5ab6b9e16b0f6b04344ca36e95cab54995c08cf602e4', length_bucket='short')"
+  },
+  "model_profile": "专业: 信息安全；年级: 2025（大二）"
+}

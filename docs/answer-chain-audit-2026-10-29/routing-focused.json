@@ -1,0 +1,89 @@
+{
+  "profile_for_model": "学号: SYNTHETIC-ONLY；年级: 2025（大二）",
+  "empty_room_fallback": {
+    "帮我找个空教室": [
+      {
+        "tool": "find_empty_room",
+        "args": {
+          "building": "三教",
+          "time_desc": "今天下午"
+        }
+      }
+    ],
+    "高新B今天10:00到12:00空教室": [
+      {
+        "tool": "find_empty_room",
+        "args": {
+          "building": "高新",
+          "time_desc": "今天"
+        }
+      }
+    ],
+    "二教空教室": [
+      {
+        "tool": "find_empty_room",
+        "args": {
+          "building": "二教",
+          "time_desc": "今天下午"
+        }
+      }
+    ]
+  },
+  "教密是谁": {
+    "fallback": [
+      {
+        "tool": "search_faq",
+        "args": {
+          "query": "教密是谁"
+        }
+      }
+    ],
+    "campus_marker": false,
+    "misconduct_refusal": false,
+    "no_faq_hit_routes_to_world": true
+  },
+  "教秘是谁": {
+    "fallback": [
+      {
+        "tool": "search_faq",
+        "args": {
+          "query": "教秘是谁"
+        }
+      }
+    ],
+    "campus_marker": false,
+    "misconduct_refusal": false,
+    "no_faq_hit_routes_to_world": true
+  },
+  "我的教学秘书是谁": {
+    "fallback": [
+      {
+        "tool": "search_faq",
+        "args": {
+          "query": "我的教学秘书是谁"
+        }
+      }
+    ],
+    "campus_marker": false,
+    "misconduct_refusal": false,
+    "no_faq_hit_routes_to_world": true
+  },
+  "计算机学院教学秘书是谁": {
+    "fallback": [
+      {
+        "tool": "search_faq",
+        "args": {
+          "query": "计算机学院教学秘书是谁"
+        }
+      }
+    ],
+    "campus_marker": true,
+    "misconduct_refusal": false,
+    "no_faq_hit_routes_to_world": true
+  },
+  "cards": {
+    "source_rows": 30,
+    "card_rows": 30,
+    "query_aware_parameter": false
+  }
+}

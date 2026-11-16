@@ -1,0 +1,19 @@
+{
+  "live": {
+    "http_status": 200,
+    "status": "ok"
+  },
+  "ready": {
+    "http_status": 200,
+    "status": "ready"
+  },
+  "web_index_matches_build": true,
+  "public_course_query": {
+    "terminal": "answer.completed",
+    "cards": [],
+    "answer_chars": 305,
+    "markdown_table": false
+  },
+  "logout_status": 200,
+  "revoked_status": 401
+}

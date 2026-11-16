@@ -1,0 +1,823 @@
+{
+  "basis": {
+    "database": "data/course_data.db",
+    "sqlite_mode": "ro",
+    "sha256": "a8cdbaba2b7e042de9258ba277513578ed530e61f669d21796005355efe3bb04",
+    "production_hash_match_confirmed_by_root": true,
+    "course_unit": "normalized course name; does not establish equivalent syllabus or current offering",
+    "reviews": "only aggregates; no authors, full review text, or personal academic data exported"
+  },
+  "table_counts": {
+    "courses": 5667,
+    "reviews": 44418,
+    "course_rates": 5512,
+    "course_terms": 13613,
+    "teachers": 2982,
+    "programs": 633,
+    "program_courses": 45416
+  },
+  "course_type_distribution": {
+    "一般通识": {
+      "pages": 54,
+      "normalized_course_names": 42,
+      "review_rows": 214,
+      "rated_pages": 54,
+      "names_in_general_match": 42,
+      "names_in_broad_pool": 7,
+      "names_outside_2025_cs_generic_program": 41,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 14,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 14
+    },
+    "专业硕士": {
+      "pages": 56,
+      "normalized_course_names": 35,
+      "review_rows": 193,
+      "rated_pages": 55,
+      "names_in_general_match": 0,
+      "names_in_broad_pool": 3,
+      "names_outside_2025_cs_generic_program": 34,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 5,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 4
+    },
+    "体育选项": {
+      "pages": 231,
+      "normalized_course_names": 81,
+      "review_rows": 1596,
+      "rated_pages": 231,
+      "names_in_general_match": 81,
+      "names_in_broad_pool": 13,
+      "names_outside_2025_cs_generic_program": 81,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 114,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 58
+    },
+    "全校公修": {
+      "pages": 9,
+      "normalized_course_names": 9,
+      "review_rows": 17,
+      "rated_pages": 9,
+      "names_in_general_match": 4,
+      "names_in_broad_pool": 1,
+      "names_outside_2025_cs_generic_program": 9,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 1,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 1
+    },
+    "双学位": {
+      "pages": 1,
+      "normalized_course_names": 1,
+      "review_rows": 31,
+      "rated_pages": 1,
+      "names_in_general_match": 0,
+      "names_in_broad_pool": 0,
+      "names_outside_2025_cs_generic_program": 0,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 0,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 0
+    },
+    "双学位课程": {
+      "pages": 23,
+      "normalized_course_names": 17,
+      "review_rows": 50,
+      "rated_pages": 22,
+      "names_in_general_match": 0,
+      "names_in_broad_pool": 2,
+      "names_outside_2025_cs_generic_program": 16,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 2,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 2
+    },
+    "微专课程": {
+      "pages": 1,
+      "normalized_course_names": 1,
+      "review_rows": 1,
+      "rated_pages": 1,
+      "names_in_general_match": 0,
+      "names_in_broad_pool": 0,
+      "names_outside_2025_cs_generic_program": 1,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 0,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 0
+    },
+    "未知": {
+      "pages": 7,
+      "normalized_course_names": 7,
+      "review_rows": 12,
+      "rated_pages": 7,
+      "names_in_general_match": 0,
+      "names_in_broad_pool": 2,
+      "names_outside_2025_cs_generic_program": 7,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 0,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 0
+    },
+    "本科计划内/全校公修": {
+      "pages": 7,
+      "normalized_course_names": 5,
+      "review_rows": 18,
+      "rated_pages": 7,
+      "names_in_general_match": 3,
+      "names_in_broad_pool": 0,
+      "names_outside_2025_cs_generic_program": 5,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 1,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 1
+    },
+    "本科计划内课程": {
+      "pages": 3483,
+      "normalized_course_names": 1003,
+      "review_rows": 32524,
+      "rated_pages": 3399,
+      "names_in_general_match": 141,
+      "names_in_broad_pool": 163,
+      "names_outside_2025_cs_generic_program": 925,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 814,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 344
+    },
+    "核心通识": {
+      "pages": 520,
+      "normalized_course_names": 248,
+      "review_rows": 3576,
+      "rated_pages": 500,
+      "names_in_general_match": 248,
+      "names_in_broad_pool": 30,
+      "names_outside_2025_cs_generic_program": 244,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 155,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 134
+    },
+    "研究生课": {
+      "pages": 6,
+      "normalized_course_names": 6,
+      "review_rows": 8,
+      "rated_pages": 6,
+      "names_in_general_match": 0,
+      "names_in_broad_pool": 1,
+      "names_outside_2025_cs_generic_program": 6,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 0,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 0
+    },
+    "研究生课程": {
+      "pages": 1141,
+      "normalized_course_names": 700,
+      "review_rows": 5050,
+      "rated_pages": 1091,
+      "names_in_general_match": 1,
+      "names_in_broad_pool": 64,
+      "names_outside_2025_cs_generic_program": 696,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 183,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 144
+    },
+    "素能拓展课程": {
+      "pages": 70,
+      "normalized_course_names": 43,
+      "review_rows": 636,
+      "rated_pages": 69,
+      "names_in_general_match": 3,
+      "names_in_broad_pool": 10,
+      "names_outside_2025_cs_generic_program": 43,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 35,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 28
+    },
+    "综合素质类课程": {
+      "pages": 11,
+      "normalized_course_names": 10,
+      "review_rows": 34,
+      "rated_pages": 11,
+      "names_in_general_match": 9,
+      "names_in_broad_pool": 0,
+      "names_outside_2025_cs_generic_program": 10,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 2,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 2
+    },
+    "自由选修课程": {
+      "pages": 2,
+      "normalized_course_names": 2,
+      "review_rows": 7,
+      "rated_pages": 2,
+      "names_in_general_match": 0,
+      "names_in_broad_pool": 1,
+      "names_outside_2025_cs_generic_program": 2,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 1,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 1
+    },
+    "英语拓展课程": {
+      "pages": 44,
+      "normalized_course_names": 17,
+      "review_rows": 450,
+      "rated_pages": 43,
+      "names_in_general_match": 17,
+      "names_in_broad_pool": 7,
+      "names_outside_2025_cs_generic_program": 17,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 17,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 11
+    },
+    "预科班课程": {
+      "pages": 1,
+      "normalized_course_names": 1,
+      "review_rows": 1,
+      "rated_pages": 1,
+      "names_in_general_match": 1,
+      "names_in_broad_pool": 0,
+      "names_outside_2025_cs_generic_program": 1,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 0,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 0
+    }
+  },
+  "broad_nonprofessional_type_proxy": {
+    "note": "Metadata group for discovery, not a claim that all are easy or nonprofessional; includes practical skills and public science courses",
+    "types": [
+      "核心通识",
+      "一般通识",
+      "素能拓展课程",
+      "英语拓展课程",
+      "综合素质类课程",
+      "全校公修",
+      "本科计划内/全校公修",
+      "自由选修课程"
+    ],
+    "summary": {
+      "pages": 717,
+      "normalized_course_names": 360,
+      "review_rows": 4952,
+      "rated_pages": 695,
+      "names_in_general_match": 317,
+      "names_in_broad_pool": 53,
+      "names_outside_2025_cs_generic_program": 356,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 226,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 187
+    }
+  },
+  "arts_center": {
+    "pages": 56,
+    "normalized_course_names": 54,
+    "review_rows": 729,
+    "rated_pages": 56,
+    "names_in_general_match": 49,
+    "names_in_broad_pool": 6,
+    "names_outside_2025_cs_generic_program": 54,
+    "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 32,
+    "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 32
+  },
+  "general_scope": {
+    "summary": {
+      "pages": 2119,
+      "normalized_course_names": 539,
+      "review_rows": 20586,
+      "rated_pages": 2088,
+      "names_in_general_match": 539,
+      "names_in_broad_pool": 113,
+      "names_outside_2025_cs_generic_program": 514,
+      "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 700,
+      "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 298
+    },
+    "per_type": {
+      "一般通识": {
+        "pages": 54,
+        "normalized_course_names": 42,
+        "review_rows": 214,
+        "rated_pages": 54,
+        "names_in_general_match": 42,
+        "names_in_broad_pool": 7,
+        "names_outside_2025_cs_generic_program": 41,
+        "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 14,
+        "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 14
+      },
+      "体育选项": {
+        "pages": 231,
+        "normalized_course_names": 81,
+        "review_rows": 1596,
+        "rated_pages": 231,
+        "names_in_general_match": 81,
+        "names_in_broad_pool": 13,
+        "names_outside_2025_cs_generic_program": 81,
+        "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 114,
+        "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 58
+      },
+      "全校公修": {
+        "pages": 4,
+        "normalized_course_names": 4,
+        "review_rows": 10,
+        "rated_pages": 4,
+        "names_in_general_match": 4,
+        "names_in_broad_pool": 0,
+        "names_outside_2025_cs_generic_program": 4,
+        "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 1,
+        "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 1
+      },
+      "本科计划内/全校公修": {
+        "pages": 5,
+        "normalized_course_names": 3,
+        "review_rows": 16,
+        "rated_pages": 5,
+        "names_in_general_match": 3,
+        "names_in_broad_pool": 0,
+        "names_outside_2025_cs_generic_program": 3,
+        "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 1,
+        "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 1
+      },
+      "本科计划内课程": {
+        "pages": 1244,
+        "normalized_course_names": 141,
+        "review_rows": 14669,
+        "rated_pages": 1234,
+        "names_in_general_match": 141,
+        "names_in_broad_pool": 57,
+        "names_outside_2025_cs_generic_program": 119,
+        "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 395,
+        "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 78
+      },
+      "核心通识": {
+        "pages": 520,
+        "normalized_course_names": 248,
+        "review_rows": 3576,
+        "rated_pages": 500,
+        "names_in_general_match": 248,
+        "names_in_broad_pool": 30,
+        "names_outside_2025_cs_generic_program": 244,
+        "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 155,
+        "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 134
+      },
+      "研究生课程": {
+        "pages": 1,
+        "normalized_course_names": 1,
+        "review_rows": 1,
+        "rated_pages": 1,
+        "names_in_general_match": 1,
+        "names_in_broad_pool": 0,
+        "names_outside_2025_cs_generic_program": 1,
+        "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 0,
+        "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 0
+      },
+      "素能拓展课程": {
+        "pages": 5,
+        "normalized_course_names": 3,
+        "review_rows": 23,
+        "rated_pages": 5,
+        "names_in_general_match": 3,
+        "names_in_broad_pool": 1,
+        "names_outside_2025_cs_generic_program": 3,
+        "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 1,
+        "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 1
+      },
+      "综合素质类课程": {
+        "pages": 10,
+        "normalized_course_names": 9,
+        "review_rows": 30,
+        "rated_pages": 10,
+        "names_in_general_match": 9,
+        "names_in_broad_pool": 0,
+        "names_outside_2025_cs_generic_program": 9,
+        "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 2,
+        "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 2
+      },
+      "英语拓展课程": {
+        "pages": 44,
+        "normalized_course_names": 17,
+        "review_rows": 450,
+        "rated_pages": 43,
+        "names_in_general_match": 17,
+        "names_in_broad_pool": 7,
+        "names_outside_2025_cs_generic_program": 17,
+        "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 17,
+        "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 11
+      },
+      "预科班课程": {
+        "pages": 1,
+        "normalized_course_names": 1,
+        "review_rows": 1,
+        "rated_pages": 1,
+        "names_in_general_match": 1,
+        "names_in_broad_pool": 0,
+        "names_outside_2025_cs_generic_program": 1,
+        "pages_hw_avg_ge_7_5_and_hw_n_ge_5": 0,
+        "names_with_hw_avg_ge_7_5_and_hw_n_ge_5": 0
+      }
+    },
+    "general_but_plan_foundation_examples": [
+      {
+        "id": 101,
+        "name": "线性代数(B1)",
+        "course_type": "本科计划内课程",
+        "course_level": "通修",
+        "dept": "数学科学学院",
+        "rating_avg": 8.469,
+        "rating_count": 32,
+        "hw_avg": 7.203,
+        "hw_count": 32,
+        "diff_avg": 7.266,
+        "diff_count": 32
+      },
+      {
+        "id": 138,
+        "name": "数学分析(B1)",
+        "course_type": "本科计划内课程",
+        "course_level": "通修",
+        "dept": "数学科学学院",
+        "rating_avg": 9.484,
+        "rating_count": 31,
+        "hw_avg": 6.661,
+        "hw_count": 31,
+        "diff_avg": 5.71,
+        "diff_count": 31
+      },
+      {
+        "id": 210,
+        "name": "大学物理-基础实验",
+        "course_type": "本科计划内课程",
+        "course_level": "通修",
+        "dept": "物理实验教学中心",
+        "rating_avg": 3.144,
+        "rating_count": 132,
+        "hw_avg": 2.943,
+        "hw_count": 132,
+        "diff_avg": 5.254,
+        "diff_count": 132
+      },
+      {
+        "id": 249,
+        "name": "电磁学C",
+        "course_type": "本科计划内课程",
+        "course_level": "通修",
+        "dept": "物理学院",
+        "rating_avg": 5.377,
+        "rating_count": 53,
+        "hw_avg": 5.472,
+        "hw_count": 53,
+        "diff_avg": 5.642,
+        "diff_count": 53
+      }
+    ],
+    "arts_exclusions": [
+      {
+        "id": 1961,
+        "name": "电影中的音乐",
+        "course_type": "研究生课程",
+        "course_level": "硕士",
+        "dept": "艺术教学中心",
+        "rating_avg": 9.5,
+        "rating_count": 2,
+        "hw_avg": 10.0,
+        "hw_count": 2,
+        "diff_avg": 10.0,
+        "diff_count": 2
+      },
+      {
+        "id": 3084,
+        "name": "电影中的音乐",
+        "course_type": "研究生课程",
+        "course_level": "硕士",
+        "dept": "艺术教学中心",
+        "rating_avg": 10.0,
+        "rating_count": 1,
+        "hw_avg": 10.0,
+        "hw_count": 1,
+        "diff_avg": 10.0,
+        "diff_count": 1
+      },
+      {
+        "id": 3339,
+        "name": "新媒体视觉艺术：从数字影像到AI绘画",
+        "course_type": "素能拓展课程",
+        "course_level": "自由选修",
+        "dept": "艺术教学中心",
+        "rating_avg": 8.5,
+        "rating_count": 6,
+        "hw_avg": 9.417,
+        "hw_count": 6,
+        "diff_avg": 9.417,
+        "diff_count": 6
+      },
+      {
+        "id": 3428,
+        "name": "创意素描",
+        "course_type": "研究生课程",
+        "course_level": "硕士",
+        "dept": "艺术教学中心",
+        "rating_avg": 4.333,
+        "rating_count": 3,
+        "hw_avg": 8.833,
+        "hw_count": 3,
+        "diff_avg": 8.833,
+        "diff_count": 3
+      },
+      {
+        "id": 5267,
+        "name": "综合绘画创作",
+        "course_type": "研究生课程",
+        "course_level": "硕士",
+        "dept": "艺术教学中心",
+        "rating_avg": 9.5,
+        "rating_count": 2,
+        "hw_avg": 10.0,
+        "hw_count": 2,
+        "diff_avg": 10.0,
+        "diff_count": 2
+      },
+      {
+        "id": 5387,
+        "name": "设计素描",
+        "course_type": "研究生课程",
+        "course_level": "硕士",
+        "dept": "艺术教学中心",
+        "rating_avg": 10.0,
+        "rating_count": 1,
+        "hw_avg": 10.0,
+        "hw_count": 1,
+        "diff_avg": 6.5,
+        "diff_count": 1
+      }
+    ]
+  },
+  "broad_candidate_pool": {
+    "sql_page_limit": 400,
+    "retained_distinct_names": 288,
+    "min_raw_rating": 10.0,
+    "max_raw_rating": 10.0,
+    "retained_small_samples_lt_5": 175,
+    "arts_names": 6,
+    "missing_well_reviewed_arts_examples": [
+      {
+        "id": 4683,
+        "name": "交响乐赏析",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 9.693,
+        "rating_count": 88,
+        "hw_avg": 9.92,
+        "hw_count": 88,
+        "diff_avg": 9.722,
+        "diff_count": 88
+      },
+      {
+        "id": 2211,
+        "name": "当代科技艺术",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 8.739,
+        "rating_count": 46,
+        "hw_avg": 9.141,
+        "hw_count": 46,
+        "diff_avg": 9.315,
+        "diff_count": 46
+      },
+      {
+        "id": 1884,
+        "name": "电影音乐艺术",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 5.395,
+        "rating_count": 43,
+        "hw_avg": 7.791,
+        "hw_count": 43,
+        "diff_avg": 8.128,
+        "diff_count": 43
+      },
+      {
+        "id": 4894,
+        "name": "歌唱艺术",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 8.561,
+        "rating_count": 41,
+        "hw_avg": 10.0,
+        "hw_count": 41,
+        "diff_avg": 9.317,
+        "diff_count": 41
+      },
+      {
+        "id": 5312,
+        "name": "西方油画艺术赏析",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 9.821,
+        "rating_count": 39,
+        "hw_avg": 9.91,
+        "hw_count": 39,
+        "diff_avg": 9.731,
+        "diff_count": 39
+      },
+      {
+        "id": 1885,
+        "name": "油画技法",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 9.871,
+        "rating_count": 31,
+        "hw_avg": 8.048,
+        "hw_count": 31,
+        "diff_avg": 7.065,
+        "diff_count": 31
+      },
+      {
+        "id": 5263,
+        "name": "绘画基础(素描)",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 4.129,
+        "rating_count": 31,
+        "hw_avg": 8.177,
+        "hw_count": 31,
+        "diff_avg": 5.935,
+        "diff_count": 31
+      },
+      {
+        "id": 4766,
+        "name": "日本美术导览",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 7.621,
+        "rating_count": 29,
+        "hw_avg": 9.879,
+        "hw_count": 29,
+        "diff_avg": 9.759,
+        "diff_count": 29
+      },
+      {
+        "id": 3007,
+        "name": "欧阳询楷书技法训练",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 8.385,
+        "rating_count": 26,
+        "hw_avg": 9.596,
+        "hw_count": 26,
+        "diff_avg": 6.635,
+        "diff_count": 26
+      },
+      {
+        "id": 3836,
+        "name": "西方音乐通史",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 8.462,
+        "rating_count": 26,
+        "hw_avg": 8.212,
+        "hw_count": 26,
+        "diff_avg": 8.115,
+        "diff_count": 26
+      },
+      {
+        "id": 3012,
+        "name": "艺术的启示",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 6.8,
+        "rating_count": 20,
+        "hw_avg": 10.0,
+        "hw_count": 20,
+        "diff_avg": 9.65,
+        "diff_count": 20
+      },
+      {
+        "id": 3345,
+        "name": "宋代美学",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 8.053,
+        "rating_count": 19,
+        "hw_avg": 8.605,
+        "hw_count": 19,
+        "diff_avg": 7.789,
+        "diff_count": 19
+      },
+      {
+        "id": 3014,
+        "name": "钢琴演奏入门",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 9.111,
+        "rating_count": 18,
+        "hw_avg": 8.833,
+        "hw_count": 18,
+        "diff_avg": 6.694,
+        "diff_count": 18
+      },
+      {
+        "id": 3838,
+        "name": "音乐来信——走进交响世界",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 7.611,
+        "rating_count": 18,
+        "hw_avg": 9.222,
+        "hw_count": 18,
+        "diff_avg": 8.639,
+        "diff_count": 18
+      },
+      {
+        "id": 2805,
+        "name": "戏剧游戏与表演体验",
+        "course_type": "核心通识",
+        "course_level": "通修",
+        "dept": "艺术教学中心",
+        "rating_avg": 8.294,
+        "rating_count": 17,
+        "hw_avg": 8.353,
+        "hw_count": 17,
+        "diff_avg": 7.324,
+        "diff_count": 17
+      }
+    ]
+  },
+  "dimension_coverage": {
+    "pages": 5512,
+    "diff_present": 5509,
+    "hw_present": 5509,
+    "score_present": 5509,
+    "gain_present": 5509,
+    "rated": 5509,
+    "hw_ge5": 2421
+  },
+  "dimension_distributions": {
+    "difficulty": [
+      {
+        "value": "中等",
+        "n": 21039
+      },
+      {
+        "value": "简单",
+        "n": 13031
+      },
+      {
+        "value": "困难",
+        "n": 9724
+      },
+      {
+        "value": "",
+        "n": 624
+      }
+    ],
+    "homework": [
+      {
+        "value": "很少",
+        "n": 20583
+      },
+      {
+        "value": "中等",
+        "n": 17320
+      },
+      {
+        "value": "很多",
+        "n": 5891
+      },
+      {
+        "value": "",
+        "n": 624
+      }
+    ]
+  },
+  "generic_program_example": {
+    "program": {
+      "id": 3011,
+      "name": "计算机科学与技术专业培养方案",
+      "grade": "2025级"
+    },
+    "rows": 85,
+    "art_names_in_plan": 0,
+    "general_rows": [
+      {
+        "name": "大学生心理学",
+        "category": "通修课程/核心通识课程/核心通识必修课/心理健康",
+        "required": "必修",
+        "course_id": 1035
+      },
+      {
+        "name": "大学生国家安全教育",
+        "category": "通修课程/核心通识课程/核心通识必修课/安全教育",
+        "required": "必修",
+        "course_id": 2207
+      },
+      {
+        "name": "“科学与社会”研讨课",
+        "category": "通修课程/核心通识课程/核心通识必修课/研讨课程",
+        "required": "必修",
+        "course_id": 1497
+      },
+      {
+        "name": "艺术实践",
+        "category": "通修课程/核心通识课程/核心通识必修课/艺术实践",
+        "required": "必修",
+        "course_id": null
+      }
+    ]
+  },
+  "review_latest_term_entries": [
+    {
+      "term": "2026春",
+      "n": 2664
+    }
+  ],
+  "not_verified": [
+    "Current-semester offering",
+    "Enrollment eligibility and seats",
+    "Actual latest upstream review date",
+    "Attendance/exam/project frequency: no structured fields exist"
+  ]
+}

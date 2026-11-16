@@ -1,0 +1,59 @@
+{
+  "mode": "live-model-synthetic-tools",
+  "grading_version": 3,
+  "embedding": "api",
+  "retrieval": "synthetic empty",
+  "account": "synthetic",
+  "source": "working tree",
+  "cases": [
+    {
+      "id": "W05",
+      "query": "你能帮我做什么，能查学校活动吗",
+      "raw_intent": {
+        "intent": "活动推荐",
+        "top3": [
+          {
+            "intent": "活动推荐",
+            "score": 0.714
+          },
+          {
+            "intent": "选课冲突",
+            "score": 0.608
+          },
+          {
+            "intent": "关于小蜗",
+            "score": 0.5963
+          }
+        ],
+        "method": "embedding"
+      },
+      "intent": "闲聊",
+      "effective_query": "你能帮我做什么，能查学校活动吗",
+      "rewritten_query": "",
+      "rewrite_fallback": true,
+      "decision": "compose",
+      "tools": [],
+      "calls": [],
+      "clarification": "",
+      "answer": "可以。我能帮你查询校园活动和公开办事信息；登录后还能查课表、成绩、第二课堂进度，或帮你管理日程。直接告诉我想查什么就好。",
+      "rounds": 0,
+      "thoughts": [
+        {
+          "round": 0,
+          "decision": "compose",
+          "reason": "停止请求或对话回应，无需读取数据"
+        }
+      ],
+      "llm_down": false,
+      "elapsed_ms": 9,
+      "mode": "live-model-synthetic-tools",
+      "retrieval_queries": [],
+      "errors": []
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed_ids": []
+  }
+}

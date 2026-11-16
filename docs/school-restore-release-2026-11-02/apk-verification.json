@@ -1,0 +1,17 @@
+{
+  "filename": "xiaowa-1.3.4-debug.apk",
+  "version": "1.3.4",
+  "versionCode": 13,
+  "bytes": 39122115,
+  "sha256": "6fd4fc051f96dd209e7aa34cc0ed5c2fbd146b672135ae3425875fcc144a498f",
+  "apiBase": "https://150.158.32.37/api/v1",
+  "signerSha256": "d69536a1eb923ef1bdec984c3c7db74ea9688113c169998f78e2df44b5b12a1d",
+  "sameSignerAs": "1.3.3",
+  "forbiddenAssets": [],
+  "nativeUnitTests": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

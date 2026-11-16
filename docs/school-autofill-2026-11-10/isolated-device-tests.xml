@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="cn.xiaowo.app.SchoolAutofillWebViewDeviceTest" tests="16" failures="0" errors="0" skipped="0" time="13.274" timestamp="2026-11-10T15:48:23" hostname="localhost">
+  <properties>
+    <property name="device" value="PLA-AL10 - 12" />
+    <property name="flavor" value="" />
+    <property name="project" value=":credential-vault-test" />
+  </properties>
+  <testcase name="repeatedSameLoginErrorClearsEverySubmittedCandidate" classname="cn.xiaowo.app.SchoolAutofillWebViewDeviceTest" time="1.672" />
+  <testcase name="unconsentedFormNeverSendsPasswordCapture" classname="cn.xiaowo.app.SchoolAutofillWebViewDeviceTest" time="1.276" />
+  <testcase name="foreignOriginReceivesNeitherBridgeNorScriptState" classname="cn.xiaowo.app.SchoolAutofillWebViewDeviceTest" time="0.71" />
+  <testcase name="invisibleNativeWebViewStillCompletesAutomaticFormSubmission" classname="cn.xiaowo.app.SchoolAutofillWebViewDeviceTest" time="0.733" />
+  <testcase name="sameOriginIframeCannotSupplyCredentials" classname="cn.xiaowo.app.SchoolAutofillWebViewDeviceTest" time="0.733" />
+  <testcase name="revokedConsentRejectsAlreadyPendingFillReply" classname="cn.xiaowo.app.SchoolAutofillWebViewDeviceTest" time="1.338" />
+  <testcase name="javascriptLoginButtonCapturesWithoutNativeFormSubmit" classname="cn.xiaowo.app.SchoolAutofillWebViewDeviceTest" time="0.708" />
+  <testcase name="challengeLeavesSubmissionToTheUser" classname="cn.xiaowo.app.SchoolAutofillWebViewDeviceTest" time="0.708" />
+  <testcase name="smsButtonDoesNotCapturePasswordFields" classname="cn.xiaowo.app.SchoolAutofillWebViewDeviceTest" time="0.76" />
+  <testcase name="actualBridgeFillsCapturesAndSubmitsOnlyOnce" classname="cn.xiaowo.app.SchoolAutofillWebViewDeviceTest" time="0.785" />
+  <testcase name="tamperingFailsClosedAndRemovesRecord" classname="cn.xiaowo.app.SchoolCredentialVaultDeviceTest" time="0.281" />
+  <testcase name="encryptsBothFieldsAndSurvivesSchoolProcessRestart" classname="cn.xiaowo.app.SchoolCredentialVaultDeviceTest" time="0.607" />
+  <testcase name="interruptedAtomicWriteRecoversPreviousCiphertext" classname="cn.xiaowo.app.SchoolCredentialVaultDeviceTest" time="0.052" />
+  <testcase name="missingKeyFailsClosedAndCanSaveAgain" classname="cn.xiaowo.app.SchoolCredentialVaultDeviceTest" time="0.053" />
+  <testcase name="temporaryStorageFailurePreservesSavedCredentials" classname="cn.xiaowo.app.SchoolCredentialVaultDeviceTest" time="0.078" />
+  <testcase name="mainProcessCannotReadOrWritePasswords" classname="cn.xiaowo.app.SchoolCredentialVaultDeviceTest" time="0.0" />
+</testsuite>

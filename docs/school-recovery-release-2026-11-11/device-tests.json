@@ -1,0 +1,188 @@
+{
+  "tests": 30,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "class": "cn.xiaowo.app.SchoolAutofillWebViewDeviceTest",
+      "name": "repeatedSameLoginErrorClearsEverySubmittedCandidate",
+      "seconds": "0.766",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolAutofillWebViewDeviceTest",
+      "name": "unconsentedFormNeverSendsPasswordCapture",
+      "seconds": "0.697",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolAutofillWebViewDeviceTest",
+      "name": "foreignOriginReceivesNeitherBridgeNorScriptState",
+      "seconds": "0.709",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolAutofillWebViewDeviceTest",
+      "name": "invisibleNativeWebViewStillCompletesAutomaticFormSubmission",
+      "seconds": "0.759",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolAutofillWebViewDeviceTest",
+      "name": "sameOriginIframeCannotSupplyCredentials",
+      "seconds": "0.735",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolAutofillWebViewDeviceTest",
+      "name": "revokedConsentRejectsAlreadyPendingFillReply",
+      "seconds": "0.682",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolAutofillWebViewDeviceTest",
+      "name": "javascriptLoginButtonCapturesWithoutNativeFormSubmit",
+      "seconds": "0.681",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolAutofillWebViewDeviceTest",
+      "name": "challengeLeavesSubmissionToTheUser",
+      "seconds": "0.782",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolAutofillWebViewDeviceTest",
+      "name": "smsButtonDoesNotCapturePasswordFields",
+      "seconds": "0.681",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolAutofillWebViewDeviceTest",
+      "name": "actualBridgeFillsCapturesAndSubmitsOnlyOnce",
+      "seconds": "0.732",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolCredentialVaultDeviceTest",
+      "name": "tamperingFailsClosedAndRemovesRecord",
+      "seconds": "0.203",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolCredentialVaultDeviceTest",
+      "name": "encryptsBothFieldsAndSurvivesSchoolProcessRestart",
+      "seconds": "0.48",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolCredentialVaultDeviceTest",
+      "name": "interruptedAtomicWriteRecoversPreviousCiphertext",
+      "seconds": "0.027",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolCredentialVaultDeviceTest",
+      "name": "missingKeyFailsClosedAndCanSaveAgain",
+      "seconds": "0.054",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolCredentialVaultDeviceTest",
+      "name": "temporaryStorageFailurePreservesSavedCredentials",
+      "seconds": "0.079",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolCredentialVaultDeviceTest",
+      "name": "mainProcessCannotReadOrWritePasswords",
+      "seconds": "0.001",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryIpcDeviceTest",
+      "name": "pendingManualOpenBlocksRecoveryUntilExplicitCancellation",
+      "seconds": "0.431",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryIpcDeviceTest",
+      "name": "parallelRecoverDoesNotCreateASecondSchoolBrowser",
+      "seconds": "0.68",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryIpcDeviceTest",
+      "name": "invalidIdentityIsRejectedWithoutCreatingAnActiveSession",
+      "seconds": "0.58",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryIpcDeviceTest",
+      "name": "closeResolvesPendingRecoveryOnceAndDeniesSubsequentCookieAndStatusAccess",
+      "seconds": "0.657",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryWebViewDeviceTest",
+      "name": "detachedServiceBrowserReusesSyntheticSchoolStateWithoutPassword",
+      "seconds": "0.303",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryWebViewDeviceTest",
+      "name": "differentOwnerNeverReceivesSavedPassword",
+      "seconds": "0.23",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryWebViewDeviceTest",
+      "name": "missingSavedAccountRequestsInteractionInsteadOfSubmitting",
+      "seconds": "0.179",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryWebViewDeviceTest",
+      "name": "cancelledSessionRejectsLateLandingAndRendererCallbacks",
+      "seconds": "0.077",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryWebViewDeviceTest",
+      "name": "javascriptDialogRequiresInteractionWithoutAWindow",
+      "seconds": "0.254",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryWebViewDeviceTest",
+      "name": "detachedServiceBrowserStopsAtChallengeWithoutSubmitting",
+      "seconds": "0.331",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryWebViewDeviceTest",
+      "name": "incorrectPasswordStopsAfterOneAutomaticAttempt",
+      "seconds": "0.329",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryWebViewDeviceTest",
+      "name": "manualSessionFillsSavedAccountWithoutAutomaticSubmission",
+      "seconds": "0.328",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryWebViewDeviceTest",
+      "name": "challengeAfterSubmissionPreservesAttemptBudgetBeforeClosing",
+      "seconds": "0.278",
+      "passed": true
+    },
+    {
+      "class": "cn.xiaowo.app.SchoolRecoveryWebViewDeviceTest",
+      "name": "detachedServiceBrowserUsesRealDomBridgeAndJavascriptLoginButton",
+      "seconds": "0.305",
+      "passed": true
+    }
+  ]
+}

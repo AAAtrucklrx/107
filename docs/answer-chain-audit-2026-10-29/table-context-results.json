@@ -1,0 +1,23 @@
+{
+  "table_row_count": 100,
+  "question_projection_supported": false,
+  "history_message_count": 2,
+  "assistant_metadata_keys": [
+    "answer_id",
+    "mode",
+    "claims",
+    "sources",
+    "limitations"
+  ],
+  "next_turn_history": [
+    {
+      "role": "user",
+      "content": "我的方案需要多少必修课？"
+    },
+    {
+      "role": "assistant",
+      "content": "已读取方案，详见下方课程清单。"
+    }
+  ],
+  "next_turn_has_second_course": false
+}

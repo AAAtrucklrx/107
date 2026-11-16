@@ -1,0 +1,13 @@
+const fs = require('fs');
+const ts = require('node:module');
+const source = fs.readFileSync(require('path').resolve(__dirname, '../../frontend/src/workspaces/ChatWorkspace.tsx'),'utf8');
+const start = source.indexOf('    if (event.type === "answer.completed") {');
+const end = source.indexOf('    if (event.type === "run.cancelled") {', start);
+const block = source.slice(start, end);
+const js = ts.stripTypeScriptTypes(`function apply(event, data, assistantId, withStage, emitMascot, emitPetFeedback, activeRun, setBusy, setMessages, authenticated, reloadHistory, persistLocal, conversationId, selectedMode) { ${block} }`);
+const apply = new Function(js+'\nreturn apply;')();
+let messages=[{id:'assistant-audit',content:'经核实事实一。[1]\n\n经核实事实二。[2]',role:'assistant',status:'streaming'}];
+const noop = ()=>{};
+const data={terminal_reason:'web_evidence_confirmed',claims:[{text:'未经证实且已过滤的声明',status:'insufficient'},{text:'经核实事实二。',status:'confirmed'}],sources:[]};
+apply({type:'answer.completed'},data,'assistant-audit',m=>m,noop,noop,{current:'run-audit'},noop,fn=>{messages=fn(messages);},true,noop,noop,'conversation-audit','auto');
+console.log(JSON.stringify({actual_handler_from_source:true,result:messages[0].content,discarded_full_markdown:messages[0].content !== '经核实事实一。[1]\n\n经核实事实二。[2]'},null,2));

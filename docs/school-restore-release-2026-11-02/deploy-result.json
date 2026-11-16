@@ -1,0 +1,8 @@
+{
+  "result": "deployed",
+  "live": 200,
+  "hashes_match": true,
+  "files": 489,
+  "backend_files": 7,
+  "backup": "/var/backups/xiaowa-encrypted/releases/school-restore-20261101T165214Z.tar.gcm"
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.xiaowo.app.SchoolCredentialPolicyTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-10T15:47:44" hostname="robowalker-lrx" time="0.016">
+  <properties/>
+  <testcase name="verifiesAccountWithoutChangingPassword" classname="cn.xiaowo.app.SchoolCredentialPolicyTest" time="0.007"/>
+  <testcase name="rejectsTruncationExtraBytesAndHostileLengths" classname="cn.xiaowo.app.SchoolCredentialPolicyTest" time="0.003"/>
+  <testcase name="rejectsWrongAccountAndUnboundedInput" classname="cn.xiaowo.app.SchoolCredentialPolicyTest" time="0.003"/>
+  <testcase name="storageFailureIsNotEvidenceOfBadCredentials" classname="cn.xiaowo.app.SchoolCredentialPolicyTest" time="0.001"/>
+  <testcase name="rejectsInvalidUtf8RatherThanChangingThePassword" classname="cn.xiaowo.app.SchoolCredentialPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

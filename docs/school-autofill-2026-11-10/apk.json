@@ -1,0 +1,19 @@
+{
+  "version": "1.3.12",
+  "versionCode": 21,
+  "bytes": 48174809,
+  "sha256": "589ec06459ba56d629e868acc622a46a23d74ff6f150401187b59c7aa348d256",
+  "certificate_sha256": "d69536a1eb923ef1bdec984c3c7db74ea9688113c169998f78e2df44b5b12a1d",
+  "api_base": "https://xn--fiqy8y78zk5k.com/api/v1",
+  "frontend_tests": 559,
+  "native_unit_tests": 55,
+  "isolated_device_tests": 16,
+  "build_css_rules": 18,
+  "device": "Huawei PLA-AL10 Android 12",
+  "installed": true,
+  "installed_version": "1.3.12",
+  "installed_version_code": 21,
+  "last_update_time": "2026-11-10 23:49:44",
+  "device_launch": "MainActivity active; app process confirmed",
+  "real_school_login": "User verification pending; no real password or SMS accessed"
+}

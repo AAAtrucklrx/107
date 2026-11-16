@@ -1,0 +1,12 @@
+{
+  "version": "1.3.10",
+  "versionCode": 19,
+  "size_bytes": 45864864,
+  "sha256": "110daccdd8b90febd47116a1d868cd5dd0076cdb7d1239bd34538e36e9372d2a",
+  "config": {
+    "mode": "release",
+    "apiBase": "https://xn--fiqy8y78zk5k.com/api/v1"
+  },
+  "wallpaper_included": true,
+  "frontend_tests": 503
+}
