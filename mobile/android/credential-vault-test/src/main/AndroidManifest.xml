@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:name="cn.xiaowo.app.SyntheticSchoolApplication" android:label="School vault synthetic test" android:allowBackup="false" android:fullBackupContent="false">
+        <service android:name="cn.xiaowo.app.SyntheticVaultService" android:process=":school" android:exported="false" />
+        <service android:name="cn.xiaowo.app.SyntheticRecoveryService" android:process=":school" android:exported="false" />
+        <service android:name="cn.xiaowo.app.SchoolSessionService" android:process=":school" android:exported="false" />
+        <activity android:name="cn.xiaowo.app.SyntheticFormActivity" android:exported="false" />
+    </application>
+</manifest>

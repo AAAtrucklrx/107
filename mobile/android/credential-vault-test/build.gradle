@@ -1,0 +1,47 @@
+// Deliberately separate UID/applicationId: these destructive synthetic tests never target cn.xiaowo.app.
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'cn.xiaowo.app'
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId 'cn.xiaowo.vaulttest'
+        minSdkVersion 28
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName '1.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+    sourceSets {
+        main.java.srcDirs = ['src/main/java', layout.buildDirectory.dir('generated/vault/main')]
+        test.java.srcDirs = [layout.buildDirectory.dir('generated/vault/test')]
+        main.res.srcDirs = [layout.buildDirectory.dir('generated/vault/res')]
+    }
+}
+
+// Compile the exact production files without adding the rest of the real app to this test APK.
+tasks.register('prepareVaultSources', Sync) {
+    from('../app/src/main/java') {
+        include 'cn/xiaowo/app/SchoolCredentialVault.java', 'cn/xiaowo/app/SchoolCredentialPolicy.java',
+            'cn/xiaowo/app/SchoolAutofillState.java', 'cn/xiaowo/app/SchoolAutofillScript.java', 'cn/xiaowo/app/SchoolPolicy.java',
+            'cn/xiaowo/app/SchoolBrowserSession.java', 'cn/xiaowo/app/SchoolPageLoadState.java', 'cn/xiaowo/app/LoginSession.java',
+            'cn/xiaowo/app/SchoolSessionService.java', 'cn/xiaowo/app/SchoolLoginActivity.java',
+            'cn/xiaowo/app/SchoolProtocol.java', 'cn/xiaowo/app/SchoolProfileFiles.java'
+        into 'main'
+    }
+    from('../app/src/test/java') { include 'cn/xiaowo/app/SchoolCredentialPolicyTest.java'; into 'test' }
+    from('../app/src/main/res') { include 'raw/school_autofill.js'; into 'res' }
+    into layout.buildDirectory.dir('generated/vault')
+}
+tasks.named('preBuild').configure { dependsOn 'prepareVaultSources' }
+
+dependencies {
+    implementation "androidx.webkit:webkit:$androidxWebkitVersion"
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test:runner:1.6.2"
+}

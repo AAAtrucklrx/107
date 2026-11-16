@@ -1,3 +1,4 @@
+import { Select } from "../ui/Select";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
   ArrowLeft,
@@ -242,14 +243,14 @@ export function AdminToolsWorkspace({ session }: { session: SessionPayload }) {
       <form className="admin-tool-filter" onSubmit={searchCurrent}>
         <label><Search size={16} /><input aria-label="搜索工具管理记录" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜索名称、链接、申请人或记录编号" /></label>
         {section === "applications" && (
-          <select aria-label="申请状态" value={applicationStatus} onChange={(event) => { const value = event.target.value; setApplicationStatus(value); void loadApplications(value, query); }}>
+          <Select aria-label="申请状态" value={applicationStatus} onValueChange={(selectedValue) => { const value = selectedValue; setApplicationStatus(value); void loadApplications(value, query); }}>
             <option value="">全部申请</option><option value="pending">待审核</option><option value="approved">已通过</option><option value="rejected">已驳回</option>
-          </select>
+          </Select>
         )}
         {section === "published" && (
-          <select aria-label="工具状态" value={toolStatus} onChange={(event) => { const value = event.target.value; setToolStatus(value); void loadManagedTools(value, query); }}>
+          <Select aria-label="工具状态" value={toolStatus} onValueChange={(selectedValue) => { const value = selectedValue; setToolStatus(value); void loadManagedTools(value, query); }}>
             <option value="">全部工具</option><option value="active">已上架</option><option value="unpublished">已下架</option>
-          </select>
+          </Select>
         )}
         <button className="secondary-button" type="submit" disabled={loading}>搜索</button>
       </form>

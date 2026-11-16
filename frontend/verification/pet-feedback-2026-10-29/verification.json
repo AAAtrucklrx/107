@@ -1,0 +1,50 @@
+{
+  "frontend": {
+    "testFiles": 39,
+    "passed": 305
+  },
+  "backend": {
+    "passed": 1399,
+    "warnings": 1,
+    "newRoutingTests": 39
+  },
+  "browser": {
+    "viewport": [
+      390,
+      844
+    ],
+    "completedActionObserved": "hop",
+    "verticalTranslationPx": -12.1709,
+    "navigationBubble": "我也跟过来啦。",
+    "consoleErrors": []
+  },
+  "server": {
+    "query": "点评课程“图论”",
+    "createStatus": 200,
+    "tools": [
+      "analyze_teacher"
+    ],
+    "tableRows": 8,
+    "answerDeltaEvents": 66,
+    "completed": true,
+    "seconds": 6.36,
+    "readiness": "ready",
+    "existingApprovedIndex": false
+  },
+  "device": {
+    "install": "Success",
+    "versionName": "1.2.3",
+    "versionCode": 6,
+    "audioAcceptance": "User confirmed: 能听到，声音可以",
+    "testedAction": "poke",
+    "audio": "frog-andi.mp3"
+  },
+  "deviceHistory": [
+    {
+      "install": "Success",
+      "versionName": "1.2.2",
+      "versionCode": 5,
+      "audioAcceptance": "User reported belly poke had no sound; superseded by 1.2.3 original Andi audio."
+    }
+  ]
+}

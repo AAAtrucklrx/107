@@ -1,0 +1,21 @@
+{
+  "apk": "mobile/artifacts/xiaowa-1.2.3-debug.apk",
+  "bytes": 38985406,
+  "sha256": "ab337f1d99db7fe81282aee8a412d987312c13dd1434c042cf53a1537ff950fc",
+  "version": "1.2.3",
+  "versionCode": 6,
+  "build": {
+    "mode": "debug",
+    "apiBase": "https://150.158.32.37/api/v1"
+  },
+  "originalFilesVerified": 455,
+  "andiOriginalIdentical": true,
+  "dupuRemoved": true,
+  "forbiddenFiles": [],
+  "deviceInstall": "Success",
+  "deviceVersionVerified": {
+    "versionName": "1.2.3",
+    "versionCode": 6
+  },
+  "userAudioAcceptance": "能听到，声音可以"
+}

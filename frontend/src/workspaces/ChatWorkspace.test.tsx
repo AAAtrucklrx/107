@@ -1,11 +1,12 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, vi } from "vitest";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { ChatWorkspace } from "./ChatWorkspace";
 import { AppearanceProvider } from "../appearance/AppearanceProvider";
+import { PET_FEEDBACK_EVENT } from "../mascot/events";
 import { listLocalConversations } from "../lib/anonymousHistory";
-import { ApiClientError, apiMutation, streamRunEvents } from "../lib/api";
+import { ApiClientError, apiGet, apiMutation, streamRunEvents } from "../lib/api";
 import type { PublicConfig, SessionPayload, SseEnvelope } from "../types";
 
 const putLocalConversation = vi.fn((_value: unknown) => Promise.resolve());
@@ -85,6 +86,26 @@ const session: SessionPayload = {
   csrf_token: "csrf",
 };
 
+test.each(["tools", "history"])("leaving chat closes the %s drawer without reopening it on return", async (drawer) => {
+  const workspace = (active: boolean) => <Tooltip.Provider><ChatWorkspace config={config} session={session} active={active} seededQuestion="保留的输入" /></Tooltip.Provider>;
+  const view = render(workspace(true));
+  if (drawer === "tools") await userEvent.click(screen.getByRole("button", { name: "校园工具与搜索设置" }));
+  else await act(async () => { window.dispatchEvent(new Event("xiaowo:open-history")); });
+  expect(screen.getByRole("dialog", { name: drawer === "tools" ? "校园工具" : "会话历史" })).toBeInTheDocument();
+  view.rerender(workspace(false));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  view.rerender(workspace(true));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});
+
+test("a global history event while chat is hidden cannot queue a drawer for the next visit", async () => {
+  const workspace = (active: boolean) => <Tooltip.Provider><ChatWorkspace config={config} session={session} active={active} /></Tooltip.Provider>;
+  const view = render(workspace(false));
+  await act(async () => { window.dispatchEvent(new Event("xiaowo:open-history")); });
+  view.rerender(workspace(true));
+  expect(screen.queryByRole("dialog", { name: "会话历史" })).not.toBeInTheDocument();
+});
+
 test("chat renders verified complete segments, citations, and saves anonymous history locally", async () => {
   const user = userEvent.setup();
   render(<Tooltip.Provider><ChatWorkspace config={config} session={session} /></Tooltip.Provider>);
@@ -94,9 +115,45 @@ test("chat renders verified complete segments, citations, and saves anonymous hi
   await waitFor(() => expect(screen.getByText(/已核验的完整回答/)).toBeInTheDocument());
   expect(document.querySelector(".markdown-body sup.cite")).not.toBeNull();
   expect(screen.queryByText("核验证据")).not.toBeInTheDocument();
-  await user.click(screen.getByRole("button", { name: /来源 1/ }));
-  expect(screen.getByRole("link", { name: /教务处来源/ })).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: /查询过程与来源/ }));
+  expect(screen.getByRole("link", { name: /查看原文：教务处来源/ })).toBeInTheDocument();
   expect(putLocalConversation).toHaveBeenCalledTimes(1);
+});
+
+test("completed answers combine sources and limitations without exposing thought reasons", async () => {
+  vi.mocked(streamRunEvents).mockImplementationOnce(async (_path, options) => {
+    options.onEvent({ id: 1, run_id: "run-fixture", type: "thought.step", at: "now", data: { round: 1, decision: "call_tool", reason: "PRIVATE_REASON_MUST_NOT_RENDER" } });
+    options.onEvent({ id: 2, run_id: "run-fixture", type: "answer.completed", at: "now", data: {
+      markdown: "已查询公开资料。", sources: [], claims: [], limitations: ["历史资料可能已过期。"],
+    } });
+  });
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} /></Tooltip.Provider>);
+  await userEvent.type(screen.getByRole("textbox", { name: "向小蛙助手提问" }), "查公开通知");
+  await userEvent.click(screen.getByRole("button", { name: "发送" }));
+  await screen.findByText("已查询公开资料。");
+  expect(screen.queryByRole("button", { name: /思考过程|逐条核查/ })).not.toBeInTheDocument();
+  expect(screen.queryByText("历史资料可能已过期。")).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: /查询过程与来源/ }));
+  expect(screen.getByText("历史资料可能已过期。")).toBeInTheDocument();
+  expect(screen.queryByText("PRIVATE_REASON_MUST_NOT_RENDER")).not.toBeInTheDocument();
+});
+
+test("request boundaries emit pet feedback but streaming tokens and stages do not", async () => {
+  const cues: Array<{ kind: string; id: string }> = [];
+  const record = (event: Event) => cues.push((event as CustomEvent).detail);
+  window.addEventListener(PET_FEEDBACK_EVENT, record);
+  vi.mocked(streamRunEvents).mockImplementationOnce(async (_path, options) => {
+    options.onEvent({ id: 1, run_id: "run-fixture", type: "stage.changed", at: "2026-10-29", data: { stage: "answering" } });
+    for (let n = 0; n < 100; n++) options.onEvent({ id: n + 2, run_id: "run-fixture", type: "answer.delta", at: "2026-10-29", data: { delta: "答" } });
+    options.onEvent({ id: 103, run_id: "run-fixture", type: "answer.completed", at: "2026-10-29", data: { terminal_reason: "completed", claims: [], sources: [] } });
+  });
+  try {
+    render(<Tooltip.Provider><ChatWorkspace config={config} session={session} /></Tooltip.Provider>);
+    await userEvent.type(screen.getByRole("textbox", { name: "向小蛙助手提问" }), "校历是什么？");
+    await userEvent.click(screen.getByRole("button", { name: "发送" }));
+    await waitFor(() => expect(cues.map(cue => cue.kind)).toEqual(["question", "complete"]));
+    expect(cues[0].id).toBe(cues[1].id);
+  } finally { window.removeEventListener(PET_FEEDBACK_EVENT, record); }
 });
 
 test("server placeholders use the current brand and disappear before the first answer delta", async () => {
@@ -144,7 +201,7 @@ test("personal academic capability selects valid personal starter prompts", asyn
   render(<Tooltip.Provider><ChatWorkspace config={config} session={personalSession} /></Tooltip.Provider>);
 
   // 今日弹窗（Radix 模态）打开时背景为 aria-hidden，先关闭再校验启动提示
-  await userEvent.setup().click(screen.getByRole("button", { name: "知道了" }));
+  expect(screen.queryByRole("dialog", { name: /^今日/ })).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: /今日课表/ })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "找自习室" })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "选课建议" })).toBeInTheDocument();
@@ -233,16 +290,15 @@ test("structured table scores and give-scores carry semantic cell levels", async
   await user.click(screen.getByRole("button", { name: "发送" }));
   await waitFor(() => expect(screen.getByText("看表。")).toBeInTheDocument());
 
-  // 高分层：9.3 评分 + 超好给分
-  expect(document.querySelectorAll('.structured-table td[data-level="high"]')).toHaveLength(2);
-  // 低分层：杀手给分（6.4 / 6.5 评分与「一般」属中档，CSS 不着色）
-  expect(document.querySelectorAll('.structured-table td[data-level="low"]')).toHaveLength(1);
-  // 只有评分/给分两列带分级：2 列 × 3 行 = 6；其余列不参与
-  expect(document.querySelectorAll(".structured-table td[data-level]")).toHaveLength(6);
-  expect(document.querySelectorAll('.structured-table td[data-level="mid"]')).toHaveLength(3);
+  // 两条轻量预览保留评分原值与语义；完整明细在详情中。
+  expect(document.querySelectorAll('.result-card [data-level="high"]')).toHaveLength(2);
+  expect(document.querySelectorAll('.result-card [data-level="low"]')).toHaveLength(1);
+  expect(document.querySelectorAll('.result-card [data-level="mid"]')).toHaveLength(1);
   // 内容不得被改写
   expect(screen.getByText("9.3")).toBeInTheDocument();
   expect(screen.getByText("杀手")).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "查看全部数据（3 条）" }));
+  expect(document.querySelectorAll('.result-details dd[data-level]')).toHaveLength(6);
 });
 
 
@@ -261,7 +317,7 @@ test("反馈提交失败会说明原因并保持可重试（P1-2 回归）", asy
   };
   render(<Tooltip.Provider><ChatWorkspace config={config} session={personalSession} /></Tooltip.Provider>);
   // 演示身份会自动弹「今日」弹窗，先关掉
-  await user.click(screen.getByRole("button", { name: "知道了" }));
+  expect(screen.queryByRole("dialog", { name: /^今日/ })).not.toBeInTheDocument();
 
   const input = screen.getByRole("textbox", { name: "向小蛙助手提问" });
   await user.type(input, "公开校历是什么？");
@@ -350,6 +406,7 @@ test("课程卡片可点追问：点击行/按钮只填充输入框、不自动�
   await waitFor(() => expect(screen.getByRole("textbox", { name: "向小蛙助手提问" })).toHaveFocus());
 
   // ② 卡片级快捷按钮同理
+  await user.click(screen.getByRole("button", { name: "查看全部数据（1 条）" }));
   await user.click(screen.getByRole("button", { name: "量子物理 的评论原文" }));
   expect(screen.getByRole("textbox", { name: "向小蛙助手提问" })).toHaveValue("量子物理的评论");
 
@@ -510,14 +567,13 @@ test("home only offers the latest saved conversation and restores its actual mes
   expect(within(screen.getByRole("dialog")).getByRole("button", { name: /^以前聊过的校历/ })).toBeInTheDocument();
 });
 
-test("switching the family companion preserves a draft and does not invent recent history", async () => {
+test("the floating-companion layout keeps the draft without a second character stage", async () => {
   const user = userEvent.setup();
   render(<AppearanceProvider><Tooltip.Provider><ChatWorkspace config={config} session={session} /></Tooltip.Provider></AppearanceProvider>);
   const input = screen.getByRole("textbox", { name: "向小蛙助手提问" });
-  await user.type(input, "准备问奶鼠的问题");
-  await user.click(screen.getByRole("button", { name: "让奶鼠陪我聊" }));
-  expect(screen.getByRole("button", { name: "让奶鼠陪我聊" })).toHaveAttribute("aria-pressed", "true");
-  expect(input).toHaveValue("准备问奶鼠的问题");
+  await user.type(input, "准备问的问题");
+  expect(screen.queryByRole("group", { name: "选择陪伴角色" })).not.toBeInTheDocument();
+  expect(input).toHaveValue("准备问的问题");
   expect(screen.queryByRole("heading", { name: "最近聊过" })).not.toBeInTheDocument();
 });
 
@@ -533,9 +589,216 @@ test("an inactive personal chat defers its today portal until opened and remembe
   expect(screen.queryByRole("dialog", { name: /^今日/ })).not.toBeInTheDocument();
 
   view.rerender(workspace(true));
-  const today = await screen.findByRole("dialog", { name: /^今日/ });
-  await user.click(within(today).getByRole("button", { name: "知道了" }));
+  expect(screen.queryByRole("dialog", { name: /^今日/ })).not.toBeInTheDocument();
+  await user.click(screen.getByText("今日安排", { selector: "summary" }));
+  expect(await screen.findByRole("region", { name: "今日安排内容" })).toBeInTheDocument();
+  await user.click(screen.getByText("今日安排", { selector: "summary" }));
   view.rerender(workspace(false));
   view.rerender(workspace(true));
   expect(screen.queryByRole("dialog", { name: /^今日/ })).not.toBeInTheDocument();
+});
+
+const historySession:SessionPayload={...session,principal:{...session.principal,id:'SYNTHETIC_HISTORY_A',auth_mode:'cas',authenticated:true},capabilities:{...session.capabilities,server_history:true}};
+const historyRow={conversation_id:'synthetic-history',title:'合成历史列表标题',created_at:'2026-10-29T00:00:00Z',updated_at:'2026-10-29T00:00:00Z'};
+const historyDetail={...historyRow,messages:[{message_id:'m1',role:'user',content:'删除后不能恢复的合成正文',created_at:'2026-10-29T00:00:00Z',metadata:{}}]};
+test('deleting history ends the pet wait and ignores late run creation', async () => {
+ let finish!: (value: unknown) => void;
+ vi.mocked(apiMutation).mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }) as never);
+ const states: string[] = [];
+ const listener = (event: Event) => states.push((event as CustomEvent<{ type: string }>).detail.type);
+ render(<Tooltip.Provider><ChatWorkspace config={config} session={session}/></Tooltip.Provider>);
+ window.addEventListener('xiaowo:mascot', listener);
+ try {
+  await userEvent.type(screen.getByRole('textbox', { name: '向小蛙助手提问' }), '第二课堂活动？');
+  await userEvent.click(screen.getByRole('button', { name: '发送' }));
+  await waitFor(() => expect(finish).toBeTypeOf('function'));
+  act(() => window.dispatchEvent(new Event('xiaowa:history-deleting')));
+  expect(states).toEqual(['think', 'idle']);
+  await act(async () => finish({ run_id: 'deleted-run', conversation_id: null, events_url: '/deleted-run' }));
+  expect(states).toEqual(['think', 'idle']);
+  expect(screen.queryByRole('button', { name: '停止回答' })).not.toBeInTheDocument();
+ } finally { window.removeEventListener('xiaowo:mascot', listener); }
+});
+test('deleting all history rejects a delayed detail response even if transport ignores abort',async()=>{
+ let finish!:(v:unknown)=>void;
+ vi.mocked(apiGet).mockImplementation(((path:string)=>path.startsWith('/conversations?')?Promise.resolve({items:[historyRow]}):new Promise(resolve=>finish=resolve)) as never);
+ render(<Tooltip.Provider><ChatWorkspace config={config} session={historySession}/></Tooltip.Provider>);
+ await userEvent.click(await screen.findByRole('button',{name:/合成历史列表标题/}));await waitFor(()=>expect(finish).toBeTypeOf('function'));
+ act(()=>window.dispatchEvent(new Event('xiaowa:history-deleting')));
+ await act(async()=>finish(historyDetail));
+ expect(screen.queryByText('删除后不能恢复的合成正文')).not.toBeInTheDocument();
+ vi.mocked(apiGet).mockResolvedValue({items:[]});
+});
+test('deleting all history rejects a delayed list response',async()=>{
+ let finish!:(v:unknown)=>void;vi.mocked(apiGet).mockImplementation((()=>new Promise(resolve=>finish=resolve)) as never);
+ render(<Tooltip.Provider><ChatWorkspace config={config} session={historySession}/></Tooltip.Provider>);
+ await waitFor(()=>expect(finish).toBeTypeOf('function'));act(()=>window.dispatchEvent(new Event('xiaowa:history-deleting')));
+ await act(async()=>finish({items:[historyRow]}));expect(screen.queryByRole('button',{name:/合成历史列表标题/})).not.toBeInTheDocument();
+ vi.mocked(apiGet).mockResolvedValue({items:[]});
+});
+test('starting a new conversation rejects a prior delayed detail response',async()=>{
+ let finish!:(v:unknown)=>void;vi.mocked(apiGet).mockImplementation(((path:string)=>path.startsWith('/conversations?')?Promise.resolve({items:[historyRow]}):new Promise(resolve=>finish=resolve)) as never);
+ render(<Tooltip.Provider><ChatWorkspace config={config} session={historySession} seededQuestion="新问题"/></Tooltip.Provider>);
+ await userEvent.click(await screen.findByRole('button',{name:/合成历史列表标题/}));await waitFor(()=>expect(finish).toBeTypeOf('function'));
+ await userEvent.click(screen.getByRole('button',{name:'新建对话'}));await act(async()=>finish(historyDetail));
+ expect(screen.queryByText('删除后不能恢复的合成正文')).not.toBeInTheDocument();vi.mocked(apiGet).mockResolvedValue({items:[]});
+});
+
+test('account replacement rejects prior history details and list ownership',async()=>{
+ let finish!:(v:unknown)=>void;let lists=0;vi.mocked(apiGet).mockImplementation(((path:string)=>path.startsWith('/conversations?')?Promise.resolve({items:++lists===1?[historyRow]:[]}):new Promise(resolve=>finish=resolve)) as never);
+ const view=render(<Tooltip.Provider><ChatWorkspace config={config} session={historySession}/></Tooltip.Provider>);
+ await userEvent.click(await screen.findByRole('button',{name:/合成历史列表标题/}));await waitFor(()=>expect(finish).toBeTypeOf('function'));
+ view.rerender(<Tooltip.Provider><ChatWorkspace config={config} session={{...historySession,principal:{...historySession.principal,id:'SYNTHETIC_HISTORY_B'}}}/></Tooltip.Provider>);
+ await waitFor(()=>expect(lists).toBe(2));await act(async()=>finish(historyDetail));
+ expect(screen.queryByText('删除后不能恢复的合成正文')).not.toBeInTheDocument();expect(screen.queryByRole('button',{name:/合成历史列表标题/})).not.toBeInTheDocument();vi.mocked(apiGet).mockResolvedValue({items:[]});
+});
+
+test("final markdown preserves all paragraphs and never displays an insufficient claim", async () => {
+  vi.mocked(streamRunEvents).mockImplementationOnce(async (_path, options) => {
+    options.onEvent({ id: 1, run_id: "run-fixture", type: "answer.delta", at: "2026-10-29", data: { delta: "尚未核验的流式草稿" } });
+    options.onEvent({ id: 2, run_id: "run-fixture", type: "answer.completed", at: "2026-10-29", data: {
+      markdown: "已核实的第一段。\n\n完整第二段。", terminal_reason: "web_evidence_confirmed", sources: [],
+      claims: [{ text: "应过滤的虚构补贴", status: "insufficient" }, { text: "已核实的第一段。", status: "confirmed" }],
+    } });
+  });
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} /></Tooltip.Provider>);
+  await userEvent.type(screen.getByRole("textbox", { name: "向小蛙助手提问" }), "公告是什么？");
+  await userEvent.click(screen.getByRole("button", { name: "发送" }));
+  expect(await screen.findByText("完整第二段。")).toBeInTheDocument();
+  expect(screen.queryByText("应过滤的虚构补贴")).not.toBeInTheDocument();
+  expect(screen.queryByText("尚未核验的流式草稿")).not.toBeInTheDocument();
+});
+
+test("legacy final event keeps the complete segment instead of substituting its first claim", async () => {
+  vi.mocked(streamRunEvents).mockImplementationOnce(async (_path, options) => {
+    options.onEvent({ id: 1, run_id: "run-fixture", type: "answer.segment", at: "2026-10-29", data: { markdown: "旧协议完整第一段。\n\n旧协议完整第二段。" } });
+    options.onEvent({ id: 2, run_id: "run-fixture", type: "answer.completed", at: "2026-10-29", data: { claims: [{ text: "只是一条声明", status: "confirmed" }], sources: [] } });
+  });
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} /></Tooltip.Provider>);
+  await userEvent.type(screen.getByRole("textbox", { name: "向小蛙助手提问" }), "继续说明公告");
+  await userEvent.click(screen.getByRole("button", { name: "发送" }));
+  expect(await screen.findByText("旧协议完整第二段。")).toBeInTheDocument();
+  expect(screen.queryByText("只是一条声明")).not.toBeInTheDocument();
+});
+
+test("cards follow the conclusion and preview two rows with complete details in a sheet", async () => {
+  const table = { title: "合成课程预览", columns: ["课程"], rows: Array.from({ length: 8 }, (_, i) => [`示例课程${i + 1}`]), source_tool: "query_grade", scope: "account", range_label: "2026秋季", source_label: "教务系统" };
+  vi.mocked(streamRunEvents).mockImplementationOnce(async (_path, options) => {
+    options.onEvent({ id: 1, run_id: "run-fixture", type: "data.table", at: "2026-10-29", data: table });
+    options.onEvent({ id: 2, run_id: "run-fixture", type: "answer.segment", at: "2026-10-29", data: { markdown: "先看结论，再按需查看课程。" } });
+    options.onEvent({ id: 3, run_id: "run-fixture", type: "answer.completed", at: "2026-10-29", data: { markdown: "先看结论，再按需查看课程。", claims: [], sources: [], structured: [table] } });
+  });
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} /></Tooltip.Provider>);
+  await userEvent.type(screen.getByRole("textbox", { name: "向小蛙助手提问" }), "看看课程");
+  await userEvent.click(screen.getByRole("button", { name: "发送" }));
+  const conclusion = await screen.findByText("先看结论，再按需查看课程。");
+  const card = document.querySelector(".structured-table")!;
+  expect(conclusion.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(screen.getByText("示例课程2")).toBeInTheDocument();
+  expect(screen.queryByText("示例课程3")).not.toBeInTheDocument();
+  expect(screen.queryByText("示例课程4")).not.toBeInTheDocument();
+  expect(screen.getByText(/2026秋季/)).toBeInTheDocument();
+  expect(screen.getByText(/教务系统/)).toBeInTheDocument();
+  const expand = screen.getByRole("button", { name: /查看全部数据.*8/ });
+  expect(expand).toHaveAttribute("aria-expanded", "false");
+  await userEvent.click(expand);
+  expect(screen.getByText("示例课程8")).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "关闭面板" }));
+  expect(screen.queryByText("示例课程8")).not.toBeInTheDocument();
+  expect(expand).toHaveFocus();
+});
+
+test("reopening server history restores cards and the partial-answer marker", async () => {
+  const detail = { ...historyRow, messages: [{ message_id: "persisted-answer", role: "assistant", content: "历史中的部分回答。", created_at: historyRow.created_at, metadata: {
+    terminal_reason: "GENERATION_TIMEOUT_PARTIAL", truncated: true,
+    structured: [{ title: "保留的课程", columns: ["课程"], rows: [["历史课程甲"]], source_tool: "query_grade", scope: "account" }],
+  } }] };
+  vi.mocked(apiGet).mockImplementation(((path: string) => Promise.resolve(path.startsWith("/conversations?") ? { items: [historyRow] } : detail)) as never);
+  try {
+    render(<Tooltip.Provider><ChatWorkspace config={config} session={historySession} /></Tooltip.Provider>);
+    await userEvent.click(await screen.findByRole("button", { name: /合成历史列表标题/ }));
+    expect(await screen.findByText("历史课程甲")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "继续生成" })).toBeInTheDocument();
+    expect(screen.getByText(/未完成.*保留|保留.*部分/)).toBeInTheDocument();
+  } finally { vi.mocked(apiGet).mockResolvedValue({ items: [] }); }
+});
+
+test("reopened history keeps source excerpts and citation navigation without old reasoning", async () => {
+  const detail = { ...historyRow, messages: [{ message_id: "saved-evidence", role: "assistant", content: "办理流程见资料[1]。", created_at: historyRow.created_at, metadata: {
+    sources: [{ source_id: "saved-source", title: "公开办理指南", citation: 1, display_url: null, level: "local_curated", validity: "active", published_at: null, fetched_at: null, excerpt: "办理申请通过学校系统提交。", excerpt_kind: "local_chunk" }],
+    thoughts: [{ round: 1, reason: "OLD_PRIVATE_REASON" }],
+  } }] };
+  vi.mocked(apiGet).mockImplementation(((path: string) => Promise.resolve(path.startsWith("/conversations?") ? { items: [historyRow] } : detail)) as never);
+  try {
+    render(<Tooltip.Provider><ChatWorkspace config={config} session={historySession} /></Tooltip.Provider>);
+    await userEvent.click(await screen.findByRole("button", { name: /合成历史列表标题/ }));
+    await userEvent.click(await screen.findByRole("button", { name: "查看来源 1" }));
+    expect(screen.getByText("办理申请通过学校系统提交。")).toBeInTheDocument();
+    expect(screen.queryByText("OLD_PRIVATE_REASON")).not.toBeInTheDocument();
+  } finally { vi.mocked(apiGet).mockResolvedValue({ items: [] }); }
+});
+
+test("wide selection results stay compact and keep every field in searchable details", async () => {
+  const table = { title: "轻量选课建议", source_tool: "recommend_courses", columns: ["课程码", "课程", "教师", "学分", "推荐依据"], rows: Array.from({ length: 8 }, (_, index) => [`SYN${index}`, `合成课程${index + 1}`, "合成教师", "3", "这是需要在详情查看的长推荐依据。".repeat(8)]), row_questions: Array.from({ length: 8 }, (_, index) => `点评合成课程${index + 1}`), source_label: "合成数据", stale: true };
+  vi.mocked(streamRunEvents).mockImplementationOnce(async (_path, options) => {
+    options.onEvent({ id: 1, run_id: "run-fixture", type: "data.table", at: "2026-11-01", data: table });
+    options.onEvent({ id: 2, run_id: "run-fixture", type: "answer.completed", at: "2026-11-01", data: { markdown: "先看这两门，再按需查看全部。", structured: [table], sources: [], claims: [] } });
+  });
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} /></Tooltip.Provider>);
+  await userEvent.type(screen.getByRole("textbox", { name: "向小蛙助手提问" }), "推荐课程");
+  await userEvent.click(screen.getByRole("button", { name: "发送" }));
+  await screen.findByText("合成课程1");
+  expect(screen.queryByText("合成课程3")).not.toBeInTheDocument();
+  expect(screen.queryByText(table.rows[0][4])).not.toBeInTheDocument();
+  expect(screen.getByText(/缓存数据/)).toBeInTheDocument();
+  const details = screen.getByRole("button", { name: "查看全部数据（8 条）" });
+  await userEvent.click(details);
+  const dialog = screen.getByRole("dialog", { name: "轻量选课建议" });
+  await userEvent.type(within(dialog).getByRole("searchbox", { name: "筛选结果" }), "合成课程8");
+  await userEvent.click(within(dialog).getByText("合成课程8"));
+  expect(within(dialog).getByText(table.rows[7][4])).toBeVisible();
+  const before = vi.mocked(apiMutation).mock.calls.length;
+  await userEvent.click(within(dialog).getByRole("button", { name: "继续追问这条结果" }));
+  expect(screen.queryByRole("dialog", { name: "轻量选课建议" })).not.toBeInTheDocument();
+  expect(screen.getByRole("textbox", { name: "向小蛙助手提问" })).toHaveValue("点评合成课程8");
+  expect(vi.mocked(apiMutation).mock.calls.length).toBe(before);
+});
+
+test("a question waits for the existing connection check and can be cancelled before it sends", async () => {
+  const user = userEvent.setup(); let release!: () => void;
+  const waiting = new Promise<void>((resolve) => { release = resolve; });
+  const beforeChatSend = vi.fn(() => waiting);
+  vi.mocked(apiMutation).mockClear();
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} beforeChatSend={beforeChatSend} /></Tooltip.Provider>);
+  await user.type(screen.getByRole("textbox", { name: "向小蛙助手提问" }), "我的课表");
+  await user.click(screen.getByRole("button", { name: "发送" }));
+  expect(beforeChatSend).toHaveBeenCalledTimes(1);
+  expect(apiMutation).not.toHaveBeenCalled();
+  await user.click(screen.getByRole("button", { name: "停止回答" }));
+  await act(async () => { release(); });
+  expect(apiMutation).not.toHaveBeenCalled();
+});
+
+test("a question proceeds after the existing recovery attempt settles", async () => {
+  const user = userEvent.setup(); let release!: () => void;
+  const waiting = new Promise<void>((resolve) => { release = resolve; });
+  vi.mocked(apiMutation).mockClear();
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} beforeChatSend={() => waiting} /></Tooltip.Provider>);
+  await user.type(screen.getByRole("textbox", { name: "向小蛙助手提问" }), "你好");
+  await user.click(screen.getByRole("button", { name: "发送" }));
+  expect(apiMutation).not.toHaveBeenCalled();
+  await act(async () => { release(); });
+  await waitFor(() => expect(apiMutation).toHaveBeenCalledTimes(1));
+});
+
+test("identity invalidated in the same batch as recovery release cannot send an old question", async () => {
+  const { advanceAuthEpoch } = await import("../lib/authEpoch");
+  const user = userEvent.setup(); let release!: () => void;
+  const waiting = new Promise<void>((resolve) => { release = resolve; });
+  vi.mocked(apiMutation).mockClear();
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} beforeChatSend={() => waiting} /></Tooltip.Provider>);
+  await user.type(screen.getByRole("textbox", { name: "向小蛙助手提问" }), "我的课表");
+  await user.click(screen.getByRole("button", { name: "发送" }));
+  await act(async () => { advanceAuthEpoch(); release(); });
+  expect(apiMutation).not.toHaveBeenCalled();
 });

@@ -1,0 +1,20 @@
+[
+  {
+    "cardWidth": 304,
+    "document": 360,
+    "previewRows": 2,
+    "viewport": 360
+  },
+  {
+    "cardWidth": 384,
+    "document": 430,
+    "previewRows": 2,
+    "viewport": 430
+  },
+  {
+    "cardWidth": 730,
+    "document": 1200,
+    "previewRows": 2,
+    "viewport": 1200
+  }
+]

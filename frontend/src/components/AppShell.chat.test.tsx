@@ -2,6 +2,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import { App } from "../App";
+import { PET_FEEDBACK_EVENT } from "../mascot/events";
 import type { SseEnvelope } from "../types";
 
 const streamRunEventsMock = vi.hoisted(() => vi.fn());
@@ -24,7 +25,7 @@ test("the application shell supplies tooltip context to the real chat workspace"
   render(<App />);
   expect(await screen.findByRole("textbox", { name: "向小蛙助手提问" })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "发送" })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: /奶家人，今天谁陪你/ })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: /今天想了解什么/ })).toBeInTheDocument();
 });
 
 test("switching to profile and back preserves the unfinished chat draft", async () => {
@@ -36,6 +37,23 @@ test("switching to profile and back preserves the unfinished chat draft", async 
   expect(await screen.findByRole("heading", { name: "我的" })).toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { name: "问答" }));
   expect(await screen.findByRole("textbox", { name: "向小蛙助手提问" })).toHaveValue("还没发出的选课问题");
+});
+
+test("navigation feedback IDs stay distinct when the shell remounts", async () => {
+  const ids: string[] = [];
+  const record = (event: Event) => { const detail = (event as CustomEvent).detail; if (detail.kind === "navigate") ids.push(detail.id); };
+  window.addEventListener(PET_FEEDBACK_EVENT, record);
+  try {
+    window.history.replaceState({}, "", "/");
+    const first = render(<App />);
+    await userEvent.click(await screen.findByRole("button", { name: "我的" }));
+    first.unmount();
+    window.history.replaceState({}, "", "/");
+    render(<App />);
+    await userEvent.click(await screen.findByRole("button", { name: "我的" }));
+    expect(ids).toHaveLength(2);
+    expect(ids[0]).not.toBe(ids[1]);
+  } finally { window.removeEventListener(PET_FEEDBACK_EVENT, record); }
 });
 
 

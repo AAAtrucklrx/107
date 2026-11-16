@@ -1,6 +1,5 @@
 import { LoaderCircle, LogIn, ShieldCheck } from "lucide-react";
 import { Brand } from "./Brand";
-import { familyCharacters } from "../appearance/AppearanceProvider";
 import type { LoginSnapshot } from "../../../mobile/src/login/controller";
 
 export function MobileLoginPage({ state, offline, onLogin, onAnonymous, onRetry }: {
@@ -17,7 +16,7 @@ export function MobileLoginPage({ state, offline, onLogin, onAnonymous, onRetry 
     <main className="login-page mobile-login-page">
       <div className="login-page__card">
         <Brand />
-        <div className="login-family-art" aria-hidden="true">{familyCharacters.map((item) => <img key={item.id} src={item.src} alt="" />)}</div>
+        <div className="login-connection-art" aria-hidden="true"><ShieldCheck size={48} strokeWidth={1.4} /></div>
         <h1 className="login-page__title">{reconnecting ? "重新连接学校账号" : "把校园装进口袋"}</h1>
         <p className="login-page__lead">用学校账号连接课表与成绩。</p>
         {offline && <p className="login-page__error" role="status">当前离线，请连接网络后继续。</p>}

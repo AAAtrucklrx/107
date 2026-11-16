@@ -1,168 +1,211 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { MascotLayer } from "./MascotLayer";
-import { emitMascot } from "./events";
+import { emitMascot, emitPetFeedback } from "./events";
+import { petCommand, savePetPreferences, defaultPreferences } from "./preferences";
+import { publishAppActivity } from "../lib/appActivity";
+import { PetSettings } from "./PetControls";
 
-let desktop = false;
-let reducedMotion = false;
-const advance = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
-const mascot = () => screen.getByRole("button", { name: "奶蛙" });
-const state = () => mascot().getAttribute("data-state");
+const runtime = vi.hoisted(() => ({ setContext:vi.fn(),feedback:vi.fn(),unlockAudio:vi.fn(),setSound:vi.fn(),setReducedMotion:vi.fn(),setPaused:vi.fn(),setBusy:vi.fn(),show:vi.fn(),hide:vi.fn(),summon:vi.fn(),openMenu:vi.fn(),closeMenu:vi.fn(),play:vi.fn(),greet:vi.fn(),say:vi.fn(),destroy:vi.fn() }));
+const create = vi.hoisted(() => vi.fn());
+vi.mock("./runtime/floating-pet.js", () => ({ createFloatingPet: create }));
+beforeEach(() => { publishAppActivity(true); vi.clearAllMocks(); localStorage.clear(); savePetPreferences(defaultPreferences); create.mockReturnValue(runtime); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-beforeEach(() => {
-  vi.useFakeTimers();
-  vi.setSystemTime(new Date(2026, 9, 26, 10));
-  localStorage.clear();
-  localStorage.setItem("xiaowo.mascot.greeting-day", "2026-10-26");
-  desktop = false;
-  reducedMotion = false;
-  vi.stubGlobal("matchMedia", (query: string) => ({
-    matches: query.includes("reduced-motion") ? reducedMotion : desktop,
-    media: query, onchange: null, addEventListener: vi.fn(), removeEventListener: vi.fn(),
-    addListener: vi.fn(), removeListener: vi.fn(), dispatchEvent: vi.fn(),
-  }));
-  vi.stubGlobal("PointerEvent", MouseEvent);
+function systemMotion(initial: boolean) {
+  let matches = initial;
+  const listeners = new Set<() => void>();
+  vi.stubGlobal("matchMedia", vi.fn(() => ({
+    get matches() { return matches; },
+    addEventListener: (_type: string, callback: () => void) => listeners.add(callback),
+    removeEventListener: (_type: string, callback: () => void) => listeners.delete(callback),
+  })));
+  return (value: boolean) => act(() => { matches = value; listeners.forEach(listener => listener()); });
+}
+
+test("an explicit full-animation preference overrides system reduction on mount and changes", () => {
+  const changeSystem = systemMotion(true);
+  savePetPreferences({ reducedMotion: false });
+  render(<MascotLayer />);
+  expect(create).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ reducedMotion: false }));
+  changeSystem(false);
+  changeSystem(true);
+  expect(runtime.setReducedMotion).toHaveBeenLastCalledWith(false);
 });
-afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
-describe("奶蛙陪伴层", () => {
-  it("starts idle, laughs on click for 1.5 seconds, then returns to idle", () => {
-    render(<MascotLayer />);
-    expect(state()).toBe("idle");
-    fireEvent.click(mascot());
-    expect(state()).toBe("laugh");
-    expect(mascot().querySelector("img")).toHaveAttribute("src", expect.stringContaining("laugh-original.gif"));
-    expect(mascot()).toHaveAttribute("data-animated-image", "true");
-    advance(1499); expect(state()).toBe("laugh");
-    advance(1); expect(state()).toBe("idle");
-    expect(mascot().querySelector("img")).toHaveAttribute("src", expect.stringContaining("idle.webp"));
-  });
+test("an explicit reduced-animation preference survives system changes and removes media listeners on unmount", () => {
+  const changeSystem = systemMotion(false);
+  savePetPreferences({ reducedMotion: true });
+  const view = render(<><PetSettings /><MascotLayer /></>);
+  expect(create).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ reducedMotion: true }));
+  changeSystem(true);
+  changeSystem(false);
+  expect(screen.getByRole("switch", { name: /^减少动画/ })).toHaveAttribute("aria-checked", "true");
+  expect(runtime.setReducedMotion).toHaveBeenLastCalledWith(true);
+  view.unmount();
+  runtime.setReducedMotion.mockClear();
+  changeSystem(true);
+  expect(runtime.setReducedMotion).not.toHaveBeenCalled();
+});
 
-  it("falls asleep only after 60 seconds of inactivity and wakes on interaction", () => {
-    render(<MascotLayer />);
-    advance(59000);
-    fireEvent.keyDown(window, { key: "a" });
-    advance(59999); expect(state()).toBe("idle");
-    advance(1); expect(state()).toBe("sleep");
-    fireEvent.click(mascot()); expect(state()).toBe("laugh");
-  });
+test("the real motion settings show the effective system state and can override or follow it", async () => {
+  const user = userEvent.setup();
+  const changeSystem = systemMotion(true);
+  render(<><PetSettings /><MascotLayer /></>);
+  const motion = screen.getByRole("switch", { name: /^减少动画/ });
+  expect(motion).toHaveAttribute("aria-checked", "true");
+  expect(motion).toHaveTextContent("跟随系统");
+  expect(create).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ reducedMotion: true }));
+  await user.click(motion);
+  expect(motion).toHaveAttribute("aria-checked", "false");
+  expect(runtime.setReducedMotion).toHaveBeenLastCalledWith(false);
+  changeSystem(false);
+  changeSystem(true);
+  expect(motion).toHaveAttribute("aria-checked", "false");
+  expect(runtime.setReducedMotion).toHaveBeenLastCalledWith(false);
+  await user.click(screen.getByRole("button", { name: /^跟随系统/ }));
+  expect(motion).toHaveAttribute("aria-checked", "true");
+  expect(runtime.setReducedMotion).toHaveBeenLastCalledWith(true);
+  changeSystem(false);
+  expect(motion).toHaveAttribute("aria-checked", "false");
+  expect(runtime.setReducedMotion).toHaveBeenLastCalledWith(false);
+});
 
-  it("keeps a pending question thinking through inactivity and temporary laughter", () => {
-    render(<MascotLayer />);
-    act(() => emitMascot("think"));
-    advance(60000); expect(state()).toBe("think");
-    fireEvent.click(mascot()); expect(state()).toBe("laugh");
-    advance(1500); expect(state()).toBe("think");
-    act(() => emitMascot("success")); expect(state()).toBe("celebrate");
-    advance(3000); expect(state()).toBe("idle");
-  });
+test("enabling sound requests one greeting after sound is enabled, without autoplay on mount", async () => {
+  const user = userEvent.setup();
+  render(<><PetSettings /><MascotLayer /></>);
+  expect(runtime.greet).not.toHaveBeenCalled();
+  await user.click(screen.getByRole("switch", { name: /^互动声效/ }));
+  expect(runtime.setSound).toHaveBeenLastCalledWith(true);
+  expect(runtime.greet).toHaveBeenCalledOnce();
+  await user.click(screen.getByRole("switch", { name: /^互动声效/ }));
+  expect(runtime.setSound).toHaveBeenLastCalledWith(false);
+  expect(runtime.greet).toHaveBeenCalledOnce();
+});
 
-  it("cancels prior reaction timers on new requests and handles errors and stop", () => {
-    render(<MascotLayer />);
-    fireEvent.click(mascot()); advance(500);
-    act(() => emitMascot("think"));
-    advance(1500); expect(state()).toBe("think");
-    act(() => emitMascot("error", { message: "先连接教务，再一起查" }));
-    expect(state()).toBe("surprised");
-    expect(screen.getByText("先连接教务，再一起查")).toBeInTheDocument();
-    act(() => emitMascot("think"));
-    act(() => emitMascot("idle"));
-    expect(state()).toBe("idle");
-    advance(3000); expect(state()).toBe("idle");
-  });
+test("one persistent instance receives real query states without remounting", () => {
+  const view=render(<MascotLayer />);
+  act(()=>emitMascot("think",{message:"正在查看青春科大。",action:"look"}));
+  expect(runtime.setContext).toHaveBeenLastCalledWith(expect.objectContaining({phase:"working",message:"正在查看青春科大。",action:"look"}));
+  view.rerender(<MascotLayer />);
+  act(()=>emitMascot("success"));
+  expect(create).toHaveBeenCalledTimes(1);
+  expect(runtime.setContext).toHaveBeenLastCalledWith(expect.objectContaining({phase:"done"}));
+  act(()=>emitMascot("error",{message:"还没查到完整结果。"}));
+  expect(runtime.setContext).toHaveBeenLastCalledWith(expect.objectContaining({phase:"error",message:"还没查到完整结果。"}));
+  act(()=>emitMascot("idle"));
+  expect(runtime.setContext).toHaveBeenLastCalledWith(expect.objectContaining({phase:"idle"}));
+});
 
-  it("keeps an idle guidance message and restores the default on a plain stop", () => {
-    render(<MascotLayer />);
-    act(() => emitMascot("think"));
-    act(() => emitMascot("idle", { message: "连接学校账号后，一起查课表" }));
-    expect(state()).toBe("idle");
-    expect(screen.getByText("连接学校账号后，一起查课表")).toBeInTheDocument();
-    act(() => emitMascot("idle"));
-    expect(screen.getByText("我在这儿，陪你慢慢来。")).toBeInTheDocument();
-  });
+test("one-shot feedback has a separate channel and is removed with the runtime", () => {
+  const view = render(<MascotLayer />);
+  act(() => emitPetFeedback("complete", "answer-1"));
+  expect(runtime.feedback).toHaveBeenLastCalledWith({ kind: "complete", id: "answer-1" });
+  const count = runtime.feedback.mock.calls.length;
+  act(() => emitMascot("think", { message: "阶段信息" }));
+  expect(runtime.feedback).toHaveBeenCalledTimes(count);
+  view.unmount();
+  act(() => emitPetFeedback("complete", "answer-2"));
+  expect(runtime.feedback).toHaveBeenCalledTimes(count);
+});
 
-  it("long press increases affection once without also triggering laughter", () => {
-    render(<MascotLayer />);
-    fireEvent.pointerDown(mascot(), { button: 0, clientX: 20, clientY: 20 });
-    advance(500);
-    expect(screen.getByText("摸摸头，好感度 +1")).toBeInTheDocument();
-    fireEvent.pointerUp(mascot());
-    fireEvent.click(mascot());
-    expect(state()).toBe("idle");
-    expect(localStorage.getItem("xiaowo.mascot.affection")).toBe("1");
-  });
+test("grade reactions are enabled in settings and can be disabled without changing sound or motion", async () => {
+  const user = userEvent.setup();
+  savePetPreferences({ sound: false, reducedMotion: true });
+  render(<><PetSettings /><MascotLayer /></>);
+  const toggle = screen.getByRole("switch", { name: /^成绩页互动/ });
+  expect(toggle).toHaveAttribute("aria-checked", "true");
+  act(() => emitPetFeedback("grade", "grade-enabled", { action: "laugh", message: "少废话你GPA多少" }));
+  expect(runtime.feedback).toHaveBeenLastCalledWith({ kind: "grade", id: "grade-enabled", action: "laugh", message: "少废话你GPA多少" });
+  await user.click(toggle);
+  expect(toggle).toHaveAttribute("aria-checked", "false");
+  const count = runtime.feedback.mock.calls.length;
+  act(() => emitPetFeedback("grade", "grade-disabled", { action: "laugh" }));
+  expect(runtime.feedback).toHaveBeenCalledTimes(count);
+  expect(runtime.setSound).toHaveBeenLastCalledWith(false);
+  expect(runtime.setReducedMotion).toHaveBeenLastCalledWith(true);
+});
 
-  it("desktop drag returns to its corner and does not count as petting or clicking", () => {
-    desktop = true;
-    render(<MascotLayer />);
-    fireEvent.pointerDown(mascot(), { button: 0, clientX: 20, clientY: 20 });
-    fireEvent.pointerMove(mascot(), { clientX: 80, clientY: 70 });
-    advance(500);
-    expect(mascot().closest(".mascot-motion")).toHaveStyle({ transform: "translate(60px, 50px)" });
-    fireEvent.pointerUp(mascot());
-    fireEvent.click(mascot());
-    expect(mascot().closest(".mascot-motion")).toHaveStyle({ transform: "translate(0px, 0px)" });
-    expect(state()).toBe("idle");
-    expect(localStorage.getItem("xiaowo.mascot.affection")).toBeNull();
-  });
+test("touch click can unlock audio before React feedback, with trusted and foreground gates", () => {
+  savePetPreferences({ sound: true });
+  const listen = vi.spyOn(document, "addEventListener");
+  render(<MascotLayer />);
+  const registered = listen.mock.calls.find(([type, , options]) => type === "click" && options === true);
+  expect(registered).toBeDefined();
+  const handler = registered![1] as EventListener;
+  handler({ isTrusted: true } as Event);
+  expect(runtime.unlockAudio).toHaveBeenCalledOnce();
+  handler({ isTrusted: false } as Event);
+  act(() => publishAppActivity(false));
+  handler({ isTrusted: true } as Event);
+  expect(runtime.unlockAudio).toHaveBeenCalledOnce();
+});
 
-  it("keeps the mobile mascot in flow and does not turn a swipe into a pet", () => {
-    render(<MascotLayer />);
-    expect(screen.getByLabelText("奶蛙陪伴")).toHaveAttribute("data-placement", "inline");
-    fireEvent.pointerDown(mascot(), { button: 0, clientX: 20, clientY: 20 });
-    fireEvent.pointerMove(mascot(), { clientX: 20, clientY: 80 });
-    advance(600);
-    fireEvent.pointerUp(mascot()); fireEvent.click(mascot());
-    expect(state()).toBe("idle");
-    expect(localStorage.getItem("xiaowo.mascot.affection")).toBeNull();
-  });
+test("preferences, hiding and recalling do not store the query or account",()=>{
+  render(<MascotLayer />);
+  act(()=>emitMascot("think",{message:"仅存在内存的状态"}));
+  act(()=>petCommand("hide")); expect(runtime.hide).toHaveBeenCalled();
+  act(()=>petCommand("recall")); expect(runtime.summon).toHaveBeenCalled();
+  act(()=>petCommand("menu")); expect(runtime.openMenu).toHaveBeenCalled();
+  act(()=>savePetPreferences({sound:true,reducedMotion:true}));
+  expect(runtime.setSound).toHaveBeenLastCalledWith(true);
+  expect(runtime.setReducedMotion).toHaveBeenLastCalledWith(true);
+  expect(JSON.stringify(localStorage)).not.toContain("仅存在内存的状态");
+});
 
-  it("uses a static reaction when reduced motion is requested", () => {
-    reducedMotion = true;
-    render(<MascotLayer />);
-    fireEvent.click(mascot());
-    expect(state()).toBe("laugh");
-    expect(screen.getByLabelText("奶蛙陪伴")).toHaveAttribute("data-reduced-motion", "true");
-    expect(mascot().querySelector("img")).toHaveAttribute("src", expect.stringContaining("laugh.webp"));
-    expect(mascot()).toHaveAttribute("data-animated-image", "false");
-    advance(1500); expect(state()).toBe("idle");
-  });
+test("unmount destroys the actor and removes the event listener",()=>{
+  const view=render(<MascotLayer />);view.unmount();
+  expect(runtime.destroy).toHaveBeenCalledTimes(1);
+  runtime.setContext.mockClear();
+  act(()=>emitMascot("think"));expect(runtime.setContext).not.toHaveBeenCalled();
+});
 
-  it("falls back to the static laugh when the GIF fails without interrupting the pending question", () => {
-    render(<MascotLayer />);
-    act(() => emitMascot("think"));
-    fireEvent.click(mascot());
-    const image = mascot().querySelector("img")!;
-    expect(image).toHaveAttribute("src", expect.stringContaining("laugh-original.gif"));
-    fireEvent.error(image);
-    expect(image).toHaveAttribute("src", expect.stringContaining("laugh.webp"));
-    expect(mascot()).toHaveAttribute("data-animated-image", "false");
-    expect(state()).toBe("laugh");
-    advance(1500);
-    expect(state()).toBe("think");
-    fireEvent.click(mascot());
-    expect(mascot().querySelector("img")).toHaveAttribute("src", expect.stringContaining("laugh.webp"));
-  });
+test("blocked storage still preserves multiple preferences in the current session",()=>{
+  const blocked=vi.spyOn(Storage.prototype,"setItem").mockImplementation(()=>{throw new Error("blocked");});
+  savePetPreferences({sound:true});
+  expect(savePetPreferences({reducedMotion:true})).toEqual({sound:true,reducedMotion:true,hidden:false,gradeReaction:true});
+  blocked.mockRestore();savePetPreferences(defaultPreferences);
+});
 
-  it("does not interrupt an early answer or failure with the daily greeting", () => {
-    localStorage.removeItem("xiaowo.mascot.greeting-day");
-    render(<MascotLayer />);
-    act(() => emitMascot("error"));
-    advance(500);
-    expect(state()).toBe("surprised");
-    expect(localStorage.getItem("xiaowo.mascot.greeting-day")).toBeNull();
-  });
-
-  it("greets only once per local day and supports the eating easter egg", () => {
-    localStorage.removeItem("xiaowo.mascot.greeting-day");
-    const view = render(<MascotLayer />);
-    expect(state()).toBe("idle");
-    advance(500);
-    expect(state()).toBe("laugh");
-    expect(screen.getByText("早上好呀！今天也一起慢慢来。")).toBeInTheDocument();
+test("native foregrounding keeps the pet paused until external dialogs close", async () => {
+  const view = render(<MascotLayer />);
+  expect(runtime.setPaused).toHaveBeenLastCalledWith(false);
+  act(() => publishAppActivity(false));
+  expect(runtime.setPaused).toHaveBeenLastCalledWith(true);
+  const modal = document.createElement("section");
+  modal.setAttribute("role", "dialog");
+  try {
+    await act(async () => { document.body.append(modal); });
+    act(() => publishAppActivity(true));
+    expect(runtime.setPaused).toHaveBeenLastCalledWith(true);
+    await act(async () => { modal.remove(); });
+    expect(runtime.setPaused).toHaveBeenLastCalledWith(false);
     view.unmount();
-    render(<MascotLayer />); advance(500); expect(state()).toBe("idle");
-    act(() => emitMascot("eat")); expect(state()).toBe("eat");
-    advance(3000); expect(state()).toBe("idle");
-  });
+    runtime.setPaused.mockClear();
+    act(() => publishAppActivity(false));
+    expect(runtime.setPaused).not.toHaveBeenCalled();
+  } finally { modal.remove(); }
+});
+
+test("document visibility and native activity are independent pause conditions", () => {
+  let hidden = true;
+  vi.spyOn(document, "hidden", "get").mockImplementation(() => hidden);
+  render(<MascotLayer />);
+  act(() => publishAppActivity(true));
+  expect(runtime.setPaused).toHaveBeenLastCalledWith(true);
+  act(() => publishAppActivity(false));
+  hidden = false;
+  act(() => document.dispatchEvent(new Event("visibilitychange")));
+  expect(runtime.setPaused).toHaveBeenLastCalledWith(true);
+  act(() => publishAppActivity(true));
+  expect(runtime.setPaused).toHaveBeenLastCalledWith(false);
+});
+
+test("a layer mounted while the native app is inactive starts paused", () => {
+  publishAppActivity(false);
+  render(<MascotLayer />);
+  expect(runtime.setPaused).toHaveBeenLastCalledWith(true);
+  act(() => publishAppActivity(true));
+  expect(runtime.setPaused).toHaveBeenLastCalledWith(false);
 });

@@ -1,0 +1,51 @@
+本机预览导航采样（不代表手机帧率）
+[
+  {
+    "label": "服务",
+    "maxGapMs": 66.6,
+    "p95GapMs": 18.2,
+    "gapsOver33ms": 1,
+    "longTasks": 0,
+    "snapshotSeen": true
+  },
+  {
+    "label": "学业",
+    "maxGapMs": 24.3,
+    "p95GapMs": 18.2,
+    "gapsOver33ms": 0,
+    "longTasks": 0,
+    "snapshotSeen": true
+  },
+  {
+    "label": "活动",
+    "maxGapMs": 48.4,
+    "p95GapMs": 18.2,
+    "gapsOver33ms": 1,
+    "longTasks": 0,
+    "snapshotSeen": true
+  },
+  {
+    "label": "我的",
+    "maxGapMs": 36.3,
+    "p95GapMs": 18.2,
+    "gapsOver33ms": 1,
+    "longTasks": 0,
+    "snapshotSeen": true
+  },
+  {
+    "label": "问答",
+    "maxGapMs": 60.7,
+    "p95GapMs": 18.2,
+    "gapsOver33ms": 1,
+    "longTasks": 0,
+    "snapshotSeen": true
+  },
+  {
+    "label": "学业",
+    "maxGapMs": 42.5,
+    "p95GapMs": 18.2,
+    "gapsOver33ms": 1,
+    "longTasks": 0,
+    "snapshotSeen": true
+  }
+]

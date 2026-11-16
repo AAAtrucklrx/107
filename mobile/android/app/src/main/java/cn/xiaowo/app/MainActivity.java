@@ -1,7 +1,6 @@
 package cn.xiaowo.app;
 
 import android.os.Bundle;
-import android.view.WindowManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import com.getcapacitor.BridgeActivity;
@@ -11,7 +10,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(SchoolLoginPlugin.class);
         registerPlugin(SchoolCookiesPlugin.class);
         registerPlugin(SecureTokenPlugin.class);
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        registerPlugin(PersonalDataPlugin.class);
         super.onCreate(savedInstanceState);
         WebView.setWebContentsDebuggingEnabled(false);
         if (getBridge() != null) {

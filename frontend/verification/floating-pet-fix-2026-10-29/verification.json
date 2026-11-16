@@ -1,0 +1,44 @@
+{
+  "frontendTests": {
+    "filesPassed": 38,
+    "testsPassed": 277
+  },
+  "webBuild": "passed",
+  "androidBuild": "assembleDebug passed",
+  "deviceUpdate": {
+    "result": "Success",
+    "versionName": "1.2.1",
+    "versionCode": 4,
+    "preservedAppData": true
+  },
+  "originalPhoneSymptom": {
+    "reducedMotionWasEnabled": true,
+    "userConfirmedAnimationsWorkAfterDisabling": true
+  },
+  "newPhoneSoundAcceptance": "awaiting user feedback",
+  "browser": {
+    "viewport": [
+      390,
+      844
+    ],
+    "staticModeMenuRestoresAnimations": true,
+    "laughFramesObserved": [
+      6,
+      411,
+      421
+    ],
+    "finalAction": "sleep",
+    "smallViewport": [
+      320,
+      640
+    ],
+    "smallMenuBounds": {
+      "left": 52,
+      "top": 186,
+      "right": 310,
+      "bottom": 560
+    },
+    "menuActionCount": 9,
+    "consoleErrorsObserved": []
+  }
+}

@@ -20,14 +20,16 @@ public final class SecureTokenPlugin extends Plugin {
                 String value = vault.get();
                 JSObject result = new JSObject();
                 result.put("value", value == null ? JSONObject.NULL : value);
+                String record = vault.getRecord();
+                result.put("record", record == null ? JSONObject.NULL : record);
                 call.resolve(result);
             } catch (Exception ignored) { call.reject("无法读取安全登录状态，请重新登录", "SECURE_STORAGE_FAILED"); }
         });
     }
     @PluginMethod public void set(PluginCall call) {
-        String value = call.getString("value");
+        String value = call.getString("value"), record = call.getString("record"), expectedRevision = call.getString("expectedRevision");
         worker.execute(() -> {
-            try { vault.set(value); call.resolve(); }
+            try { if (record != null) vault.setRecord(record, expectedRevision); else vault.set(value); call.resolve(); }
             catch (Exception ignored) { call.reject("无法安全保存登录状态，请重试", "SECURE_STORAGE_FAILED"); }
         });
     }

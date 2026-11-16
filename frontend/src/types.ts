@@ -1,4 +1,4 @@
-export type Workspace = "chat" | "academic" | "campus" | "profile";
+export type Workspace = "chat" | "academic" | "campus" | "activities" | "profile";
 export type RetrievalMode = "auto" | "web" | "local";
 export type Theme = "light" | "dark";
 
@@ -13,6 +13,9 @@ export interface PublicConfig {
     review_workspace: boolean;
     ingestion_worker: boolean;
     demo_reset_enabled?: boolean;
+    school_sso?: boolean;
+    cas_callback?: boolean;
+    mobile_session_v2?: boolean;
   };
   time_budget_seconds: {
     search: number;
@@ -31,7 +34,11 @@ export interface Profile {
   logged_in?: boolean;
 }
 
+export interface SchoolConnection { status: "connected" | "reconnect_required" | "unknown"; checked_at: number | null }
+
 export interface SessionPayload {
+  session_version?: 2;
+  connections?: { jw: SchoolConnection; young: SchoolConnection };
   /** 方案 B：教务会话是否已由浏览器 cookie 托管（GET /auth/session） */
   jw_session?: boolean;
   /** 方案 B：登录后从教务取到的真实身份（学号/姓名/学院/专业/年级） */
@@ -59,6 +66,12 @@ export interface StructuredBlock {
   columns: string[];
   rows: string[][];
   source_tool?: string;
+  tool?: string;
+  scope?: "account" | "public";
+  range_label?: string;
+  source_label?: string;
+  fetched_at?: string | null;
+  stale?: boolean;
   /** 逐行对应的追问问句（与 rows 一一对应）：点击该行会把这句话填进输入框。
    *  2026-09-22：课程类卡片用（「量子物理有哪些老师？」），让同学不用自己想"该怎么问"。 */
   row_questions?: (string | null)[];
@@ -76,21 +89,27 @@ export interface Source {
   fetched_at: string | null;
   level: string;
   validity: string;
-  citation: number;
+  citation: number | string;
   tags?: string[];
+  excerpt?: string;
+  excerpt_kind?: "local_chunk" | "web_page" | "search_snippet";
+  excerpt_truncated?: boolean;
 }
 
 export interface Claim {
   claim_id: string;
   text: string;
   kind: "factual" | "recommendation" | "chitchat";
-  status: "confirmed" | "conflict" | "insufficient";
+  status: "confirmed" | "attributed" | "conflict" | "insufficient" | "generated";
+  verification_scope?: "answer" | "claim";
   evidence: Array<{
     source_id: string;
     evidence_type: "local" | "web" | "tool";
     relation: "supports" | "contradicts" | "context";
     excerpt_hash: string;
     citation: number;
+    quote?: string;
+    quote_truncated?: boolean;
   }>;
 }
 
@@ -150,6 +169,9 @@ export interface ConversationDetail extends ConversationSummary {
       claims?: Claim[];
       sources?: Source[];
       limitations?: string[];
+      structured?: StructuredBlock[];
+      terminal_reason?: string;
+      truncated?: boolean;
     };
     created_at: string;
   }>;
@@ -171,6 +193,8 @@ export interface DataSource {
 }
 
 export interface AcademicCourse {
+  lesson_id?: string;
+  lesson_code?: string;
   course_code?: string;
   course_name?: string;
   teacher?: string;
@@ -182,6 +206,7 @@ export interface AcademicCourse {
 }
 
 export interface AcademicMeeting {
+  teachers?: string[];
   meeting_id: string;
   weekday: number;
   day: string;
@@ -204,17 +229,37 @@ export interface GradeRecord {
   semester?: string;
   course_name?: string;
   credits?: number;
-  score?: number | string;
-  grade_point?: number;
+  score?: number | string | null;
+  score_display?: number | string | null;
+  grade_point?: number | null;
+  can_see?: boolean | null;
+  passed?: boolean | null;
+  semester_id?: number;
+  train_type_id?: number;
+  course_code?: string;
+  lesson_code?: string;
 }
 
-export interface AcademicOverview {
+export interface AcademicAccountMetadata {
+  schema_version?: 1;
+  scope?: "account" | "demo";
+  owner?: { student_id: string };
+  fetched_at?: string;
+}
+
+export interface AcademicOverview extends AcademicAccountMetadata {
+  grade_contract_version?: 2;
+  transcript?: { id: number; name: string } | null;
   identity: Profile;
   metrics: {
     gpa: number | null;
     completed_credits: number | null;
     current_credits: number | null;
     grade_count: number;
+    total_credits?: number | null;
+    weighted_score?: number | null;
+    arithmetic_score?: number | null;
+    failed_credits?: number | null;
   };
   recent_grades: GradeRecord[];
   grades?: GradeRecord[];
@@ -237,7 +282,8 @@ export interface ProgramModule {
   course_count?: number;
 }
 
-export interface AcademicProgram {
+export interface AcademicProgram extends AcademicAccountMetadata {
+  grade_contract_version?: 2;
   program: {
     program_id?: string;
     name?: string;
@@ -258,7 +304,9 @@ export interface AcademicProgram {
   limitations: string[];
 }
 
-export interface AcademicCourses {
+export interface AcademicCourses extends AcademicAccountMetadata {
+  grade_contract_version?: 2;
+  transcript?: { id: number; name: string } | null;
   courses: AcademicCourse[];
   grades: GradeRecord[];
   source: DataSource;
@@ -273,10 +321,18 @@ export interface TeachWeekInfo {
   source: string;
 }
 
-export interface AcademicSchedule {
+export interface AcademicSchedule extends AcademicAccountMetadata {
   semester: string;
   semester_code: string;
   semester_start: string;
+  semester_end?: string;
+  /** JS weekday: 0=Sunday. Legacy payloads default to Monday. */
+  week_start_day?: number;
+  /** Teaching week -> ISO weekday (1=Monday, 7=Sunday) -> school date. */
+  week_dates?: Record<string, Record<string, string>>;
+  calendar_source?: "jw" | "configured";
+  server_date?: string;
+  server_weekday?: number;
   total_weeks: number;
   current_week: number | null;
   /** 教务官方当前教学周（CAS 登录用户；官方值已校准 current_week） */
@@ -395,6 +451,8 @@ export interface CampusActivity {
   title?: string;
   name?: string;
   category?: string;
+  /** Young's five-education module; unknown or absent values stay unclassified. */
+  module?: string | null;
   description?: string;
   location?: string;
   start_time?: string;
@@ -409,6 +467,16 @@ export interface CampusActivities {
   fetched_at?: string | null;
   source: DataSource;
   limitations?: string[];
+}
+
+export interface AccountActivities extends CampusActivities {
+  schema_version: 1;
+  scope: "account";
+  owner: { student_id: string };
+  fetched_at: string;
+  complete: boolean;
+  total: number;
+  limitations: string[];
 }
 
 export type ReviewStatus =
@@ -582,4 +650,18 @@ export interface ApiErrorShape {
     message: string;
     fields?: string[];
   };
+}
+
+export type YoungSection = "profile" | "labels" | "pending_activities";
+export interface YoungSectionState { status: "ok" | "unavailable"; fetched_at: string | null; complete: boolean; error?: string }
+export interface YoungOverview {
+  schema_version: 1;
+  owner: { student_id: string };
+  fetched_at: string;
+  source: DataSource;
+  profile: { total_hours: number | null; modules: Array<{ key: "virtue" | "wisdom" | "body" | "pretty" | "work"; name: string; hours: number | null; score: number | null }> };
+  labels: Array<{ id: string | number; name: string; chosen_at: string | null }>;
+  pending_activities: Array<{ id: string | number; item_id: string | number | null; name: string; start_time: string | null; end_time: string | null; state: string | number | null }>;
+  sections: Record<YoungSection, YoungSectionState>;
+  limitations: string[];
 }

@@ -1,0 +1,4550 @@
+{
+  "version": 1,
+  "format": "original-png",
+  "verification": "Every copied file matches its original bytes and SHA-256; no image/audio re-encoding, frame removal, or resolution change.",
+  "frameCount": 449,
+  "frameBytes": 25013314,
+  "audioBytes": 685862,
+  "metadata": {
+    "source": "frog/metadata.json",
+    "output": "frog/metadata.json",
+    "sourceSha256": "3349284c3729ffdfb491b75990a99d016d29523a66b01230eb0e0fc44e9db11c",
+    "outputSha256": "3349284c3729ffdfb491b75990a99d016d29523a66b01230eb0e0fc44e9db11c",
+    "bytes": 255,
+    "byteIdentical": true
+  },
+  "frames": [
+    {
+      "source": "frog/blink/0/00.png",
+      "output": "frog/blink/0/00.png",
+      "sourceSha256": "e5936411358090b1c215cbd6764dee6400326790084c780cde91dbee4930ec45",
+      "outputSha256": "e5936411358090b1c215cbd6764dee6400326790084c780cde91dbee4930ec45",
+      "bytes": 49618,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/blink/0/01.png",
+      "output": "frog/blink/0/01.png",
+      "sourceSha256": "92f530ff4cdee31f820839c919c5a0d6425face65f534417ef74222ab409ae9b",
+      "outputSha256": "92f530ff4cdee31f820839c919c5a0d6425face65f534417ef74222ab409ae9b",
+      "bytes": 49581,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/blink/0/02.png",
+      "output": "frog/blink/0/02.png",
+      "sourceSha256": "6455f94d67cb08ce6c0d0e4ea912491517a2720810804cd663c5d15fc4231b5b",
+      "outputSha256": "6455f94d67cb08ce6c0d0e4ea912491517a2720810804cd663c5d15fc4231b5b",
+      "bytes": 49594,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/blink/0/03.png",
+      "output": "frog/blink/0/03.png",
+      "sourceSha256": "47dc15c75b56bb7686d9bf8fce80a40b00e1b042dbbe802fa20a5018ac388ea7",
+      "outputSha256": "47dc15c75b56bb7686d9bf8fce80a40b00e1b042dbbe802fa20a5018ac388ea7",
+      "bytes": 49613,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/blink/0/04.png",
+      "output": "frog/blink/0/04.png",
+      "sourceSha256": "45fad00dd89f3319cb0ff146765509ed26ff8f4849416c263a3c7a31e3e6b140",
+      "outputSha256": "45fad00dd89f3319cb0ff146765509ed26ff8f4849416c263a3c7a31e3e6b140",
+      "bytes": 49638,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/blink/0/05.png",
+      "output": "frog/blink/0/05.png",
+      "sourceSha256": "e5b81222afbae78ded4801a806aee25609d12bec4c41aa5ea3d998ea1fe60b06",
+      "outputSha256": "e5b81222afbae78ded4801a806aee25609d12bec4c41aa5ea3d998ea1fe60b06",
+      "bytes": 49644,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/blink/0/06.png",
+      "output": "frog/blink/0/06.png",
+      "sourceSha256": "582f8482c38290f8e2bf1dfae2cd296c735d800b5f60f09fbceefa4791f5733c",
+      "outputSha256": "582f8482c38290f8e2bf1dfae2cd296c735d800b5f60f09fbceefa4791f5733c",
+      "bytes": 49738,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/blink/1/00.png",
+      "output": "frog/blink/1/00.png",
+      "sourceSha256": "7e8b305cf546469c1a04eb815c65ed1e7aadb6733b982136581a1d72500b7ce7",
+      "outputSha256": "7e8b305cf546469c1a04eb815c65ed1e7aadb6733b982136581a1d72500b7ce7",
+      "bytes": 49630,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/blink/1/01.png",
+      "output": "frog/blink/1/01.png",
+      "sourceSha256": "8ebfceb25a6728652a5140a3fe286cf378cec224ea67b40127b93599081bdb63",
+      "outputSha256": "8ebfceb25a6728652a5140a3fe286cf378cec224ea67b40127b93599081bdb63",
+      "bytes": 49573,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/blink/1/02.png",
+      "output": "frog/blink/1/02.png",
+      "sourceSha256": "c42fa99b0b48be504bbbdf92cd71460f468913dfc449bde2b59ae0092119a0dd",
+      "outputSha256": "c42fa99b0b48be504bbbdf92cd71460f468913dfc449bde2b59ae0092119a0dd",
+      "bytes": 49611,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/blink/1/03.png",
+      "output": "frog/blink/1/03.png",
+      "sourceSha256": "58422b46744bad9838b5e15047a8e23670f22965c997479a32a05ad1fd78f572",
+      "outputSha256": "58422b46744bad9838b5e15047a8e23670f22965c997479a32a05ad1fd78f572",
+      "bytes": 49639,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/blink/1/04.png",
+      "output": "frog/blink/1/04.png",
+      "sourceSha256": "390fc02e9595aa853b4ce7ad72240ad971382d37fe0af53af17ef32a789c9a47",
+      "outputSha256": "390fc02e9595aa853b4ce7ad72240ad971382d37fe0af53af17ef32a789c9a47",
+      "bytes": 49649,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/blink/1/05.png",
+      "output": "frog/blink/1/05.png",
+      "sourceSha256": "5f55c4882e81f4cbd2f5cf207c2d7b9808ff3bb19344de63c70cb213ecb986f3",
+      "outputSha256": "5f55c4882e81f4cbd2f5cf207c2d7b9808ff3bb19344de63c70cb213ecb986f3",
+      "bytes": 49693,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/blink/1/06.png",
+      "output": "frog/blink/1/06.png",
+      "sourceSha256": "ee15c6de4fc32bad1d9e69c4d4af67c6fc483f42face1e76e165f71efe1c9203",
+      "outputSha256": "ee15c6de4fc32bad1d9e69c4d4af67c6fc483f42face1e76e165f71efe1c9203",
+      "bytes": 49729,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/hover.png",
+      "output": "frog/hover.png",
+      "sourceSha256": "6447a43c782b17a98b2342c9554122e4142caf363618cf895929909769679807",
+      "outputSha256": "6447a43c782b17a98b2342c9554122e4142caf363618cf895929909769679807",
+      "bytes": 49851,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/idle.png",
+      "output": "frog/idle.png",
+      "sourceSha256": "2e73e47325e7596cff8b59a5b690a40a559e4fe5810c2cd545affe5772c116e8",
+      "outputSha256": "2e73e47325e7596cff8b59a5b690a40a559e4fe5810c2cd545affe5772c116e8",
+      "bytes": 49837,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0000.png",
+      "output": "frog/laugh/0000.png",
+      "sourceSha256": "ec75689ad47984eeef5d5597757a09d9bb91edd9234a25e03b4118524cc402d4",
+      "outputSha256": "ec75689ad47984eeef5d5597757a09d9bb91edd9234a25e03b4118524cc402d4",
+      "bytes": 55072,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0001.png",
+      "output": "frog/laugh/0001.png",
+      "sourceSha256": "bc74f1673adf7ffc1013995c1d84c7db451a1a41137647e2dcabffb1d52b16a4",
+      "outputSha256": "bc74f1673adf7ffc1013995c1d84c7db451a1a41137647e2dcabffb1d52b16a4",
+      "bytes": 55362,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0002.png",
+      "output": "frog/laugh/0002.png",
+      "sourceSha256": "1c564e64da864a41bb22742031bc0a67875d4a784d1189571eee98aa4619ac3c",
+      "outputSha256": "1c564e64da864a41bb22742031bc0a67875d4a784d1189571eee98aa4619ac3c",
+      "bytes": 55409,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0003.png",
+      "output": "frog/laugh/0003.png",
+      "sourceSha256": "f02e3de0b811ee7fb01c1d326f7e6de492a810c58e796032298e3b499ce3f1d4",
+      "outputSha256": "f02e3de0b811ee7fb01c1d326f7e6de492a810c58e796032298e3b499ce3f1d4",
+      "bytes": 55400,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0004.png",
+      "output": "frog/laugh/0004.png",
+      "sourceSha256": "7a7bc015777ac29dbbc0d6ccc2b4c71d26cf187cd6c69726a9747c955bc6463d",
+      "outputSha256": "7a7bc015777ac29dbbc0d6ccc2b4c71d26cf187cd6c69726a9747c955bc6463d",
+      "bytes": 55281,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0005.png",
+      "output": "frog/laugh/0005.png",
+      "sourceSha256": "393269a1e2a45c93cd9627f5e2cef10a830dc2aa1703908d060f7d3b98592a02",
+      "outputSha256": "393269a1e2a45c93cd9627f5e2cef10a830dc2aa1703908d060f7d3b98592a02",
+      "bytes": 55299,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0006.png",
+      "output": "frog/laugh/0006.png",
+      "sourceSha256": "7e3c186ad57310a576fe12e51c998d6d61f78525e720e75969b3fa701833e422",
+      "outputSha256": "7e3c186ad57310a576fe12e51c998d6d61f78525e720e75969b3fa701833e422",
+      "bytes": 55403,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0007.png",
+      "output": "frog/laugh/0007.png",
+      "sourceSha256": "a26911656c0784a4af23d3bc50b3734b076d49166fe60ea053601b7f03a3a376",
+      "outputSha256": "a26911656c0784a4af23d3bc50b3734b076d49166fe60ea053601b7f03a3a376",
+      "bytes": 55231,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0008.png",
+      "output": "frog/laugh/0008.png",
+      "sourceSha256": "0e667c1e1e8fa3f62fcca287408d49929a987d323bb050779c39193ad07708ce",
+      "outputSha256": "0e667c1e1e8fa3f62fcca287408d49929a987d323bb050779c39193ad07708ce",
+      "bytes": 55296,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0009.png",
+      "output": "frog/laugh/0009.png",
+      "sourceSha256": "04646000c97c946d32a54ba5decafdc4c7e7e83a46d4d27d36abca95c07944ea",
+      "outputSha256": "04646000c97c946d32a54ba5decafdc4c7e7e83a46d4d27d36abca95c07944ea",
+      "bytes": 56136,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0010.png",
+      "output": "frog/laugh/0010.png",
+      "sourceSha256": "5d2d5a72cc7229bd4577db484b7afdc6576ed2534282ba17f48ef1df5cd5a221",
+      "outputSha256": "5d2d5a72cc7229bd4577db484b7afdc6576ed2534282ba17f48ef1df5cd5a221",
+      "bytes": 53531,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0011.png",
+      "output": "frog/laugh/0011.png",
+      "sourceSha256": "52e6cdde155246460692349b08c175911391951dbcf298648097ececc07b841a",
+      "outputSha256": "52e6cdde155246460692349b08c175911391951dbcf298648097ececc07b841a",
+      "bytes": 53967,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0012.png",
+      "output": "frog/laugh/0012.png",
+      "sourceSha256": "ab7e7c0266cf0d336632617c0529a4a9e571806e5fcb646ecea0123837a472b9",
+      "outputSha256": "ab7e7c0266cf0d336632617c0529a4a9e571806e5fcb646ecea0123837a472b9",
+      "bytes": 59493,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0013.png",
+      "output": "frog/laugh/0013.png",
+      "sourceSha256": "db48406a571ca3df8d97588bdf3f3d594df065820b29c751083a23dfed51a538",
+      "outputSha256": "db48406a571ca3df8d97588bdf3f3d594df065820b29c751083a23dfed51a538",
+      "bytes": 59579,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0014.png",
+      "output": "frog/laugh/0014.png",
+      "sourceSha256": "6ccf5cf15091638497e54d24b7b0744bd7a2c330d12f5def387a01e6c1c75335",
+      "outputSha256": "6ccf5cf15091638497e54d24b7b0744bd7a2c330d12f5def387a01e6c1c75335",
+      "bytes": 61378,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0015.png",
+      "output": "frog/laugh/0015.png",
+      "sourceSha256": "41fbb617655f895cbe17cdfdbf2bc0c0686568a5c3b55dc5dc68b467f41d21a5",
+      "outputSha256": "41fbb617655f895cbe17cdfdbf2bc0c0686568a5c3b55dc5dc68b467f41d21a5",
+      "bytes": 59332,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0016.png",
+      "output": "frog/laugh/0016.png",
+      "sourceSha256": "162acd35eef22784da932b1188fe0125dea14f802335e87dcc23a8e22ece01f2",
+      "outputSha256": "162acd35eef22784da932b1188fe0125dea14f802335e87dcc23a8e22ece01f2",
+      "bytes": 59488,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0017.png",
+      "output": "frog/laugh/0017.png",
+      "sourceSha256": "818e53dcee625a01a65fa523a462426b326edc3abb577a2ece382e47ef311947",
+      "outputSha256": "818e53dcee625a01a65fa523a462426b326edc3abb577a2ece382e47ef311947",
+      "bytes": 60851,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0018.png",
+      "output": "frog/laugh/0018.png",
+      "sourceSha256": "1fcee68039ac4c3c5da35450b6416df9148006a7cdd6c01188a3a1f3d1dda5b8",
+      "outputSha256": "1fcee68039ac4c3c5da35450b6416df9148006a7cdd6c01188a3a1f3d1dda5b8",
+      "bytes": 61368,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0019.png",
+      "output": "frog/laugh/0019.png",
+      "sourceSha256": "a2c6f63e34b27abcf4a370ba4b61d0312826264c11bd2937561e79a896bcd609",
+      "outputSha256": "a2c6f63e34b27abcf4a370ba4b61d0312826264c11bd2937561e79a896bcd609",
+      "bytes": 56013,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0020.png",
+      "output": "frog/laugh/0020.png",
+      "sourceSha256": "7c5f40d4a23dd838e87488aa7fd1054f92333b839f068f14d8b17d26ba6b74ec",
+      "outputSha256": "7c5f40d4a23dd838e87488aa7fd1054f92333b839f068f14d8b17d26ba6b74ec",
+      "bytes": 57692,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0021.png",
+      "output": "frog/laugh/0021.png",
+      "sourceSha256": "b5494850d874d585d3ea91bce094a0c93a19c49fb619f5274025fefdffdcb1fd",
+      "outputSha256": "b5494850d874d585d3ea91bce094a0c93a19c49fb619f5274025fefdffdcb1fd",
+      "bytes": 57592,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0022.png",
+      "output": "frog/laugh/0022.png",
+      "sourceSha256": "10027ae79a194faaf541f839bdce2efcf186648c09fabf5c0950c1abe2101fb6",
+      "outputSha256": "10027ae79a194faaf541f839bdce2efcf186648c09fabf5c0950c1abe2101fb6",
+      "bytes": 57554,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0023.png",
+      "output": "frog/laugh/0023.png",
+      "sourceSha256": "1f0973b51b42717a252ebf0c1e12042698899e4b2028d30706fcda18a3ba4da6",
+      "outputSha256": "1f0973b51b42717a252ebf0c1e12042698899e4b2028d30706fcda18a3ba4da6",
+      "bytes": 55569,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0024.png",
+      "output": "frog/laugh/0024.png",
+      "sourceSha256": "6058d7b0210ac8a7ecf6e5ce023249b23cb5868d1fc09ee1c0c31cb3c02b2834",
+      "outputSha256": "6058d7b0210ac8a7ecf6e5ce023249b23cb5868d1fc09ee1c0c31cb3c02b2834",
+      "bytes": 56201,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0025.png",
+      "output": "frog/laugh/0025.png",
+      "sourceSha256": "890a6cc5f31d4d679d14e58983f078d0b563337566c25e7b0eea365a080cd10e",
+      "outputSha256": "890a6cc5f31d4d679d14e58983f078d0b563337566c25e7b0eea365a080cd10e",
+      "bytes": 55928,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0026.png",
+      "output": "frog/laugh/0026.png",
+      "sourceSha256": "b670ea5415e2f5baaed40bc2dcae2539960a68b197d87ea90e724ccf233ee789",
+      "outputSha256": "b670ea5415e2f5baaed40bc2dcae2539960a68b197d87ea90e724ccf233ee789",
+      "bytes": 55951,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0027.png",
+      "output": "frog/laugh/0027.png",
+      "sourceSha256": "1369d4c957aa36392edf031246060b034ec9cea722aefee4d2860869b9483503",
+      "outputSha256": "1369d4c957aa36392edf031246060b034ec9cea722aefee4d2860869b9483503",
+      "bytes": 53912,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0028.png",
+      "output": "frog/laugh/0028.png",
+      "sourceSha256": "a3ea66d8fefc9aacd3470547af31e0fad46d3642c7ea13c77339b11a2bb51cad",
+      "outputSha256": "a3ea66d8fefc9aacd3470547af31e0fad46d3642c7ea13c77339b11a2bb51cad",
+      "bytes": 59729,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0029.png",
+      "output": "frog/laugh/0029.png",
+      "sourceSha256": "7bf4509a46cc214a7e06aa0a45ab37b6b474e3094e71e1ea30d5485da3cfe840",
+      "outputSha256": "7bf4509a46cc214a7e06aa0a45ab37b6b474e3094e71e1ea30d5485da3cfe840",
+      "bytes": 59362,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0030.png",
+      "output": "frog/laugh/0030.png",
+      "sourceSha256": "5ed3eabe3434579ace78baa488c56f06903a77ce50a4033791c59d0878bbc894",
+      "outputSha256": "5ed3eabe3434579ace78baa488c56f06903a77ce50a4033791c59d0878bbc894",
+      "bytes": 59216,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0031.png",
+      "output": "frog/laugh/0031.png",
+      "sourceSha256": "2d04446a5ff14250b2b85441aa562cf8acc48ddd9021d8e6273234f4ac478e44",
+      "outputSha256": "2d04446a5ff14250b2b85441aa562cf8acc48ddd9021d8e6273234f4ac478e44",
+      "bytes": 58511,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0032.png",
+      "output": "frog/laugh/0032.png",
+      "sourceSha256": "7af3e1b6ccbc6fc3b316d6e5cc7138ee05dba41c5d07744b0cb44e0a0bf90dd6",
+      "outputSha256": "7af3e1b6ccbc6fc3b316d6e5cc7138ee05dba41c5d07744b0cb44e0a0bf90dd6",
+      "bytes": 59048,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0033.png",
+      "output": "frog/laugh/0033.png",
+      "sourceSha256": "8079c8fe68072a2ea3bc2cab67759a207e4f15064c1bb0b8f724d1616ea9772b",
+      "outputSha256": "8079c8fe68072a2ea3bc2cab67759a207e4f15064c1bb0b8f724d1616ea9772b",
+      "bytes": 59177,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0034.png",
+      "output": "frog/laugh/0034.png",
+      "sourceSha256": "3592671d8c70e28624e10151126dfb65cb03c0611d2fe3c8e274308249dbf834",
+      "outputSha256": "3592671d8c70e28624e10151126dfb65cb03c0611d2fe3c8e274308249dbf834",
+      "bytes": 58561,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0035.png",
+      "output": "frog/laugh/0035.png",
+      "sourceSha256": "83264bda735016923e404a80075375597a1f39324df2c4272a43645d9d60c774",
+      "outputSha256": "83264bda735016923e404a80075375597a1f39324df2c4272a43645d9d60c774",
+      "bytes": 57278,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0036.png",
+      "output": "frog/laugh/0036.png",
+      "sourceSha256": "e316d06abfd2a31143233bfd81e1e4b3d83022bb84e694cf7605d5288b475040",
+      "outputSha256": "e316d06abfd2a31143233bfd81e1e4b3d83022bb84e694cf7605d5288b475040",
+      "bytes": 59085,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0037.png",
+      "output": "frog/laugh/0037.png",
+      "sourceSha256": "78b1654c477183e42d1523ef7cbc414ef78213d4f9066f5a97d4117859ddf0ed",
+      "outputSha256": "78b1654c477183e42d1523ef7cbc414ef78213d4f9066f5a97d4117859ddf0ed",
+      "bytes": 58996,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0038.png",
+      "output": "frog/laugh/0038.png",
+      "sourceSha256": "8600f9e82358431cc1c843d1db70ff265f63c051644212b8c0c80481f8bca130",
+      "outputSha256": "8600f9e82358431cc1c843d1db70ff265f63c051644212b8c0c80481f8bca130",
+      "bytes": 58444,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0039.png",
+      "output": "frog/laugh/0039.png",
+      "sourceSha256": "90225c515f26c97f05093b366d481558fd261a692f3151c38c6223b7ef92f8d6",
+      "outputSha256": "90225c515f26c97f05093b366d481558fd261a692f3151c38c6223b7ef92f8d6",
+      "bytes": 58315,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0040.png",
+      "output": "frog/laugh/0040.png",
+      "sourceSha256": "009f1294660a73d9aa1aa1f13f4fa2598db6cdec80df892afab8c1f9ab06ab18",
+      "outputSha256": "009f1294660a73d9aa1aa1f13f4fa2598db6cdec80df892afab8c1f9ab06ab18",
+      "bytes": 59031,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0041.png",
+      "output": "frog/laugh/0041.png",
+      "sourceSha256": "b1a030dc88791f8fdde2bb6494037e33facbc83ee2d61c8f756cb1ae5743013e",
+      "outputSha256": "b1a030dc88791f8fdde2bb6494037e33facbc83ee2d61c8f756cb1ae5743013e",
+      "bytes": 58991,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0042.png",
+      "output": "frog/laugh/0042.png",
+      "sourceSha256": "47ac765bc0d155dcb59a84d326ee2a5ddd4f704ac38909aec34df3825ae48c6b",
+      "outputSha256": "47ac765bc0d155dcb59a84d326ee2a5ddd4f704ac38909aec34df3825ae48c6b",
+      "bytes": 59111,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0043.png",
+      "output": "frog/laugh/0043.png",
+      "sourceSha256": "3b0891b725e7fe86f29d4d69ff6aa1a899bf56fc90e4bfec6be9eeac38dffb8a",
+      "outputSha256": "3b0891b725e7fe86f29d4d69ff6aa1a899bf56fc90e4bfec6be9eeac38dffb8a",
+      "bytes": 56310,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0044.png",
+      "output": "frog/laugh/0044.png",
+      "sourceSha256": "f72ecf6efb8784ba56615ff1473453303a1a815c455c5e76190613068d0a01f9",
+      "outputSha256": "f72ecf6efb8784ba56615ff1473453303a1a815c455c5e76190613068d0a01f9",
+      "bytes": 57683,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0045.png",
+      "output": "frog/laugh/0045.png",
+      "sourceSha256": "2e18968ab0277a7ed52d227f7ec02420f83f247839c00a62134fc8cb0a58ba73",
+      "outputSha256": "2e18968ab0277a7ed52d227f7ec02420f83f247839c00a62134fc8cb0a58ba73",
+      "bytes": 57968,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0046.png",
+      "output": "frog/laugh/0046.png",
+      "sourceSha256": "e63bae8100156db94e85d9ebc8ad8e230b4c721eb8d4ff4de541041647b23e41",
+      "outputSha256": "e63bae8100156db94e85d9ebc8ad8e230b4c721eb8d4ff4de541041647b23e41",
+      "bytes": 58021,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0047.png",
+      "output": "frog/laugh/0047.png",
+      "sourceSha256": "0b2d003e7ea0957f05bec3d8cea2d7814a401373519801b1d5af8cdcf548e538",
+      "outputSha256": "0b2d003e7ea0957f05bec3d8cea2d7814a401373519801b1d5af8cdcf548e538",
+      "bytes": 57726,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0048.png",
+      "output": "frog/laugh/0048.png",
+      "sourceSha256": "e9a7b735d5b16ab0e726489e5e1e405c6cc35757471ed39d4d790b16d0e92a4d",
+      "outputSha256": "e9a7b735d5b16ab0e726489e5e1e405c6cc35757471ed39d4d790b16d0e92a4d",
+      "bytes": 58015,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0049.png",
+      "output": "frog/laugh/0049.png",
+      "sourceSha256": "6dc48f5d0189fbfcccedac9fc7065d473464a4bdad0ce60c231c5c2facf9f117",
+      "outputSha256": "6dc48f5d0189fbfcccedac9fc7065d473464a4bdad0ce60c231c5c2facf9f117",
+      "bytes": 59530,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0050.png",
+      "output": "frog/laugh/0050.png",
+      "sourceSha256": "4e5e0439bbf6689c1ba00c0c3801db9d91d92792fe10a2f0851b240c28f63b40",
+      "outputSha256": "4e5e0439bbf6689c1ba00c0c3801db9d91d92792fe10a2f0851b240c28f63b40",
+      "bytes": 60190,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0051.png",
+      "output": "frog/laugh/0051.png",
+      "sourceSha256": "e453e272cb94f2cb7daf00392baf400201b1f8070217d1fe6c8b8648e9ab2926",
+      "outputSha256": "e453e272cb94f2cb7daf00392baf400201b1f8070217d1fe6c8b8648e9ab2926",
+      "bytes": 58991,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0052.png",
+      "output": "frog/laugh/0052.png",
+      "sourceSha256": "bf539912953384665e16afd65552743cf0c18c35e55a4f69e327248f90781869",
+      "outputSha256": "bf539912953384665e16afd65552743cf0c18c35e55a4f69e327248f90781869",
+      "bytes": 59657,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0053.png",
+      "output": "frog/laugh/0053.png",
+      "sourceSha256": "e01878093bc0def1fe1f873b3ddf245efee52605216c58427194d07c7c6c0828",
+      "outputSha256": "e01878093bc0def1fe1f873b3ddf245efee52605216c58427194d07c7c6c0828",
+      "bytes": 60304,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0054.png",
+      "output": "frog/laugh/0054.png",
+      "sourceSha256": "4c4a142f5789ea2b01ff802beea0213a2774ee44dffa8b22a4ddc5ebf255b095",
+      "outputSha256": "4c4a142f5789ea2b01ff802beea0213a2774ee44dffa8b22a4ddc5ebf255b095",
+      "bytes": 60392,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0055.png",
+      "output": "frog/laugh/0055.png",
+      "sourceSha256": "b827c7ab7ddce80b90c6326956b924e6a97c03cc8df68ac21c681d4c34e58f97",
+      "outputSha256": "b827c7ab7ddce80b90c6326956b924e6a97c03cc8df68ac21c681d4c34e58f97",
+      "bytes": 59507,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0056.png",
+      "output": "frog/laugh/0056.png",
+      "sourceSha256": "c80833c1a69063efe4d9e02f3c5bdc950ddac9d0a0b21c8d25962fd4e3dbc03e",
+      "outputSha256": "c80833c1a69063efe4d9e02f3c5bdc950ddac9d0a0b21c8d25962fd4e3dbc03e",
+      "bytes": 60835,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0057.png",
+      "output": "frog/laugh/0057.png",
+      "sourceSha256": "4a8e1871a0fde4c0132894152c34327979e4758d870370bc93bc9d3c4b706ca4",
+      "outputSha256": "4a8e1871a0fde4c0132894152c34327979e4758d870370bc93bc9d3c4b706ca4",
+      "bytes": 60813,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0058.png",
+      "output": "frog/laugh/0058.png",
+      "sourceSha256": "974099ef5e2f76dc4b8b4ca6bb794c883f15af10d4a3382d3bd99884290a6e86",
+      "outputSha256": "974099ef5e2f76dc4b8b4ca6bb794c883f15af10d4a3382d3bd99884290a6e86",
+      "bytes": 60178,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0059.png",
+      "output": "frog/laugh/0059.png",
+      "sourceSha256": "e5d0bd33f386e019c99de4ec6fa013265dfab46283c9aa801930419fcdc375f0",
+      "outputSha256": "e5d0bd33f386e019c99de4ec6fa013265dfab46283c9aa801930419fcdc375f0",
+      "bytes": 58116,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0060.png",
+      "output": "frog/laugh/0060.png",
+      "sourceSha256": "32890ed714c34cde024c660cd41fa6b977ac499873497cf52f4e19c28bf6e60d",
+      "outputSha256": "32890ed714c34cde024c660cd41fa6b977ac499873497cf52f4e19c28bf6e60d",
+      "bytes": 58932,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0061.png",
+      "output": "frog/laugh/0061.png",
+      "sourceSha256": "fca9f200c62b3d571f722bb1675c2c25daf6510f1fb4061ee3e7a65659062f0f",
+      "outputSha256": "fca9f200c62b3d571f722bb1675c2c25daf6510f1fb4061ee3e7a65659062f0f",
+      "bytes": 59144,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0062.png",
+      "output": "frog/laugh/0062.png",
+      "sourceSha256": "b34bff96290aa7b21491606868cd14d3b55547ba553b137a4f07b392d86f6778",
+      "outputSha256": "b34bff96290aa7b21491606868cd14d3b55547ba553b137a4f07b392d86f6778",
+      "bytes": 59768,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0063.png",
+      "output": "frog/laugh/0063.png",
+      "sourceSha256": "3da443b50e83280e85e187dd2167d9e58463077c239e928bcf430d810c350660",
+      "outputSha256": "3da443b50e83280e85e187dd2167d9e58463077c239e928bcf430d810c350660",
+      "bytes": 59635,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0064.png",
+      "output": "frog/laugh/0064.png",
+      "sourceSha256": "2dfb7c16fa0f01c1898c606f12c9152b3c152bbcfdf52b09334c09778bae3cdb",
+      "outputSha256": "2dfb7c16fa0f01c1898c606f12c9152b3c152bbcfdf52b09334c09778bae3cdb",
+      "bytes": 60747,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0065.png",
+      "output": "frog/laugh/0065.png",
+      "sourceSha256": "10b24340a99bcbc27289c10eb094dda9e6516664f84769505304bf183414e14d",
+      "outputSha256": "10b24340a99bcbc27289c10eb094dda9e6516664f84769505304bf183414e14d",
+      "bytes": 60393,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0066.png",
+      "output": "frog/laugh/0066.png",
+      "sourceSha256": "2776c30b945f0cf87116efba69c6f5090b3ef2184aadd8acaedc16f0dabe95a4",
+      "outputSha256": "2776c30b945f0cf87116efba69c6f5090b3ef2184aadd8acaedc16f0dabe95a4",
+      "bytes": 60893,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0067.png",
+      "output": "frog/laugh/0067.png",
+      "sourceSha256": "f4e9f3a3289058edc4b550f6919ce248c61baee74290c210c551232b3b16d121",
+      "outputSha256": "f4e9f3a3289058edc4b550f6919ce248c61baee74290c210c551232b3b16d121",
+      "bytes": 56699,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0068.png",
+      "output": "frog/laugh/0068.png",
+      "sourceSha256": "3d959531cc3b952df809b52c81bdf733a233739aa6663108b00d0b7d021e0b3e",
+      "outputSha256": "3d959531cc3b952df809b52c81bdf733a233739aa6663108b00d0b7d021e0b3e",
+      "bytes": 58005,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0069.png",
+      "output": "frog/laugh/0069.png",
+      "sourceSha256": "2742d0dc505fa76ae873299ca9d89467659becf33af011dc2a74b8eaab263cfa",
+      "outputSha256": "2742d0dc505fa76ae873299ca9d89467659becf33af011dc2a74b8eaab263cfa",
+      "bytes": 58183,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0070.png",
+      "output": "frog/laugh/0070.png",
+      "sourceSha256": "d8a0d4776ce0397794d915aa4d9a500ae11ef0e3a31e5d12ca8cbf6dbc647e42",
+      "outputSha256": "d8a0d4776ce0397794d915aa4d9a500ae11ef0e3a31e5d12ca8cbf6dbc647e42",
+      "bytes": 58885,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0071.png",
+      "output": "frog/laugh/0071.png",
+      "sourceSha256": "b6bb780e3bec89a40e1077dad2fc5d2a610d9ce4bfe862a288c75c1bef8e81a2",
+      "outputSha256": "b6bb780e3bec89a40e1077dad2fc5d2a610d9ce4bfe862a288c75c1bef8e81a2",
+      "bytes": 58021,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0072.png",
+      "output": "frog/laugh/0072.png",
+      "sourceSha256": "23fa85ac3f2d736e6583a8e361fdbe0e245c9660920d5f66ca6b757eba47f41a",
+      "outputSha256": "23fa85ac3f2d736e6583a8e361fdbe0e245c9660920d5f66ca6b757eba47f41a",
+      "bytes": 58643,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0073.png",
+      "output": "frog/laugh/0073.png",
+      "sourceSha256": "e4b647dec77d5879e7c72736295460ca3cc932126ed07e435fc87d9fe8c4e91b",
+      "outputSha256": "e4b647dec77d5879e7c72736295460ca3cc932126ed07e435fc87d9fe8c4e91b",
+      "bytes": 60826,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0074.png",
+      "output": "frog/laugh/0074.png",
+      "sourceSha256": "7ca125db48b5c068afa86d4fe7d870efa3ca6709c9717305a061303e24590b86",
+      "outputSha256": "7ca125db48b5c068afa86d4fe7d870efa3ca6709c9717305a061303e24590b86",
+      "bytes": 61700,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0075.png",
+      "output": "frog/laugh/0075.png",
+      "sourceSha256": "955773084030975d283952bf10479be0f5d93802281d6f87936c5aad03c8ddf8",
+      "outputSha256": "955773084030975d283952bf10479be0f5d93802281d6f87936c5aad03c8ddf8",
+      "bytes": 56718,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0076.png",
+      "output": "frog/laugh/0076.png",
+      "sourceSha256": "c0a95e0a583497fdb4c17aa155b9e7916d4ff559899ff10f5ba6b191f0b0f777",
+      "outputSha256": "c0a95e0a583497fdb4c17aa155b9e7916d4ff559899ff10f5ba6b191f0b0f777",
+      "bytes": 56678,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0077.png",
+      "output": "frog/laugh/0077.png",
+      "sourceSha256": "737d15b42dadc653ae102b3a0fa998c1c865927186b7f2ba21774946b567d232",
+      "outputSha256": "737d15b42dadc653ae102b3a0fa998c1c865927186b7f2ba21774946b567d232",
+      "bytes": 62918,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0078.png",
+      "output": "frog/laugh/0078.png",
+      "sourceSha256": "8b6bbbedaaf7996a8a2bcbfb0d0366583979db528937c5af4eeb7f6e2947ba32",
+      "outputSha256": "8b6bbbedaaf7996a8a2bcbfb0d0366583979db528937c5af4eeb7f6e2947ba32",
+      "bytes": 60988,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0079.png",
+      "output": "frog/laugh/0079.png",
+      "sourceSha256": "974137f5c53fbd02f64e75b4d6328bdab59c977d7de1f9308e02bd0d50cf4c73",
+      "outputSha256": "974137f5c53fbd02f64e75b4d6328bdab59c977d7de1f9308e02bd0d50cf4c73",
+      "bytes": 60986,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0080.png",
+      "output": "frog/laugh/0080.png",
+      "sourceSha256": "27fda20188db9d97aa0d4e9ef3a56ca3fe43b06ae522927856d163e8e853a437",
+      "outputSha256": "27fda20188db9d97aa0d4e9ef3a56ca3fe43b06ae522927856d163e8e853a437",
+      "bytes": 61812,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0081.png",
+      "output": "frog/laugh/0081.png",
+      "sourceSha256": "a529c20dc68973f9fffa61a3e7fc704dced7459219c13f30b74bef384d3f1c58",
+      "outputSha256": "a529c20dc68973f9fffa61a3e7fc704dced7459219c13f30b74bef384d3f1c58",
+      "bytes": 59060,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0082.png",
+      "output": "frog/laugh/0082.png",
+      "sourceSha256": "d8d27c65c82c499a9f4765db7e7659f894593996801b7ee5b8b1bfa89a25813e",
+      "outputSha256": "d8d27c65c82c499a9f4765db7e7659f894593996801b7ee5b8b1bfa89a25813e",
+      "bytes": 58866,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0083.png",
+      "output": "frog/laugh/0083.png",
+      "sourceSha256": "3773ced5b5bae9d2436c41e64d029e55711c6d9e09ed9b3b5f23d1a577332b1e",
+      "outputSha256": "3773ced5b5bae9d2436c41e64d029e55711c6d9e09ed9b3b5f23d1a577332b1e",
+      "bytes": 56655,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0084.png",
+      "output": "frog/laugh/0084.png",
+      "sourceSha256": "9eb38512f5f93777e8030669b71eed815447fd49404defb0584124bfd4878353",
+      "outputSha256": "9eb38512f5f93777e8030669b71eed815447fd49404defb0584124bfd4878353",
+      "bytes": 56700,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0085.png",
+      "output": "frog/laugh/0085.png",
+      "sourceSha256": "6225c054fcc26dc970b5b2bad038218815f055fa5b2b522e562b7b4d0c427e41",
+      "outputSha256": "6225c054fcc26dc970b5b2bad038218815f055fa5b2b522e562b7b4d0c427e41",
+      "bytes": 57291,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0086.png",
+      "output": "frog/laugh/0086.png",
+      "sourceSha256": "38fc831d41bf3ad32bae948e0ec5b0d93d1504cc89ad366f647528614628ad80",
+      "outputSha256": "38fc831d41bf3ad32bae948e0ec5b0d93d1504cc89ad366f647528614628ad80",
+      "bytes": 56914,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0087.png",
+      "output": "frog/laugh/0087.png",
+      "sourceSha256": "f35e234bec35284d9d1aec0b0b8ee17a103ca16f628fa9294166676437350f0f",
+      "outputSha256": "f35e234bec35284d9d1aec0b0b8ee17a103ca16f628fa9294166676437350f0f",
+      "bytes": 56669,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0088.png",
+      "output": "frog/laugh/0088.png",
+      "sourceSha256": "91d474aaf71f89c5ad240c4beed87e3caca2a7a8de64b43221c86f3eb2b03a9a",
+      "outputSha256": "91d474aaf71f89c5ad240c4beed87e3caca2a7a8de64b43221c86f3eb2b03a9a",
+      "bytes": 55740,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0089.png",
+      "output": "frog/laugh/0089.png",
+      "sourceSha256": "7ae46cacb5eb537b9e041286f5205d31d8157485dee789b5dd1a3895f9d8b305",
+      "outputSha256": "7ae46cacb5eb537b9e041286f5205d31d8157485dee789b5dd1a3895f9d8b305",
+      "bytes": 54851,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0090.png",
+      "output": "frog/laugh/0090.png",
+      "sourceSha256": "1275820628277ff816976c7307ac33e84c68fac9ccc142b721d4a619f9926f5a",
+      "outputSha256": "1275820628277ff816976c7307ac33e84c68fac9ccc142b721d4a619f9926f5a",
+      "bytes": 54810,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0091.png",
+      "output": "frog/laugh/0091.png",
+      "sourceSha256": "60d400c0ae99068a14f365aa713aa3508d50f8561b8a1c7aa2bf1b1c4d23c31e",
+      "outputSha256": "60d400c0ae99068a14f365aa713aa3508d50f8561b8a1c7aa2bf1b1c4d23c31e",
+      "bytes": 53264,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0092.png",
+      "output": "frog/laugh/0092.png",
+      "sourceSha256": "c5cfef3f07bcf6a50cca3f2921faac52829f471f45f30d5b2610382090627fac",
+      "outputSha256": "c5cfef3f07bcf6a50cca3f2921faac52829f471f45f30d5b2610382090627fac",
+      "bytes": 53255,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0093.png",
+      "output": "frog/laugh/0093.png",
+      "sourceSha256": "547cae33866647ed20399aaf69da84908cb3202cf64b98b60a60383c4934a289",
+      "outputSha256": "547cae33866647ed20399aaf69da84908cb3202cf64b98b60a60383c4934a289",
+      "bytes": 53224,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0094.png",
+      "output": "frog/laugh/0094.png",
+      "sourceSha256": "2109f83366d6a63dc44a1ef4df5e650f8c036c8394d4411c46901bddbf281a99",
+      "outputSha256": "2109f83366d6a63dc44a1ef4df5e650f8c036c8394d4411c46901bddbf281a99",
+      "bytes": 55099,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0095.png",
+      "output": "frog/laugh/0095.png",
+      "sourceSha256": "a42a7af9b3a67397641e6f8a464f8f58fbcd282f5f68ab4eca09cad62500a9b9",
+      "outputSha256": "a42a7af9b3a67397641e6f8a464f8f58fbcd282f5f68ab4eca09cad62500a9b9",
+      "bytes": 58445,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0096.png",
+      "output": "frog/laugh/0096.png",
+      "sourceSha256": "1bc52a4e61ad6f6d5559be51f4cb640b413f9033a9c10928b8f57eb7ac2af4ff",
+      "outputSha256": "1bc52a4e61ad6f6d5559be51f4cb640b413f9033a9c10928b8f57eb7ac2af4ff",
+      "bytes": 56181,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0097.png",
+      "output": "frog/laugh/0097.png",
+      "sourceSha256": "e28367508429bc526d40ca16b7b529ff8a4b48601cbf84276766d63dfe74df2d",
+      "outputSha256": "e28367508429bc526d40ca16b7b529ff8a4b48601cbf84276766d63dfe74df2d",
+      "bytes": 61312,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0098.png",
+      "output": "frog/laugh/0098.png",
+      "sourceSha256": "b2fb20454f66647a288c848d0038f0419902a8e55609d55f51b955b76382877f",
+      "outputSha256": "b2fb20454f66647a288c848d0038f0419902a8e55609d55f51b955b76382877f",
+      "bytes": 58644,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0099.png",
+      "output": "frog/laugh/0099.png",
+      "sourceSha256": "bc85a226add33f9b22c2fe60928829c956241afd8584653fdbc7ae24c9395ddd",
+      "outputSha256": "bc85a226add33f9b22c2fe60928829c956241afd8584653fdbc7ae24c9395ddd",
+      "bytes": 58761,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0100.png",
+      "output": "frog/laugh/0100.png",
+      "sourceSha256": "89963e8ccf4776b9e35fade05b565fca95ae6eedc399e9164349992936773188",
+      "outputSha256": "89963e8ccf4776b9e35fade05b565fca95ae6eedc399e9164349992936773188",
+      "bytes": 55471,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0101.png",
+      "output": "frog/laugh/0101.png",
+      "sourceSha256": "fa831d6a4b322b0f10417cbddf12d7b091918372b9a70fb858b1882579be8b54",
+      "outputSha256": "fa831d6a4b322b0f10417cbddf12d7b091918372b9a70fb858b1882579be8b54",
+      "bytes": 57110,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0102.png",
+      "output": "frog/laugh/0102.png",
+      "sourceSha256": "679c418f24baabc1872954ebf71a3b1acfee02a9eddbc977741eab9b844d21cc",
+      "outputSha256": "679c418f24baabc1872954ebf71a3b1acfee02a9eddbc977741eab9b844d21cc",
+      "bytes": 57107,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0103.png",
+      "output": "frog/laugh/0103.png",
+      "sourceSha256": "0a5588950290d2545fa4281b0654b09e767b8714e55407eff7491f9355ff7207",
+      "outputSha256": "0a5588950290d2545fa4281b0654b09e767b8714e55407eff7491f9355ff7207",
+      "bytes": 60959,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0104.png",
+      "output": "frog/laugh/0104.png",
+      "sourceSha256": "bf31734c65b89b6f4619c554ae42cd5590cc2d42eb27d8b7a415357595499021",
+      "outputSha256": "bf31734c65b89b6f4619c554ae42cd5590cc2d42eb27d8b7a415357595499021",
+      "bytes": 61170,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0105.png",
+      "output": "frog/laugh/0105.png",
+      "sourceSha256": "ae5540e39d6aee22977d58398a6f4bc74a7cd63a2c25bd3cf7824c7915df7d7d",
+      "outputSha256": "ae5540e39d6aee22977d58398a6f4bc74a7cd63a2c25bd3cf7824c7915df7d7d",
+      "bytes": 59990,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0106.png",
+      "output": "frog/laugh/0106.png",
+      "sourceSha256": "e28acf315d6aeab3de7c7cc7580c6d190b21b889a3935ac5a3b537b9e1e2b424",
+      "outputSha256": "e28acf315d6aeab3de7c7cc7580c6d190b21b889a3935ac5a3b537b9e1e2b424",
+      "bytes": 60034,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0107.png",
+      "output": "frog/laugh/0107.png",
+      "sourceSha256": "e146bd95fc757bee24b31e810cbeb99961564aa18c23ab618e0c9d4ec33397e0",
+      "outputSha256": "e146bd95fc757bee24b31e810cbeb99961564aa18c23ab618e0c9d4ec33397e0",
+      "bytes": 59967,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0108.png",
+      "output": "frog/laugh/0108.png",
+      "sourceSha256": "a5f0504eda55856dc2f553cdb1a53206c925a4e08a81fe3a9d44bac99fddaf7c",
+      "outputSha256": "a5f0504eda55856dc2f553cdb1a53206c925a4e08a81fe3a9d44bac99fddaf7c",
+      "bytes": 59933,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0109.png",
+      "output": "frog/laugh/0109.png",
+      "sourceSha256": "8b08fc336e47581907e59a474f7ca72739afa378cb9e4c22ebd9a9f94570b4ed",
+      "outputSha256": "8b08fc336e47581907e59a474f7ca72739afa378cb9e4c22ebd9a9f94570b4ed",
+      "bytes": 58635,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0110.png",
+      "output": "frog/laugh/0110.png",
+      "sourceSha256": "eaabdd5414ab2b295fa788eca87a60ba5de2530b47358558f07f11fefaab85f7",
+      "outputSha256": "eaabdd5414ab2b295fa788eca87a60ba5de2530b47358558f07f11fefaab85f7",
+      "bytes": 59860,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0111.png",
+      "output": "frog/laugh/0111.png",
+      "sourceSha256": "189c580a9956572a1d829bdb2c91e72efedddd52e1b51f6519fed5a864b4dd9a",
+      "outputSha256": "189c580a9956572a1d829bdb2c91e72efedddd52e1b51f6519fed5a864b4dd9a",
+      "bytes": 59783,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0112.png",
+      "output": "frog/laugh/0112.png",
+      "sourceSha256": "cd181f093c9f276cc234ac1c6f45e6cab0c43b8bef9067855e4ac56e524b53c5",
+      "outputSha256": "cd181f093c9f276cc234ac1c6f45e6cab0c43b8bef9067855e4ac56e524b53c5",
+      "bytes": 60221,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0113.png",
+      "output": "frog/laugh/0113.png",
+      "sourceSha256": "e73847408e637c8c9714310e1faa4c55e929b9a860d0e8edaf861b75e189d1be",
+      "outputSha256": "e73847408e637c8c9714310e1faa4c55e929b9a860d0e8edaf861b75e189d1be",
+      "bytes": 59964,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0114.png",
+      "output": "frog/laugh/0114.png",
+      "sourceSha256": "8542196d912f937517b498abfc9aaa0e6d0f5064111e6d2c5617d3328c318caf",
+      "outputSha256": "8542196d912f937517b498abfc9aaa0e6d0f5064111e6d2c5617d3328c318caf",
+      "bytes": 59984,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0115.png",
+      "output": "frog/laugh/0115.png",
+      "sourceSha256": "d470dfb16c0c6e3802ab94157b40b1d1c10ced68bca96e410394e00ed127a9c2",
+      "outputSha256": "d470dfb16c0c6e3802ab94157b40b1d1c10ced68bca96e410394e00ed127a9c2",
+      "bytes": 60307,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0116.png",
+      "output": "frog/laugh/0116.png",
+      "sourceSha256": "aae9dd942bcd1b8773d19e82116da9ddf7b84529f3d3479a808478f880a58334",
+      "outputSha256": "aae9dd942bcd1b8773d19e82116da9ddf7b84529f3d3479a808478f880a58334",
+      "bytes": 59171,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0117.png",
+      "output": "frog/laugh/0117.png",
+      "sourceSha256": "ae7c90832a8dec1ef376a589dab6b78278a2c65f1fd990fc81bb6c8706b942da",
+      "outputSha256": "ae7c90832a8dec1ef376a589dab6b78278a2c65f1fd990fc81bb6c8706b942da",
+      "bytes": 59088,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0118.png",
+      "output": "frog/laugh/0118.png",
+      "sourceSha256": "7b5216e7c14504ec102a41a77b43a5023d46c34ccf8f93c82dad20b2a229429d",
+      "outputSha256": "7b5216e7c14504ec102a41a77b43a5023d46c34ccf8f93c82dad20b2a229429d",
+      "bytes": 60848,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0119.png",
+      "output": "frog/laugh/0119.png",
+      "sourceSha256": "9c74ae990a38846a93b6132396b17fc439ffe061399ec555b4736c7fac60a4eb",
+      "outputSha256": "9c74ae990a38846a93b6132396b17fc439ffe061399ec555b4736c7fac60a4eb",
+      "bytes": 60147,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0120.png",
+      "output": "frog/laugh/0120.png",
+      "sourceSha256": "8ce085082ab8cef47de0c32b1277d9ff069fea39419e69f4a0887b19f53af668",
+      "outputSha256": "8ce085082ab8cef47de0c32b1277d9ff069fea39419e69f4a0887b19f53af668",
+      "bytes": 59165,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0121.png",
+      "output": "frog/laugh/0121.png",
+      "sourceSha256": "72d4fccd764d9f3c18c17c16dc46815e2587bef68e4d8af91de335c280443dc7",
+      "outputSha256": "72d4fccd764d9f3c18c17c16dc46815e2587bef68e4d8af91de335c280443dc7",
+      "bytes": 59265,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0122.png",
+      "output": "frog/laugh/0122.png",
+      "sourceSha256": "bb23492ac17cc0f63be56da5cefa71d13739a8226d2b4e5336fe0c4aac84517f",
+      "outputSha256": "bb23492ac17cc0f63be56da5cefa71d13739a8226d2b4e5336fe0c4aac84517f",
+      "bytes": 60262,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0123.png",
+      "output": "frog/laugh/0123.png",
+      "sourceSha256": "4bc198357e74197a7d6f289f64fa7efc3bfcd5620f0d5c26ac05211bce09504b",
+      "outputSha256": "4bc198357e74197a7d6f289f64fa7efc3bfcd5620f0d5c26ac05211bce09504b",
+      "bytes": 59966,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0124.png",
+      "output": "frog/laugh/0124.png",
+      "sourceSha256": "2209a19527e8b133a96b98611f13569a21f8ad9eb400900a68515d888356f2a4",
+      "outputSha256": "2209a19527e8b133a96b98611f13569a21f8ad9eb400900a68515d888356f2a4",
+      "bytes": 60694,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0125.png",
+      "output": "frog/laugh/0125.png",
+      "sourceSha256": "3f1800b14498537d12dc145ba4939ed98edbe2c18dd88d1741af76501554184e",
+      "outputSha256": "3f1800b14498537d12dc145ba4939ed98edbe2c18dd88d1741af76501554184e",
+      "bytes": 60575,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0126.png",
+      "output": "frog/laugh/0126.png",
+      "sourceSha256": "42e7d29a6e85a1b2cc717753393a84eca673b6f37388d06a9499de870ba5afae",
+      "outputSha256": "42e7d29a6e85a1b2cc717753393a84eca673b6f37388d06a9499de870ba5afae",
+      "bytes": 60732,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0127.png",
+      "output": "frog/laugh/0127.png",
+      "sourceSha256": "1b313ace668dc52e4c570e9aebc7b33d996e76170a50e0684f24d155800dc671",
+      "outputSha256": "1b313ace668dc52e4c570e9aebc7b33d996e76170a50e0684f24d155800dc671",
+      "bytes": 60134,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0128.png",
+      "output": "frog/laugh/0128.png",
+      "sourceSha256": "57992024b45d30dbb43c629d2321c39f79fdb1b07b20763b0bd67387e8154a74",
+      "outputSha256": "57992024b45d30dbb43c629d2321c39f79fdb1b07b20763b0bd67387e8154a74",
+      "bytes": 60038,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0129.png",
+      "output": "frog/laugh/0129.png",
+      "sourceSha256": "ac00a8f05cc248c30f312fa7ad5c86e4d2d6b70e8395fa31be5d79d6c0c8bac2",
+      "outputSha256": "ac00a8f05cc248c30f312fa7ad5c86e4d2d6b70e8395fa31be5d79d6c0c8bac2",
+      "bytes": 59814,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0130.png",
+      "output": "frog/laugh/0130.png",
+      "sourceSha256": "80f4d94dbbb2a1e9a91fbb4724d15a0dc4fcca6434374d12e0c2caac069895c4",
+      "outputSha256": "80f4d94dbbb2a1e9a91fbb4724d15a0dc4fcca6434374d12e0c2caac069895c4",
+      "bytes": 59590,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0131.png",
+      "output": "frog/laugh/0131.png",
+      "sourceSha256": "c97362e1a19baad3ca350a6ff54eb063c4c64d8b460b239347bea15b5f5c12d6",
+      "outputSha256": "c97362e1a19baad3ca350a6ff54eb063c4c64d8b460b239347bea15b5f5c12d6",
+      "bytes": 59497,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0132.png",
+      "output": "frog/laugh/0132.png",
+      "sourceSha256": "cba410a0c7b3f12497da1952a32050d9885c9cddd5ee86ce9f529dbaf2c3f7c3",
+      "outputSha256": "cba410a0c7b3f12497da1952a32050d9885c9cddd5ee86ce9f529dbaf2c3f7c3",
+      "bytes": 59600,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0133.png",
+      "output": "frog/laugh/0133.png",
+      "sourceSha256": "dc3baef061561f1d17ee178ceae33da65f7d09880962e2f279c608013f309a70",
+      "outputSha256": "dc3baef061561f1d17ee178ceae33da65f7d09880962e2f279c608013f309a70",
+      "bytes": 58036,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0134.png",
+      "output": "frog/laugh/0134.png",
+      "sourceSha256": "4aa3f5ac751496a2894256ba152402e3702dcea3efae0f4cbb7027dfd563c593",
+      "outputSha256": "4aa3f5ac751496a2894256ba152402e3702dcea3efae0f4cbb7027dfd563c593",
+      "bytes": 59736,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0135.png",
+      "output": "frog/laugh/0135.png",
+      "sourceSha256": "971185aacd34f724aecc50cfb6e3e582790e91f5922b9a361f453514b56022e6",
+      "outputSha256": "971185aacd34f724aecc50cfb6e3e582790e91f5922b9a361f453514b56022e6",
+      "bytes": 60434,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0136.png",
+      "output": "frog/laugh/0136.png",
+      "sourceSha256": "4981860a4c44150bd6aa52e590ff748aa87699a19708ac9570e341b69efb0e7b",
+      "outputSha256": "4981860a4c44150bd6aa52e590ff748aa87699a19708ac9570e341b69efb0e7b",
+      "bytes": 60607,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0137.png",
+      "output": "frog/laugh/0137.png",
+      "sourceSha256": "1f84bd1005302e807e95b41a6cbe5847c958a5aef2ae9d2565d85cc8cdae50a0",
+      "outputSha256": "1f84bd1005302e807e95b41a6cbe5847c958a5aef2ae9d2565d85cc8cdae50a0",
+      "bytes": 60446,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0138.png",
+      "output": "frog/laugh/0138.png",
+      "sourceSha256": "3998ea192ae44f4b5dff80223e59c1ba3cde6f4374b7e4026a22dcf6121a7236",
+      "outputSha256": "3998ea192ae44f4b5dff80223e59c1ba3cde6f4374b7e4026a22dcf6121a7236",
+      "bytes": 60578,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0139.png",
+      "output": "frog/laugh/0139.png",
+      "sourceSha256": "9fcae55b07c345c75313bc6cab3afb4ff9ab28279695410363ad1af2105f1edc",
+      "outputSha256": "9fcae55b07c345c75313bc6cab3afb4ff9ab28279695410363ad1af2105f1edc",
+      "bytes": 61361,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0140.png",
+      "output": "frog/laugh/0140.png",
+      "sourceSha256": "f77fd3041f399e1eb543a9c5f1092a6b02302a60da1f0d068f1541eb7cdda662",
+      "outputSha256": "f77fd3041f399e1eb543a9c5f1092a6b02302a60da1f0d068f1541eb7cdda662",
+      "bytes": 61648,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0141.png",
+      "output": "frog/laugh/0141.png",
+      "sourceSha256": "257624e2bafeebfdc1deffd9e6cb4fa91b6fc8b275f9a038fb36287046eae26e",
+      "outputSha256": "257624e2bafeebfdc1deffd9e6cb4fa91b6fc8b275f9a038fb36287046eae26e",
+      "bytes": 60008,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0142.png",
+      "output": "frog/laugh/0142.png",
+      "sourceSha256": "32bf3196eee2ce93f2e616620f9ef1ce0ed19ddd54b28e2ca6e9040b4ead67a8",
+      "outputSha256": "32bf3196eee2ce93f2e616620f9ef1ce0ed19ddd54b28e2ca6e9040b4ead67a8",
+      "bytes": 60710,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0143.png",
+      "output": "frog/laugh/0143.png",
+      "sourceSha256": "f1a8e46e55bfb9f8532647bbb25547b106ba766275d8c7bff918030818c24679",
+      "outputSha256": "f1a8e46e55bfb9f8532647bbb25547b106ba766275d8c7bff918030818c24679",
+      "bytes": 59892,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0144.png",
+      "output": "frog/laugh/0144.png",
+      "sourceSha256": "0353766c071dd028a389dae83495635170ffc5b6b5a0a01aac1806082444643e",
+      "outputSha256": "0353766c071dd028a389dae83495635170ffc5b6b5a0a01aac1806082444643e",
+      "bytes": 59878,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0145.png",
+      "output": "frog/laugh/0145.png",
+      "sourceSha256": "2e09d1bea42dd4e1fadca76b31b9ad9ff765b850a2a93650348147ce0a1cbe22",
+      "outputSha256": "2e09d1bea42dd4e1fadca76b31b9ad9ff765b850a2a93650348147ce0a1cbe22",
+      "bytes": 60055,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0146.png",
+      "output": "frog/laugh/0146.png",
+      "sourceSha256": "d85ec76d2f4f43ba182945e6afd4cc048bf2d457f5724136a56426ebe828b5d7",
+      "outputSha256": "d85ec76d2f4f43ba182945e6afd4cc048bf2d457f5724136a56426ebe828b5d7",
+      "bytes": 61140,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0147.png",
+      "output": "frog/laugh/0147.png",
+      "sourceSha256": "30767ac9a61b1bc76d20575f7137db40f9b0a3ac03e76df4d12c2ff584989bc5",
+      "outputSha256": "30767ac9a61b1bc76d20575f7137db40f9b0a3ac03e76df4d12c2ff584989bc5",
+      "bytes": 61156,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0148.png",
+      "output": "frog/laugh/0148.png",
+      "sourceSha256": "7b0ce98041d3d7aab63e29784a7d03650e1a69f28dd551ec75779750f5aab082",
+      "outputSha256": "7b0ce98041d3d7aab63e29784a7d03650e1a69f28dd551ec75779750f5aab082",
+      "bytes": 61764,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0149.png",
+      "output": "frog/laugh/0149.png",
+      "sourceSha256": "8737d8bdf797afc88faa6619acf9e222863b0e7e6c0af74f43c6b613e5db4f28",
+      "outputSha256": "8737d8bdf797afc88faa6619acf9e222863b0e7e6c0af74f43c6b613e5db4f28",
+      "bytes": 61312,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0150.png",
+      "output": "frog/laugh/0150.png",
+      "sourceSha256": "52cefe00df9513fdaceb455da4c7ea3808c7a4ffc52530612ec6cc4458db3591",
+      "outputSha256": "52cefe00df9513fdaceb455da4c7ea3808c7a4ffc52530612ec6cc4458db3591",
+      "bytes": 62415,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0151.png",
+      "output": "frog/laugh/0151.png",
+      "sourceSha256": "694fa0377bd61656f07e2242d4db8c599b515ef2d399982cfc88f0840522c4a8",
+      "outputSha256": "694fa0377bd61656f07e2242d4db8c599b515ef2d399982cfc88f0840522c4a8",
+      "bytes": 62399,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0152.png",
+      "output": "frog/laugh/0152.png",
+      "sourceSha256": "1f2a1761318ab80e084719f7d6900bcaca88c2cb4613901245db351128ce4b47",
+      "outputSha256": "1f2a1761318ab80e084719f7d6900bcaca88c2cb4613901245db351128ce4b47",
+      "bytes": 62208,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0153.png",
+      "output": "frog/laugh/0153.png",
+      "sourceSha256": "d0971f9d8a9ee6cda52962e61ba1e16b056a7101bd44d9ceaa621f1abe3bb89a",
+      "outputSha256": "d0971f9d8a9ee6cda52962e61ba1e16b056a7101bd44d9ceaa621f1abe3bb89a",
+      "bytes": 62146,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0154.png",
+      "output": "frog/laugh/0154.png",
+      "sourceSha256": "35405e9c80a4a18921103f80860897088396276b5b6b1685d04868d4b26aa297",
+      "outputSha256": "35405e9c80a4a18921103f80860897088396276b5b6b1685d04868d4b26aa297",
+      "bytes": 62336,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0155.png",
+      "output": "frog/laugh/0155.png",
+      "sourceSha256": "59f91a028b3f20e18b106b57e99f0582d13b335b07c08b5ebd5d2b283c009e37",
+      "outputSha256": "59f91a028b3f20e18b106b57e99f0582d13b335b07c08b5ebd5d2b283c009e37",
+      "bytes": 61626,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0156.png",
+      "output": "frog/laugh/0156.png",
+      "sourceSha256": "36bc60b740ce6d9bcd1fea676a5617cb76de71e555f4adea74b80fff83959ff7",
+      "outputSha256": "36bc60b740ce6d9bcd1fea676a5617cb76de71e555f4adea74b80fff83959ff7",
+      "bytes": 61536,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0157.png",
+      "output": "frog/laugh/0157.png",
+      "sourceSha256": "895b3188c3f36d1c1ca7ee6d15929ca743ace07c561ccd213fbb7e7b42b7941e",
+      "outputSha256": "895b3188c3f36d1c1ca7ee6d15929ca743ace07c561ccd213fbb7e7b42b7941e",
+      "bytes": 58593,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0158.png",
+      "output": "frog/laugh/0158.png",
+      "sourceSha256": "7c261d85bf63042bcba61364d6a54be9d1e525d4deccb298a6911e92890247f9",
+      "outputSha256": "7c261d85bf63042bcba61364d6a54be9d1e525d4deccb298a6911e92890247f9",
+      "bytes": 60596,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0159.png",
+      "output": "frog/laugh/0159.png",
+      "sourceSha256": "66adebaf43dddc05454792bdcc263826475252b0f0c362d20fede220f189e0f8",
+      "outputSha256": "66adebaf43dddc05454792bdcc263826475252b0f0c362d20fede220f189e0f8",
+      "bytes": 60583,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0160.png",
+      "output": "frog/laugh/0160.png",
+      "sourceSha256": "caedd90818e59fe6f1f25b6ea739a0e20b8510449085b628a854f58395d01c5f",
+      "outputSha256": "caedd90818e59fe6f1f25b6ea739a0e20b8510449085b628a854f58395d01c5f",
+      "bytes": 61187,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0161.png",
+      "output": "frog/laugh/0161.png",
+      "sourceSha256": "49ea191ed38c2632dd2c8351df32e77d4fce53cb42af9f032a897b67011a8edc",
+      "outputSha256": "49ea191ed38c2632dd2c8351df32e77d4fce53cb42af9f032a897b67011a8edc",
+      "bytes": 55689,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0162.png",
+      "output": "frog/laugh/0162.png",
+      "sourceSha256": "921908a8b961e7b2f522a861702284abfb5b0edad5c360e1ee1fdc09c7402fa5",
+      "outputSha256": "921908a8b961e7b2f522a861702284abfb5b0edad5c360e1ee1fdc09c7402fa5",
+      "bytes": 57454,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0163.png",
+      "output": "frog/laugh/0163.png",
+      "sourceSha256": "1a55c56299a4206d2e9e4f9d6f458c9aeba9ee5ceab8af90e7b6554bcf32e719",
+      "outputSha256": "1a55c56299a4206d2e9e4f9d6f458c9aeba9ee5ceab8af90e7b6554bcf32e719",
+      "bytes": 57411,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0164.png",
+      "output": "frog/laugh/0164.png",
+      "sourceSha256": "3ca22d309049eacedb5d2ce41e5f8755497a3b48a8fac9714cf196b2c5fb2e2a",
+      "outputSha256": "3ca22d309049eacedb5d2ce41e5f8755497a3b48a8fac9714cf196b2c5fb2e2a",
+      "bytes": 51556,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0165.png",
+      "output": "frog/laugh/0165.png",
+      "sourceSha256": "d078765f41dd1fa09f0bd1fbf93875af7f18f0819d786fee683977498b2a0b38",
+      "outputSha256": "d078765f41dd1fa09f0bd1fbf93875af7f18f0819d786fee683977498b2a0b38",
+      "bytes": 51544,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0166.png",
+      "output": "frog/laugh/0166.png",
+      "sourceSha256": "ed13d358bb17faaaebba0562e1bfc01b3cac2619a29e47641617dce4c8508077",
+      "outputSha256": "ed13d358bb17faaaebba0562e1bfc01b3cac2619a29e47641617dce4c8508077",
+      "bytes": 56389,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0167.png",
+      "output": "frog/laugh/0167.png",
+      "sourceSha256": "f9c29cfa877a3d5e42b4fdcc50fed9e3d5765b359bf4777c790fd870aadaa26a",
+      "outputSha256": "f9c29cfa877a3d5e42b4fdcc50fed9e3d5765b359bf4777c790fd870aadaa26a",
+      "bytes": 56475,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0168.png",
+      "output": "frog/laugh/0168.png",
+      "sourceSha256": "4e379b23fef8ed927c31baee0fdd4d9923af37f28004e49237146cf242b6a231",
+      "outputSha256": "4e379b23fef8ed927c31baee0fdd4d9923af37f28004e49237146cf242b6a231",
+      "bytes": 56981,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0169.png",
+      "output": "frog/laugh/0169.png",
+      "sourceSha256": "8f5caa99614695c1f40519e168dcb29204c15c3de8e612e8f65b8e5fe2f66071",
+      "outputSha256": "8f5caa99614695c1f40519e168dcb29204c15c3de8e612e8f65b8e5fe2f66071",
+      "bytes": 55888,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0170.png",
+      "output": "frog/laugh/0170.png",
+      "sourceSha256": "06e1cbe2c9a21464e691c48a07d92c73dc70cc6c373d30f55b65778c3119a619",
+      "outputSha256": "06e1cbe2c9a21464e691c48a07d92c73dc70cc6c373d30f55b65778c3119a619",
+      "bytes": 56197,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0171.png",
+      "output": "frog/laugh/0171.png",
+      "sourceSha256": "938404d03af654960cfdbf251a100d28638a537bf24e5285778d19f4a737e126",
+      "outputSha256": "938404d03af654960cfdbf251a100d28638a537bf24e5285778d19f4a737e126",
+      "bytes": 59838,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0172.png",
+      "output": "frog/laugh/0172.png",
+      "sourceSha256": "1c694db590d8b5608818648416e8a0b18831c7b1e23b0ef58b50e1eeeffae101",
+      "outputSha256": "1c694db590d8b5608818648416e8a0b18831c7b1e23b0ef58b50e1eeeffae101",
+      "bytes": 56854,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0173.png",
+      "output": "frog/laugh/0173.png",
+      "sourceSha256": "fd20057edd699085f86a2a087676dcde41b0bb81efbec3633b0487666dbe1a1a",
+      "outputSha256": "fd20057edd699085f86a2a087676dcde41b0bb81efbec3633b0487666dbe1a1a",
+      "bytes": 56278,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0174.png",
+      "output": "frog/laugh/0174.png",
+      "sourceSha256": "dd2f5d8bad02276ef7b2444040c307cfee5958e02e73b5cd22cdac74b69ab8c9",
+      "outputSha256": "dd2f5d8bad02276ef7b2444040c307cfee5958e02e73b5cd22cdac74b69ab8c9",
+      "bytes": 62027,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0175.png",
+      "output": "frog/laugh/0175.png",
+      "sourceSha256": "4d11a8e348818ff0c6a290024f1e449f07e0b13f9a0d8a9984adbce99277be8f",
+      "outputSha256": "4d11a8e348818ff0c6a290024f1e449f07e0b13f9a0d8a9984adbce99277be8f",
+      "bytes": 63015,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0176.png",
+      "output": "frog/laugh/0176.png",
+      "sourceSha256": "dbd09ea90e401d238506ff7fb9b57689d043753dcfc4ee3a82d44d410eee94e0",
+      "outputSha256": "dbd09ea90e401d238506ff7fb9b57689d043753dcfc4ee3a82d44d410eee94e0",
+      "bytes": 63104,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0177.png",
+      "output": "frog/laugh/0177.png",
+      "sourceSha256": "d5b2fb3c2d29fedfeb518aa763c2a10ccc2a8f5c905ef84ae3bbced71cc47ea1",
+      "outputSha256": "d5b2fb3c2d29fedfeb518aa763c2a10ccc2a8f5c905ef84ae3bbced71cc47ea1",
+      "bytes": 61137,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0178.png",
+      "output": "frog/laugh/0178.png",
+      "sourceSha256": "52628a71e11653b9da6241b6d6ba30371dda5c6a6161d8a170f539852c6e0f55",
+      "outputSha256": "52628a71e11653b9da6241b6d6ba30371dda5c6a6161d8a170f539852c6e0f55",
+      "bytes": 61296,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0179.png",
+      "output": "frog/laugh/0179.png",
+      "sourceSha256": "82a3d93a5b943d24a070bed5d9a93201cd673318a299677db12b337085586ff2",
+      "outputSha256": "82a3d93a5b943d24a070bed5d9a93201cd673318a299677db12b337085586ff2",
+      "bytes": 60888,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0180.png",
+      "output": "frog/laugh/0180.png",
+      "sourceSha256": "64cca7bc09b79f506d09c71aaafb6169f2079bc168bf0dffd377238992d48e30",
+      "outputSha256": "64cca7bc09b79f506d09c71aaafb6169f2079bc168bf0dffd377238992d48e30",
+      "bytes": 60902,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0181.png",
+      "output": "frog/laugh/0181.png",
+      "sourceSha256": "183b682613e48cd4d8879bbe99e3fc5d5c8c0324bba08d6db965a509e868e7f0",
+      "outputSha256": "183b682613e48cd4d8879bbe99e3fc5d5c8c0324bba08d6db965a509e868e7f0",
+      "bytes": 58168,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0182.png",
+      "output": "frog/laugh/0182.png",
+      "sourceSha256": "bc0e2333e9de15f7a0e785f388f6b0ba855e02e44630c6d82881e99508f40cd7",
+      "outputSha256": "bc0e2333e9de15f7a0e785f388f6b0ba855e02e44630c6d82881e99508f40cd7",
+      "bytes": 58858,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0183.png",
+      "output": "frog/laugh/0183.png",
+      "sourceSha256": "bc46cccbaf30b835989f9264c8d9ac7d768d8ee51e349df41862e3eca5144790",
+      "outputSha256": "bc46cccbaf30b835989f9264c8d9ac7d768d8ee51e349df41862e3eca5144790",
+      "bytes": 59513,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0184.png",
+      "output": "frog/laugh/0184.png",
+      "sourceSha256": "3e6982559be4a10d73e765de22a5386134a62d9993ef275e66136d16b813b8a6",
+      "outputSha256": "3e6982559be4a10d73e765de22a5386134a62d9993ef275e66136d16b813b8a6",
+      "bytes": 59672,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0185.png",
+      "output": "frog/laugh/0185.png",
+      "sourceSha256": "f0f82663b4a8f4e07eba54180904a8c706df3308c6f0100141c64b3afe354791",
+      "outputSha256": "f0f82663b4a8f4e07eba54180904a8c706df3308c6f0100141c64b3afe354791",
+      "bytes": 61006,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0186.png",
+      "output": "frog/laugh/0186.png",
+      "sourceSha256": "3bb5f41e12f71a30fd614c4fc87489ac8d489b561c11e9a7ca2f3595ce5ebbf5",
+      "outputSha256": "3bb5f41e12f71a30fd614c4fc87489ac8d489b561c11e9a7ca2f3595ce5ebbf5",
+      "bytes": 59670,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0187.png",
+      "output": "frog/laugh/0187.png",
+      "sourceSha256": "5755bb550de2a1ba8107fb8021ec22718518f1c269180a79128d7f0cbbf33d09",
+      "outputSha256": "5755bb550de2a1ba8107fb8021ec22718518f1c269180a79128d7f0cbbf33d09",
+      "bytes": 60362,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0188.png",
+      "output": "frog/laugh/0188.png",
+      "sourceSha256": "c841b85b98da3c5babfdc72a6f724b0f8c5fd3a22df34f5bb1e2c3eda955eabd",
+      "outputSha256": "c841b85b98da3c5babfdc72a6f724b0f8c5fd3a22df34f5bb1e2c3eda955eabd",
+      "bytes": 60008,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0189.png",
+      "output": "frog/laugh/0189.png",
+      "sourceSha256": "010f173af72f6424012f8351cf084b698b96c3030f64d9df6d4e1157774a4075",
+      "outputSha256": "010f173af72f6424012f8351cf084b698b96c3030f64d9df6d4e1157774a4075",
+      "bytes": 59940,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0190.png",
+      "output": "frog/laugh/0190.png",
+      "sourceSha256": "3216e33e39512ad49e3407607d638ab0f228aeadbeeb2e40638d9f7b5beda547",
+      "outputSha256": "3216e33e39512ad49e3407607d638ab0f228aeadbeeb2e40638d9f7b5beda547",
+      "bytes": 58543,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0191.png",
+      "output": "frog/laugh/0191.png",
+      "sourceSha256": "d5b84dbb99d43e99daf945187009da34ad885c238d973c59ce26b431333bfd75",
+      "outputSha256": "d5b84dbb99d43e99daf945187009da34ad885c238d973c59ce26b431333bfd75",
+      "bytes": 59034,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0192.png",
+      "output": "frog/laugh/0192.png",
+      "sourceSha256": "0397a9c99460d0106da5e6350e91dc8ccf0932747d4fda4790b56680cbf02025",
+      "outputSha256": "0397a9c99460d0106da5e6350e91dc8ccf0932747d4fda4790b56680cbf02025",
+      "bytes": 59968,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0193.png",
+      "output": "frog/laugh/0193.png",
+      "sourceSha256": "b162a8939b9c03e92f56018094d3751a62d4b2fc21910f5b019afbcad38adf44",
+      "outputSha256": "b162a8939b9c03e92f56018094d3751a62d4b2fc21910f5b019afbcad38adf44",
+      "bytes": 60720,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0194.png",
+      "output": "frog/laugh/0194.png",
+      "sourceSha256": "e86d47c28f0f4a359d9d628d41be11a21ad6c72ea765e85ee99ba8e975652b43",
+      "outputSha256": "e86d47c28f0f4a359d9d628d41be11a21ad6c72ea765e85ee99ba8e975652b43",
+      "bytes": 60898,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0195.png",
+      "output": "frog/laugh/0195.png",
+      "sourceSha256": "e7eac7bad9f232ad1e3e44b3bfb4656821cf0dd7da43fafdf707d336072d25af",
+      "outputSha256": "e7eac7bad9f232ad1e3e44b3bfb4656821cf0dd7da43fafdf707d336072d25af",
+      "bytes": 61093,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0196.png",
+      "output": "frog/laugh/0196.png",
+      "sourceSha256": "51b77d83e782136ac09094be642edbc436753e84c2944e819dc6f0c29aad0006",
+      "outputSha256": "51b77d83e782136ac09094be642edbc436753e84c2944e819dc6f0c29aad0006",
+      "bytes": 61731,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0197.png",
+      "output": "frog/laugh/0197.png",
+      "sourceSha256": "cf487b24bf10a4213d8b6ad594c97ec1b94d7c0919b2592d1e8a23205627b487",
+      "outputSha256": "cf487b24bf10a4213d8b6ad594c97ec1b94d7c0919b2592d1e8a23205627b487",
+      "bytes": 62134,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0198.png",
+      "output": "frog/laugh/0198.png",
+      "sourceSha256": "8c6e5e34a969ef8264f278acde859cc3e663d057ae72a2d6f9ae4524a2ce4bd9",
+      "outputSha256": "8c6e5e34a969ef8264f278acde859cc3e663d057ae72a2d6f9ae4524a2ce4bd9",
+      "bytes": 61938,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0199.png",
+      "output": "frog/laugh/0199.png",
+      "sourceSha256": "09fe72c0784751d06157eac4a1ae29edece5e560d216186838fe0238ddaf71d2",
+      "outputSha256": "09fe72c0784751d06157eac4a1ae29edece5e560d216186838fe0238ddaf71d2",
+      "bytes": 61214,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0200.png",
+      "output": "frog/laugh/0200.png",
+      "sourceSha256": "b4dc88729517dd864b5f5d283b1a5b468acc9c1a299de39925c35a903f1c74bf",
+      "outputSha256": "b4dc88729517dd864b5f5d283b1a5b468acc9c1a299de39925c35a903f1c74bf",
+      "bytes": 61015,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0201.png",
+      "output": "frog/laugh/0201.png",
+      "sourceSha256": "b868c14f4210f29854516f1f4d66e1dc82daaf3e1cd320a3be1345bec87536c0",
+      "outputSha256": "b868c14f4210f29854516f1f4d66e1dc82daaf3e1cd320a3be1345bec87536c0",
+      "bytes": 61262,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0202.png",
+      "output": "frog/laugh/0202.png",
+      "sourceSha256": "b8c47f93f720fb665a8c91ded28d39b5d363a99be88bbe6fab496827a22a1ced",
+      "outputSha256": "b8c47f93f720fb665a8c91ded28d39b5d363a99be88bbe6fab496827a22a1ced",
+      "bytes": 61512,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0203.png",
+      "output": "frog/laugh/0203.png",
+      "sourceSha256": "84af21dde7d768b591cf5be70fa55954818d65a5a43b8fa1041bad7260e78387",
+      "outputSha256": "84af21dde7d768b591cf5be70fa55954818d65a5a43b8fa1041bad7260e78387",
+      "bytes": 61864,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0204.png",
+      "output": "frog/laugh/0204.png",
+      "sourceSha256": "33fa8ad45038541c8df48e89528c42c507b4e5332d9a5e4b70b31aba9a7c3064",
+      "outputSha256": "33fa8ad45038541c8df48e89528c42c507b4e5332d9a5e4b70b31aba9a7c3064",
+      "bytes": 61865,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0205.png",
+      "output": "frog/laugh/0205.png",
+      "sourceSha256": "5994ae34ffece08bb571ff37c54ddd1120b08762b8d50708e6234ad936a3566f",
+      "outputSha256": "5994ae34ffece08bb571ff37c54ddd1120b08762b8d50708e6234ad936a3566f",
+      "bytes": 63322,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0206.png",
+      "output": "frog/laugh/0206.png",
+      "sourceSha256": "aa55b9a5fbb66817ea4546d5692718b3f63a4abf6353fd43539de0794ef6ffb8",
+      "outputSha256": "aa55b9a5fbb66817ea4546d5692718b3f63a4abf6353fd43539de0794ef6ffb8",
+      "bytes": 63320,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0207.png",
+      "output": "frog/laugh/0207.png",
+      "sourceSha256": "ac2025d031ad6c27da46a5d3bba6a84b8d19123e624413c9bdb8aaacdd1fb6c3",
+      "outputSha256": "ac2025d031ad6c27da46a5d3bba6a84b8d19123e624413c9bdb8aaacdd1fb6c3",
+      "bytes": 61912,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0208.png",
+      "output": "frog/laugh/0208.png",
+      "sourceSha256": "26911553eade7a865f2c6c62cc36bd7b1a7cbfe85fc791d5b72d856bce0de86f",
+      "outputSha256": "26911553eade7a865f2c6c62cc36bd7b1a7cbfe85fc791d5b72d856bce0de86f",
+      "bytes": 63018,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0209.png",
+      "output": "frog/laugh/0209.png",
+      "sourceSha256": "1fedb55a02800db76a88e68562098211d9fe3aefccd8926888fb3dc72114f7ad",
+      "outputSha256": "1fedb55a02800db76a88e68562098211d9fe3aefccd8926888fb3dc72114f7ad",
+      "bytes": 63058,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0210.png",
+      "output": "frog/laugh/0210.png",
+      "sourceSha256": "0bcb5edb6d0a84e1e20a700ed5bcf860d2b6ae124d07f20413fe907f9115c8e8",
+      "outputSha256": "0bcb5edb6d0a84e1e20a700ed5bcf860d2b6ae124d07f20413fe907f9115c8e8",
+      "bytes": 63189,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0211.png",
+      "output": "frog/laugh/0211.png",
+      "sourceSha256": "507bbfe93b38e2d514b7708f4253f4e36a59f4ee3c25a7731c7894466392552f",
+      "outputSha256": "507bbfe93b38e2d514b7708f4253f4e36a59f4ee3c25a7731c7894466392552f",
+      "bytes": 57574,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0212.png",
+      "output": "frog/laugh/0212.png",
+      "sourceSha256": "31670d6d3692adc8790b9cec300f25bcc267fa98b8dbf18570d79f3f15984cb1",
+      "outputSha256": "31670d6d3692adc8790b9cec300f25bcc267fa98b8dbf18570d79f3f15984cb1",
+      "bytes": 58255,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0213.png",
+      "output": "frog/laugh/0213.png",
+      "sourceSha256": "ed1c63f65cd3842f4efb571d7f187cb6e663c49559f197fd051de21cab6cb825",
+      "outputSha256": "ed1c63f65cd3842f4efb571d7f187cb6e663c49559f197fd051de21cab6cb825",
+      "bytes": 60177,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0214.png",
+      "output": "frog/laugh/0214.png",
+      "sourceSha256": "10154221c0bfcd5b0e8c5f74603e81e3546851fabeef7ba28c05212723733115",
+      "outputSha256": "10154221c0bfcd5b0e8c5f74603e81e3546851fabeef7ba28c05212723733115",
+      "bytes": 60489,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0215.png",
+      "output": "frog/laugh/0215.png",
+      "sourceSha256": "c1bfa21c2ff58361e8f951e3cfa7e5c3954857c88c1fabb42ec6e55c0b34fca5",
+      "outputSha256": "c1bfa21c2ff58361e8f951e3cfa7e5c3954857c88c1fabb42ec6e55c0b34fca5",
+      "bytes": 57910,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0216.png",
+      "output": "frog/laugh/0216.png",
+      "sourceSha256": "1bc01b93bc4de9d6aab204ccf06d0d8307336cc5f30f91e7155c08b1456c1e40",
+      "outputSha256": "1bc01b93bc4de9d6aab204ccf06d0d8307336cc5f30f91e7155c08b1456c1e40",
+      "bytes": 60519,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0217.png",
+      "output": "frog/laugh/0217.png",
+      "sourceSha256": "c7689da2a5ae34a8617ed68008a195656aa5957bb4e96b0f4e4bf90df58abbc9",
+      "outputSha256": "c7689da2a5ae34a8617ed68008a195656aa5957bb4e96b0f4e4bf90df58abbc9",
+      "bytes": 61163,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0218.png",
+      "output": "frog/laugh/0218.png",
+      "sourceSha256": "f7cfcd4747ee396b67b2e98e438437cac691a9deaa2cb394488e9cd210d81132",
+      "outputSha256": "f7cfcd4747ee396b67b2e98e438437cac691a9deaa2cb394488e9cd210d81132",
+      "bytes": 61074,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0219.png",
+      "output": "frog/laugh/0219.png",
+      "sourceSha256": "926880eb3cffcb54f079c3481eceb73916bc6da0632a37cfde1461c15110c350",
+      "outputSha256": "926880eb3cffcb54f079c3481eceb73916bc6da0632a37cfde1461c15110c350",
+      "bytes": 60732,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0220.png",
+      "output": "frog/laugh/0220.png",
+      "sourceSha256": "3476a061b3b8f50f6ab0668c45a98d25e937655318c7cc46a6175cdba1a8135b",
+      "outputSha256": "3476a061b3b8f50f6ab0668c45a98d25e937655318c7cc46a6175cdba1a8135b",
+      "bytes": 60759,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0221.png",
+      "output": "frog/laugh/0221.png",
+      "sourceSha256": "baddea4f1fa70b2b70ec267b993be30edd3da19f9bcfeb77473454ee621bb50b",
+      "outputSha256": "baddea4f1fa70b2b70ec267b993be30edd3da19f9bcfeb77473454ee621bb50b",
+      "bytes": 60580,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0222.png",
+      "output": "frog/laugh/0222.png",
+      "sourceSha256": "1f6b463bab24dff9353e85dc536c14202f8317ad7b0ddacb2a86172d2ac0c113",
+      "outputSha256": "1f6b463bab24dff9353e85dc536c14202f8317ad7b0ddacb2a86172d2ac0c113",
+      "bytes": 60175,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0223.png",
+      "output": "frog/laugh/0223.png",
+      "sourceSha256": "8ecc1099d404ae2f29cea69baf59cf9189e8621a9d6633aea6f96bfbee1b3d85",
+      "outputSha256": "8ecc1099d404ae2f29cea69baf59cf9189e8621a9d6633aea6f96bfbee1b3d85",
+      "bytes": 58494,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0224.png",
+      "output": "frog/laugh/0224.png",
+      "sourceSha256": "af08eb08d52b3e53b96974436f66fd271489764e5e2541535628056254dea082",
+      "outputSha256": "af08eb08d52b3e53b96974436f66fd271489764e5e2541535628056254dea082",
+      "bytes": 59489,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0225.png",
+      "output": "frog/laugh/0225.png",
+      "sourceSha256": "416b5f0fd5c04cf3f2d2f910188dc368e39adcb2490483c48ae302a361e4af94",
+      "outputSha256": "416b5f0fd5c04cf3f2d2f910188dc368e39adcb2490483c48ae302a361e4af94",
+      "bytes": 59499,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0226.png",
+      "output": "frog/laugh/0226.png",
+      "sourceSha256": "be71485e263bd30e382dc0a648332e9a75ec6cd22348d6202e2dc8a98c28509a",
+      "outputSha256": "be71485e263bd30e382dc0a648332e9a75ec6cd22348d6202e2dc8a98c28509a",
+      "bytes": 59387,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0227.png",
+      "output": "frog/laugh/0227.png",
+      "sourceSha256": "710e833e9ce4c1a6a84b1be3d5fe30f26cb400ae0c9993e90a1f9f7d8728c224",
+      "outputSha256": "710e833e9ce4c1a6a84b1be3d5fe30f26cb400ae0c9993e90a1f9f7d8728c224",
+      "bytes": 59464,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0228.png",
+      "output": "frog/laugh/0228.png",
+      "sourceSha256": "4c11d79475e8b14f46c7c056513d07c9e1b221525b5f9c979d3b8bcc7e9cebb3",
+      "outputSha256": "4c11d79475e8b14f46c7c056513d07c9e1b221525b5f9c979d3b8bcc7e9cebb3",
+      "bytes": 60349,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0229.png",
+      "output": "frog/laugh/0229.png",
+      "sourceSha256": "4aa552bcd62dc7ee3a725d86cd524de565d1f6736eee86ab1bfcd23012c769c9",
+      "outputSha256": "4aa552bcd62dc7ee3a725d86cd524de565d1f6736eee86ab1bfcd23012c769c9",
+      "bytes": 60229,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0230.png",
+      "output": "frog/laugh/0230.png",
+      "sourceSha256": "3622e3aac5bebd46c2c832b920840725d78e9fc931acb5bd0d1972e99adaea76",
+      "outputSha256": "3622e3aac5bebd46c2c832b920840725d78e9fc931acb5bd0d1972e99adaea76",
+      "bytes": 60327,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0231.png",
+      "output": "frog/laugh/0231.png",
+      "sourceSha256": "a18f9bccf19cbfc5b35d7125b4fd99f1f4fb8c08141d3ed97d371f4036b3cf7e",
+      "outputSha256": "a18f9bccf19cbfc5b35d7125b4fd99f1f4fb8c08141d3ed97d371f4036b3cf7e",
+      "bytes": 60567,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0232.png",
+      "output": "frog/laugh/0232.png",
+      "sourceSha256": "c2d33c4f45e3cd58a4922affdf6cfc99a8b9bad7f89cb705af57b44eaf1f8fa7",
+      "outputSha256": "c2d33c4f45e3cd58a4922affdf6cfc99a8b9bad7f89cb705af57b44eaf1f8fa7",
+      "bytes": 62137,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0233.png",
+      "output": "frog/laugh/0233.png",
+      "sourceSha256": "b2c47d74ca0818f39eccf3595df2a5aa9bb150129de7e492aae8cfdd3b9de95b",
+      "outputSha256": "b2c47d74ca0818f39eccf3595df2a5aa9bb150129de7e492aae8cfdd3b9de95b",
+      "bytes": 62137,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0234.png",
+      "output": "frog/laugh/0234.png",
+      "sourceSha256": "7ede82d5afd5990f9b63d96da780566004bd2387e430e964bf6b2550056ec5bc",
+      "outputSha256": "7ede82d5afd5990f9b63d96da780566004bd2387e430e964bf6b2550056ec5bc",
+      "bytes": 62959,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0235.png",
+      "output": "frog/laugh/0235.png",
+      "sourceSha256": "26b8844f8def5b744d8ebd91b7cc124fd2a7138ae0ab8d4b51ba01372d64bd02",
+      "outputSha256": "26b8844f8def5b744d8ebd91b7cc124fd2a7138ae0ab8d4b51ba01372d64bd02",
+      "bytes": 61784,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0236.png",
+      "output": "frog/laugh/0236.png",
+      "sourceSha256": "cba364dcd939be1a02dbeb339ac16486ead92bceea580ba587648c465f5244d9",
+      "outputSha256": "cba364dcd939be1a02dbeb339ac16486ead92bceea580ba587648c465f5244d9",
+      "bytes": 61739,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0237.png",
+      "output": "frog/laugh/0237.png",
+      "sourceSha256": "1b3eab1d3a90298c2dd1e54ad8b26cf33c5e6071538f3e09ad2d5922da5c56e2",
+      "outputSha256": "1b3eab1d3a90298c2dd1e54ad8b26cf33c5e6071538f3e09ad2d5922da5c56e2",
+      "bytes": 61937,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0238.png",
+      "output": "frog/laugh/0238.png",
+      "sourceSha256": "9cb0e173eea6f08f6c44727cbe8a940096e4466bc1c5143184fadfbca8b0c2c4",
+      "outputSha256": "9cb0e173eea6f08f6c44727cbe8a940096e4466bc1c5143184fadfbca8b0c2c4",
+      "bytes": 61319,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0239.png",
+      "output": "frog/laugh/0239.png",
+      "sourceSha256": "76fa4afb8a3fb53e2783d7b74490ab23535c7df3dcd7953973c08f30a6b5b301",
+      "outputSha256": "76fa4afb8a3fb53e2783d7b74490ab23535c7df3dcd7953973c08f30a6b5b301",
+      "bytes": 57743,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0240.png",
+      "output": "frog/laugh/0240.png",
+      "sourceSha256": "9fbf429aad8b54a6c6e12436135ec46cc6b7790521bea2bbc2a44ccbf861bfa4",
+      "outputSha256": "9fbf429aad8b54a6c6e12436135ec46cc6b7790521bea2bbc2a44ccbf861bfa4",
+      "bytes": 57814,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0241.png",
+      "output": "frog/laugh/0241.png",
+      "sourceSha256": "2f911c5aa5fe21a6e03765511f314dcf5b065940d1186989f97256d884b8a064",
+      "outputSha256": "2f911c5aa5fe21a6e03765511f314dcf5b065940d1186989f97256d884b8a064",
+      "bytes": 60547,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0242.png",
+      "output": "frog/laugh/0242.png",
+      "sourceSha256": "237a13ca545b42b30e9b2427b372c479fa25f729b54e62f21f82905186f147ed",
+      "outputSha256": "237a13ca545b42b30e9b2427b372c479fa25f729b54e62f21f82905186f147ed",
+      "bytes": 60554,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0243.png",
+      "output": "frog/laugh/0243.png",
+      "sourceSha256": "5141f99131c8420e6a3bbe1f46ebce72fa8bd25fb32aa8fbc9a85d7d6d3246cb",
+      "outputSha256": "5141f99131c8420e6a3bbe1f46ebce72fa8bd25fb32aa8fbc9a85d7d6d3246cb",
+      "bytes": 59887,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0244.png",
+      "output": "frog/laugh/0244.png",
+      "sourceSha256": "c5d8ed689676de219a5a67486d3930e2b6db077d75bb451b6a5d0125958f734e",
+      "outputSha256": "c5d8ed689676de219a5a67486d3930e2b6db077d75bb451b6a5d0125958f734e",
+      "bytes": 61200,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0245.png",
+      "output": "frog/laugh/0245.png",
+      "sourceSha256": "a84c1eaf39e4d7bdc7a30898ac1b6e2304b0fb145fb97bf47a90b0f902010c32",
+      "outputSha256": "a84c1eaf39e4d7bdc7a30898ac1b6e2304b0fb145fb97bf47a90b0f902010c32",
+      "bytes": 60841,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0246.png",
+      "output": "frog/laugh/0246.png",
+      "sourceSha256": "92a4bdef65d9ef62e4c0af404b766c6984340bb925a0318f4dbe0757f56c5efa",
+      "outputSha256": "92a4bdef65d9ef62e4c0af404b766c6984340bb925a0318f4dbe0757f56c5efa",
+      "bytes": 60240,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0247.png",
+      "output": "frog/laugh/0247.png",
+      "sourceSha256": "f6fd721889035183ef84f0549ad1a4fb7c339b29dea76c333544aa8653a89d4b",
+      "outputSha256": "f6fd721889035183ef84f0549ad1a4fb7c339b29dea76c333544aa8653a89d4b",
+      "bytes": 58066,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0248.png",
+      "output": "frog/laugh/0248.png",
+      "sourceSha256": "7aa0f3d28facf215e8d70482e0151ae9fe827c208a23140edda526238e4f6b22",
+      "outputSha256": "7aa0f3d28facf215e8d70482e0151ae9fe827c208a23140edda526238e4f6b22",
+      "bytes": 58260,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0249.png",
+      "output": "frog/laugh/0249.png",
+      "sourceSha256": "f361cbd4cd3816eb80f7a6e079654d220208cabdc1fdb9046dff982136cd699e",
+      "outputSha256": "f361cbd4cd3816eb80f7a6e079654d220208cabdc1fdb9046dff982136cd699e",
+      "bytes": 58643,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0250.png",
+      "output": "frog/laugh/0250.png",
+      "sourceSha256": "f72854911991b0853b52bb6a77bfc2a24da45a3d9221ccc0d7d4c7507610d22e",
+      "outputSha256": "f72854911991b0853b52bb6a77bfc2a24da45a3d9221ccc0d7d4c7507610d22e",
+      "bytes": 58937,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0251.png",
+      "output": "frog/laugh/0251.png",
+      "sourceSha256": "cffe787b7539694d33e98c425068d0bfeff84b46604a10ce7add300d847c5cf3",
+      "outputSha256": "cffe787b7539694d33e98c425068d0bfeff84b46604a10ce7add300d847c5cf3",
+      "bytes": 58941,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0252.png",
+      "output": "frog/laugh/0252.png",
+      "sourceSha256": "ec2935de3affbb4db15d268e7bc9b91938ce81ad39825833bed25e86277e15f6",
+      "outputSha256": "ec2935de3affbb4db15d268e7bc9b91938ce81ad39825833bed25e86277e15f6",
+      "bytes": 59143,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0253.png",
+      "output": "frog/laugh/0253.png",
+      "sourceSha256": "d0b067fd092a3ad04693b03981577f1ea59af04e776ec7bf857b13354c313b3a",
+      "outputSha256": "d0b067fd092a3ad04693b03981577f1ea59af04e776ec7bf857b13354c313b3a",
+      "bytes": 59050,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0254.png",
+      "output": "frog/laugh/0254.png",
+      "sourceSha256": "e5966e21b628538500fce396617dcd883370918b09589cf77f5619f336dc733c",
+      "outputSha256": "e5966e21b628538500fce396617dcd883370918b09589cf77f5619f336dc733c",
+      "bytes": 58294,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0255.png",
+      "output": "frog/laugh/0255.png",
+      "sourceSha256": "4a0f8ad6ca2ba14e119a984b7b51bfc687cf43ccc1f392cca0e95fb2f38e882f",
+      "outputSha256": "4a0f8ad6ca2ba14e119a984b7b51bfc687cf43ccc1f392cca0e95fb2f38e882f",
+      "bytes": 57876,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0256.png",
+      "output": "frog/laugh/0256.png",
+      "sourceSha256": "4174f9878f394e4c54c5110d61859fe6180c524f9b6a96c194894f05fba5f522",
+      "outputSha256": "4174f9878f394e4c54c5110d61859fe6180c524f9b6a96c194894f05fba5f522",
+      "bytes": 58582,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0257.png",
+      "output": "frog/laugh/0257.png",
+      "sourceSha256": "04a03d2f5e71bdde7046a073bdcfc28317d4da4a31abd31ea90920684c7c4c35",
+      "outputSha256": "04a03d2f5e71bdde7046a073bdcfc28317d4da4a31abd31ea90920684c7c4c35",
+      "bytes": 58622,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0258.png",
+      "output": "frog/laugh/0258.png",
+      "sourceSha256": "2849ad5254499a9618638fcf100d2f515198cb60bffb72ac32b4dd5c4c1d338e",
+      "outputSha256": "2849ad5254499a9618638fcf100d2f515198cb60bffb72ac32b4dd5c4c1d338e",
+      "bytes": 58720,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0259.png",
+      "output": "frog/laugh/0259.png",
+      "sourceSha256": "dc2e3431182866baefa5681b7dd622bb59355f6a74a8f9f4999a434d71385df3",
+      "outputSha256": "dc2e3431182866baefa5681b7dd622bb59355f6a74a8f9f4999a434d71385df3",
+      "bytes": 58430,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0260.png",
+      "output": "frog/laugh/0260.png",
+      "sourceSha256": "29682c38a8e4c65cfa8f608f66c8a6d62af0c066b52ff67bd3ffefee1d3d7027",
+      "outputSha256": "29682c38a8e4c65cfa8f608f66c8a6d62af0c066b52ff67bd3ffefee1d3d7027",
+      "bytes": 58125,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0261.png",
+      "output": "frog/laugh/0261.png",
+      "sourceSha256": "eed64027380f2beb332c45c6f1d0c124ca46dadfec797678a384a9b683ee582d",
+      "outputSha256": "eed64027380f2beb332c45c6f1d0c124ca46dadfec797678a384a9b683ee582d",
+      "bytes": 58237,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0262.png",
+      "output": "frog/laugh/0262.png",
+      "sourceSha256": "eb32327b67a10ac5df22f94c72ef90d1676a270f365ccc06fe7e70dd8f6722e2",
+      "outputSha256": "eb32327b67a10ac5df22f94c72ef90d1676a270f365ccc06fe7e70dd8f6722e2",
+      "bytes": 58693,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0263.png",
+      "output": "frog/laugh/0263.png",
+      "sourceSha256": "7c50a0df13ab32dd29116ba4a2a6fcb3e03f3f6660e40b41159a89fc9620f996",
+      "outputSha256": "7c50a0df13ab32dd29116ba4a2a6fcb3e03f3f6660e40b41159a89fc9620f996",
+      "bytes": 58695,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0264.png",
+      "output": "frog/laugh/0264.png",
+      "sourceSha256": "5ce1a315d7e5ef2399ca9e57c73e0584f95dabb5573b1063d3cb6315458d9ad7",
+      "outputSha256": "5ce1a315d7e5ef2399ca9e57c73e0584f95dabb5573b1063d3cb6315458d9ad7",
+      "bytes": 58614,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0265.png",
+      "output": "frog/laugh/0265.png",
+      "sourceSha256": "d0ea97caf5053bebe622f5375315f6f798affd9c9a56f8bd7a8c28a92a48f240",
+      "outputSha256": "d0ea97caf5053bebe622f5375315f6f798affd9c9a56f8bd7a8c28a92a48f240",
+      "bytes": 58930,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0266.png",
+      "output": "frog/laugh/0266.png",
+      "sourceSha256": "a4b9b0857c40a1041a8470e821514a1abf819f7101a4309379c10d8c753a5b27",
+      "outputSha256": "a4b9b0857c40a1041a8470e821514a1abf819f7101a4309379c10d8c753a5b27",
+      "bytes": 58929,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0267.png",
+      "output": "frog/laugh/0267.png",
+      "sourceSha256": "557942b9f6c00bbfc467ecee7ed9e1e9998f73b12a1049d89b423808ac663365",
+      "outputSha256": "557942b9f6c00bbfc467ecee7ed9e1e9998f73b12a1049d89b423808ac663365",
+      "bytes": 58500,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0268.png",
+      "output": "frog/laugh/0268.png",
+      "sourceSha256": "8c837a026e90eb5638b103d913916778d1ce6980ea8b8c3a68503857e0f1a390",
+      "outputSha256": "8c837a026e90eb5638b103d913916778d1ce6980ea8b8c3a68503857e0f1a390",
+      "bytes": 58542,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0269.png",
+      "output": "frog/laugh/0269.png",
+      "sourceSha256": "60781063f5137cc34e5e8e5ee75029f3b98f874c2c8d301a20ac2e1bd5a7787b",
+      "outputSha256": "60781063f5137cc34e5e8e5ee75029f3b98f874c2c8d301a20ac2e1bd5a7787b",
+      "bytes": 60243,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0270.png",
+      "output": "frog/laugh/0270.png",
+      "sourceSha256": "cf55fb4ed7213a034e3c74ab44f3df23f743d1067642ffd0ae1f4774dcb21a22",
+      "outputSha256": "cf55fb4ed7213a034e3c74ab44f3df23f743d1067642ffd0ae1f4774dcb21a22",
+      "bytes": 60400,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0271.png",
+      "output": "frog/laugh/0271.png",
+      "sourceSha256": "52b0a7992cfa3520ff454470a0284bf08175c3ffbc5e6193598d0f869c096bfa",
+      "outputSha256": "52b0a7992cfa3520ff454470a0284bf08175c3ffbc5e6193598d0f869c096bfa",
+      "bytes": 55215,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0272.png",
+      "output": "frog/laugh/0272.png",
+      "sourceSha256": "4f67a624c55d76e76588fe07214aaab5a8aad5170bc29f1f142b1c8b52ab796a",
+      "outputSha256": "4f67a624c55d76e76588fe07214aaab5a8aad5170bc29f1f142b1c8b52ab796a",
+      "bytes": 57817,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0273.png",
+      "output": "frog/laugh/0273.png",
+      "sourceSha256": "9c1094227e47795355372f78aca5f69fe9abd3b76d9f3cb3b5fa13f6eba74bdc",
+      "outputSha256": "9c1094227e47795355372f78aca5f69fe9abd3b76d9f3cb3b5fa13f6eba74bdc",
+      "bytes": 57965,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0274.png",
+      "output": "frog/laugh/0274.png",
+      "sourceSha256": "fcc3ad3bffc2f00fa0d0b96e71d2c00ee5130e97d48511cec761650c4b1fdce8",
+      "outputSha256": "fcc3ad3bffc2f00fa0d0b96e71d2c00ee5130e97d48511cec761650c4b1fdce8",
+      "bytes": 57543,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0275.png",
+      "output": "frog/laugh/0275.png",
+      "sourceSha256": "4bccabeb45b879ba732d5c096d53eb0ed1858f9dccec814a05aef26360870c47",
+      "outputSha256": "4bccabeb45b879ba732d5c096d53eb0ed1858f9dccec814a05aef26360870c47",
+      "bytes": 58368,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0276.png",
+      "output": "frog/laugh/0276.png",
+      "sourceSha256": "39275508a3d476504d9928991d50c35e8bbb7082243ed97aa4c4e3d7b22cef18",
+      "outputSha256": "39275508a3d476504d9928991d50c35e8bbb7082243ed97aa4c4e3d7b22cef18",
+      "bytes": 57011,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0277.png",
+      "output": "frog/laugh/0277.png",
+      "sourceSha256": "790b0693f6b7307b0c80f0371c9d678b8361aa3556b9ec2e6e8e2065254de27f",
+      "outputSha256": "790b0693f6b7307b0c80f0371c9d678b8361aa3556b9ec2e6e8e2065254de27f",
+      "bytes": 58667,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0278.png",
+      "output": "frog/laugh/0278.png",
+      "sourceSha256": "e6127e936f118e6d9621a0d66c7884ef2ef2b548be3aa5115f2bb40f29d35f71",
+      "outputSha256": "e6127e936f118e6d9621a0d66c7884ef2ef2b548be3aa5115f2bb40f29d35f71",
+      "bytes": 56872,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0279.png",
+      "output": "frog/laugh/0279.png",
+      "sourceSha256": "3fb5817c74c59e22844082af7b0b098853c1daddb8418e88a7c11021549e07e8",
+      "outputSha256": "3fb5817c74c59e22844082af7b0b098853c1daddb8418e88a7c11021549e07e8",
+      "bytes": 56763,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0280.png",
+      "output": "frog/laugh/0280.png",
+      "sourceSha256": "c81ccc8496f03948ac0b65b234ddb18359bb951447d4ee8967d5ec6835255141",
+      "outputSha256": "c81ccc8496f03948ac0b65b234ddb18359bb951447d4ee8967d5ec6835255141",
+      "bytes": 54326,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0281.png",
+      "output": "frog/laugh/0281.png",
+      "sourceSha256": "2dde62aac5dcc6815c1e38141933eb833dc16be05fe1c6978c53eaa1abdb99ce",
+      "outputSha256": "2dde62aac5dcc6815c1e38141933eb833dc16be05fe1c6978c53eaa1abdb99ce",
+      "bytes": 58673,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0282.png",
+      "output": "frog/laugh/0282.png",
+      "sourceSha256": "5c9ab2b5315583252013e0c11c048162ba311cfb1377b510c30dba016bcc6629",
+      "outputSha256": "5c9ab2b5315583252013e0c11c048162ba311cfb1377b510c30dba016bcc6629",
+      "bytes": 58550,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0283.png",
+      "output": "frog/laugh/0283.png",
+      "sourceSha256": "222b11d6a4b838963d3f2d08f2106072100bcb82784d7fa44c426c16fd4bee8d",
+      "outputSha256": "222b11d6a4b838963d3f2d08f2106072100bcb82784d7fa44c426c16fd4bee8d",
+      "bytes": 59747,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0284.png",
+      "output": "frog/laugh/0284.png",
+      "sourceSha256": "8fb04ea9c6908797cb066825b1f0e12a1be166d00947ac09a55a95813c4db3b3",
+      "outputSha256": "8fb04ea9c6908797cb066825b1f0e12a1be166d00947ac09a55a95813c4db3b3",
+      "bytes": 60855,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0285.png",
+      "output": "frog/laugh/0285.png",
+      "sourceSha256": "0bd2a7e4073a710fdf5dbb71c57f067598fadd79965e325e7cdb3bda3a1938bf",
+      "outputSha256": "0bd2a7e4073a710fdf5dbb71c57f067598fadd79965e325e7cdb3bda3a1938bf",
+      "bytes": 60548,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0286.png",
+      "output": "frog/laugh/0286.png",
+      "sourceSha256": "958f8ce55f561a5b69203083ed72f3c2a06e7d01c7bf821440f32b9af6d932da",
+      "outputSha256": "958f8ce55f561a5b69203083ed72f3c2a06e7d01c7bf821440f32b9af6d932da",
+      "bytes": 60219,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0287.png",
+      "output": "frog/laugh/0287.png",
+      "sourceSha256": "fec6a24a5b9fa5d219022db57c30f6f3b2b3c5cc0525c993c358d7737915b0a3",
+      "outputSha256": "fec6a24a5b9fa5d219022db57c30f6f3b2b3c5cc0525c993c358d7737915b0a3",
+      "bytes": 60095,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0288.png",
+      "output": "frog/laugh/0288.png",
+      "sourceSha256": "482ba2ad76988cfdb89da1916ce1bc5ba9666b1f761f5299369e724f00b1bddc",
+      "outputSha256": "482ba2ad76988cfdb89da1916ce1bc5ba9666b1f761f5299369e724f00b1bddc",
+      "bytes": 60091,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0289.png",
+      "output": "frog/laugh/0289.png",
+      "sourceSha256": "a2978226f3584cdf2d583d068add420d205f600dbad03981902a5a7e21edac17",
+      "outputSha256": "a2978226f3584cdf2d583d068add420d205f600dbad03981902a5a7e21edac17",
+      "bytes": 59628,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0290.png",
+      "output": "frog/laugh/0290.png",
+      "sourceSha256": "dd06955969b7753c929f8f3496a45f69a41c190a9ad46d041e49bd9bb15cfda1",
+      "outputSha256": "dd06955969b7753c929f8f3496a45f69a41c190a9ad46d041e49bd9bb15cfda1",
+      "bytes": 59808,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0291.png",
+      "output": "frog/laugh/0291.png",
+      "sourceSha256": "10bc119873e14b217756711bfa33d816c133bed052b0243776cfaa8e61afaf42",
+      "outputSha256": "10bc119873e14b217756711bfa33d816c133bed052b0243776cfaa8e61afaf42",
+      "bytes": 60133,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0292.png",
+      "output": "frog/laugh/0292.png",
+      "sourceSha256": "25d0c292b0aff6bcc19a37c8d4953623128ebb658ac568619b7426ad38f72103",
+      "outputSha256": "25d0c292b0aff6bcc19a37c8d4953623128ebb658ac568619b7426ad38f72103",
+      "bytes": 61029,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0293.png",
+      "output": "frog/laugh/0293.png",
+      "sourceSha256": "f85a53e98dba25ab1b01d75fbffdd0ff7c21c6f7555eb8e85a99d6221ca58304",
+      "outputSha256": "f85a53e98dba25ab1b01d75fbffdd0ff7c21c6f7555eb8e85a99d6221ca58304",
+      "bytes": 61027,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0294.png",
+      "output": "frog/laugh/0294.png",
+      "sourceSha256": "2aba0c68c7782be655153a578d2aa05f20cd527c559ad1dfb57e2bc1a3b900d6",
+      "outputSha256": "2aba0c68c7782be655153a578d2aa05f20cd527c559ad1dfb57e2bc1a3b900d6",
+      "bytes": 60961,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0295.png",
+      "output": "frog/laugh/0295.png",
+      "sourceSha256": "8b1aa3d7f6b55004377af7c5a9d4e3c5fd7a279ed0add4f3625c4574222153eb",
+      "outputSha256": "8b1aa3d7f6b55004377af7c5a9d4e3c5fd7a279ed0add4f3625c4574222153eb",
+      "bytes": 60305,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0296.png",
+      "output": "frog/laugh/0296.png",
+      "sourceSha256": "1c7f8085de65c9e9d1ce09c98126a27d1cbce6979eb48c044d91fca701425dc8",
+      "outputSha256": "1c7f8085de65c9e9d1ce09c98126a27d1cbce6979eb48c044d91fca701425dc8",
+      "bytes": 59751,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0297.png",
+      "output": "frog/laugh/0297.png",
+      "sourceSha256": "54d361bcba9ff05c8c22925e63604693b8392686cc7074042b8a5a40db7d0569",
+      "outputSha256": "54d361bcba9ff05c8c22925e63604693b8392686cc7074042b8a5a40db7d0569",
+      "bytes": 59703,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0298.png",
+      "output": "frog/laugh/0298.png",
+      "sourceSha256": "e919b9fab255b948c8f902001aa06094cb6d8b9e392a42dfd2122af39f036d89",
+      "outputSha256": "e919b9fab255b948c8f902001aa06094cb6d8b9e392a42dfd2122af39f036d89",
+      "bytes": 60392,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0299.png",
+      "output": "frog/laugh/0299.png",
+      "sourceSha256": "76b2bf69134b02c01a18574afd41fe7f1e14df2a1e516041be770a6e12e06e9f",
+      "outputSha256": "76b2bf69134b02c01a18574afd41fe7f1e14df2a1e516041be770a6e12e06e9f",
+      "bytes": 60914,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0300.png",
+      "output": "frog/laugh/0300.png",
+      "sourceSha256": "a84808aae2d42dd47827ef85df8e8b2378a08ca4925cff265ec17e4e81b57fc5",
+      "outputSha256": "a84808aae2d42dd47827ef85df8e8b2378a08ca4925cff265ec17e4e81b57fc5",
+      "bytes": 61107,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0301.png",
+      "output": "frog/laugh/0301.png",
+      "sourceSha256": "59f1df31e0c709ee1f8edcfad3e0e3976977aafdb67d1dc5454848cc828af224",
+      "outputSha256": "59f1df31e0c709ee1f8edcfad3e0e3976977aafdb67d1dc5454848cc828af224",
+      "bytes": 61186,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0302.png",
+      "output": "frog/laugh/0302.png",
+      "sourceSha256": "1d016f2a0a031a29198c1f6e5c202c3606893bf37b6645b266653431586c8c6b",
+      "outputSha256": "1d016f2a0a031a29198c1f6e5c202c3606893bf37b6645b266653431586c8c6b",
+      "bytes": 61375,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0303.png",
+      "output": "frog/laugh/0303.png",
+      "sourceSha256": "b44139711509c64b49a0d007be8f0ff7f42155e5a25a311784a6142f8598fad8",
+      "outputSha256": "b44139711509c64b49a0d007be8f0ff7f42155e5a25a311784a6142f8598fad8",
+      "bytes": 61370,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0304.png",
+      "output": "frog/laugh/0304.png",
+      "sourceSha256": "b82ad30a06608d20ef2658620501d19b2fc16d72bbfeae2b7ef7027d7c16a66a",
+      "outputSha256": "b82ad30a06608d20ef2658620501d19b2fc16d72bbfeae2b7ef7027d7c16a66a",
+      "bytes": 61454,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0305.png",
+      "output": "frog/laugh/0305.png",
+      "sourceSha256": "dc80d1adc222874cef90cf0b8cb2652b76abf64d87bf1dc235f7a712a3b9cb60",
+      "outputSha256": "dc80d1adc222874cef90cf0b8cb2652b76abf64d87bf1dc235f7a712a3b9cb60",
+      "bytes": 60588,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0306.png",
+      "output": "frog/laugh/0306.png",
+      "sourceSha256": "68e63fd15be9500ae4fec53fc84c26f8cabc166d9370faa2364efee65e73cd1c",
+      "outputSha256": "68e63fd15be9500ae4fec53fc84c26f8cabc166d9370faa2364efee65e73cd1c",
+      "bytes": 60617,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0307.png",
+      "output": "frog/laugh/0307.png",
+      "sourceSha256": "84397c7fd73d2889bbc832470542edda43b7119ca6dd606fa4506d38fb196f22",
+      "outputSha256": "84397c7fd73d2889bbc832470542edda43b7119ca6dd606fa4506d38fb196f22",
+      "bytes": 61072,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0308.png",
+      "output": "frog/laugh/0308.png",
+      "sourceSha256": "d2e4e5816afce27923ae4e24f52511f662de9c229d3f30c29e947522541edb0e",
+      "outputSha256": "d2e4e5816afce27923ae4e24f52511f662de9c229d3f30c29e947522541edb0e",
+      "bytes": 61386,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0309.png",
+      "output": "frog/laugh/0309.png",
+      "sourceSha256": "c83c5cac709c6a474d277a3deb2d50444a4bb6c6a074b87b15fb0259a07bd9fe",
+      "outputSha256": "c83c5cac709c6a474d277a3deb2d50444a4bb6c6a074b87b15fb0259a07bd9fe",
+      "bytes": 61461,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0310.png",
+      "output": "frog/laugh/0310.png",
+      "sourceSha256": "2669128a2005fd75105ed8b1137dc683cc50edf80305cf036edfba99604ce13d",
+      "outputSha256": "2669128a2005fd75105ed8b1137dc683cc50edf80305cf036edfba99604ce13d",
+      "bytes": 61285,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0311.png",
+      "output": "frog/laugh/0311.png",
+      "sourceSha256": "89559220850001c72fc3f9713e6f989679d683babdd6870a13df2ec3da387585",
+      "outputSha256": "89559220850001c72fc3f9713e6f989679d683babdd6870a13df2ec3da387585",
+      "bytes": 61734,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0312.png",
+      "output": "frog/laugh/0312.png",
+      "sourceSha256": "c3ff92065559d067af26d551b45db02fa5ba03486963bf2922fd3495ecf3f8cd",
+      "outputSha256": "c3ff92065559d067af26d551b45db02fa5ba03486963bf2922fd3495ecf3f8cd",
+      "bytes": 61718,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0313.png",
+      "output": "frog/laugh/0313.png",
+      "sourceSha256": "ee7e43c661c5f8d64a9b47b6007101e44b0de95f9c8f4e1877fd2abb4aea1668",
+      "outputSha256": "ee7e43c661c5f8d64a9b47b6007101e44b0de95f9c8f4e1877fd2abb4aea1668",
+      "bytes": 60673,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0314.png",
+      "output": "frog/laugh/0314.png",
+      "sourceSha256": "adf70dfaa4b4c5fe3acad82ed3e351580406fe38d11832df60ae5a3184f89202",
+      "outputSha256": "adf70dfaa4b4c5fe3acad82ed3e351580406fe38d11832df60ae5a3184f89202",
+      "bytes": 60628,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0315.png",
+      "output": "frog/laugh/0315.png",
+      "sourceSha256": "2cd45a75ea02630ea1bff83f34547db39a1a8661f58f479377db4e6b5762d437",
+      "outputSha256": "2cd45a75ea02630ea1bff83f34547db39a1a8661f58f479377db4e6b5762d437",
+      "bytes": 60755,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0316.png",
+      "output": "frog/laugh/0316.png",
+      "sourceSha256": "a172098ca309b6e7f780e8edb90a3f9ff3b3dfccf544a9b6ee0d66554583165f",
+      "outputSha256": "a172098ca309b6e7f780e8edb90a3f9ff3b3dfccf544a9b6ee0d66554583165f",
+      "bytes": 60694,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0317.png",
+      "output": "frog/laugh/0317.png",
+      "sourceSha256": "59317335394d3a0869f2e175ea85413569c72f185a09f51d5c930bdb3f8223af",
+      "outputSha256": "59317335394d3a0869f2e175ea85413569c72f185a09f51d5c930bdb3f8223af",
+      "bytes": 61126,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0318.png",
+      "output": "frog/laugh/0318.png",
+      "sourceSha256": "7a28e359dff6d8830f5d9b8a6748ced9fdda6a790218986feac5c8d0f8b31103",
+      "outputSha256": "7a28e359dff6d8830f5d9b8a6748ced9fdda6a790218986feac5c8d0f8b31103",
+      "bytes": 61089,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0319.png",
+      "output": "frog/laugh/0319.png",
+      "sourceSha256": "1fb5e430f48e7a5ec4d87506fcffead95d5af7305d8d00309d27b1dca9a41562",
+      "outputSha256": "1fb5e430f48e7a5ec4d87506fcffead95d5af7305d8d00309d27b1dca9a41562",
+      "bytes": 61864,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0320.png",
+      "output": "frog/laugh/0320.png",
+      "sourceSha256": "7342045d51b633b96497725afe1367b988bc99a1706c7a8ab59dab9f031ed344",
+      "outputSha256": "7342045d51b633b96497725afe1367b988bc99a1706c7a8ab59dab9f031ed344",
+      "bytes": 61977,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0321.png",
+      "output": "frog/laugh/0321.png",
+      "sourceSha256": "f4e3327fa82c00e3b20b8b87350fc3a780d3b0354e2d962da874d651f0d23085",
+      "outputSha256": "f4e3327fa82c00e3b20b8b87350fc3a780d3b0354e2d962da874d651f0d23085",
+      "bytes": 62579,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0322.png",
+      "output": "frog/laugh/0322.png",
+      "sourceSha256": "89a4d70c8d602cceafbed1e542c3813f8d6395c8fa1647689e861cd503c6aabf",
+      "outputSha256": "89a4d70c8d602cceafbed1e542c3813f8d6395c8fa1647689e861cd503c6aabf",
+      "bytes": 62964,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0323.png",
+      "output": "frog/laugh/0323.png",
+      "sourceSha256": "00873a7f1e82b5bd100171f9618b91c78240abdecf6fb6a018da5b6c1cb1845b",
+      "outputSha256": "00873a7f1e82b5bd100171f9618b91c78240abdecf6fb6a018da5b6c1cb1845b",
+      "bytes": 63179,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0324.png",
+      "output": "frog/laugh/0324.png",
+      "sourceSha256": "bb1c55c262ec75ff6dc7775030dc03ab28d7e8ab04d7e9a917e71a3c39af54ae",
+      "outputSha256": "bb1c55c262ec75ff6dc7775030dc03ab28d7e8ab04d7e9a917e71a3c39af54ae",
+      "bytes": 63107,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0325.png",
+      "output": "frog/laugh/0325.png",
+      "sourceSha256": "340d9c959f710b0ae37136645ea3102acc52cfba448d12cc4549a1de33032cc3",
+      "outputSha256": "340d9c959f710b0ae37136645ea3102acc52cfba448d12cc4549a1de33032cc3",
+      "bytes": 62703,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0326.png",
+      "output": "frog/laugh/0326.png",
+      "sourceSha256": "101718389b11a69787422e2ab9f6b4b587bbb98dbabb4d5a3c0683d5cf553a62",
+      "outputSha256": "101718389b11a69787422e2ab9f6b4b587bbb98dbabb4d5a3c0683d5cf553a62",
+      "bytes": 62216,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0327.png",
+      "output": "frog/laugh/0327.png",
+      "sourceSha256": "15ac348763b9b8830d4de778b85c67809c4c51dded17a288a7131b9204f58c57",
+      "outputSha256": "15ac348763b9b8830d4de778b85c67809c4c51dded17a288a7131b9204f58c57",
+      "bytes": 62520,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0328.png",
+      "output": "frog/laugh/0328.png",
+      "sourceSha256": "2d507f539881b127b37c69f4b2d14bb067feec8baae2ab1161075f8fa3e48e5b",
+      "outputSha256": "2d507f539881b127b37c69f4b2d14bb067feec8baae2ab1161075f8fa3e48e5b",
+      "bytes": 61119,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0329.png",
+      "output": "frog/laugh/0329.png",
+      "sourceSha256": "8a7c8511609db2adb8441c5cc7672758b967fe0035c21f94de44d93c038a68a2",
+      "outputSha256": "8a7c8511609db2adb8441c5cc7672758b967fe0035c21f94de44d93c038a68a2",
+      "bytes": 60656,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0330.png",
+      "output": "frog/laugh/0330.png",
+      "sourceSha256": "f565b36789e48a724f61f2bf599ae9d21d145178dfd36a6ccb0fd2341e5f34c4",
+      "outputSha256": "f565b36789e48a724f61f2bf599ae9d21d145178dfd36a6ccb0fd2341e5f34c4",
+      "bytes": 60880,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0331.png",
+      "output": "frog/laugh/0331.png",
+      "sourceSha256": "94b133ae83c8313551206c5edfc8732b989b5021d664efeee69db3f2a9ddbbd1",
+      "outputSha256": "94b133ae83c8313551206c5edfc8732b989b5021d664efeee69db3f2a9ddbbd1",
+      "bytes": 61011,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0332.png",
+      "output": "frog/laugh/0332.png",
+      "sourceSha256": "a548e5f4124eb5243af38e79673f16539daaedba8cae7a7966617d1f6ee8b940",
+      "outputSha256": "a548e5f4124eb5243af38e79673f16539daaedba8cae7a7966617d1f6ee8b940",
+      "bytes": 60991,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0333.png",
+      "output": "frog/laugh/0333.png",
+      "sourceSha256": "1597146f9b01e36728d7a89e9bad83b9dde7e23801b199d9979b25fd5739b69e",
+      "outputSha256": "1597146f9b01e36728d7a89e9bad83b9dde7e23801b199d9979b25fd5739b69e",
+      "bytes": 61055,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0334.png",
+      "output": "frog/laugh/0334.png",
+      "sourceSha256": "a5056e98fa66e5d0127a92e9f84f76f1f7f78957113a0577151614e2e1dd1aeb",
+      "outputSha256": "a5056e98fa66e5d0127a92e9f84f76f1f7f78957113a0577151614e2e1dd1aeb",
+      "bytes": 61774,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0335.png",
+      "output": "frog/laugh/0335.png",
+      "sourceSha256": "14e9d14be5676017f6bb2a905430b13541cdaa219080e8634033da5b49d79667",
+      "outputSha256": "14e9d14be5676017f6bb2a905430b13541cdaa219080e8634033da5b49d79667",
+      "bytes": 61882,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0336.png",
+      "output": "frog/laugh/0336.png",
+      "sourceSha256": "6e0edf146f6e3343fe2fbb5af9c26f7eb26e5b6ac2737220572bf380cdcb4adb",
+      "outputSha256": "6e0edf146f6e3343fe2fbb5af9c26f7eb26e5b6ac2737220572bf380cdcb4adb",
+      "bytes": 62338,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0337.png",
+      "output": "frog/laugh/0337.png",
+      "sourceSha256": "3b0f04994149c98ed52fa1e7d15ae664ea96b4e87921c5388e6efa4998991cc2",
+      "outputSha256": "3b0f04994149c98ed52fa1e7d15ae664ea96b4e87921c5388e6efa4998991cc2",
+      "bytes": 62379,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0338.png",
+      "output": "frog/laugh/0338.png",
+      "sourceSha256": "a216662319d5a9e2ecd227f879dbde8ef4bde600c8cedbe06e3c57d6eb7ee0c2",
+      "outputSha256": "a216662319d5a9e2ecd227f879dbde8ef4bde600c8cedbe06e3c57d6eb7ee0c2",
+      "bytes": 62342,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0339.png",
+      "output": "frog/laugh/0339.png",
+      "sourceSha256": "31c8c08d89cdfa60e076534c6bfc090f72cadcbe770eeda83d7b3f12291c64e3",
+      "outputSha256": "31c8c08d89cdfa60e076534c6bfc090f72cadcbe770eeda83d7b3f12291c64e3",
+      "bytes": 62424,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0340.png",
+      "output": "frog/laugh/0340.png",
+      "sourceSha256": "1c6e88e2fab5ffc6ac490370c7f531bd1ba34945863d8fc98ef746c807a2dc3c",
+      "outputSha256": "1c6e88e2fab5ffc6ac490370c7f531bd1ba34945863d8fc98ef746c807a2dc3c",
+      "bytes": 62599,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0341.png",
+      "output": "frog/laugh/0341.png",
+      "sourceSha256": "ba768fb799f5fa581148167d43e87fda8df23fc8ff27eff81a8ec4d57c93b558",
+      "outputSha256": "ba768fb799f5fa581148167d43e87fda8df23fc8ff27eff81a8ec4d57c93b558",
+      "bytes": 63137,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0342.png",
+      "output": "frog/laugh/0342.png",
+      "sourceSha256": "5352cacb51cee6cfb83eb093fc0d88927d987c41c338dc00a511688f5299e52a",
+      "outputSha256": "5352cacb51cee6cfb83eb093fc0d88927d987c41c338dc00a511688f5299e52a",
+      "bytes": 63099,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0343.png",
+      "output": "frog/laugh/0343.png",
+      "sourceSha256": "e026b598501722e59039d8bb7e2e4cf8a333b887707d2e6cfc0e9e9cfdcbad07",
+      "outputSha256": "e026b598501722e59039d8bb7e2e4cf8a333b887707d2e6cfc0e9e9cfdcbad07",
+      "bytes": 57782,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0344.png",
+      "output": "frog/laugh/0344.png",
+      "sourceSha256": "833a03bd29bf3510258da618fb02fe62ace95507459a089f1938591bb30ccce6",
+      "outputSha256": "833a03bd29bf3510258da618fb02fe62ace95507459a089f1938591bb30ccce6",
+      "bytes": 59216,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0345.png",
+      "output": "frog/laugh/0345.png",
+      "sourceSha256": "f5756c663db41a3d0c4836c122f7b1dff7d660a14dfe8d81325a3595513053bf",
+      "outputSha256": "f5756c663db41a3d0c4836c122f7b1dff7d660a14dfe8d81325a3595513053bf",
+      "bytes": 57328,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0346.png",
+      "output": "frog/laugh/0346.png",
+      "sourceSha256": "5bcb4e27a38653c837d2508d65ca39d59b733e47ebcb35face43466ca8127ea0",
+      "outputSha256": "5bcb4e27a38653c837d2508d65ca39d59b733e47ebcb35face43466ca8127ea0",
+      "bytes": 57326,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0347.png",
+      "output": "frog/laugh/0347.png",
+      "sourceSha256": "4a2ee59db2a35e925fa403177e1db09967b4af413aeb1dc2cb1e7bc63642a76f",
+      "outputSha256": "4a2ee59db2a35e925fa403177e1db09967b4af413aeb1dc2cb1e7bc63642a76f",
+      "bytes": 58103,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0348.png",
+      "output": "frog/laugh/0348.png",
+      "sourceSha256": "2a48c2ab1386f82a98ff3d2fb3a6796a2fcc70e179975edcbcb874739f92ea38",
+      "outputSha256": "2a48c2ab1386f82a98ff3d2fb3a6796a2fcc70e179975edcbcb874739f92ea38",
+      "bytes": 58077,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0349.png",
+      "output": "frog/laugh/0349.png",
+      "sourceSha256": "70bbabf98718d6db21833050b35fdaec6df6b23692534059a32370141d0e2f6a",
+      "outputSha256": "70bbabf98718d6db21833050b35fdaec6df6b23692534059a32370141d0e2f6a",
+      "bytes": 57431,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0350.png",
+      "output": "frog/laugh/0350.png",
+      "sourceSha256": "3fc1106d78667bb306493329d201ae323b4ea737d06e3788035fd1d7cd04944e",
+      "outputSha256": "3fc1106d78667bb306493329d201ae323b4ea737d06e3788035fd1d7cd04944e",
+      "bytes": 57614,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0351.png",
+      "output": "frog/laugh/0351.png",
+      "sourceSha256": "bf210c966a1de35eb8ae1bef0cd28bdc8fa48a7925ccbd8bc427a2e762948443",
+      "outputSha256": "bf210c966a1de35eb8ae1bef0cd28bdc8fa48a7925ccbd8bc427a2e762948443",
+      "bytes": 57589,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0352.png",
+      "output": "frog/laugh/0352.png",
+      "sourceSha256": "1dc7a4fddedee000a343a597084baccda1a0ac72eb54862682a8504c114aff42",
+      "outputSha256": "1dc7a4fddedee000a343a597084baccda1a0ac72eb54862682a8504c114aff42",
+      "bytes": 58224,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0353.png",
+      "output": "frog/laugh/0353.png",
+      "sourceSha256": "70608f59f71b4ade0f5767138dfd434ef1d905cf5e6e365c8ef89023a9ee7eda",
+      "outputSha256": "70608f59f71b4ade0f5767138dfd434ef1d905cf5e6e365c8ef89023a9ee7eda",
+      "bytes": 52954,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0354.png",
+      "output": "frog/laugh/0354.png",
+      "sourceSha256": "28c66f64cd9db187576752d6141fe758fd67b7b5b603dc12a392a043062b4a6a",
+      "outputSha256": "28c66f64cd9db187576752d6141fe758fd67b7b5b603dc12a392a043062b4a6a",
+      "bytes": 52956,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0355.png",
+      "output": "frog/laugh/0355.png",
+      "sourceSha256": "90edacf91946bdf4dcaa57a24f4343e80f285ba4f714122c4c31a756e80be79e",
+      "outputSha256": "90edacf91946bdf4dcaa57a24f4343e80f285ba4f714122c4c31a756e80be79e",
+      "bytes": 54769,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0356.png",
+      "output": "frog/laugh/0356.png",
+      "sourceSha256": "ee8aeecbd7846a6428b412fcfacc1ec90fe950b2e30a60bdb6e30ec6952c0a93",
+      "outputSha256": "ee8aeecbd7846a6428b412fcfacc1ec90fe950b2e30a60bdb6e30ec6952c0a93",
+      "bytes": 51234,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0357.png",
+      "output": "frog/laugh/0357.png",
+      "sourceSha256": "a6587af4ed093242eefabd9166e6b334206e78e3670d9d6744661e661e6540ba",
+      "outputSha256": "a6587af4ed093242eefabd9166e6b334206e78e3670d9d6744661e661e6540ba",
+      "bytes": 51211,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0358.png",
+      "output": "frog/laugh/0358.png",
+      "sourceSha256": "2f330deeee0361f49335bf33a1a9d4a8555e68be5865596f77e2bbbbf59b6a20",
+      "outputSha256": "2f330deeee0361f49335bf33a1a9d4a8555e68be5865596f77e2bbbbf59b6a20",
+      "bytes": 47154,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0359.png",
+      "output": "frog/laugh/0359.png",
+      "sourceSha256": "d3fba8d706aa984eb02814f7d6f58f4bc305fc3ed3e11abbabaf7113c2782aa7",
+      "outputSha256": "d3fba8d706aa984eb02814f7d6f58f4bc305fc3ed3e11abbabaf7113c2782aa7",
+      "bytes": 44897,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0360.png",
+      "output": "frog/laugh/0360.png",
+      "sourceSha256": "bd6aec4f6c067a2ecc890c2fca5d0c7cbd5b6de8783995bbbeb0c690094032a8",
+      "outputSha256": "bd6aec4f6c067a2ecc890c2fca5d0c7cbd5b6de8783995bbbeb0c690094032a8",
+      "bytes": 41373,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0361.png",
+      "output": "frog/laugh/0361.png",
+      "sourceSha256": "85a9f4a7232205144af5fb3f0492edcfea07a97a4b94ebcee33591233b18f7a0",
+      "outputSha256": "85a9f4a7232205144af5fb3f0492edcfea07a97a4b94ebcee33591233b18f7a0",
+      "bytes": 41359,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0362.png",
+      "output": "frog/laugh/0362.png",
+      "sourceSha256": "aa57aadb6d072a6c8f8dd4066372b80a131aecfb7f590762bd6061c486bfdaed",
+      "outputSha256": "aa57aadb6d072a6c8f8dd4066372b80a131aecfb7f590762bd6061c486bfdaed",
+      "bytes": 41831,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0363.png",
+      "output": "frog/laugh/0363.png",
+      "sourceSha256": "8b87bcc62a9c0480f35b290a51ac6bdec8c0ab6a6ecb26c554e1be73ace1f8cf",
+      "outputSha256": "8b87bcc62a9c0480f35b290a51ac6bdec8c0ab6a6ecb26c554e1be73ace1f8cf",
+      "bytes": 41832,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0364.png",
+      "output": "frog/laugh/0364.png",
+      "sourceSha256": "7e601145152e8bb715cbb7d3101a0c9b5f89a67039cc91a685edc538c5dc00b0",
+      "outputSha256": "7e601145152e8bb715cbb7d3101a0c9b5f89a67039cc91a685edc538c5dc00b0",
+      "bytes": 36999,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0365.png",
+      "output": "frog/laugh/0365.png",
+      "sourceSha256": "067dc87f3bf3bfeaaa62026f0404065bcc5fabf30a7df39698ed191c5062e3e2",
+      "outputSha256": "067dc87f3bf3bfeaaa62026f0404065bcc5fabf30a7df39698ed191c5062e3e2",
+      "bytes": 37643,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0366.png",
+      "output": "frog/laugh/0366.png",
+      "sourceSha256": "d58a40c0e91563d4ab08a4ce563574ca7d6fbb03b8a4e576b40c4d1681900ad6",
+      "outputSha256": "d58a40c0e91563d4ab08a4ce563574ca7d6fbb03b8a4e576b40c4d1681900ad6",
+      "bytes": 35304,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0367.png",
+      "output": "frog/laugh/0367.png",
+      "sourceSha256": "f52dfc90e143f7f5783efe30253e90f891eed6ba99bfd44548f7e731d1b35417",
+      "outputSha256": "f52dfc90e143f7f5783efe30253e90f891eed6ba99bfd44548f7e731d1b35417",
+      "bytes": 35961,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0368.png",
+      "output": "frog/laugh/0368.png",
+      "sourceSha256": "a345afdf29f3182f76f68fa0f58b88ae4c49424af00e04415f25feacd7452fd9",
+      "outputSha256": "a345afdf29f3182f76f68fa0f58b88ae4c49424af00e04415f25feacd7452fd9",
+      "bytes": 35103,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0369.png",
+      "output": "frog/laugh/0369.png",
+      "sourceSha256": "190ed8e439749c7e5e5d08c24bc0d32c98bd7254118acb13874d4ee87ff027ca",
+      "outputSha256": "190ed8e439749c7e5e5d08c24bc0d32c98bd7254118acb13874d4ee87ff027ca",
+      "bytes": 35669,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0370.png",
+      "output": "frog/laugh/0370.png",
+      "sourceSha256": "b2e195cb9152fbd4d0604f1c3fcdc0a53d68c01d1ba4f49f8c4f4267e8a69180",
+      "outputSha256": "b2e195cb9152fbd4d0604f1c3fcdc0a53d68c01d1ba4f49f8c4f4267e8a69180",
+      "bytes": 34012,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0371.png",
+      "output": "frog/laugh/0371.png",
+      "sourceSha256": "e3c0511d2c91cc6ed70fc956f87d0224ebf1f950731e8bd2c47a493108cfafae",
+      "outputSha256": "e3c0511d2c91cc6ed70fc956f87d0224ebf1f950731e8bd2c47a493108cfafae",
+      "bytes": 35872,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0372.png",
+      "output": "frog/laugh/0372.png",
+      "sourceSha256": "e3c0511d2c91cc6ed70fc956f87d0224ebf1f950731e8bd2c47a493108cfafae",
+      "outputSha256": "e3c0511d2c91cc6ed70fc956f87d0224ebf1f950731e8bd2c47a493108cfafae",
+      "bytes": 35872,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0373.png",
+      "output": "frog/laugh/0373.png",
+      "sourceSha256": "51a15a594b7c6df0bf10f999584806276133021454efc095477c8717578e6f76",
+      "outputSha256": "51a15a594b7c6df0bf10f999584806276133021454efc095477c8717578e6f76",
+      "bytes": 36949,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0374.png",
+      "output": "frog/laugh/0374.png",
+      "sourceSha256": "eb5f9c7b5704d409bef0c57a151e1784e194ea55007d7dc82551ed16c468eae8",
+      "outputSha256": "eb5f9c7b5704d409bef0c57a151e1784e194ea55007d7dc82551ed16c468eae8",
+      "bytes": 38804,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0375.png",
+      "output": "frog/laugh/0375.png",
+      "sourceSha256": "ec60410ddbe52635f5fb9fa2e1a041dc317288a0f66ace3fb9678923274776db",
+      "outputSha256": "ec60410ddbe52635f5fb9fa2e1a041dc317288a0f66ace3fb9678923274776db",
+      "bytes": 37405,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0376.png",
+      "output": "frog/laugh/0376.png",
+      "sourceSha256": "b44c96fc12422c3edc14ea8071ac747759f323130fb026840ae8440f6e7f3532",
+      "outputSha256": "b44c96fc12422c3edc14ea8071ac747759f323130fb026840ae8440f6e7f3532",
+      "bytes": 37366,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0377.png",
+      "output": "frog/laugh/0377.png",
+      "sourceSha256": "907c3644008ed924ce80cb56443bea920ae4ab83318a8f4781ab4e71d0e2ecb2",
+      "outputSha256": "907c3644008ed924ce80cb56443bea920ae4ab83318a8f4781ab4e71d0e2ecb2",
+      "bytes": 38239,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0378.png",
+      "output": "frog/laugh/0378.png",
+      "sourceSha256": "2954e66cb4d9ecb29efc4a920a758cfb6d7e707507fcd990e76d7d5a7f39a04f",
+      "outputSha256": "2954e66cb4d9ecb29efc4a920a758cfb6d7e707507fcd990e76d7d5a7f39a04f",
+      "bytes": 38175,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0379.png",
+      "output": "frog/laugh/0379.png",
+      "sourceSha256": "b10f222dd81af6cae45fabe9a92ebf72328cf853b51065e9adf1f0bb633f11de",
+      "outputSha256": "b10f222dd81af6cae45fabe9a92ebf72328cf853b51065e9adf1f0bb633f11de",
+      "bytes": 37248,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0380.png",
+      "output": "frog/laugh/0380.png",
+      "sourceSha256": "f5cd18a96d27417705ab74cff7439bce77941281d9d887d44258645f478a9ea9",
+      "outputSha256": "f5cd18a96d27417705ab74cff7439bce77941281d9d887d44258645f478a9ea9",
+      "bytes": 37117,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0381.png",
+      "output": "frog/laugh/0381.png",
+      "sourceSha256": "f8c6d53e9b9557774dbb23de7b72ecb6f3434bb02d6a71119841bf178710b2e0",
+      "outputSha256": "f8c6d53e9b9557774dbb23de7b72ecb6f3434bb02d6a71119841bf178710b2e0",
+      "bytes": 37094,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0382.png",
+      "output": "frog/laugh/0382.png",
+      "sourceSha256": "d9320368511c8e12990f41c15b33580d82904da1e27203f0b663f5237ad2ac2b",
+      "outputSha256": "d9320368511c8e12990f41c15b33580d82904da1e27203f0b663f5237ad2ac2b",
+      "bytes": 37019,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0383.png",
+      "output": "frog/laugh/0383.png",
+      "sourceSha256": "9961cf2670154089fc14409ec611b3dcc96edc68b9fc50c32577d9ef99b00c4a",
+      "outputSha256": "9961cf2670154089fc14409ec611b3dcc96edc68b9fc50c32577d9ef99b00c4a",
+      "bytes": 37044,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0384.png",
+      "output": "frog/laugh/0384.png",
+      "sourceSha256": "0dbe82c359f3f16f497ec9168311ae7bf8ecc353100744b85a2ead4e76900d40",
+      "outputSha256": "0dbe82c359f3f16f497ec9168311ae7bf8ecc353100744b85a2ead4e76900d40",
+      "bytes": 37021,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0385.png",
+      "output": "frog/laugh/0385.png",
+      "sourceSha256": "da12eed9df9bbfe6cfdf3fc20a8a830b5bc14142c2c7d9541f58ec88db7c2ab8",
+      "outputSha256": "da12eed9df9bbfe6cfdf3fc20a8a830b5bc14142c2c7d9541f58ec88db7c2ab8",
+      "bytes": 37020,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0386.png",
+      "output": "frog/laugh/0386.png",
+      "sourceSha256": "b4469766911cf13e4498e0ea50836cf0e48c4b5010c7f733eb5f26625ab89c2b",
+      "outputSha256": "b4469766911cf13e4498e0ea50836cf0e48c4b5010c7f733eb5f26625ab89c2b",
+      "bytes": 37033,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0387.png",
+      "output": "frog/laugh/0387.png",
+      "sourceSha256": "157e01a7ab05f275b417140984098070b5494f57f8b9bfdf81324859096c60cd",
+      "outputSha256": "157e01a7ab05f275b417140984098070b5494f57f8b9bfdf81324859096c60cd",
+      "bytes": 37010,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0388.png",
+      "output": "frog/laugh/0388.png",
+      "sourceSha256": "f35372d90793b74db61a18435d0e44a1013ffcd3f470da09891cc683ed6dde79",
+      "outputSha256": "f35372d90793b74db61a18435d0e44a1013ffcd3f470da09891cc683ed6dde79",
+      "bytes": 37251,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0389.png",
+      "output": "frog/laugh/0389.png",
+      "sourceSha256": "945e6d236649670b5c49c68416f17148c336f26691c4aa539cb2a5f1b0de042a",
+      "outputSha256": "945e6d236649670b5c49c68416f17148c336f26691c4aa539cb2a5f1b0de042a",
+      "bytes": 37259,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0390.png",
+      "output": "frog/laugh/0390.png",
+      "sourceSha256": "c05a09cb6a0582ea5365a5affeb7387a2016e8282388fad48d4dcd9fd0297b1f",
+      "outputSha256": "c05a09cb6a0582ea5365a5affeb7387a2016e8282388fad48d4dcd9fd0297b1f",
+      "bytes": 37249,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0391.png",
+      "output": "frog/laugh/0391.png",
+      "sourceSha256": "99e8c2c290eff621e68ac3a98bb7258cf04ffc02a97c375a4282492e628403be",
+      "outputSha256": "99e8c2c290eff621e68ac3a98bb7258cf04ffc02a97c375a4282492e628403be",
+      "bytes": 37251,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0392.png",
+      "output": "frog/laugh/0392.png",
+      "sourceSha256": "3f365877e81d25382a6cd6c1527a8aae6bbaa4024e9b7d9718a8678221d4d7b8",
+      "outputSha256": "3f365877e81d25382a6cd6c1527a8aae6bbaa4024e9b7d9718a8678221d4d7b8",
+      "bytes": 37249,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0393.png",
+      "output": "frog/laugh/0393.png",
+      "sourceSha256": "53ee69f46eab061b0c7ddba67fe5b778825226acf75a367bc30b379cb36023f8",
+      "outputSha256": "53ee69f46eab061b0c7ddba67fe5b778825226acf75a367bc30b379cb36023f8",
+      "bytes": 37257,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0394.png",
+      "output": "frog/laugh/0394.png",
+      "sourceSha256": "ad38fe810097eecc52711052baf1beb1c408507501a1f7fbcf61aa479a56415d",
+      "outputSha256": "ad38fe810097eecc52711052baf1beb1c408507501a1f7fbcf61aa479a56415d",
+      "bytes": 37254,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0395.png",
+      "output": "frog/laugh/0395.png",
+      "sourceSha256": "ebfb552649a250337c9a6c5fe71619d3ea8c9b686305ebd530ea4d4cdbe8710c",
+      "outputSha256": "ebfb552649a250337c9a6c5fe71619d3ea8c9b686305ebd530ea4d4cdbe8710c",
+      "bytes": 37322,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0396.png",
+      "output": "frog/laugh/0396.png",
+      "sourceSha256": "95c834811915df25045cf22d07a941a366874e75cddda4d27f7c8c149852bc8e",
+      "outputSha256": "95c834811915df25045cf22d07a941a366874e75cddda4d27f7c8c149852bc8e",
+      "bytes": 37401,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0397.png",
+      "output": "frog/laugh/0397.png",
+      "sourceSha256": "def3ab5d046fd0d9d027f7507a720316ae8d9cf59b1462e1cddae76d05f3d1bd",
+      "outputSha256": "def3ab5d046fd0d9d027f7507a720316ae8d9cf59b1462e1cddae76d05f3d1bd",
+      "bytes": 37401,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0398.png",
+      "output": "frog/laugh/0398.png",
+      "sourceSha256": "7559752668415aa566edf3978137446553e1cd45fbc757d4591a2db17a552160",
+      "outputSha256": "7559752668415aa566edf3978137446553e1cd45fbc757d4591a2db17a552160",
+      "bytes": 37397,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0399.png",
+      "output": "frog/laugh/0399.png",
+      "sourceSha256": "ebc063764027e09a9ad89b6ed9c4e294aea4cf8fbe8a350563ad531ef586b55e",
+      "outputSha256": "ebc063764027e09a9ad89b6ed9c4e294aea4cf8fbe8a350563ad531ef586b55e",
+      "bytes": 37409,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0400.png",
+      "output": "frog/laugh/0400.png",
+      "sourceSha256": "f558f185dc3bcf015ec4f80c65fcb4008f5b50eef733d5dca85d19dadd044980",
+      "outputSha256": "f558f185dc3bcf015ec4f80c65fcb4008f5b50eef733d5dca85d19dadd044980",
+      "bytes": 37412,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0401.png",
+      "output": "frog/laugh/0401.png",
+      "sourceSha256": "6182d6ec2962ab6a95bc9b32190e36e0fc75a66775b309f49bc0fe738e22481e",
+      "outputSha256": "6182d6ec2962ab6a95bc9b32190e36e0fc75a66775b309f49bc0fe738e22481e",
+      "bytes": 37422,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0402.png",
+      "output": "frog/laugh/0402.png",
+      "sourceSha256": "29e49ed37cc45cac05c9f5f22c3e015e900401375fddab09bf45517e8b13577e",
+      "outputSha256": "29e49ed37cc45cac05c9f5f22c3e015e900401375fddab09bf45517e8b13577e",
+      "bytes": 37423,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0403.png",
+      "output": "frog/laugh/0403.png",
+      "sourceSha256": "8cfc59353834444bbe90e79578673e8b11a20ed1f4c4455bfc0b41c07c3a1fc1",
+      "outputSha256": "8cfc59353834444bbe90e79578673e8b11a20ed1f4c4455bfc0b41c07c3a1fc1",
+      "bytes": 37659,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0404.png",
+      "output": "frog/laugh/0404.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0405.png",
+      "output": "frog/laugh/0405.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0406.png",
+      "output": "frog/laugh/0406.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0407.png",
+      "output": "frog/laugh/0407.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0408.png",
+      "output": "frog/laugh/0408.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0409.png",
+      "output": "frog/laugh/0409.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0410.png",
+      "output": "frog/laugh/0410.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0411.png",
+      "output": "frog/laugh/0411.png",
+      "sourceSha256": "45e1a9ae15f3c3ef40a870d9c88af5019f0845d3aee3537ff3b26ec7d61a0765",
+      "outputSha256": "45e1a9ae15f3c3ef40a870d9c88af5019f0845d3aee3537ff3b26ec7d61a0765",
+      "bytes": 37659,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0412.png",
+      "output": "frog/laugh/0412.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0413.png",
+      "output": "frog/laugh/0413.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0414.png",
+      "output": "frog/laugh/0414.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0415.png",
+      "output": "frog/laugh/0415.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0416.png",
+      "output": "frog/laugh/0416.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0417.png",
+      "output": "frog/laugh/0417.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0418.png",
+      "output": "frog/laugh/0418.png",
+      "sourceSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "outputSha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12",
+      "bytes": 37660,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0419.png",
+      "output": "frog/laugh/0419.png",
+      "sourceSha256": "8cfc59353834444bbe90e79578673e8b11a20ed1f4c4455bfc0b41c07c3a1fc1",
+      "outputSha256": "8cfc59353834444bbe90e79578673e8b11a20ed1f4c4455bfc0b41c07c3a1fc1",
+      "bytes": 37659,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0420.png",
+      "output": "frog/laugh/0420.png",
+      "sourceSha256": "8cfc59353834444bbe90e79578673e8b11a20ed1f4c4455bfc0b41c07c3a1fc1",
+      "outputSha256": "8cfc59353834444bbe90e79578673e8b11a20ed1f4c4455bfc0b41c07c3a1fc1",
+      "bytes": 37659,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/laugh/0421.png",
+      "output": "frog/laugh/0421.png",
+      "sourceSha256": "8cfc59353834444bbe90e79578673e8b11a20ed1f4c4455bfc0b41c07c3a1fc1",
+      "outputSha256": "8cfc59353834444bbe90e79578673e8b11a20ed1f4c4455bfc0b41c07c3a1fc1",
+      "bytes": 37659,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/look/00.png",
+      "output": "frog/look/00.png",
+      "sourceSha256": "2e73e47325e7596cff8b59a5b690a40a559e4fe5810c2cd545affe5772c116e8",
+      "outputSha256": "2e73e47325e7596cff8b59a5b690a40a559e4fe5810c2cd545affe5772c116e8",
+      "bytes": 49837,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/look/01.png",
+      "output": "frog/look/01.png",
+      "sourceSha256": "8f54a85a568b02aa65bb47e972f793c7a52a65b5c7dda9fe1414e320c527d61e",
+      "outputSha256": "8f54a85a568b02aa65bb47e972f793c7a52a65b5c7dda9fe1414e320c527d61e",
+      "bytes": 49841,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/look/02.png",
+      "output": "frog/look/02.png",
+      "sourceSha256": "2e161ff850103f9dfc747916cf031110dd2417986e5ba31cccf426da197b7521",
+      "outputSha256": "2e161ff850103f9dfc747916cf031110dd2417986e5ba31cccf426da197b7521",
+      "bytes": 49851,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/look/03.png",
+      "output": "frog/look/03.png",
+      "sourceSha256": "15af442bc797ce421ee237b2b30aa528ba9c4020395d710973e87210742f1ad1",
+      "outputSha256": "15af442bc797ce421ee237b2b30aa528ba9c4020395d710973e87210742f1ad1",
+      "bytes": 49872,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/look/04.png",
+      "output": "frog/look/04.png",
+      "sourceSha256": "d8a7ad156cd96df5a88c59282c81baf0981c9b616abfaa6f0a45c8b857ce8926",
+      "outputSha256": "d8a7ad156cd96df5a88c59282c81baf0981c9b616abfaa6f0a45c8b857ce8926",
+      "bytes": 49869,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/look/05.png",
+      "output": "frog/look/05.png",
+      "sourceSha256": "30a50f3cfdf3455336431a2b14dc6235fefc3f168fb7a7d5ba721f24acf84327",
+      "outputSha256": "30a50f3cfdf3455336431a2b14dc6235fefc3f168fb7a7d5ba721f24acf84327",
+      "bytes": 49873,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/look/06.png",
+      "output": "frog/look/06.png",
+      "sourceSha256": "a45e1c64cc1a6016c7d05c8f28e7c33c3e3a8cd2f1615de20c963c6f693949c7",
+      "outputSha256": "a45e1c64cc1a6016c7d05c8f28e7c33c3e3a8cd2f1615de20c963c6f693949c7",
+      "bytes": 49867,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/look/07.png",
+      "output": "frog/look/07.png",
+      "sourceSha256": "46cdd3f3bc1f04c9973573721645f6cef4179b1019348d6b6c3aacee1663169b",
+      "outputSha256": "46cdd3f3bc1f04c9973573721645f6cef4179b1019348d6b6c3aacee1663169b",
+      "bytes": 49856,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/look/08.png",
+      "output": "frog/look/08.png",
+      "sourceSha256": "9c0c397150c9bfa15a96809bc416f24237eeeaf4efdf09707ff9b058812201e8",
+      "outputSha256": "9c0c397150c9bfa15a96809bc416f24237eeeaf4efdf09707ff9b058812201e8",
+      "bytes": 49864,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/look/09.png",
+      "output": "frog/look/09.png",
+      "sourceSha256": "3fc1aa5f56142dc95916669e467e4d10593c95cde5e00cf5dc9587e299bd8384",
+      "outputSha256": "3fc1aa5f56142dc95916669e467e4d10593c95cde5e00cf5dc9587e299bd8384",
+      "bytes": 49862,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    },
+    {
+      "source": "frog/look/10.png",
+      "output": "frog/look/10.png",
+      "sourceSha256": "6447a43c782b17a98b2342c9554122e4142caf363618cf895929909769679807",
+      "outputSha256": "6447a43c782b17a98b2342c9554122e4142caf363618cf895929909769679807",
+      "bytes": 49851,
+      "byteIdentical": true,
+      "width": 288,
+      "height": 368
+    }
+  ],
+  "audio": [
+    {
+      "source": "audio/frog-original-laugh.wav",
+      "output": "audio/frog-original-laugh.wav",
+      "sourceSha256": "e808f6f932abfb81e7104eb1c586fe6c828bda5db4ef62e52e0638a64a01fdfa",
+      "outputSha256": "e808f6f932abfb81e7104eb1c586fe6c828bda5db4ef62e52e0638a64a01fdfa",
+      "bytes": 622482,
+      "byteIdentical": true
+    },
+    {
+      "source": "audio/egg-andi.mp3",
+      "output": "audio/frog-andi.mp3",
+      "sourceSha256": "99a144f7d0fdc5a747c4dc326272c6185b7bd095ed1688aba3cccb7900434858",
+      "outputSha256": "99a144f7d0fdc5a747c4dc326272c6185b7bd095ed1688aba3cccb7900434858",
+      "bytes": 13112,
+      "byteIdentical": true
+    },
+    {
+      "source": "audio/frog-hello.mp3",
+      "output": "audio/frog-hello.mp3",
+      "sourceSha256": "45a94b77be6302d0f271461028f3ba48158e7662db585349aa21767a11525c6a",
+      "outputSha256": "45a94b77be6302d0f271461028f3ba48158e7662db585349aa21767a11525c6a",
+      "bytes": 27600,
+      "byteIdentical": true
+    },
+    {
+      "source": "audio/frog-gajiaosai.mp3",
+      "output": "audio/frog-gajiaosai.mp3",
+      "sourceSha256": "e227e71610d8525f4c0706cb08ef50a18b1d3757374e47a17ed33cd1836e1162",
+      "outputSha256": "e227e71610d8525f4c0706cb08ef50a18b1d3757374e47a17ed33cd1836e1162",
+      "bytes": 10265,
+      "byteIdentical": true
+    },
+    {
+      "source": "audio/frog-gagadilashui.mp3",
+      "output": "audio/frog-gagadilashui.mp3",
+      "sourceSha256": "e4266f466e352659e3bb705383a0a73cd1740ac679849a037be5219457103d9e",
+      "outputSha256": "e4266f466e352659e3bb705383a0a73cd1740ac679849a037be5219457103d9e",
+      "bytes": 12403,
+      "byteIdentical": true
+    }
+  ]
+}

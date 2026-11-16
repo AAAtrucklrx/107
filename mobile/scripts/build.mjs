@@ -25,6 +25,7 @@ function validateAssets(path) {
     }
   }
 }
+run('python3', [join(mobile, 'scripts/build-pet-assets.py'), '--verify-only'], root);
 run('npm', ['run', `build:mobile-${config.mode}`], join(root, 'frontend'));
 const dist = join(root, 'frontend/dist');
 if (!existsSync(join(dist, 'index.html'))) throw new Error('Frontend index.html missing.');
@@ -48,4 +49,9 @@ cpSync(apk, output);
 const sha256 = createHash('sha256').update(readFileSync(output)).digest('hex');
 writeFileSync(`${output}.sha256`, `${sha256}  ${output.split('/').pop()}\n`);
 console.log(`APK: ${output}\nSize: ${size} bytes (${(size / 1_000_000).toFixed(2)} MB)\nSHA-256: ${sha256}`);
+const version = JSON.parse(readFileSync(join(mobile, 'package.json'), 'utf8')).version;
+const versioned = join(outputDir, `xiaowa-${version}-${config.mode}${apkName.includes('unsigned') ? '-unsigned' : ''}.apk`);
+cpSync(output, versioned);
+writeFileSync(`${versioned}.sha256`, `${sha256}  ${versioned.split('/').pop()}\n`);
+console.log(`Versioned APK: ${versioned}`);
 if (apkName.includes('unsigned')) console.log('Release APK is unsigned; configure signing before distribution.');

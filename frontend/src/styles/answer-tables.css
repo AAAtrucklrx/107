@@ -1,0 +1,22 @@
+.markdown-body .answer-table-preview { min-width:0; max-width:100%; margin:14px 0; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+.answer-table-preview__meta { padding:12px 14px 5px; color:var(--muted); font-size:11px; line-height:1.6; }
+.markdown-body ul.answer-table-preview__rows { display:grid; gap:0; margin:0; padding:0 14px; list-style:none; }
+.markdown-body .answer-table-preview__rows > li { min-width:0; margin:0; padding:9px 0; list-style:none; }
+.answer-table-preview__rows > li + li { border-top:1px solid var(--line); }
+.answer-table-preview__name { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; max-height:3em; overflow:hidden; overflow-wrap:anywhere; color:var(--ink); font-size:13px; line-height:1.5; font-weight:500; }
+.answer-table-preview__value { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; max-height:3.2em; overflow:hidden; overflow-wrap:anywhere; margin-top:3px; color:var(--muted); font-size:12px; line-height:1.6; }
+.answer-table-preview__value > span { color:var(--muted); }
+.answer-table-preview__rows img { display:none; }
+.answer-table-preview__rows p { margin:0; }
+.answer-table-preview__rows ul, .answer-table-preview__rows ol { margin:0; padding-left:1em; }
+.answer-table-preview__open { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:44px; padding:10px 14px; border:0; border-top:1px solid var(--line); background:transparent; color:var(--primary); font-size:12px; font-weight:500; line-height:1.5; text-align:left; cursor:pointer; }
+.answer-table-preview__open:hover { background:var(--surface-muted); }
+.answer-table-preview__open:focus-visible { outline:2px solid var(--primary); outline-offset:-3px; }
+.answer-table-inline, .answer-table-detail__scroll { min-width:0; max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; border:1px solid var(--line); border-radius:12px; margin:12px 0; }
+.markdown-body .answer-table-inline table, .markdown-body.answer-table-detail table { width:100%; margin:0; border-collapse:collapse; table-layout:auto; font-size:12px; line-height:1.7; }
+.markdown-body .answer-table-inline th, .markdown-body .answer-table-inline td, .markdown-body.answer-table-detail th, .markdown-body.answer-table-detail td { padding:9px 11px; border:0; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+.markdown-body .answer-table-inline th, .markdown-body.answer-table-detail th { color:var(--muted); background:var(--surface-muted); font-size:11px; font-weight:500; }
+.markdown-body .answer-table-inline tr:last-child td, .markdown-body.answer-table-detail tr:last-child td { border-bottom:0; }
+.markdown-body.answer-table-detail .answer-table-detail__scroll { margin:0; }
+.answer-table-detail__scroll[data-wide="true"] table { min-width:560px; }
+.answer-table-detail img { max-width:100%; height:auto; }

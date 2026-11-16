@@ -14,8 +14,10 @@ public class PluginRegistrationInstrumentationTest {
                 assertTrue(activity.getBridge().getPlugin("CapacitorCookies").getInstance() instanceof SchoolCookiesPlugin);
                 assertTrue(activity.getBridge().getPlugin("SchoolLogin").getInstance() instanceof SchoolLoginPlugin);
                 assertTrue(activity.getBridge().getPlugin("SecureToken").getInstance() instanceof SecureTokenPlugin);
+                assertTrue(activity.getBridge().getPlugin("PersonalData").getInstance() instanceof PersonalDataPlugin);
                 assertFalse("Plugin calls must never be logged", activity.getBridge().getConfig().isLoggingEnabled());
-                assertTrue((activity.getWindow().getAttributes().flags & android.view.WindowManager.LayoutParams.FLAG_SECURE) != 0);
+                assertFalse("The app must allow screenshots for user feedback",
+                    (activity.getWindow().getAttributes().flags & android.view.WindowManager.LayoutParams.FLAG_SECURE) != 0);
             });
         }
     }

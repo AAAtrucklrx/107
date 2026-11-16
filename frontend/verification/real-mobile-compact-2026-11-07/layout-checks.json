@@ -1,0 +1,158 @@
+[
+  {
+    "chatCount": 1,
+    "heading": [
+      {
+        "font": "16px",
+        "text": "校园服务"
+      }
+    ],
+    "inputs": [
+      "16px",
+      "16px"
+    ],
+    "path": "/campus",
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "chatCount": 1,
+    "heading": [
+      {
+        "font": "16px",
+        "text": "校园活动"
+      }
+    ],
+    "inputs": [],
+    "path": "/activities",
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "chatCount": 1,
+    "heading": [
+      {
+        "font": "16px",
+        "text": "我的"
+      }
+    ],
+    "inputs": [],
+    "path": "/profile",
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "chatCount": 1,
+    "heading": [],
+    "inputs": [
+      "16px"
+    ],
+    "path": "/",
+    "scrollWidth": 360,
+    "width": 360
+  },
+  {
+    "chatCount": 1,
+    "heading": [
+      {
+        "font": "16px",
+        "text": "校园服务"
+      }
+    ],
+    "inputs": [
+      "16px",
+      "16px"
+    ],
+    "path": "/campus",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "chatCount": 1,
+    "heading": [
+      {
+        "font": "16px",
+        "text": "校园活动"
+      }
+    ],
+    "inputs": [],
+    "path": "/activities",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "chatCount": 1,
+    "heading": [
+      {
+        "font": "16px",
+        "text": "我的"
+      }
+    ],
+    "inputs": [],
+    "path": "/profile",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "chatCount": 1,
+    "heading": [],
+    "inputs": [
+      "16px"
+    ],
+    "path": "/",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "chatCount": 1,
+    "heading": [
+      {
+        "font": "16px",
+        "text": "校园服务"
+      }
+    ],
+    "inputs": [
+      "16px",
+      "16px"
+    ],
+    "path": "/campus",
+    "scrollWidth": 430,
+    "width": 430
+  },
+  {
+    "chatCount": 1,
+    "heading": [
+      {
+        "font": "16px",
+        "text": "校园活动"
+      }
+    ],
+    "inputs": [],
+    "path": "/activities",
+    "scrollWidth": 430,
+    "width": 430
+  },
+  {
+    "chatCount": 1,
+    "heading": [
+      {
+        "font": "16px",
+        "text": "我的"
+      }
+    ],
+    "inputs": [],
+    "path": "/profile",
+    "scrollWidth": 430,
+    "width": 430
+  },
+  {
+    "chatCount": 1,
+    "heading": [],
+    "inputs": [
+      "16px"
+    ],
+    "path": "/",
+    "scrollWidth": 430,
+    "width": 430
+  }
+]

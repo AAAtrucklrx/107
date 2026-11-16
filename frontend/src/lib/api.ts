@@ -1,3 +1,4 @@
+import { authEpoch, advanceAuthEpoch } from "./authEpoch";
 import type { ApiErrorShape, PublicConfig, SessionPayload, SseEnvelope } from "../types";
 import { isMobileOnline, isNativeMobile, mobileApiBase, mobileTokens } from "./mobile";
 
@@ -31,8 +32,8 @@ async function parseResponse<T>(response: Response): Promise<T> {
   );
 }
 
-export async function apiGet<T>(path: string): Promise<T> {
-  return requestJson<T>(path);
+export async function apiGet<T>(path: string, init: Pick<RequestInit, "signal"> = {}): Promise<T> {
+  return requestJson<T>(path, init);
 }
 
 export async function apiDelete<T>(path: string, csrfToken: string): Promise<T> {
@@ -80,16 +81,32 @@ function requestLifetime(signal: AbortSignal | null | undefined, timeout: number
 
 async function send(path: string, init: RequestInit, token: string | null | undefined, invalidate: boolean): Promise<Response> {
   const native = isNativeMobile();
+  const requestEpoch = authEpoch();
   if (native && !isMobileOnline()) throw new ApiClientError("OFFLINE", "当前离线，请连接网络后重试。", 0);
-  const value = token === undefined ? mobileTokens.value : token;
+  let value = token === undefined ? mobileTokens.value : token;
+  const credentialOwner = mobileTokens.record?.owner;
   const headers = new Headers(init.headers);
   if (native) {
     headers.delete("X-CSRF-Token");
     headers.delete("Authorization");
     if (value) headers.set("Authorization", `Bearer ${value}`);
   }
-  const response = await fetch(apiUrl(path), { ...init, headers, credentials: native ? "omit" : "include", redirect: native ? "error" : "follow" });
-  if (native && invalidate && response.status === 401 && value && value === mobileTokens.value) {
+  let response = await fetch(apiUrl(path), { ...init, headers, credentials: native ? "omit" : "include", redirect: native ? "error" : "follow" });
+  if (!native && invalidate && response.status === 401 && !path.startsWith("/auth/") && requestEpoch === authEpoch()) {
+    advanceAuthEpoch();
+    window.dispatchEvent(new Event("xiaowo:session-expired"));
+  }
+  if (native && invalidate && response.status === 401 && credentialOwner && credentialOwner === mobileTokens.record?.owner && requestEpoch === authEpoch()) {
+    // Concurrent requests may have carried the pre-rotation access token. Reuse
+    // an already rotated token; otherwise join the single-flight refresh.
+    const refreshed = value !== mobileTokens.value || await mobileTokens.refreshAccess?.();
+    if (refreshed && credentialOwner === mobileTokens.record?.owner && requestEpoch === authEpoch() && mobileTokens.value && !init.signal?.aborted) {
+      value = mobileTokens.value;
+      headers.set("Authorization", `Bearer ${value}`);
+      response = await fetch(apiUrl(path), { ...init, headers, credentials: "omit", redirect: "error" });
+    }
+  }
+  if (native && invalidate && response.status === 401 && value && value === mobileTokens.value && requestEpoch === authEpoch()) {
     const payload = await response.clone().json().catch(() => null) as ApiErrorShape | null;
     if (value === mobileTokens.value) {
       const clearing = mobileTokens.clear();
@@ -177,7 +194,7 @@ export async function streamRunEvents(
 export async function bootstrap(): Promise<{ config: PublicConfig; session: SessionPayload }> {
   const [config, session] = await Promise.all([
     apiGet<PublicConfig>("/config/public"),
-    apiGet<SessionPayload>("/auth/session"),
+    apiGet<SessionPayload>(isNativeMobile() && mobileTokens.record ? "/auth/mobile/session" : "/auth/session"),
   ]);
   return { config, session };
 }

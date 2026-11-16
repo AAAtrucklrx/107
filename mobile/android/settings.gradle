@@ -1,4 +1,8 @@
 include ':app'
+// Explicit opt-in only: root release/debug builds never produce the synthetic test application.
+if (gradle.startParameter.taskNames.any { it.contains('credential-vault-test') }) {
+    include ':credential-vault-test'
+}
 include ':capacitor-cordova-android-plugins'
 project(':capacitor-cordova-android-plugins').projectDir = new File('./capacitor-cordova-android-plugins/')
 

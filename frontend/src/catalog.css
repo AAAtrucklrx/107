@@ -255,7 +255,7 @@ select:focus-visible,
   border: 1px solid var(--primary);
   background: var(--primary);
   padding: 0 12px;
-  color: #ffffff;
+  color: var(--on-primary);
   cursor: pointer;
 }
 
@@ -267,6 +267,7 @@ select:focus-visible,
 .danger-button {
   border-color: var(--danger);
   background: var(--danger);
+  color: var(--on-danger);
 }
 
 .danger-button:hover {
@@ -314,8 +315,8 @@ select:focus-visible,
 }
 
 .dialog-overlay {
-  background: rgb(7 14 19 / 0.55);
-  backdrop-filter: blur(3px);
+  background: var(--scrim);
+  backdrop-filter: none;
 }
 
 .dialog-content {
@@ -826,7 +827,7 @@ select:focus-visible,
   margin-right: 4px;
   border-radius: 100px;
   background: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
 }
 
 .campus-toolbar {
@@ -2190,7 +2191,7 @@ select:focus-visible,
   place-items: center;
   border-radius: 50%;
   background: var(--danger);
-  color: white;
+  color: var(--on-danger);
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
@@ -2619,15 +2620,15 @@ select:focus-visible,
 }
 
 .admin-shell {
-  --admin-accent: #14766d;
-  --admin-accent-soft: #dcefeb;
+  --admin-accent: var(--retrieval);
+  --admin-accent-soft: var(--retrieval-soft);
   display: grid;
   width: 100vw;
   height: 100vh;
   height: 100dvh;
   grid-template-columns: 228px minmax(0, 1fr);
   overflow: hidden;
-  background: #edf1f2;
+  background: var(--canvas);
   color: var(--ink);
 }
 
@@ -2635,17 +2636,17 @@ select:focus-visible,
   display: flex;
   min-width: 0;
   flex-direction: column;
-  border-right: 1px solid #34434a;
-  background: #18242a;
+  border-right: 1px solid var(--line);
+  background: var(--glass-rail);
   padding: 22px 15px 16px;
-  color: #edf5f5;
+  color: var(--ink);
 }
 
 .admin-brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #74c8bb;
+  color: var(--retrieval);
 }
 
 .admin-brand > div {
@@ -2655,14 +2656,14 @@ select:focus-visible,
 }
 
 .admin-brand strong {
-  color: white;
+  color: var(--ink);
   font-family: "Noto Serif SC Variable", serif;
   font-size: 18px;
   line-height: 1.1;
 }
 
 .admin-brand span {
-  color: #aab9bf;
+  color: var(--muted);
   font-size: 10px;
   font-weight: 650;
 }
@@ -2673,16 +2674,16 @@ select:focus-visible,
   align-items: center;
   gap: 5px;
   margin: 18px 0 23px;
-  border: 1px solid #53656d;
+  border: 1px solid var(--line-strong);
   border-radius: 3px;
   padding: 5px 7px;
-  color: #c2d0d4;
+  color: var(--muted);
   font-size: 10px;
 }
 
 .admin-environment[data-production="true"] {
-  border-color: #4e8a78;
-  color: #8ed2bf;
+  border-color: var(--success);
+  color: var(--success);
 }
 
 .admin-navigation {
@@ -2701,7 +2702,7 @@ select:focus-visible,
   border-radius: 4px;
   background: transparent;
   padding: 0 10px;
-  color: #b7c4c9;
+  color: var(--muted);
   font-size: 12px;
   font-weight: 650;
   text-align: left;
@@ -2710,22 +2711,22 @@ select:focus-visible,
 
 .admin-navigation button:hover,
 .admin-sidebar__footer button:hover {
-  border-color: #42545c;
-  background: #223239;
-  color: white;
+  border-color: var(--line);
+  background: var(--glass-weak);
+  color: var(--ink);
 }
 
 .admin-navigation button[data-active="true"] {
-  border-color: #356b65;
-  background: #21443f;
-  color: #9adace;
+  border-color: var(--retrieval);
+  background: var(--retrieval-soft);
+  color: var(--retrieval);
 }
 
 .admin-sidebar__footer {
   display: grid;
   gap: 4px;
   margin-top: auto;
-  border-top: 1px solid #34434a;
+  border-top: 1px solid var(--line);
   padding-top: 13px;
 }
 
@@ -2737,12 +2738,12 @@ select:focus-visible,
 }
 
 .admin-identity strong {
-  color: white;
+  color: var(--ink);
   font-size: 12px;
 }
 
 .admin-identity span {
-  color: #8fa0a7;
+  color: var(--faint);
   font-family: var(--font-mono);
   font-size: 10px;
 }
@@ -2760,19 +2761,15 @@ select:focus-visible,
   min-width: 0;
   min-height: 0;
   overflow: auto;
-  background:
-    linear-gradient(rgb(20 118 109 / 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(20 118 109 / 0.025) 1px, transparent 1px),
-    #edf1f2;
-  background-size: 28px 28px;
+  background: transparent;
 }
 
 .admin-demo-band {
   min-height: 31px;
-  border-bottom: 1px solid #d7c492;
-  background: #f6edd6;
+  border-bottom: 1px solid var(--warning);
+  background: var(--warning-soft);
   padding: 7px 24px;
-  color: #806012;
+  color: var(--warning);
   font-size: 11px;
   font-weight: 680;
 }
@@ -2790,7 +2787,7 @@ select:focus-visible,
   align-items: flex-start;
   justify-content: space-between;
   gap: 18px;
-  border-bottom: 1px solid #bcc9cc;
+  border-bottom: 1px solid var(--line);
   padding-bottom: 18px;
 }
 
@@ -2815,7 +2812,7 @@ select:focus-visible,
 }
 
 .admin-namespace {
-  border: 1px solid #91b8b1;
+  border: 1px solid var(--retrieval);
   border-radius: 3px;
   background: var(--admin-accent-soft);
   padding: 6px 9px;
@@ -2829,7 +2826,7 @@ select:focus-visible,
   min-height: 54px;
   align-items: flex-end;
   gap: 22px;
-  border-bottom: 1px solid #c8d2d4;
+  border-bottom: 1px solid var(--line);
 }
 
 .admin-tool-tabs button {
@@ -2858,7 +2855,7 @@ select:focus-visible,
   align-items: center;
   gap: 8px;
   min-height: 62px;
-  border-bottom: 1px solid #c8d2d4;
+  border-bottom: 1px solid var(--line);
 }
 
 .admin-tool-filter > label {
@@ -2866,9 +2863,9 @@ select:focus-visible,
   height: 38px;
   grid-template-columns: 31px minmax(0, 1fr);
   align-items: center;
-  border: 1px solid #aebdc0;
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
-  background: #f9fbfb;
+  background: var(--glass-strong);
   padding-left: 9px;
   color: var(--muted);
 }
@@ -2897,11 +2894,11 @@ select:focus-visible,
   align-items: center;
   gap: 7px;
   margin-top: 12px;
-  border: 1px solid #9ecabd;
+  border: 1px solid var(--success);
   border-radius: 4px;
-  background: #dff0ea;
+  background: var(--success-soft);
   padding: 8px 10px;
-  color: #246c57;
+  color: var(--success);
   font-size: 11px;
   font-weight: 650;
 }
@@ -2912,15 +2909,15 @@ select:focus-visible,
   grid-template-columns: 330px minmax(0, 1fr);
   margin-top: 16px;
   overflow: hidden;
-  border: 1px solid #becacd;
+  border: 1px solid var(--line);
   border-radius: 5px;
-  background: #f9fbfb;
+  background: var(--glass-strong);
 }
 
 .admin-tool-queue {
   min-width: 0;
-  border-right: 1px solid #becacd;
-  background: #f2f6f6;
+  border-right: 1px solid var(--line);
+  background: var(--glass-weak);
 }
 
 .admin-tool-queue__heading {
@@ -2928,7 +2925,7 @@ select:focus-visible,
   min-height: 48px;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #cbd5d7;
+  border-bottom: 1px solid var(--line);
   padding: 0 13px;
   font-size: 11px;
 }
@@ -2946,7 +2943,7 @@ select:focus-visible,
   align-items: flex-start;
   gap: 6px;
   border: 0;
-  border-bottom: 1px solid #d4dddf;
+  border-bottom: 1px solid var(--line);
   border-left: 3px solid transparent;
   background: transparent;
   padding: 11px 12px 11px 10px;
@@ -2957,7 +2954,7 @@ select:focus-visible,
 
 .admin-tool-queue > button:hover,
 .admin-tool-queue > button[data-active="true"] {
-  background: #e6efed;
+  background: var(--retrieval-soft);
 }
 
 .admin-tool-queue > button[data-active="true"] {
@@ -2996,7 +2993,7 @@ select:focus-visible,
   align-items: flex-start;
   justify-content: space-between;
   gap: 18px;
-  border-bottom: 1px solid #cbd5d7;
+  border-bottom: 1px solid var(--line);
   padding-bottom: 17px;
 }
 
@@ -3029,12 +3026,12 @@ select:focus-visible,
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 18px 0;
-  border: 1px solid #cbd5d7;
+  border: 1px solid var(--line);
 }
 
 .admin-tool-metadata > div {
   min-width: 0;
-  border-right: 1px solid #cbd5d7;
+  border-right: 1px solid var(--line);
   padding: 11px;
 }
 
@@ -3068,7 +3065,7 @@ select:focus-visible,
 
 .admin-tool-description,
 .admin-tool-decision-reason {
-  border-bottom: 1px solid #cbd5d7;
+  border-bottom: 1px solid var(--line);
   padding: 13px 1px 17px;
 }
 
@@ -3094,7 +3091,7 @@ select:focus-visible,
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(230px, 0.45fr);
   gap: 24px;
-  border-bottom: 1px solid #c5d0d2;
+  border-bottom: 1px solid var(--line);
   padding: 17px 2px;
 }
 
@@ -3143,7 +3140,7 @@ select:focus-visible,
   grid-template-columns: minmax(160px, 0.4fr) minmax(200px, 1fr) minmax(0, 0.8fr) auto;
   align-items: center;
   gap: 16px;
-  border-bottom: 1px solid #c5d0d2;
+  border-bottom: 1px solid var(--line);
   padding: 11px 2px 11px 21px;
 }
 
@@ -3251,7 +3248,7 @@ select:focus-visible,
   }
 
   .admin-tool-metadata > div:nth-child(-n + 2) {
-    border-bottom: 1px solid #cbd5d7;
+    border-bottom: 1px solid var(--line);
   }
 }
 
@@ -3269,15 +3266,15 @@ select:focus-visible,
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #18242a;
+    background: var(--glass-rail);
     padding: 0 14px;
   }
 
   .admin-mobile-navigation {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-bottom: 1px solid #bdc9cc;
-    background: #f7f9f9;
+    border-bottom: 1px solid var(--line);
+    background: var(--glass);
   }
 
   .admin-mobile-navigation button {
@@ -3385,7 +3382,7 @@ select:focus-visible,
   .admin-tool-metadata > div,
   .admin-tool-metadata > div:nth-child(2) {
     border-right: 0;
-    border-bottom: 1px solid #cbd5d7;
+    border-bottom: 1px solid var(--line);
   }
 
   .admin-tool-metadata > div:last-child {
@@ -3425,8 +3422,8 @@ select:focus-visible,
 .desktop-rail {
   border-color: var(--gborder-soft);
   background: var(--glass-rail);
-  backdrop-filter: var(--gblur);
   -webkit-backdrop-filter: var(--gblur);
+  backdrop-filter: var(--gblur);
 }
 
 .workspace-nav__item[data-active="true"] {
@@ -3447,8 +3444,8 @@ select:focus-visible,
   border-color: var(--gborder-soft);
   background: var(--glass-strong);
   box-shadow: var(--gshadow-lg);
-  backdrop-filter: var(--gblur);
   -webkit-backdrop-filter: var(--gblur);
+  backdrop-filter: var(--gblur);
 }
 
 /* ---- 半透明面板（无 blur：tile / 消息卡） ---- */
@@ -3469,15 +3466,15 @@ select:focus-visible,
   .mobile-header {
     border-bottom: 1px solid var(--gborder-soft);
     background: var(--glass);
-    backdrop-filter: var(--gblur);
     -webkit-backdrop-filter: var(--gblur);
+    backdrop-filter: var(--gblur);
   }
 
   .mobile-bottom-nav {
     border-top: 1px solid var(--gborder-soft);
     background: var(--glass);
-    backdrop-filter: var(--gblur);
     -webkit-backdrop-filter: var(--gblur);
+    backdrop-filter: var(--gblur);
   }
 }
 
@@ -3494,8 +3491,8 @@ select:focus-visible,
     border-radius: var(--r);
     background: var(--glass);
     box-shadow: var(--gshadow);
-    backdrop-filter: var(--gblur);
     -webkit-backdrop-filter: var(--gblur);
+    backdrop-filter: var(--gblur);
     padding: 14px 22px;
   }
 }
@@ -3535,8 +3532,8 @@ select:focus-visible,
 
 /* 用户授权移动端同步复刻：tile blur 不再限桌面 */
 .launch-tile {
-  backdrop-filter: var(--gblur);
   -webkit-backdrop-filter: var(--gblur);
+  backdrop-filter: var(--gblur);
   box-shadow: var(--gshadow-lg);
 }
 
@@ -3649,7 +3646,7 @@ select:focus-visible,
   place-items: center;
   border-radius: 12px;
   background: linear-gradient(135deg, var(--primary), #2f7ad0);
-  color: #ffffff;
+  color: var(--on-primary);
   font-size: 19px;
   font-weight: 800;
   box-shadow: 0 4px 14px rgb(3 78 161 / 0.35);
@@ -4001,8 +3998,8 @@ select:focus-visible,
     border: 1px solid var(--gborder-soft);
     border-radius: 100px;
     background: var(--glass);
-    backdrop-filter: var(--gblur);
     -webkit-backdrop-filter: var(--gblur);
+    backdrop-filter: var(--gblur);
     box-shadow: var(--gshadow);
   }
 
@@ -4201,7 +4198,7 @@ select:focus-visible,
   margin-top: 16px;
   padding: 9px 18px;
   border-radius: 100px;
-  color: #ffffff;
+  color: var(--on-primary);
   font-size: 13px;
   font-weight: 650;
   text-decoration: none;
@@ -4459,8 +4456,8 @@ select:focus-visible,
   border: 1px solid var(--gborder-soft);
   border-radius: 16px;
   background: var(--glass);
-  backdrop-filter: var(--gblur);
   -webkit-backdrop-filter: var(--gblur);
+  backdrop-filter: var(--gblur);
   box-shadow: var(--gshadow);
 }
 
@@ -4525,8 +4522,8 @@ select:focus-visible,
   border: 1px solid var(--gborder-soft);
   border-radius: 18px;
   background: var(--glass-rail);
-  backdrop-filter: var(--gblur);
   -webkit-backdrop-filter: var(--gblur);
+  backdrop-filter: var(--gblur);
   box-shadow: var(--gshadow-lg);
   transform: translateX(calc(-100% - 24px));
   transition: transform 0.24s ease;
@@ -4610,17 +4607,17 @@ select:focus-visible,
 
 /* 主操作按钮：科大蓝渐变（亮暗主题各自取色） */
 .command-button {
-  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 76%, #5aa7f0));
+  background: var(--primary);
 }
 
 .command-button:hover {
-  background: linear-gradient(135deg, var(--primary-hover), color-mix(in srgb, var(--primary-hover) 76%, #5aa7f0));
+  background: var(--primary-hover);
 }
 
 /* 课程表日程卡：轻玻璃化（冲突态保持 danger 语义） */
 .schedule-event-card {
   border-color: var(--gborder-soft);
-  background: color-mix(in srgb, var(--primary-soft) 82%, transparent);
+  background: transparent;
 }
 
 .schedule-event-card[data-conflict] {

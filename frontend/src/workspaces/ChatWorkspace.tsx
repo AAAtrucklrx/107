@@ -1,15 +1,20 @@
+import { Select } from "../ui/Select";
+import { useWorkspaceDialog } from "./WorkspaceActivity";
+import { authEpoch } from "../lib/authEpoch";
+import { usePersonalData, PersonalSyncStatus } from "../data/PersonalDataProvider";
 import { HomeWelcome } from "../components/HomeWelcome";
-import * as Collapsible from "@radix-ui/react-collapsible";
+import { StructuredResult } from "../components/StructuredResult";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Tooltip from "@radix-ui/react-tooltip";
-import { AlertTriangle, ArrowDown, Bot, Brain, CalendarRange, Check, ChevronDown, Clipboard, Database, Globe2, History, Library, Menu, Plus, ChevronRight, MapPin, MessageSquarePlus, Moon, Pencil, RotateCcw, Search, Send, Sparkles, Square, Sun, ThumbsDown, ThumbsUp, Trash2, X, LogIn } from "lucide-react";
+import { AlertTriangle, ArrowDown, Bot, CalendarRange, Check, ChevronDown, Clipboard, Database, Globe2, History, Library, Menu, Plus, ChevronRight, MapPin, MessageSquarePlus, Moon, Pencil, RotateCcw, Search, Send, Sparkles, Square, Sun, ThumbsDown, ThumbsUp, Trash2, X, LogIn } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { familyCharacters, useAppearance } from "../appearance/AppearanceProvider";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useAppearance } from "../appearance/AppearanceProvider";
 import { Sheet } from "../ui/Sheet";
 import { Skeleton } from "../ui/Skeleton";
 import { useVisualViewport } from "../hooks/useVisualViewport";
-import { emitMascot } from "../mascot/events";
+import { emitMascot, emitPetFeedback } from "../mascot/events";
+import { questionReaction, stageReaction, toolReaction } from "../mascot/reactions";
 import "../styles/chat.css";
 import { ConfirmDialog } from "../components/WorkspacePrimitives";
 import { starterPromptsFor } from "../data/starterPrompts";
@@ -36,7 +41,6 @@ import type {
   SseEnvelope,
   Theme,
   StructuredBlock,
-  ThoughtStep,
 } from "../types";
 
 // 占位流式文案（与后端 manager 的 placeholder 段一致）：首段 answer.delta 到达时被替换
@@ -44,10 +48,9 @@ const STREAM_PLACEHOLDER = "小蛙助手正在为你整理答案，请稍候…"
 
 const loadRenderedAnswer = () => import("../components/RenderedAnswer");
 const RenderedAnswer = lazy(() => loadRenderedAnswer().then((module) => ({ default: module.RenderedAnswer })));
-const loadClaimCheckList = () => import("../components/ClaimCheckList");
-const ClaimCheckList = lazy(() => loadClaimCheckList().then((module) => ({ default: module.ClaimCheckList })));
 
 interface ChatWorkspaceProps {
+  beforeChatSend?: (signal?: AbortSignal) => Promise<void>;
   active?: boolean;
   config: PublicConfig;
   session: SessionPayload;
@@ -119,8 +122,8 @@ interface TodayCourse {
 
 function todaysCourses(schedule: AcademicSchedule | null): TodayCourse[] {
   if (!schedule || schedule.current_week == null) return [];
-  const jsDay = new Date().getDay();
-  const weekday = jsDay === 0 ? 7 : jsDay;
+  const dayName = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "Asia/Shanghai" }).format(new Date());
+  const weekday = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(dayName) + 1;
   return schedule.courses
     .flatMap((course) =>
       (course.meetings ?? [])
@@ -135,46 +138,63 @@ function todaysCourses(schedule: AcademicSchedule | null): TodayCourse[] {
     .sort((a, b) => a.start.localeCompare(b.start));
 }
 
-function TodayPopup({ open, onClose, session }: { open: boolean; onClose: () => void; session: SessionPayload }) {
-  const [schedule, setSchedule] = useState<AcademicSchedule | null>(null);
+export function TodayPopup({ open, session }: { open: boolean; onClose: () => void; session: SessionPayload }) {
+  const personalData = usePersonalData();
+  const cas = session.principal.auth_mode === "cas";
+  const cached = personalData.state.studentId === session.principal.id ? personalData.state.resources.schedule : undefined;
+  const [localSchedule, setSchedule] = useState<AcademicSchedule | null>(null);
+  const schedule = cas ? cached?.data ?? null : localSchedule;
+  const [scheduleError, setScheduleError] = useState(false);
   // 2026-09-05 审核修复：区分「加载中/失败/真的无课」三态，加载与失败不再闪现「今日无课」
   const [scheduleLoaded, setScheduleLoaded] = useState(false);
-  const [activities, setActivities] = useState<CampusActivity[] | null>(null);
+  const [localActivities, setActivities] = useState<CampusActivity[] | null>(null);
+  const sharedActivities = cas && !!personalData.store;
+  const activityEntry = personalData.state.studentId === session.principal.id ? personalData.state.resources.activities : undefined;
+  const today = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Shanghai" }).format(new Date());
+  const activities = sharedActivities ? activityEntry?.data?.items.filter((item) => {
+    const start = String(item.start_time || "").slice(0, 10);
+    const end = String(item.end_time || item.start_time || "").slice(0, 10);
+    return start ? start <= today && today <= end : String(item.deadline || "").slice(0, 10) === today;
+  }) ?? null : localActivities;
   const personal = session.capabilities.personal_academic;
+  useEffect(() => {
+    if (open && personal && cas && personalData.state.studentId === session.principal.id && personalData.state.refreshAllowed) void personalData.refresh(false, ["schedule"]);
+  }, [open, personal, cas, session.principal.id, personalData.state.studentId, personalData.state.refreshAllowed, personalData.refresh]);
+  useEffect(() => {
+    if (open && personal && sharedActivities && personalData.state.studentId === session.principal.id && personalData.state.youngRefreshAllowed)
+      void personalData.refresh(false, ["activities"]);
+  }, [open, personal, sharedActivities, session.principal.id, personalData.state.studentId, personalData.state.youngRefreshAllowed, personalData.refresh]);
 
   useEffect(() => {
     if (!open || !personal) return;
     let alive = true;
-    setScheduleLoaded(false);
-    Promise.resolve(apiGet<AcademicSchedule>("/academic/schedule"))
+    setScheduleLoaded(false); setScheduleError(false);
+    if (!cas) Promise.resolve(apiGet<AcademicSchedule>("/academic/schedule"))
       .then((data) => { if (alive && data) setSchedule(data); })
-      .catch(() => { /* 静默：失败按 spec 显示「今日无课」（不再无限加载态） */ })
+      .catch(() => { if (alive) setScheduleError(true); })
       .finally(() => { if (alive) setScheduleLoaded(true); });
-    Promise.resolve(apiGet<{ items?: CampusActivity[] }>("/campus/activities?time_window=今日&limit=3"))
+    if (!sharedActivities) Promise.resolve(apiGet<{ items?: CampusActivity[] }>("/campus/activities?time_window=今日&limit=3"))
       .then((data) => { if (alive && data && Array.isArray(data.items)) setActivities(data.items); })
       .catch(() => { /* 静默 */ });
     return () => { alive = false; };
-  }, [open, personal]);
+  }, [open, personal, cas, sharedActivities, session.principal.id]);
 
   if (!open || !personal) return null;
-  const courses = todaysCourses(schedule);
+  const beijingDate = (value: Date) => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Shanghai" }).format(value);
+  const dateConfirmed = !cas || (!!cached?.fetchedAt && beijingDate(new Date(cached.fetchedAt)) === beijingDate(new Date()));
+  const courses = dateConfirmed ? todaysCourses(schedule) : [];
+  const loaded = cas ? !cached?.loading : scheduleLoaded;
+  const failed = cas ? !!cached?.error || !schedule || !dateConfirmed : scheduleError || !schedule;
   return (
-    // 2026-09-05 审核修复：改用项目统一的 Radix Dialog（与 FeedbackDialog 一致），
-    // 白得 Esc 关闭/焦点陷阱/aria-modal/背景滚动锁定；遮罩点击与 X/知道了关闭不变
-    <Dialog.Root open={open} onOpenChange={(next) => { if (!next) onClose(); }}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="dialog-overlay" />
-        <Dialog.Content className="dialog-content today-popup" aria-describedby={undefined}>
-          <div className="dialog-heading">
-            <Dialog.Title asChild>
-              <h2>今日{schedule?.semester ? ` · ${schedule.semester}` : ""}{schedule?.current_week != null ? ` 第${schedule.current_week}周` : ""}</h2>
-            </Dialog.Title>
-            <Dialog.Close className="dialog-close" aria-label="关闭">×</Dialog.Close>
-          </div>
+    <section className="today-card" aria-label="今日安排内容">
+          <div className="dialog-heading"><h2>今日{schedule?.semester ? ` · ${schedule.semester}` : ""}{schedule?.current_week != null ? ` 第${schedule.current_week}周` : ""}</h2></div>
           <div className="today-popup-section">
             <div className="today-popup-section-title">📚 今日课程</div>
-            {!scheduleLoaded ? (
+            {cas && <PersonalSyncStatus entry={cached} onRefresh={() => void personalData.refresh(true, ["schedule"])} />}
+            {!loaded && !schedule ? (
               <div className="today-popup-empty">正在加载今日日程…</div>
+            ) : !schedule || (courses.length === 0 && (failed || schedule.current_week == null)) ? (
+              <div className="today-popup-empty">暂无法确认今日日程，请刷新课表。</div>
             ) : courses.length === 0 ? (
               <div className="today-popup-empty">今日无课</div>
             ) : (
@@ -190,6 +210,7 @@ function TodayPopup({ open, onClose, session }: { open: boolean; onClose: () => 
           {activities && activities.length > 0 && (
             <div className="today-popup-section">
               <div className="today-popup-section-title">🎯 今日可以报名</div>
+              {sharedActivities && activityEntry?.stale && <small>上次保存的活动 · 报名前请刷新确认</small>}
               <ul className="today-popup-list today-popup-activities">
                 {activities.slice(0, 3).map((item, index) => (
                   <li key={`${item.start_time}-${item.title}-${index}`} title={String(item.location ?? "")}>
@@ -203,12 +224,7 @@ function TodayPopup({ open, onClose, session }: { open: boolean; onClose: () => 
               </ul>
             </div>
           )}
-          <div className="today-popup-footer">
-            <Dialog.Close className="button button--primary">知道了</Dialog.Close>
-          </div>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+    </section>
   );
 }
 
@@ -231,9 +247,11 @@ function toChatMessages(detail: ConversationDetail): ChatMessage[] {
     answerId: message.metadata?.answer_id,
     mode: message.metadata?.mode,
     claims: message.metadata?.claims,
-    structured: (message.metadata as { structured?: StructuredBlock[] } | undefined)?.structured,
+    structured: message.metadata?.structured,
     sources: message.metadata?.sources,
     limitations: message.metadata?.limitations,
+    terminalReason: message.metadata?.terminal_reason,
+    truncated: message.metadata?.truncated,
     status: "completed",
   }));
 }
@@ -377,112 +395,21 @@ function TypewrittenAnswer({ message, onAsk }: { message: ChatMessage; onAsk?: (
   }, [active, full]);
   return (
     <>
-      {(message.structured ?? []).map((table, index) => (
-        <DataTable key={index} table={table} onAsk={onAsk} />
-      ))}
       <RenderedAnswer
         content={full.slice(0, shown)}
         sources={message.sources ?? []}
-      />
-      {active && <span className="streaming-cursor" aria-label="正在生成" />}
+        claims={active ? [] : message.claims ?? []}
+        limitations={message.limitations ?? []}
+        stages={active ? [] : message.stages ?? []}
+      >
+        {active && <span className="streaming-cursor" aria-label="正在生成" />}
+        {(message.structured ?? []).map((table, index) => (
+          <StructuredResult key={index} table={table} onAsk={onAsk} />
+        ))}
+      </RenderedAnswer>
     </>
   );
 }
-
-/** 给分档位的文字取值（用于语义分级）。 */
-const GIVE_SCORE_HIGH = new Set(["超好", "很好", "好"]);
-const GIVE_SCORE_LOW = new Set(["杀手", "很差", "差"]);
-
-/** 数据卡单元格的语义分级：评分/给分列按档位返回 high|mid|low。
- *  颜色只作辅助——单元格里的**数字或文字本身**仍是主要线索（WCAG 1.4.1），
- *  所以 mid 不着色，且不做任何数值改写。 */
-function cellLevel(column: string, cell: string): "high" | "mid" | "low" | undefined {
-  const value = cell.trim();
-  if (!value || value === "—") return undefined;
-  if (/评分|均分/.test(column)) {
-    const score = Number.parseFloat(value);
-    if (!Number.isFinite(score) || score <= 0) return undefined;
-    if (score >= 9) return "high";
-    if (score < 6) return "low";
-    return "mid";
-  }
-  if (column.includes("给分")) {
-    if (GIVE_SCORE_HIGH.has(value)) return "high";
-    if (GIVE_SCORE_LOW.has(value)) return "low";
-    return "mid";
-  }
-  return undefined;
-}
-
-function DataTable({ table, onAsk }: { table: StructuredBlock; onAsk?: (question: string) => void }) {
-  // 2026-09-22：课程类卡片可点 —— 点击某行/快捷按钮会把该课的追问问句填进输入框
-  //（只填充不自动发送，同学可以改完再发）。没有回调时保持原来的纯展示表格。
-  const questions = table.row_questions ?? [];
-  const interactive = Boolean(onAsk) && questions.some(Boolean);
-  const ask = (question: string | null | undefined) => {
-    if (onAsk && question) onAsk(question);
-  };
-  return (
-    <div className="structured-table" role="table" aria-label={table.title}>
-      <div className="structured-table-title">
-        {table.title}
-        {interactive && <span className="structured-table-hint">点击任意一行可继续追问</span>}
-      </div>
-      <table>
-        <thead>
-          <tr>{table.columns.map((column, i) => <th key={i}>{column}</th>)}</tr>
-        </thead>
-        <tbody>
-          {table.rows.map((row, ri) => {
-            const question = questions[ri] ?? null;
-            const rowInteractive = Boolean(onAsk && question);
-            return (
-              <tr
-                key={ri}
-                className={rowInteractive ? "structured-table-row--ask" : undefined}
-                tabIndex={rowInteractive ? 0 : undefined}
-                aria-label={rowInteractive ? `点击追问：${question}` : undefined}
-                title={rowInteractive ? `点击追问：${question}` : undefined}
-                onClick={rowInteractive ? () => ask(question) : undefined}
-                onKeyDown={rowInteractive ? (event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    ask(question);
-                  }
-                } : undefined}
-              >
-                {row.map((cell, ci) => (
-                  <td key={ci} data-level={cellLevel(table.columns[ci] ?? "", cell)}>{cell}</td>
-                ))}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      {Boolean(onAsk && table.actions?.length) && (
-        <div className="structured-table-actions">
-          {table.actions?.map((action, i) => (
-            <button
-              key={i}
-              type="button"
-              className="structured-table-action"
-              onClick={() => ask(action.question)}
-            >
-              {action.label}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-const thoughtDecisionLabels: Record<string, string> = {
-  call_tool: "调用工具",
-  retrieve: "检索资料",
-  clarify: "追问澄清",
-  compose: "直接回答",
-};
 
 // B5: 编辑态输入框
 function UserMessageEditor({ message, onCancel, onSave }: {
@@ -509,29 +436,6 @@ function UserMessageEditor({ message, onCancel, onSave }: {
   );
 }
 
-// B2: 可折叠思考过程卡(只展示决策与理由, 不露提示词)
-function ThoughtCard({ thoughts }: { thoughts: ThoughtStep[] }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <Collapsible.Root className="thought-card" open={open} onOpenChange={setOpen}>
-      <Collapsible.Trigger className="thought-card__trigger" aria-label="展开思考过程">
-        <span><Brain size={14} />思考过程 {thoughts.length} 步</span>
-        <ChevronDown size={14} data-open={open} aria-hidden="true" />
-      </Collapsible.Trigger>
-      <Collapsible.Content className="thought-card__content">
-        <ol className="thought-card__steps">
-          {thoughts.map((thought) => (
-            <li key={thought.round}>
-              <span className="thought-card__badge">{thoughtDecisionLabels[thought.decision] ?? thought.decision}</span>
-              <span className="thought-card__reason">{thought.reason || `第 ${thought.round} 轮决策`}</span>
-            </li>
-          ))}
-        </ol>
-      </Collapsible.Content>
-    </Collapsible.Root>
-  );
-}
-
 function FeedbackDialog({
   message,
   csrfToken,
@@ -541,7 +445,7 @@ function FeedbackDialog({
   csrfToken: string;
   initialCategory: "helpful" | "incorrect";
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useWorkspaceDialog();
   const [category, setCategory] = useState(initialCategory);
   const [detail, setDetail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
@@ -584,13 +488,13 @@ function FeedbackDialog({
           ) : (
             <>
               <label className="field-label" htmlFor={`feedback-${message.id}`}>问题类型</label>
-              <select id={`feedback-${message.id}`} value={category} onChange={(event) => setCategory(event.target.value as typeof category)}>
+              <Select id={`feedback-${message.id}`} value={category} onValueChange={(selectedValue) => setCategory(selectedValue as typeof category)}>
                 <option value="helpful">有帮助</option>
                 <option value="incorrect">内容不正确</option>
                 <option value="outdated">信息已过期</option>
                 <option value="source_issue">来源有问题</option>
                 <option value="other">其他</option>
-              </select>
+              </Select>
               <label className="field-label" htmlFor={`feedback-detail-${message.id}`}>补充说明（可选）</label>
               <textarea id={`feedback-detail-${message.id}`} maxLength={1000} value={detail} onChange={(event) => setDetail(event.target.value)} rows={4} />
               {error && <p className="feedback-error" role="alert">{error}</p>}
@@ -603,13 +507,12 @@ function FeedbackDialog({
   );
 }
 
-export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQuestion, onSeedConsumed, active = true }: ChatWorkspaceProps) {
+export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQuestion, onSeedConsumed, active = true, beforeChatSend }: ChatWorkspaceProps) {
   useVisualViewport();
-  const { style, character } = useAppearance();
-  const selectedCharacter = familyCharacters.find((member) => member.id === character) ?? familyCharacters[0];
+  const { style } = useAppearance();
   const authenticated = session.capabilities.server_history;
   // 今日弹窗（2026-09-05）：登录（个人课表能力）打开即弹；演示阶段每次打开都显示
-  const [todayPopupOpen, setTodayPopupOpen] = useState<boolean>(Boolean(session.capabilities.personal_academic));
+  const [todayPopupOpen, setTodayPopupOpen] = useState<boolean>(false);
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [localConversations, setLocalConversations] = useState<LocalConversation[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -620,22 +523,43 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
   const [toolsOpen, setToolsOpen] = useState(false);
   const toolsReturnFocus = useRef<HTMLElement | null>(null);
   const historyReturnFocus = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (!active) {
+      setHistoryOpen(false);
+      setToolsOpen(false);
+    }
+  }, [active]);
   const openHistory = useCallback(() => {
+    if (!active) return;
     historyReturnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setHistoryOpen(true);
-  }, []);
+  }, [active]);
   
     // 顶条/移动顶栏的历史按钮通过全局事件打开抽屉（状态在本组件内）
-    useEffect(() => {
+    useLayoutEffect(() => {
+      if (!active) return;
       const open = openHistory;
       window.addEventListener("xiaowo:open-history", open);
       return () => window.removeEventListener("xiaowo:open-history", open);
-    }, [openHistory]);
+    }, [active, openHistory]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [starterPromptsSuppressed, setStarterPromptsSuppressed] = useState(Boolean(seededQuestion));
   const streamController = useRef<AbortController | null>(null);
   const requestGeneration = useRef(0);
+  const historyGeneration = useRef(0);
+  const historyListController = useRef<AbortController | null>(null);
+  const historyDetailController = useRef<AbortController | null>(null);
+  const cancelHistoryDetail = useCallback(() => {
+    historyDetailController.current?.abort();
+    historyDetailController.current = null;
+  }, []);
+  const invalidateHistoryReads = useCallback(() => {
+    historyGeneration.current++;
+    historyListController.current?.abort();
+    historyListController.current = null;
+    cancelHistoryDetail();
+  }, [cancelHistoryDetail]);
   const activeRun = useRef<string | null>(null);
   const messageScroll = useRef<HTMLDivElement | null>(null);
   const composerInput = useRef<HTMLTextAreaElement | null>(null);
@@ -649,25 +573,36 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
   );
 
   const reloadHistory = useCallback(async () => {
-    if (authenticated) {
-      const payload = await apiGet<{ items: ConversationSummary[] }>("/conversations?limit=50");
-      setConversations(payload.items);
-    } else {
-      const items = await listLocalConversations();
-      setLocalConversations(items);
-      setConversations(items);
+    const generation = historyGeneration.current;
+    historyListController.current?.abort();
+    const controller = new AbortController();
+    historyListController.current = controller;
+    const current = () => generation === historyGeneration.current && historyListController.current === controller && !controller.signal.aborted;
+    try {
+      if (authenticated) {
+        const payload = await apiGet<{ items: ConversationSummary[] }>("/conversations?limit=50", { signal: controller.signal });
+        if (current()) setConversations(payload.items);
+      } else {
+        const items = await listLocalConversations();
+        if (current()) { setLocalConversations(items); setConversations(items); }
+      }
+    } catch (reason) {
+      if (current()) setError(reason instanceof Error ? reason.message : "无法读取历史。");
     }
   }, [authenticated]);
 
   useEffect(() => {
+    invalidateHistoryReads();
+    setConversations([]);
+    setLocalConversations([]);
     setActiveId(null);
     setMessages([]);
     setBusy(false);
     activeRun.current = null;
     setStarterPromptsSuppressed(Boolean(seededQuestion));
     void reloadHistory().catch((reason) => setError(reason instanceof Error ? reason.message : "无法读取历史。"));
-    return () => { requestGeneration.current++; streamController.current?.abort(); emitMascot("idle"); };
-  }, [reloadHistory, session.principal.id]);
+    return () => { requestGeneration.current++; invalidateHistoryReads(); streamController.current?.abort(); emitMascot("idle"); };
+  }, [reloadHistory, session.principal.id, invalidateHistoryReads]);
 
   useEffect(() => {
     if (seededQuestion) {
@@ -752,11 +687,15 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     if (event.type === "stage.changed" || event.type === "run.created") {
       const stage = String(data.stage ?? "queued");
       const note = String(data.message ?? "");
+      const reaction = stageReaction(stage, note);
+      if (reaction) emitMascot("think", reaction);
       updateAssistant(assistantId, (message) => withStage(message, stage, note));
       return;
     }
     if (event.type === "data.table") {
       const table = data as unknown as StructuredBlock;
+      const reaction = toolReaction(String(table.source_tool ?? ""));
+      if (reaction) emitMascot("think", reaction);
       updateAssistant(assistantId, (message) => {
         // 同一张卡服务端可能推两次（act 节点实时推 + run 结束重推），按内容指纹覆盖去重。
         // 键必须含内容指纹：只用 title|source_tool|行数 会把「内容不同但同形」的卡误删。
@@ -774,17 +713,8 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
       }));
       return;
     }
-    if (event.type === "thought.step") {
-      const thought = data as unknown as ThoughtStep;
-      updateAssistant(assistantId, (message) => ({
-        ...message,
-        thoughts: [
-          ...(message.thoughts ?? []).filter((item) => item.round !== thought.round),
-          thought,
-        ].sort((a, b) => a.round - b.round),
-      }));
-      return;
-    }
+    // Legacy thought events contain model reasons, not observable query actions.
+    if (event.type === "thought.step") return;
     if (event.type === "answer.delta") {
       // compose 增量流式：正文 token 逐段拼接（占位文案被首段 delta 替换）
       updateAssistant(assistantId, (message) => {
@@ -806,15 +736,17 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
       const terminalReason = String(data.terminal_reason ?? "completed");
       const incomplete = ["EVIDENCE_INSUFFICIENT", "CRAWL_BLOCKED", "GENERATION_TIMEOUT_PARTIAL"].includes(terminalReason);
       emitMascot(incomplete ? "error" : "success", incomplete ? { message: "诶？这次还没查到完整结果。" } : undefined);
+      emitPetFeedback(incomplete ? "error" : "complete", assistantId);
       activeRun.current = null;
       setBusy(false);
-      // 2026-09-04：最终 claims 文本替换占位段（"小蛙助手正在为你整理答案…"）
-      const finalClaims = (data.claims as Array<{ text?: string }> | undefined) ?? [];
-      const finalText = finalClaims.find((claim) => typeof claim.text === "string" && claim.text.trim())?.text ?? "";
+      // Final prose has an explicit contract. Claims include rejected evidence
+      // and must never overwrite the complete answer. Older servers already
+      // sent a final answer.segment; preserve that segment or streamed text.
+      const finalText = typeof data.markdown === "string" ? data.markdown : undefined;
       setMessages((current) => {
         const next = current.map((message) => message.id === assistantId ? {
           ...withStage(message, "completed"),
-          content: finalText || message.content || "",
+          content: finalText !== undefined ? finalText : (message.content === STREAM_PLACEHOLDER ? "本次未返回完整正文，请重试。" : message.content),
           answerId: String(data.answer_id ?? ""),
           status: "completed" as const,
           sources: (data.sources as Source[] | undefined) ?? message.sources ?? [],
@@ -822,6 +754,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
           limitations: (data.limitations as string[] | undefined) ?? [],
           terminalReason: String(data.terminal_reason ?? "completed"),
           truncated: Boolean(data.truncated),
+          structured: Array.isArray(data.structured) ? data.structured as StructuredBlock[] : message.structured,
         } : message);
         if (!authenticated && conversationId) void persistLocal(next, conversationId, selectedMode);
         return next;
@@ -838,6 +771,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     }
     if (event.type === "run.failed") {
       emitMascot("error", { message: "刚才没接上，再试一次吧。" });
+      emitPetFeedback("error", assistantId);
       activeRun.current = null;
       setBusy(false);
       updateAssistant(assistantId, (message) => ({ ...message, status: "failed", content: String(data.message ?? "回答失败，请重试。") }));
@@ -847,11 +781,13 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
   const submitQuestion = useCallback(async (question: string, selectedMode: RetrievalMode) => {
     const clean = question.trim();
     if (!clean || busy) return;
+    cancelHistoryDetail();
     const generation = ++requestGeneration.current;
-    const current = () => generation === requestGeneration.current;
+    const ownerEpoch = authEpoch();
+    const current = () => generation === requestGeneration.current && ownerEpoch === authEpoch();
     const controller = new AbortController();
     streamController.current = controller;
-    emitMascot("think");
+    emitMascot("think", questionReaction(clean));
     setError(null);
     setBusy(true);
     setDraft("");
@@ -862,10 +798,13 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     if (!authenticated && !activeId) setActiveId(localId);
     const userMessage: ChatMessage = { id: randomId("user"), role: "user", content: clean, createdAt: nowIso(), mode: selectedMode, status: "completed" };
     const assistantId = randomId("assistant");
+    emitPetFeedback("question", assistantId, { action: questionReaction(clean).action === "look" ? "look" : "confused", message: questionReaction(clean).message });
     const assistantMessage: ChatMessage = { id: assistantId, role: "assistant", content: "", createdAt: nowIso(), mode: selectedMode, stage: "queued", stages: ["queued"], status: "streaming" };
     setMessages((current) => [...current, userMessage, assistantMessage]);
 
     try {
+      await beforeChatSend?.(controller.signal);
+      if (!current() || controller.signal.aborted) return;
       const created = await apiMutation<ChatRunCreated>("/chat/runs", session.csrf_token, {
         method: "POST",
         signal: controller.signal,
@@ -915,33 +854,44 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
       // 不是故障。原来一律渲染成"本次回答未完成"，看着像坏了，而且没告诉用户怎么登录。
       const loginRequired = reason instanceof ApiClientError && reason.code === "AUTH_REQUIRED";
       emitMascot(loginRequired ? "idle" : "error", { message: loginRequired ? "连接学校账号后，我就能帮你查啦。" : "刚才没接上，再试一次吧。" });
+      if (!loginRequired) emitPetFeedback("error", assistantId);
       updateAssistant(assistantId, (item) => ({
         ...item,
         content: message,
         status: loginRequired ? "login_required" : "failed",
       }));
     }
-  }, [activeId, authenticated, busy, handleEvent, session.csrf_token, updateAssistant]);
+  }, [activeId, authenticated, beforeChatSend, busy, cancelHistoryDetail, handleEvent, session.csrf_token, updateAssistant]);
 
   const selectConversation = useCallback(async (conversationId: string) => {
     if (busy) return;
+    cancelHistoryDetail();
+    const generation = historyGeneration.current;
+    const controller = new AbortController();
+    historyDetailController.current = controller;
+    const current = () => generation === historyGeneration.current && historyDetailController.current === controller && !controller.signal.aborted;
     setError(null);
     setActiveId(conversationId);
+    setMessages([]);
     setHistoryOpen(false);
     followOutput.current = true;
     setShowJumpToLatest(false);
-    if (authenticated) {
-      const detail = await apiGet<ConversationDetail>(`/conversations/${conversationId}`);
-      setMessages(toChatMessages(detail));
-    } else {
-      const item = localConversations.find((value) => value.conversation_id === conversationId);
-      setMessages(item?.messages ?? []);
-      if (item) setMode(item.mode);
+    try {
+      if (authenticated) {
+        const detail = await apiGet<ConversationDetail>(`/conversations/${conversationId}`, { signal: controller.signal });
+        if (current()) setMessages(toChatMessages(detail));
+      } else {
+        const item = localConversations.find((value) => value.conversation_id === conversationId);
+        if (current()) { setMessages(item?.messages ?? []); if (item) setMode(item.mode); }
+      }
+    } catch (reason) {
+      if (current()) setError(reason instanceof Error ? reason.message : "无法打开会话。");
     }
-  }, [authenticated, busy, localConversations]);
+  }, [authenticated, busy, cancelHistoryDetail, localConversations]);
 
   const newConversation = useCallback(() => {
     if (busy) return;
+    cancelHistoryDetail();
     setActiveId(null);
     setMessages([]);
     setHistoryOpen(false);
@@ -949,18 +899,24 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     setStarterPromptsSuppressed(false);
     followOutput.current = true;
     setShowJumpToLatest(false);
-  }, [busy]);
+  }, [busy, cancelHistoryDetail]);
 
   const deleteConversation = useCallback(async (conversationId: string) => {
+    invalidateHistoryReads();
+    const generation = historyGeneration.current;
     if (authenticated) await apiDelete(`/conversations/${conversationId}`, session.csrf_token);
     else await deleteLocalConversation(conversationId);
+    if (generation !== historyGeneration.current) return;
     if (activeId === conversationId) newConversation();
     await reloadHistory();
-  }, [activeId, authenticated, newConversation, reloadHistory, session.csrf_token]);
+  }, [activeId, authenticated, invalidateHistoryReads, newConversation, reloadHistory, session.csrf_token]);
 
   const clearHistory = useCallback(async () => {
+    window.dispatchEvent(new Event("xiaowa:history-deleting"));
+    const generation = historyGeneration.current;
     if (authenticated) await apiDelete("/conversations", session.csrf_token);
     else await clearLocalConversations();
+    if (generation !== historyGeneration.current) return;
     newConversation();
     await reloadHistory();
   }, [authenticated, newConversation, reloadHistory, session.csrf_token]);
@@ -1025,6 +981,12 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     void submitQuestion(cleaned, mode);
   }, [messages, mode, submitQuestion]);
 
+  useEffect(() => {
+    const deleted = () => { requestGeneration.current++; invalidateHistoryReads(); streamController.current?.abort(); activeRun.current = null; setBusy(false); emitMascot("idle"); setMessages([]); setConversations([]); setLocalConversations([]); setActiveId(null); };
+    window.addEventListener("xiaowa:history-deleting", deleted);
+    return () => window.removeEventListener("xiaowa:history-deleting", deleted);
+  }, [invalidateHistoryReads]);
+
   const historyProps = useMemo(() => ({
     conversations,
     activeId,
@@ -1036,7 +998,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
 
   return (
     <>
-    <TodayPopup open={active && todayPopupOpen} onClose={() => setTodayPopupOpen(false)} session={session} />
+
     <section className="chat-workspace">
       <div className="conversation-pane">
         {(messages.length > 0 || starterPromptsSuppressed) && <header className="conversation-header">
@@ -1048,6 +1010,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
         <div className="message-scroll" ref={messageScroll} onScroll={handleMessageScroll} aria-label="对话内容">
           {messages.length === 0 ? (
             <div className="chat-empty">
+              {session.principal.authenticated && <details className="today-inline-card" onToggle={(event) => setTodayPopupOpen(event.currentTarget.open)}><summary>今日安排</summary><TodayPopup open={active && todayPopupOpen} onClose={() => setTodayPopupOpen(false)} session={session} /></details>}
               <HomeWelcome personal={!!session.capabilities.personal_academic} greeting={greetingParts().greet} name={session.jw_identity?.name || session.principal.profile?.name || (session.principal.authenticated ? "同学" : undefined)} date={greetingParts().date} />
               {!starterPromptsSuppressed && (
                 <section className="starter-prompts" aria-labelledby="starter-prompts-title">
@@ -1068,7 +1031,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
             </div>
           ) : messages.map((message, index) => (
             <article key={message.id} className={`message message--${message.role}`}>
-              <div className="message__identity">{message.role === "assistant" ? <>{style === "frog" ? <img className="message__avatar" src={selectedCharacter.src} alt="" width="28" height="28" /> : <Bot size={15} />}小蛙助手</> : "你"}</div>
+              <div className="message__identity">{message.role === "assistant" ? <>{style === "frog" ? <Sparkles size={15} aria-hidden="true" /> : <Bot size={15} />}小蛙助手</> : "你"}</div>
               <div className="message__body">
                 {message.role === "assistant" && <StageStrip message={message} />}
                 {message.role === "user" && (message.editing ? (
@@ -1089,17 +1052,14 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
                     )}
                   </div>
                 ))}
-                {message.role === "assistant" && !!message.thoughts?.length && (
-                  <ThoughtCard thoughts={message.thoughts} />
-                )}
-                {message.role === "assistant" && (message.content || !!message.sources?.length) && (
+                {message.role === "assistant" && (message.content || !!message.sources?.length || !!message.structured?.length) && (
                   <Suspense fallback={<Skeleton label="正在呈现回答" lines={2} />}>
                     <TypewrittenAnswer message={message} onAsk={selectStarterPrompt} />
                   </Suspense>
                 )}
                 {message.role === "assistant" && message.truncated && message.status !== "streaming" && (
                   <div className="truncated-bar">
-                    <span>回答较长，已生成到输出上限。</span>
+                    <span>{message.terminalReason === "GENERATION_TIMEOUT_PARTIAL" ? "回答未完成，已保留部分内容。" : "回答较长，已生成到输出上限。"}</span>
                     <button type="button" disabled={busy} onClick={() => void continueGenerating(message)}>继续生成</button>
                   </div>
                 )}
@@ -1114,19 +1074,11 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
                 {!!message.claims?.some((claim) => claim.status === "conflict") && (
                   <div className="claim-conflict"><AlertTriangle size={15} /><span><strong>信息存在分歧</strong>请结合下方来源核验，不以模型猜测替代证据。</span></div>
                 )}
-                {message.role === "assistant" && !!message.claims?.length && message.status !== "streaming" && (
-                  <Suspense fallback={null}>
-                    <ClaimCheckList claims={message.claims} />
-                  </Suspense>
-                )}
-                {!!message.limitations?.length && (
-                  <ul className="limitations">{message.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul>
-                )}
                 {message.role === "assistant" && message.status !== "streaming" && (
                   <div className="message-actions">
                     <button className="message-action" type="button" onClick={() => void navigator.clipboard.writeText(message.content)} aria-label="复制回答"><Clipboard size={15} /></button>
                     <button className="message-action" type="button" disabled={busy} onClick={() => void submitQuestion(lastUserQuestion(index), message.mode ?? "auto")} aria-label="按原模式重试"><RotateCcw size={15} /></button>
-                    <button className="message-action message-action--web" type="button" disabled={busy || !config.features.web_search} title="忽略本地答案，强制联网重答一遍" onClick={() => void submitQuestion(lastUserQuestion(index), "web")} aria-label="强制联网重答"><Globe2 size={15} /></button>
+                    {!(/(?:我的|本人|我这|我还|我已).*(?:成绩|课表|学时|五育|学业|待参与|培养方案)|(?:query_grade|query_schedule|get_my_young)/.test(lastUserQuestion(index) + " " + (message.structured ?? []).map(block => block.source_tool).join(" "))) && <button className="message-action message-action--web" type="button" disabled={busy || !config.features.web_search} title="使用公开资料联网核实" onClick={() => void submitQuestion(lastUserQuestion(index), "web")} aria-label="联网核实"><Globe2 size={15} /></button>}
                     <FeedbackDialog message={message} csrfToken={session.csrf_token} initialCategory="helpful" />
                     <FeedbackDialog message={message} csrfToken={session.csrf_token} initialCategory="incorrect" />
                   </div>

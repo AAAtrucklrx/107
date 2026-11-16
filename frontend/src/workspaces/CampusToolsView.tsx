@@ -1,3 +1,5 @@
+import { useWorkspaceDialog } from "./WorkspaceActivity";
+import { Select } from "../ui/Select";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Tabs from "@radix-ui/react-tabs";
 import { ArrowUpRight, Bell, Check, Plus, Search, ShieldCheck, X } from "lucide-react";
@@ -76,7 +78,7 @@ export function CampusToolsView({ session }: { session: SessionPayload }) {
   const [mineLoading, setMineLoading] = useState(false);
   const [mineError, setMineError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogOpen, setDialogOpen] = useWorkspaceDialog();
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [form, setForm] = useState({
@@ -138,7 +140,7 @@ export function CampusToolsView({ session }: { session: SessionPayload }) {
   const openApplicationDialog = () => {
     setNotice(null);
     if (!authenticated) {
-      setNotice("登录或进入演示身份后，才能提交校园工具申请。");
+      setNotice("登录学校账号后，才能提交校园工具申请。");
       return;
     }
     setSubmitError(null);
@@ -210,17 +212,17 @@ export function CampusToolsView({ session }: { session: SessionPayload }) {
             />
           </label>
           <label className="compact-select">类别
-            <select
+            <Select
               value={category}
-              onChange={(event) => {
-                const next = event.target.value;
+              onValueChange={(selectedValue) => {
+                const next = selectedValue;
                 setCategory(next);
                 void loadDirectory(search, next);
               }}
             >
               <option value="">全部</option>
               {categories.map((item) => <option key={item} value={item}>{categoryLabels[item]}</option>)}
-            </select>
+            </Select>
           </label>
           <button className="secondary-button" type="submit" disabled={directoryLoading}>搜索</button>
           {filtered && (
@@ -308,10 +310,10 @@ export function CampusToolsView({ session }: { session: SessionPayload }) {
               <div className="campus-tool-section-heading">
                 <div><h2 id="campus-tool-applications-title">申请记录</h2></div>
                 <label className="compact-select">状态
-                  <select
+                  <Select
                     value={applicationStatus}
-                    onChange={(event) => {
-                      const next = event.target.value;
+                    onValueChange={(selectedValue) => {
+                      const next = selectedValue;
                       setApplicationStatus(next);
                       void loadMine(next);
                     }}
@@ -320,7 +322,7 @@ export function CampusToolsView({ session }: { session: SessionPayload }) {
                     <option value="pending">待审核</option>
                     <option value="approved">已通过</option>
                     <option value="rejected">已驳回</option>
-                  </select>
+                  </Select>
                 </label>
               </div>
               {mineError && <div className="inline-alert" role="alert">{mineError}</div>}
@@ -368,9 +370,9 @@ export function CampusToolsView({ session }: { session: SessionPayload }) {
                 <input required type="url" inputMode="url" placeholder="https://example.ustc.edu.cn/" value={form.url} onChange={(event) => setForm((current) => ({ ...current, url: event.target.value }))} />
               </label>
               <label>工具分类
-                <select value={form.category} onChange={(event) => setForm((current) => ({ ...current, category: event.target.value as CampusToolCategory }))}>
+                <Select value={form.category} onValueChange={(selectedValue) => setForm((current) => ({ ...current, category: selectedValue as CampusToolCategory }))}>
                   {(Object.keys(categoryLabels) as CampusToolCategory[]).map((item) => <option key={item} value={item}>{categoryLabels[item]}</option>)}
-                </select>
+                </Select>
               </label>
               <label>功能说明（可选）
                 <textarea maxLength={240} rows={4} value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} />

@@ -1,6 +1,7 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { useState } from "react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, vi } from "vitest";
+import { afterEach, beforeEach, vi } from "vitest";
 import type { PublicConfig, SessionPayload } from "./types";
 import { App } from "./App";
 
@@ -16,10 +17,10 @@ vi.mock("./workspaces/ChatWorkspace", () => ({
   ChatWorkspace: () => <div>用户问答工作区</div>,
 }));
 vi.mock("./workspaces/AcademicWorkspace", () => ({
-  AcademicWorkspace: () => <div>学业工作区</div>,
+  AcademicWorkspace: () => { const [draft, setDraft] = useState(""); return <div>学业工作区<input aria-label="学业保留状态" value={draft} onChange={(event) => setDraft(event.target.value)} /></div>; },
 }));
 vi.mock("./workspaces/CampusWorkspace", () => ({
-  CampusWorkspace: () => <div>校园服务工作区</div>,
+  CampusWorkspace: ({ activeTab, onTabChange }: { activeTab?: string; onTabChange?: (tab: "tools") => void }) => <div>{activeTab === "activities" ? "校园活动工作区" : activeTab === "tools" ? "校园工具工作区" : "校园服务工作区"}<button onClick={() => onTabChange?.("tools")}>进入校园工具</button></div>,
 }));
 vi.mock("./workspaces/AdminToolsWorkspace", () => ({
   AdminToolsWorkspace: () => <div>工具审核工作区</div>,
@@ -66,6 +67,7 @@ beforeEach(() => {
   apiMutationMock.mockReset();
   window.history.replaceState({}, "", "/");
 });
+afterEach(() => { delete (document as Partial<Document>).startViewTransition; });
 
 test("opens knowledge review on the bare administrator route（P2-5）", async () => {
   // 2026-09-17 改：裸 /admin 默认进「知识审核」（管理主战场），原来默认落常空的「工具审核」
@@ -199,5 +201,126 @@ test("an authenticated profile without a school connection can still open school
   await screen.findByRole("heading", { name: "测试管理员" });
   await userEvent.click(screen.getByRole("button", { name: /连接学校账号/ }));
   expect(await screen.findByRole("heading", { name: "连接你的校园" })).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "用学校账号登录" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "如何连接学校账号" })).toBeInTheDocument();
+});
+
+
+test("activities has a direct route and returns to the single preserved chat", async () => {
+  window.history.replaceState({}, "", "/activities");
+  bootstrapMock.mockResolvedValue({ config, session: adminSession });
+  const { container } = render(<App />);
+  expect(await screen.findByText("校园活动工作区")).toBeVisible();
+  expect(screen.getByRole("button", { name: "活动" })).toHaveAttribute("aria-current", "page");
+  expect(container.querySelectorAll(".persistent-chat")).toHaveLength(0);
+  expect(screen.queryByText("用户问答工作区")).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "问答" }));
+  expect(screen.getByText("用户问答工作区")).toBeVisible();
+  expect(window.location.pathname).toBe("/");
+  await userEvent.click(screen.getByRole("button", { name: "活动" }));
+  expect(await screen.findByText("校园活动工作区")).toBeVisible();
+  expect(window.location.pathname).toBe("/activities");
+  expect(container.querySelectorAll(".persistent-chat")).toHaveLength(1);
+});
+
+ test("service navigation returns from tools to the campus directory", async () => {
+  window.history.replaceState({}, "", "/campus");
+  bootstrapMock.mockResolvedValue({ config, session: adminSession });
+  render(<App />);
+  await screen.findByText("校园服务工作区");
+  await userEvent.click(screen.getByRole("button", { name: "进入校园工具" }));
+  expect(await screen.findByText("校园工具工作区")).toBeVisible();
+  await userEvent.click(screen.getByRole("button", { name: /^(校园服务|服务)$/ }));
+  expect(await screen.findByText("校园服务工作区")).toBeVisible();
+  expect(screen.queryByText("校园工具工作区")).not.toBeInTheDocument();
+});
+
+
+test("visited workspace state survives main navigation and clears on logout", async () => {
+  bootstrapMock.mockResolvedValue({ config, session: adminSession });
+  render(<App />);
+  await screen.findByText("用户问答工作区");
+  expect(screen.queryByLabelText("学业保留状态")).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "学业" }));
+  await userEvent.type(await screen.findByLabelText("学业保留状态"), "第十二周");
+  await userEvent.click(screen.getByRole("button", { name: "问答" }));
+  expect(screen.getByLabelText("学业保留状态")).not.toBeVisible();
+  expect(screen.getByLabelText("学业保留状态").closest("[inert]")).not.toBeNull();
+  await userEvent.click(screen.getByRole("button", { name: "学业" }));
+  expect(screen.getByLabelText("学业保留状态")).toHaveValue("第十二周");
+  await userEvent.click(screen.getByRole("button", { name: "我的" }));
+  bootstrapMock.mockResolvedValue({ config, session: { ...adminSession,
+    principal: { ...adminSession.principal, id: null, authenticated: false, auth_mode: "anonymous", profile: null, is_admin: false },
+    capabilities: { ...adminSession.capabilities, personal_academic: false, server_history: false, knowledge_review: false },
+  } });
+  apiMutationMock.mockResolvedValue({});
+  await userEvent.click(screen.getByRole("button", { name: "退出登录" }));
+  await waitFor(() => expect(screen.queryByLabelText("学业保留状态")).not.toBeInTheDocument());
+});
+
+
+test("a replacement session for the same owner clears retained workspace state", async () => {
+  bootstrapMock.mockResolvedValue({ config, session: adminSession });
+  window.history.replaceState({}, "", "/academic");
+  render(<App />);
+  await userEvent.type(await screen.findByLabelText("学业保留状态"), "旧会话的选择");
+  fireEvent(window, new Event("xiaowo:session-expired"));
+  await waitFor(() => expect(screen.getByLabelText("学业保留状态")).toHaveValue(""));
+});
+
+test("demo reset clears every retained workspace even when the owner is unchanged", async () => {
+  bootstrapMock.mockResolvedValue({ config: { ...config, features: { ...config.features, demo_reset_enabled: true } }, session: adminSession });
+  apiMutationMock.mockResolvedValue({});
+  const prompt = vi.spyOn(window, "prompt").mockReturnValue("重置");
+  window.history.replaceState({}, "", "/academic");
+  render(<App />);
+  await userEvent.type(await screen.findByLabelText("学业保留状态"), "重置前的选择");
+  await userEvent.click(screen.getByRole("button", { name: "我的" }));
+  await userEvent.click(screen.getByRole("button", { name: /恢复演示初始状态/ }));
+  await waitFor(() => expect(screen.queryByLabelText("学业保留状态")).not.toBeInTheDocument());
+  await userEvent.click(screen.getByRole("button", { name: "学业" }));
+  expect(await screen.findByLabelText("学业保留状态")).toHaveValue("");
+  prompt.mockRestore();
+});
+
+function captureNavigationUpdates() {
+  const updates: Array<() => void> = [];
+  const skipped = vi.fn();
+  document.startViewTransition = vi.fn((callback: () => void) => {
+    updates.push(callback);
+    return { ready: Promise.resolve(), finished: new Promise<void>(() => {}), updateCallbackDone: Promise.resolve(), skipTransition: skipped, types: new Set<string>() };
+  }) as typeof document.startViewTransition;
+  return { updates, skipped };
+}
+
+test("native navigation keeps the current content until capture and honors the latest destination", async () => {
+  bootstrapMock.mockResolvedValue({ config, session: adminSession });
+  render(<App />);
+  await screen.findByText("用户问答工作区");
+  const { updates, skipped } = captureNavigationUpdates();
+  await userEvent.click(screen.getByRole("button", { name: "学业" }));
+  await waitFor(() => expect(updates).toHaveLength(1));
+  expect(screen.getByText("用户问答工作区")).toBeVisible();
+  expect(screen.queryByText("正在载入工作区")).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "我的" }));
+  await waitFor(() => expect(updates).toHaveLength(2));
+  act(() => { updates[0](); updates[1](); });
+  expect(skipped).toHaveBeenCalled();
+  expect(screen.getByRole("heading", { name: "测试管理员" })).toBeVisible();
+  expect(screen.queryByLabelText("学业保留状态")).not.toBeInTheDocument();
+  expect(window.location.pathname).toBe("/profile");
+});
+
+test("session replacement cancels old-account snapshots and their delayed navigation", async () => {
+  bootstrapMock.mockResolvedValue({ config, session: adminSession });
+  render(<App />);
+  await screen.findByText("用户问答工作区");
+  const { updates, skipped } = captureNavigationUpdates();
+  await userEvent.click(screen.getByRole("button", { name: "学业" }));
+  await waitFor(() => expect(updates).toHaveLength(1));
+  fireEvent(window, new Event("xiaowo:session-expired"));
+  await screen.findByText("用户问答工作区");
+  act(() => updates[0]());
+  expect(skipped).toHaveBeenCalled();
+  expect(screen.queryByLabelText("学业保留状态")).not.toBeInTheDocument();
+  expect(window.location.pathname).toBe("/");
 });

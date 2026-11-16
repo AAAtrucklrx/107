@@ -1,3 +1,4 @@
+import { Select } from "../ui/Select";
 import * as Tabs from "@radix-ui/react-tabs";
 import {
   ArrowLeft,
@@ -157,14 +158,14 @@ function ReviewQueue({ items, selected, filter, onFilter, onSelect, hasMore, loa
       <div className="review-queue__header">
         <div><strong>审核队列</strong><span>已加载 {items.length} 条{hasMore ? "（还有更多）" : ""}</span></div>
         <label className="queue-filter" aria-label="按状态筛选"><ListFilter size={15} />
-          <select value={filter} onChange={(event) => onFilter(event.target.value)}>
+          <Select value={filter} onValueChange={(selectedValue) => onFilter(selectedValue)}>
             <option value="">全部状态</option>
             <option value="draft">待审核</option>
             <option value="in_review">审核中</option>
             <option value="approved">已批准</option>
             <option value="active">已生效</option>
             <option value="rejected">已拒绝</option>
-          </select>
+          </Select>
         </label>
       </div>
       <div className="review-queue__items">
@@ -842,7 +843,7 @@ export function ReviewWorkspace({ session }: { session: SessionPayload }) {
               {editable && (
                 <section className="review-decision">
                   <div><h3>审核决定</h3><span>发布参数</span></div>
-                  <label>内容类别<select value={category} onChange={(event) => { const value = event.target.value as ReviewCategory; setCategory(value); setTtl(categories.find((item) => item.value === value)?.maxTtl ?? 7); }}>{categories.map((item) => <option value={item.value} key={item.value}>{item.label}</option>)}</select></label>
+                  <label>内容类别<Select value={category} onValueChange={(selectedValue) => { const value = selectedValue as ReviewCategory; setCategory(value); setTtl(categories.find((item) => item.value === value)?.maxTtl ?? 7); }}>{categories.map((item) => <option value={item.value} key={item.value}>{item.label}</option>)}</Select></label>
                   <label>有效期<div className="ttl-input"><Clock3 size={14} /><input type="number" min={1} max={selectedCategory.maxTtl} value={ttl} onChange={(event) => setTtl(Number(event.target.value))} /><span>天 / 上限 {selectedCategory.maxTtl}</span></div></label>
                   <div className="review-decision__actions">
                     <button className="secondary-button secondary-button--danger" disabled={busy} onClick={() => void mutate(`/admin/review-items/${detail.item_id}/reject`)}><X size={15} />拒绝</button>

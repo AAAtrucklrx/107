@@ -113,7 +113,8 @@ test("filters applications and searches the submitted query", async () => {
   render(<AdminToolsWorkspace session={session} />);
 
   expect((await screen.findAllByText("校车时刻")).length).toBeGreaterThanOrEqual(2);
-  await user.selectOptions(screen.getByLabelText("申请状态"), "approved");
+  await user.click(screen.getByRole("button", { name: "申请状态" }));
+  await user.click(screen.getByRole("menuitemradio", { name: "已通过" }));
   await waitFor(() => expect(apiGetMock).toHaveBeenCalledWith(
     "/admin/campus-tool-applications?status=approved",
   ));

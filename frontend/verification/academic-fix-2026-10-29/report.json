@@ -1,0 +1,43 @@
+{
+  "syntheticOnly": true,
+  "externalRequests": [],
+  "errors": [],
+  "checks": [
+    {
+      "width": 375,
+      "noPageOverflow": true,
+      "twoUniqueClasses": true,
+      "noTeacherPile": true,
+      "noSelfConflict": true,
+      "officialGrades": true,
+      "nullableGp": true,
+      "maskedScores": true,
+      "collapsedCourses": true,
+      "fullTeachersInDetails": true
+    },
+    {
+      "width": 768,
+      "noPageOverflow": true,
+      "twoUniqueClasses": true,
+      "noTeacherPile": true,
+      "noSelfConflict": true,
+      "officialGrades": true,
+      "nullableGp": true,
+      "maskedScores": true,
+      "collapsedCourses": true,
+      "fullTeachersInDetails": true
+    }
+  ],
+  "screenshots": [
+    "overview-375.png",
+    "grades-375.png",
+    "courses-collapsed-375.png",
+    "courses-expanded-375.png",
+    "schedule-375.png",
+    "overview-768.png",
+    "grades-768.png",
+    "courses-collapsed-768.png",
+    "courses-expanded-768.png",
+    "schedule-768.png"
+  ]
+}

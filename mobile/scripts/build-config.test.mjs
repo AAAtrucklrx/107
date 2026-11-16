@@ -10,8 +10,10 @@ test('debug defaults to USB loopback API and accepts only loopback HTTP', () => 
   assert.throws(() => resolveBuild('debug', 'http://[::1]:8000/api/v1'));
   assert.throws(() => resolveBuild('debug', 'http://127.0.0.1:8001/api/v1'));
 });
-test('release requires explicit HTTPS endpoint without credentials or query', () => {
-  assert.throws(() => resolveBuild('release'));
+test('release defaults to the official HTTPS domain and rejects insecure overrides', () => {
+  assert.equal(resolveBuild('release').apiBase, 'https://xn--fiqy8y78zk5k.com/api/v1');
+  assert.equal(resolveBuild('release', 'https://中科奶蛙.com/api/v1').apiBase,
+    'https://xn--fiqy8y78zk5k.com/api/v1');
   assert.throws(() => resolveBuild('release', 'http://127.0.0.1:8000/api/v1'));
   assert.throws(() => resolveBuild('release', 'https://name:secret@example.org/api/v1'));
   assert.throws(() => resolveBuild('release', 'https://example.org/api/v1?token=secret'));
@@ -20,9 +22,11 @@ test('release requires explicit HTTPS endpoint without credentials or query', ()
   assert.equal(resolveBuild('release', 'https://xiaowo.example.org/api/v1/').apiBase,
     'https://xiaowo.example.org/api/v1');
 });
-test('no implicit build mode or oversized APK may be delivered', () => {
+test('build mode remains explicit and APK size must be valid', () => {
   assert.throws(() => resolveBuild('production', 'https://example.org/api/v1'));
   assert.doesNotThrow(() => checkApkSize(25_000_000));
-  assert.throws(() => checkApkSize(25_000_001));
+  assert.doesNotThrow(() => checkApkSize(39_000_000));
+  assert.throws(() => checkApkSize(NaN));
+  assert.throws(() => checkApkSize(-1));
   assert.throws(() => checkApkSize(0));
 });

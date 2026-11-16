@@ -14,6 +14,7 @@ test.each([
 });
 test.each([
   ["xiaowo://app/chat", "/"], ["xiaowo://app/academic", "/academic"], ["xiaowo://app/campus", "/campus"],
+  ["xiaowo://app/activities", "/activities"], ["xiaowo://app/activities?token=x", null],
   ["xiaowo://evil/academic", null], ["xiaowo://app/admin", null], ["xiaowo://app/academic?token=x", null],
   ["https://jw.ustc.edu.cn/", null], ["javascript:alert(1)", null],
 ])("deep links only navigate fixed application routes: %s", (value, result) => {

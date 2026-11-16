@@ -1,0 +1,23 @@
+{
+  "artifact": "/home/aaatrucklrx/桌面/小蜗项目/107_repo/mobile/artifacts/xiaowa-1.3.1-debug.apk",
+  "size_bytes": 39113991,
+  "sha256": "cc2267b09726a54569b60af27f235cfdd1182bb17751936c1bfd6bebba33aed6",
+  "package": "package: name='cn.xiaowo.app' versionCode='10' versionName='1.3.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+  "api_config": {
+    "mode": "debug",
+    "apiBase": "https://150.158.32.37/api/v1"
+  },
+  "signer_sha256": "d69536a1eb923ef1bdec984c3c7db74ea9688113c169998f78e2df44b5b12a1d",
+  "same_signer_as_1_3_0": true,
+  "laugh_wav_bytes": 622482,
+  "laugh_wav_sha256": "e808f6f932abfb81e7104eb1c586fe6c828bda5db4ef62e52e0638a64a01fdfa",
+  "laugh_wav_matches_source": true,
+  "replacement_logic_in_bundle": true,
+  "containsSevenDayTimetable": true,
+  "frontend_tests": {
+    "files": 40,
+    "tests": 403,
+    "passed": true
+  },
+  "device_installed": false
+}

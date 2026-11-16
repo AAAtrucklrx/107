@@ -601,8 +601,8 @@ button:disabled {
   position: fixed;
   z-index: 90;
   inset: 0;
-  background: rgb(12 20 27 / 0.42);
-  backdrop-filter: blur(2px);
+  background: var(--scrim);
+  backdrop-filter: none;
   animation: fade-in 150ms ease-out;
 }
 
@@ -2059,7 +2059,7 @@ button:disabled {
 }
 
 .schedule-calendar .fc-col-header-cell {
-  background: var(--surface-muted);
+  background: var(--glass-weak);
 }
 
 .schedule-calendar .fc-col-header-cell-cushion {
@@ -2096,7 +2096,7 @@ button:disabled {
 .schedule-calendar .fc-timegrid-axis,
 .schedule-calendar .fc-timegrid-slot-label {
   width: 58px;
-  background: var(--surface-muted);
+  background: var(--glass-weak);
 }
 
 .schedule-calendar .fc-timegrid-slot {
@@ -2131,7 +2131,7 @@ button:disabled {
   border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--line));
   border-left: 3px solid var(--primary);
   border-radius: 4px;
-  background: color-mix(in srgb, var(--primary-soft) 84%, var(--surface));
+  background: color-mix(in srgb, var(--primary-soft) 68%, transparent);
   box-shadow: none;
   color: var(--ink);
   cursor: pointer;

@@ -1,5 +1,51 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { RenderedAnswer } from "./RenderedAnswer";
+
+const readableSource = {
+  source_id: "local-1", title: "学生证办理", display_url: null, published_at: null,
+  fetched_at: null, level: "local_curated", validity: "active", citation: 1,
+  excerpt: "学生证遗失后，应提交补办申请。", excerpt_kind: "local_chunk" as const,
+};
+
+test("a valid citation opens the single evidence disclosure and focuses its real source", async () => {
+  render(<RenderedAnswer content="请提交补办申请[1]，未知编号[9]。" sources={[readableSource]} />);
+  const disclosure = screen.getByRole("button", { name: /查询过程与来源/ });
+  expect(disclosure).toHaveAttribute("aria-expanded", "false");
+  expect(screen.queryByText(readableSource.excerpt)).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "查看来源 9" })).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "查看来源 1" }));
+  expect(disclosure).toHaveAttribute("aria-expanded", "true");
+  expect(screen.getByText(readableSource.excerpt)).toBeInTheDocument();
+  expect(document.activeElement).toHaveTextContent("学生证办理");
+  expect(screen.queryByRole("link", { name: /查看原文/ })).not.toBeInTheDocument();
+});
+
+test("old source records are honest, unsafe links are inert and cache markers are not evidence", async () => {
+  render(<RenderedAnswer content="参考回答。" sources={[
+    { ...readableSource, excerpt: undefined, display_url: "javascript:alert(1)" },
+    { ...readableSource, source_id: "semantic-cache", title: "语义缓存回答", citation: "缓存" },
+  ]} limitations={["此资料可能过期。"]} />);
+  const disclosure = screen.getByRole("button", { name: /查询过程与来源.*1/ });
+  disclosure.focus();
+  await userEvent.keyboard("{Enter}");
+  expect(screen.getByText("此回答未保留原文片段。")).toBeInTheDocument();
+  expect(screen.queryByText("语义缓存回答")).not.toBeInTheDocument();
+  expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  expect(screen.getByText("此资料可能过期。")).toBeInTheDocument();
+});
+
+test("answer-wide metadata never claims fact-by-fact verification or repeats the whole answer", async () => {
+  render(<RenderedAnswer content="这是完整回答。" sources={[readableSource]} claims={[{
+    claim_id: "c1", text: "这是完整回答。", kind: "factual", status: "confirmed",
+    verification_scope: "answer", evidence: [{ source_id: "local-1", evidence_type: "local", relation: "supports", excerpt_hash: "hash", citation: 1 }],
+  }]} stages={["local_retrieval", "completed"]} />);
+  await userEvent.click(screen.getByRole("button", { name: /查询过程与来源/ }));
+  expect(screen.getAllByText("这是完整回答。")).toHaveLength(1);
+  expect(screen.queryByText("已核实")).not.toBeInTheDocument();
+  expect(screen.queryByText(/逐条核查/)).not.toBeInTheDocument();
+  expect(screen.getByText("本地资料检索")).toBeInTheDocument();
+});
 
 test("github alerts syntax becomes a semantic callout with data attributes", () => {
   const content = "正文。\n\n> [!WARNING]\n> 教务接口不可用，以下为本地缓存。\n\n结束。";
@@ -75,4 +121,84 @@ test("sanitized answers keep GFM tables and safe links while rejecting executabl
   expect(container.querySelector("table td")?.textContent).toBe("测试课程");
   expect(screen.getByRole("link", { name: "教务" }).getAttribute("href")).toBe("https://jw.ustc.edu.cn/");
   expect([...container.querySelectorAll("a[href]")].map((node) => node.getAttribute("href"))).toEqual(["https://jw.ustc.edu.cn/"]);
+});
+
+const courseTable = `| 课程 | 学分 |
+| --- | --- |
+| **图论** | 3 |
+| 数据结构 | 4 |
+| [组合数学](https://example.edu/course) | 2 |`;
+
+test("long answer tables show only two previews and expose every original row on demand", async () => {
+  const user = userEvent.setup();
+  render(<RenderedAnswer content={courseTable} sources={[]} />);
+
+  expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  expect(screen.getByText("图论")).toBeInTheDocument();
+  expect(screen.getByText("数据结构")).toBeInTheDocument();
+  expect(screen.queryByText("组合数学")).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "查看表格（3 行）" }));
+
+  const detail = within(screen.getByRole("dialog"));
+  expect(detail.getByRole("table").querySelectorAll("tbody tr")).toHaveLength(3);
+  expect(detail.getByText("图论").tagName).toBe("STRONG");
+  expect(detail.getByRole("link", { name: "组合数学" })).toHaveAttribute("href", "https://example.edu/course");
+});
+
+test("wide or verbose tables are compact even when there is only one row", () => {
+  const { rerender } = render(<RenderedAnswer content={
+    "| 课程 | 教师 | 学分 | 时间 |\n| --- | --- | --- | --- |\n| 图论 | 张老师 | 3 | 周一 |"
+  } sources={[]} />);
+  expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "查看表格（1 行）" })).toBeInTheDocument();
+
+  rerender(<RenderedAnswer content={
+    `| 课程 | 说明 |\n| --- | --- |\n| 图论 | ${"课程说明很长，需要在详情中查看。".repeat(12)} |`
+  } sources={[]} />);
+  expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "查看表格（1 行）" })).toBeInTheDocument();
+});
+
+test("small short tables remain directly readable", () => {
+  render(<RenderedAnswer content={"| 项目 | 数量 |\n| --- | --- |\n| 必修 | 2 |\n| 选修 | 3 |"} sources={[]} />);
+  expect(screen.getByRole("table").querySelectorAll("tbody tr")).toHaveLength(2);
+  expect(screen.queryByRole("button", { name: /查看表格/ })).not.toBeInTheDocument();
+});
+
+test("closing full answer details restores focus to its opener", async () => {
+  const user = userEvent.setup();
+  render(<RenderedAnswer content={courseTable} sources={[]} />);
+  const opener = screen.getByRole("button", { name: "查看表格（3 行）" });
+  await user.click(opener);
+  expect(screen.getByRole("dialog")).toBeInTheDocument();
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  expect(opener).toHaveFocus();
+});
+
+test("streaming table growth preserves the open detail and updates its complete rows", async () => {
+  const user = userEvent.setup();
+  const { rerender } = render(<RenderedAnswer content={courseTable} sources={[]} />);
+  await user.click(screen.getByRole("button", { name: "查看表格（3 行）" }));
+
+  rerender(<RenderedAnswer content={`${courseTable}\n| 数学分析 | 5 |`} sources={[]} />);
+
+  const detail = within(screen.getByRole("dialog"));
+  expect(detail.getByRole("table").querySelectorAll("tbody tr")).toHaveLength(4);
+  expect(detail.getByText("数学分析")).toBeInTheDocument();
+});
+
+test("raw HTML in collapsed table details retains the answer sanitizer", async () => {
+  const user = userEvent.setup();
+  const content = `| 课程 | 说明 |
+| --- | --- |
+| 图论 | <a href="javascript:alert(1)">不能执行</a> |
+| 代数 | <strong>原有格式</strong> |
+| 分析 | <img src="https://example.edu/icon.png" onerror="alert(1)"><script>evil()</script> |`;
+  render(<RenderedAnswer content={content} sources={[]} />);
+  await user.click(screen.getByRole("button", { name: "查看表格（3 行）" }));
+  const dialog = screen.getByRole("dialog");
+  expect(dialog.querySelector("script,[onerror],[href^='javascript:']")).toBeNull();
+  expect(within(dialog).getByText("原有格式").tagName).toBe("STRONG");
+  expect(dialog.querySelector("img")).toHaveAttribute("src", "https://example.edu/icon.png");
 });

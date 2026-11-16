@@ -1,57 +1,36 @@
-import * as Collapsible from "@radix-ui/react-collapsible";
-import { AlertTriangle, BadgeCheck, ChevronDown, FileQuestion, ShieldCheck } from "lucide-react";
-import { useState } from "react";
-import type { Claim } from "../types";
+import type { Claim, Source } from "../types";
 
-const statusMeta = {
-  confirmed: { label: "已核实", cls: "claim-check__badge claim-check__badge--confirmed" },
-  conflict: { label: "存在分歧", cls: "claim-check__badge claim-check__badge--conflict" },
-  insufficient: { label: "证据不足", cls: "claim-check__badge claim-check__badge--insufficient" },
-} as const;
+const statusLabels: Record<string, string> = {
+  attributed: "单一来源参考", confirmed: "已核实", conflict: "存在分歧",
+  insufficient: "证据不足", generated: "未逐项核验",
+};
 
-const statusIcons = {
-  confirmed: BadgeCheck,
-  conflict: AlertTriangle,
-  insufficient: FileQuestion,
-} as const;
-
-function clip(text: string, limit = 140): string {
-  return text.length > limit ? `${text.slice(0, limit)}…` : text;
-}
-
-/**
- * ④ 引用逐条核查: 每条声明带状态徽标(已核实/存在分歧/证据不足)与对应来源编号。
- * 数据来自 evidence 管线的 claims(answer.completed 事件), 本地模式为单条整答声明。
- */
-export function ClaimCheckList({ claims }: { claims: Claim[] }) {
-  const [open, setOpen] = useState(false);
-  if (!claims.length) return null;
-  return (
-    <Collapsible.Root className="claim-check-section" open={open} onOpenChange={setOpen}>
-      <Collapsible.Trigger className="claim-check-section__trigger" aria-label="展开逐条核查">
-        <span><ShieldCheck size={14} />逐条核查 {claims.length} 条</span>
-        <ChevronDown size={14} data-open={open} aria-hidden="true" />
-      </Collapsible.Trigger>
-      <Collapsible.Content className="claim-check-section__content">
-        <ol className="claim-check-list">
-          {claims.map((claim) => {
-            const meta = statusMeta[claim.status] ?? statusMeta.insufficient;
-            const Icon = statusIcons[claim.status] ?? FileQuestion;
-            const citations = [...new Set((claim.evidence ?? []).map((item) => item.citation).filter(Boolean))];
-            return (
-              <li key={claim.claim_id} className="claim-check">
-                <span className={`${meta.cls}`}><Icon size={12} />{meta.label}</span>
-                <div className="claim-check__body">
-                  <span className="claim-check__text">{clip(claim.text)}</span>
-                  {citations.length > 0 && (
-                    <span className="claim-check__sources">来源 [{citations.join("][")}]</span>
-                  )}
-                </div>
-              </li>
-            );
+/** Only atomic, quote-bound claims warrant a per-claim verification label. */
+export function ClaimCheckList({ claims, sources = [], onSource }: {
+  claims: Claim[]; sources?: Source[]; onSource?: (sourceId: string) => void;
+}) {
+  const factual = claims.filter((claim) => claim.kind !== "chitchat");
+  if (!factual.length) return null;
+  const atomic = factual.filter((claim) => claim.verification_scope === "claim"
+    || (!claim.verification_scope && claim.evidence?.some((item) => item.evidence_type === "web")));
+  const hasAnswerMetadata = atomic.length !== factual.length;
+  return <>
+    {hasAnswerMetadata && <p className="claim-check__summary">{sources.length ? "以下资料是本次回答的参考依据，未对整篇回答逐项核验。" : "本次回答未提供可逐项核验的原文依据。"}</p>}
+    {atomic.length > 0 && <ol className="claim-check-list">
+      {atomic.map((claim) => <li key={claim.claim_id} className="claim-check">
+        <span className={`claim-check__badge claim-check__badge--${claim.status}`}>{statusLabels[claim.status] ?? "未逐项核验"}</span>
+        <div className="claim-check__body">
+          <span className="claim-check__text">{claim.text}</span>
+          {(claim.evidence ?? []).map((item, index) => {
+            const source = sources.find((candidate) => candidate.source_id === item.source_id);
+            return <div className="claim-check__evidence" key={`${item.source_id}-${index}`}>
+              <span>{item.relation === "contradicts" ? "相反依据" : item.relation === "context" ? "背景资料" : "对应依据"} </span>
+              {source && onSource && <button type="button" className="citation-link" onClick={() => onSource(source.source_id)} aria-label={`查看来源 ${source.citation}`}>[{source.citation}]</button>}
+              {item.quote ? <blockquote>{item.quote}{item.quote_truncated && "…（摘录已截取）"}</blockquote> : <small>此回答未保留对应原句。</small>}
+            </div>;
           })}
-        </ol>
-      </Collapsible.Content>
-    </Collapsible.Root>
-  );
+        </div>
+      </li>)}
+    </ol>}
+  </>;
 }

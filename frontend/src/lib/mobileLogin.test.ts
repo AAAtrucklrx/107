@@ -36,9 +36,9 @@ function harness() {
 }
 
 describe("mobile login lifecycle", () => {
-  test("unsupported WebView cleanup blocks school login but preserves anonymous access", async () => {
+  test("unsupported WebView preparation blocks school login but preserves anonymous access", async () => {
     const h = harness();
-    h.school.cleanup.mockRejectedValue(Object.assign(new Error("unsupported cleanup"), { code: "WEBVIEW_UPDATE_REQUIRED" }));
+    h.school.close.mockRejectedValue(Object.assign(new Error("unsupported cleanup"), { code: "WEBVIEW_UPDATE_REQUIRED" }));
     await h.controller.initialize();
     expect(h.controller.snapshot.schoolLoginError).toMatch(/更新.*WebView/);
     await h.controller.start();
@@ -48,20 +48,21 @@ describe("mobile login lifecycle", () => {
     expect(h.tokens.value).toBe(ANON);
     expect(h.controller.snapshot.schoolLoginError).toMatch(/更新.*WebView/);
   });
-  test("unsupported WebView cleanup does not discard or block an already valid token", async () => {
+  test("unsupported WebView preparation does not discard or block an already valid token", async () => {
     const h = harness();
     await h.tokens.authenticate(TOKEN);
-    h.school.cleanup.mockRejectedValue(Object.assign(new Error("unsupported cleanup"), { code: "WEBVIEW_UPDATE_REQUIRED" }));
+    h.school.close.mockRejectedValue(Object.assign(new Error("unsupported cleanup"), { code: "WEBVIEW_UPDATE_REQUIRED" }));
     await h.controller.initialize();
     expect(h.controller.snapshot.phase).toBe("ready");
     expect(h.persisted()).toBe(TOKEN);
     expect(h.controller.snapshot.schoolLoginError).toMatch(/更新.*WebView/);
   });
-  test("startup cleans school data and presents login without opening school or creating anonymous credentials", async () => {
+  test("startup preserves school data and presents login without opening school or creating anonymous credentials", async () => {
     const h = harness();
     await h.controller.initialize();
     expect(h.controller.snapshot.phase).toBe("login");
-    expect(h.school.cleanup).toHaveBeenCalledOnce();
+    expect(h.school.close).toHaveBeenCalledOnce();
+    expect(h.school.cleanup).not.toHaveBeenCalled();
     expect(h.school.open).not.toHaveBeenCalled();
     expect(h.request).not.toHaveBeenCalled();
   });
@@ -75,8 +76,18 @@ describe("mobile login lifecycle", () => {
     expect(body.cookies.map((c: { domain: string }) => c.domain)).toEqual(["id.ustc.edu.cn", "jw.ustc.edu.cn"]);
     expect(JSON.stringify(body)).not.toContain("tracking");
     expect(body.code_challenge_method).toBe("S256");
-    expect(h.school.showStatus).toHaveBeenCalledWith({ state: "success", message: "✅ 欢迎，测试同学" });
+    expect(h.school.showStatus).toHaveBeenCalledWith({ state: "success", message: "✅ 欢迎，测试同学", verifiedStudentId: "TEST001" });
     expect(h.school.close).toHaveBeenCalledOnce();
+  });
+  test("an immediate school landing before open acknowledgement is consumed once after opening", async () => {
+    const h = harness(); const opened = deferred<void>();
+    h.school.open.mockReturnValue(opened.promise);
+    const start = h.controller.start();
+    await h.controller.handleLanded({ url: "https://jw.ustc.edu.cn/home" });
+    expect(h.cookies.getCookies).not.toHaveBeenCalled();
+    opened.resolve(); await start;
+    expect(h.persisted()).toBe(TOKEN);
+    expect(h.request.mock.calls.filter(([path]) => path.endsWith('/exchange'))).toHaveLength(1);
   });
   test("missing SSO TGC keeps school open and retry can succeed", async () => {
     const h = harness();
@@ -104,7 +115,7 @@ describe("mobile login lifecycle", () => {
     expect(h.cookies.getCookies).not.toHaveBeenCalled();
     expect(h.request).not.toHaveBeenCalled();
   });
-  test("welcome remains visible for two seconds and waits for native cleanup before ready", async () => {
+  test("welcome remains visible for two seconds and waits for native close before ready", async () => {
     const h = harness();
     const hold = deferred<void>();
     const closing = deferred<void>();
@@ -235,4 +246,58 @@ test("PKCE uses random 32-byte verifier and SHA-256 base64url challenge", async 
   const digest = await webcrypto.subtle.digest("SHA-256", new TextEncoder().encode(result.verifier));
   expect(result.challenge).toBe(Buffer.from(digest).toString("base64url"));
   expect((await createPkce(webcrypto as unknown as Crypto)).verifier).not.toBe(result.verifier);
+});
+
+test.each([[401,401,false],[200,401,true],[401,200,true]])('logout confirmation uses successful revoke responses (%i/%i)',async(deleteStatus,postStatus,confirmed)=>{
+ const h=harness();await h.tokens.authenticate(TOKEN);
+ h.request.mockImplementation(async(path)=>{const status=path.endsWith('sso_cookie')?deleteStatus:postStatus;if(status===401)throw Object.assign(new Error('unconfirmed'),{status});return {ok:true};});
+ await h.controller.logout();expect(h.tokens.value).toBeNull();expect(h.persisted()).toBeNull();
+ if(confirmed)expect(h.controller.snapshot.error).toBeUndefined();else expect(h.controller.snapshot.error).toMatch(/服务器撤销尚未确认/);
+});
+
+
+describe("persistent school browser session", () => {
+  test("cancellation, anonymous experience and confirmed device expiry preserve school profile", async () => {
+    const h = harness();
+    await h.controller.start();
+    await h.controller.cancel();
+    expect(h.school.close).toHaveBeenCalledOnce();
+    expect(h.school.cleanup).not.toHaveBeenCalled();
+    await h.controller.anonymous();
+    await h.controller.expired();
+    expect(h.school.close).toHaveBeenCalledTimes(3);
+    expect(h.school.cleanup).not.toHaveBeenCalled();
+    expect(h.tokens.value).toBeNull();
+    expect(h.controller.snapshot.phase).toBe("login");
+    expect(h.school.open).toHaveBeenCalledOnce();
+  });
+  test("reopening after school login preserves profile until explicit logout", async () => {
+    const h = harness();
+    await h.controller.start();
+    await h.controller.handleLanded({ url: "https://jw.ustc.edu.cn/home" });
+    await h.controller.initialize();
+    expect(h.controller.snapshot.phase).toBe("ready");
+    expect(h.tokens.value).toBe(TOKEN);
+    expect(h.school.cleanup).not.toHaveBeenCalled();
+    await h.controller.logout();
+    expect(h.school.cleanup).toHaveBeenCalledOnce();
+    expect(h.tokens.value).toBeNull();
+  });
+  test("late token after explicit logout cannot restore account or reuse the school profile", async () => {
+    const h = harness();
+    const late = deferred<unknown>();
+    h.request.mockImplementation(async (path) => path.endsWith("authorize") ? { code: "one-time" } : path.endsWith("exchange") ? late.promise : {});
+    await h.controller.start();
+    const login = h.controller.handleLanded({ url: "https://jw.ustc.edu.cn/home" });
+    await vi.waitFor(() => expect(h.request.mock.calls.some(([p]) => p.endsWith("exchange"))).toBe(true));
+    await h.controller.logout();
+    late.resolve({ access_token: TOKEN, token_type: "Bearer", expires_in: 43200 });
+    await login;
+    expect(h.school.cleanup).toHaveBeenCalledOnce();
+    expect(h.school.close).not.toHaveBeenCalled();
+    expect(h.tokens.value).toBeNull();
+    expect(h.persisted()).toBeNull();
+    expect(h.controller.snapshot.phase).toBe("login");
+    expect(h.request.mock.calls.some(([p,,token]) => p.endsWith("/logout") && token === TOKEN)).toBe(true);
+  });
 });

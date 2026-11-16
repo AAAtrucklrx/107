@@ -1,22 +1,32 @@
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { type Components } from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
-import type { Source } from "../types";
-import { SourceList } from "./SourceList";
+import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from "react";
+import type { Claim, Source } from "../types";
+import { realSources } from "./SourceList";
+import { AnswerEvidence } from "./AnswerEvidence";
+import { MarkdownResultTable } from "./MarkdownResultTable";
 
 interface RenderedAnswerProps {
   content: string;
   sources: Source[];
+  claims?: Claim[];
+  limitations?: string[];
+  stages?: string[];
+  children?: ReactNode;
 }
 
+// Keep component identity stable while streamed Markdown adds more table rows.
+const answerComponents: Components = { table: MarkdownResultTable };
+
 /** 把正文中的引用标记 [n] 渲染为药丸角标；fenced/inline 代码内不替换。 */
-function withCitePills(content: string): string {
+function withCitePills(content: string, citations: Map<number, Source>): string {
   return content
     .split(/(```[\s\S]*?```|`[^`\n]*`)/g)
     .map((part, index) => {
       if (index % 2 === 1) return part;
-      return part.replace(/\[(\d{1,2})\](?!\()/g, (_match, num: string) => `<sup class="cite">${num}</sup>`);
+      return part.replace(/\[(\d{1,2})\](?!\()/g, (match, num: string) => citations.has(Number(num)) ? `<sup class="cite">${num}</sup>` : match);
     })
     .join("");
 }
@@ -84,7 +94,40 @@ function remarkCallouts() {
   return (tree: MdastNode): void => walk(tree);
 }
 
-export function RenderedAnswer({ content, sources }: RenderedAnswerProps) {
+export function RenderedAnswer({ content, sources, claims = [], limitations = [], stages = [], children }: RenderedAnswerProps) {
+  const [open, setOpen] = useState(false);
+  const [focusRequest, setFocusRequest] = useState<{ sourceId: string; version: number } | null>(null);
+  const idPrefix = useId();
+  const sourceElementId = useCallback((sourceId: string) => `${idPrefix}-source-${encodeURIComponent(sourceId)}`, [idPrefix]);
+  const availableSources = useMemo(() => realSources(sources), [sources]);
+  const citations = useMemo(() => {
+    const result = new Map<number, Source>();
+    for (const source of availableSources) {
+      const citation = Number(source.citation);
+      // Ambiguous or missing numbering must not navigate to an arbitrary source.
+      if (Number.isInteger(citation) && citation > 0 && availableSources.filter((item) => Number(item.citation) === citation).length === 1) result.set(citation, source);
+    }
+    return result;
+  }, [availableSources]);
+  const showSource = useCallback((sourceId: string) => {
+    setOpen(true);
+    setFocusRequest((previous) => ({ sourceId, version: (previous?.version ?? 0) + 1 }));
+  }, []);
+  useEffect(() => {
+    if (!open || !focusRequest) return;
+    const element = document.getElementById(sourceElementId(focusRequest.sourceId));
+    element?.focus({ preventScroll: true });
+    element?.scrollIntoView?.({ block: "nearest", behavior: "instant" });
+    setFocusRequest(null);
+  }, [open, focusRequest, sourceElementId]);
+  const components = useMemo<Components>(() => ({
+    ...answerComponents,
+    sup: ({ children: marker, className }) => {
+      const citation = Number(String(marker));
+      const source = className === "cite" ? citations.get(citation) : undefined;
+      return <sup className={className}>{source ? <button type="button" className="citation-link" aria-label={`查看来源 ${citation}`} onClick={() => showSource(source.source_id)}>{marker}</button> : marker}</sup>;
+    },
+  }), [citations, showSource]);
   return (
     <>
       {content && (
@@ -92,13 +135,16 @@ export function RenderedAnswer({ content, sources }: RenderedAnswerProps) {
           <ReactMarkdown
             remarkPlugins={[remarkGfm, remarkCallouts as unknown as typeof remarkGfm]}
             rehypePlugins={[rehypeRaw, [rehypeSanitize, answerSchema]]}
-            components={{ table: ({ children }) => <div className="answer-table-scroll" role="region" aria-label="回答表格，可横向滚动" tabIndex={0}><table>{children}</table></div> }}
+            components={components}
           >
-            {withCitePills(content)}
+            {withCitePills(content, citations)}
           </ReactMarkdown>
         </div>
       )}
-      <SourceList sources={sources} />
+      {children}
+      <AnswerEvidence sources={availableSources} claims={claims} limitations={limitations} stages={stages}
+        cached={sources.some((source) => source.source_id === "semantic-cache")} open={open} onOpenChange={setOpen}
+        sourceElementId={sourceElementId} onSource={showSource} />
     </>
   );
 }

@@ -10,12 +10,12 @@ export function resolveMobileApiBase(base: string | undefined, mode: string, deb
   return url.href.replace(/\/$/, "");
 }
 
-export function mobileDeepLinkPath(value: string): "/" | "/academic" | "/campus" | null {
+export function mobileDeepLinkPath(value: string): "/" | "/academic" | "/campus" | "/activities" | null {
   try {
     const url = new URL(value);
     if (url.protocol !== "xiaowo:" || url.hostname !== "app" || url.port || url.username || url.password || url.search || url.hash) return null;
     if (url.pathname === "" || url.pathname === "/" || url.pathname === "/chat") return "/";
-    if (url.pathname === "/academic" || url.pathname === "/campus") return url.pathname;
+    if (url.pathname === "/academic" || url.pathname === "/campus" || url.pathname === "/activities") return url.pathname;
   } catch { /* Ignore malformed external links. */ }
   return null;
 }

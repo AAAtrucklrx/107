@@ -8,7 +8,7 @@
   --surface-muted: #eef2f8;
   --ink: #182333;
   --muted: #526078;
-  --faint: #5c6b80;
+  --faint: #526078;
   --line: #dce3ed;
   --line-strong: #a5b2c4;
   --primary: #2359df;
@@ -33,14 +33,20 @@
   --rail-line: var(--line);
   --rail-ink: var(--ink);
   --rail-muted: var(--muted);
-  --glass: var(--surface);
-  --glass-strong: var(--surface-raised);
-  --glass-weak: var(--surface-muted);
-  --glass-rail: var(--surface);
-  --glass-solid: var(--surface);
-  --gborder: var(--line);
-  --gborder-soft: var(--line);
-  --gblur: none;
+  /* Reading surfaces are translucent; solid surfaces remain the accessible fallback. */
+  --glass: color-mix(in srgb, var(--surface) 86%, transparent);
+  --glass-strong: color-mix(in srgb, var(--surface-raised) 92%, transparent);
+  --glass-weak: color-mix(in srgb, var(--surface-muted) 60%, transparent);
+  --glass-control: color-mix(in srgb, var(--surface-raised) 88%, transparent);
+  --glass-rail: color-mix(in srgb, var(--surface) 86%, transparent);
+  --glass-solid: var(--surface-raised);
+  --gborder: color-mix(in srgb, var(--line-strong) 58%, transparent);
+  --gborder-soft: color-mix(in srgb, var(--line) 76%, transparent);
+  --gblur: blur(6px) saturate(108%);
+  --scrim: rgb(22 29 39 / 26%);
+  --on-danger: #ffffff;
+  --border: var(--line);
+  --text-muted: var(--muted);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -57,13 +63,13 @@
   --shadow: 0 16px 48px rgb(29 48 84 / 15%);
   --gshadow: var(--shadow-low);
   --gshadow-lg: var(--shadow);
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-sans: "MiSans VF", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --font-mono: "SFMono-Regular", Consolas, monospace;
   --text-small: 13px;
   --text-body: 15px;
   --text-heading: clamp(21px, 2.4vw, 26px);
   --duration-fast: 140ms;
-  --duration-page: 200ms;
+  --duration-page: 180ms;
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --tt: var(--duration-fast) var(--ease-out);
   --touch-target: 44px;
@@ -78,18 +84,18 @@
 }
 
 :root[data-theme="dark"] {
-  --canvas: #111722;
-  --surface: #192231;
-  --surface-raised: #202c3d;
-  --surface-muted: #243146;
-  --ink: #eef3fc;
-  --muted: #b5c2d7;
-  --faint: #a3b3cb;
-  --line: #35445c;
-  --line-strong: #6d7f9b;
+  --canvas: #233140;
+  --surface: #2d3c4c;
+  --surface-raised: #354658;
+  --surface-muted: #3b4d60;
+  --ink: #f8f4eb;
+  --muted: #d1d8df;
+  --faint: #cbd5dc;
+  --line: #526579;
+  --line-strong: #879bad;
   --primary: #9bbcff;
   --primary-hover: #c1d5ff;
-  --primary-soft: #263c64;
+  --primary-soft: #3b5575;
   --on-primary: #122344;
   --retrieval: #8ed7d0;
   --retrieval-soft: #1b3d40;
@@ -101,46 +107,48 @@
   --danger-soft: #492c38;
   --shadow-low: 0 4px 20px rgb(0 0 0 / 12%);
   --shadow: 0 16px 48px rgb(0 0 0 / 35%);
-  --user-bubble: #294e8c;
+  --user-bubble: #385c8a;
+  --scrim: rgb(10 19 29 / 36%);
+  --on-danger: #3c1822;
   color-scheme: dark;
 }
 
 /* Brand color is independent from light/dark mode. Primary is readable text;
    accent is the stronger filled control color. Yellow must never carry white text. */
 :root[data-style="frog"] {
-  --canvas: #fcfaf0;
-  --surface: #fffef9;
+  --canvas: #fffcf0;
+  --surface: #fffef8;
   --surface-raised: #ffffff;
-  --surface-muted: #f2f0e6;
-  --ink: #292b25;
-  --muted: #686b60;
-  --faint: #74766a;
-  --line: #ece9df;
-  --line-strong: #aaa080;
-  --primary: #766511;
+  --surface-muted: #fff7d9;
+  --ink: #303126;
+  --muted: #5d5942;
+  --faint: #655f47;
+  --line: rgb(112 99 54 / 13%);
+  --line-strong: #c5bfa9;
+  --primary: #75600b;
   --primary-hover: #594300;
-  --primary-soft: #fff3bc;
+  --primary-soft: #fff1b7;
   --on-primary: #ffffff;
-  --accent: #f5d963;
+  --accent: #ffdf4f;
   --on-accent: #34331f;
-  --user-bubble: #f5d963;
+  --user-bubble: #ffdf4f;
   --on-user-bubble: #34331f;
   --shadow-low: 0 4px 20px rgb(83 65 15 / 4%);
   --shadow: 0 16px 48px rgb(83 65 15 / 12%);
 }
 :root[data-style="frog"][data-theme="dark"] {
-  --canvas: #1c1b16;
-  --surface: #26241d;
-  --surface-raised: #302d23;
-  --surface-muted: #373226;
-  --ink: #f6f0df;
-  --muted: #c8bea6;
-  --faint: #b8ac90;
-  --line: #484131;
-  --line-strong: #83775a;
+  --canvas: #253341;
+  --surface: #303f4e;
+  --surface-raised: #394a5b;
+  --surface-muted: #405164;
+  --ink: #faf5e9;
+  --muted: #d5dadd;
+  --faint: #cbd5dc;
+  --line: #566879;
+  --line-strong: #8d9da9;
   --primary: #f1d477;
   --primary-hover: #f9e6a3;
-  --primary-soft: #443a1c;
+  --primary-soft: #50594f;
   --on-primary: #302709;
   --accent: #f1cf58;
   --on-accent: #302709;
@@ -165,4 +173,20 @@ button:disabled { cursor: not-allowed; }
 ::selection { background: var(--primary-soft); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Keep translucent text panels readable on older WebViews and when requested. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass: var(--surface); --glass-strong: var(--surface-raised);
+    --glass-weak: var(--surface-muted); --glass-control: var(--surface-raised);
+    --glass-rail: var(--surface); --gblur: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--surface); --glass-strong: var(--surface-raised);
+    --glass-weak: var(--surface-muted); --glass-control: var(--surface-raised);
+    --glass-rail: var(--surface); --gblur: none;
+  }
 }

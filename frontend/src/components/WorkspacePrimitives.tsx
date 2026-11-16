@@ -1,3 +1,4 @@
+import { useWorkspaceDialog } from "../workspaces/WorkspaceActivity";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AlertTriangle, Bot, Database, X } from "lucide-react";
 import { Skeleton } from "../ui/Skeleton";
@@ -39,8 +40,9 @@ export function ConfirmDialog({
   onConfirm: () => void;
   destructive?: boolean;
 }) {
+  const [open, setOpen] = useWorkspaceDialog();
   return (
-    <Dialog.Root>
+    <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay" />

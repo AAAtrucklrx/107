@@ -1,0 +1,77 @@
+/* Phone presentation for the real app shell. Data views own their row layouts. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; }
+body { overscroll-behavior: none; }
+button, [role="button"], summary { -webkit-tap-highlight-color: transparent; }
+button, [role="button"] { -webkit-user-select: none; user-select: none; }
+.profile-workspace { overscroll-behavior-y: contain; }
+
+@media (max-width: 639px) {
+  :root { --text-small: 11px; --text-body: 13px; --text-heading: 16px; }
+  .app-shell.app-scaffold { grid-template-rows: calc(50px + env(safe-area-inset-top)) minmax(0, 1fr) auto; }
+  .app-scaffold .scaffold-header { padding-top: calc(3px + env(safe-area-inset-top)); padding-bottom: 3px; }
+  .app-scaffold .scaffold-product-name { font-size: 14px; letter-spacing: -.02em; }
+  .app-scaffold .scaffold-tab-bar { padding-top: 2px; }
+  .app-scaffold .scaffold-tab-bar button { min-height: 50px; gap: 2px; }
+  :root[data-keyboard-open="true"] .app-shell.app-scaffold { grid-template-rows: calc(50px + env(safe-area-inset-top)) minmax(0, 1fr); }
+
+  /* Keep editable controls at 16px to avoid focus zoom; content uses a smaller scale. */
+  .app-scaffold input:not([type="checkbox"]):not([type="radio"]),
+  .app-scaffold textarea, .app-scaffold select,
+  .ui-sheet input, .ui-sheet textarea, .ui-sheet select,
+  .dialog-content input, .dialog-content textarea, .dialog-content select { font-size: 16px; }
+
+  .app-scaffold .chat-workspace .message-scroll { padding: 16px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left)); }
+  .app-scaffold .chat-empty { gap: 14px; }
+  .app-scaffold .home-intro h1 { font-size: 20px; line-height: 1.4; }
+  .app-scaffold .home-intro .home-eyebrow { font-size: 11px; margin-bottom: 6px; }
+  .app-scaffold .home-description { font-size: 13px; margin: 8px 0 12px; }
+  .app-scaffold .pocket-shortcuts { border-radius: 14px; padding: 4px 2px; }
+  .app-scaffold .pocket-shortcuts button { min-height: 56px; gap: 5px; font-size: 12px; }
+  .app-scaffold .pocket-shortcuts button svg { width: 18px; height: 18px; }
+  .app-scaffold .today-inline-card { border-radius: 12px; margin-bottom: 2px; padding: 0 12px; }
+  .app-scaffold .today-inline-card > summary { min-height: 44px; align-content: center; font-size: 12px; }
+  .app-scaffold .chat-workspace .markdown-body { font-size: 13px; line-height: 1.8; }
+  .app-scaffold .chat-workspace .markdown-body h1,
+  .app-scaffold .chat-workspace .markdown-body h2,
+  .app-scaffold .chat-workspace .markdown-body h3 { font-size: 14px; margin: 14px 0 7px; }
+  .app-scaffold .chat-workspace .markdown-body p,
+  .app-scaffold .chat-workspace .markdown-body li,
+  .app-scaffold .chat-workspace .markdown-body dd { font-size: inherit; line-height: inherit; }
+  .app-scaffold .message { margin-bottom: 20px; gap: 6px; }
+  .app-scaffold .message--user .message__body { padding: 9px 12px; }
+  .app-scaffold .message__identity { font-size: 11px; }
+  .app-scaffold .composer { padding: 4px; border-radius: 23px; margin-bottom: 8px; }
+  .app-scaffold .composer textarea { font-size: 16px; }
+  .app-scaffold .limitations, .app-scaffold .workspace-limitations { font-size: 12px; line-height: 1.65; }
+  .app-scaffold .limitations li, .app-scaffold .workspace-limitations li { font-size: inherit; line-height: inherit; }
+
+  .app-scaffold .profile-workspace { padding: 10px max(16px, env(safe-area-inset-right)) 24px max(16px, env(safe-area-inset-left)); }
+  .app-scaffold .profile-page-heading { margin-bottom: 10px; }
+  .app-scaffold .profile-page-heading h1 { font-size: 16px; line-height: 1.4; }
+  .app-scaffold .profile-identity { gap: 12px; padding: 8px 0 14px; align-items: flex-start; }
+  .app-scaffold .profile-avatar { width: 44px; height: 44px; border-radius: 14px; font-size: 18px; }
+  .app-scaffold .profile-identity h2 { font-size: 15px; margin-bottom: 4px; }
+  .app-scaffold .profile-identity p { font-size: 12px; line-height: 1.5; margin: 2px 0; }
+  .app-scaffold .profile-connection { margin-top: 6px; font-size: 11px; }
+  .app-scaffold .profile-settings { margin-top: 14px; padding: 10px 12px 0; border-radius: 12px; box-shadow: none; }
+  .app-scaffold .profile-settings h2 { font-size: 11px; margin-bottom: 4px; }
+  .app-scaffold .profile-settings > button { min-height: 48px; gap: 10px; padding: 8px 0; }
+  .app-scaffold .profile-settings > button > span:first-of-type { font-size: 13px; line-height: 1.5; }
+  .app-scaffold .profile-settings > button > svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .app-scaffold .profile-settings small { font-size: 11px; margin-top: 2px; }
+  .app-scaffold .profile-data-note { font-size: 11px; padding: 4px 0; }
+  .app-scaffold .family-style-settings { margin-top: 16px; }
+  .app-scaffold .family-style-settings h2 { font-size: 12px; margin-bottom: 8px; }
+  .app-scaffold .family-style-option { border-radius: 10px; }
+  .app-scaffold .profile-about { padding-top: 10px; }
+  .app-scaffold .academic-login-gate { padding: 28px 24px; }
+  .app-scaffold .academic-login-gate__icon { width: 52px; height: 52px; border-radius: 16px; margin-bottom: 16px; }
+  .app-scaffold .academic-login-gate h1 { font-size: 18px; }
+  .app-scaffold .academic-login-gate > p:not(.page-eyebrow) { font-size: 13px; line-height: 1.7; margin-bottom: 20px; }
+}
+
+/* Press feedback remains visible on touch screens without shrinking text or hit targets. */
+@media (hover: none) {
+  .scaffold-tab-bar button:active, .profile-settings > button:active,
+  .pocket-shortcuts button:active { background: var(--surface-muted); }
+}

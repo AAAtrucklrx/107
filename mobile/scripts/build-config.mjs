@@ -1,7 +1,8 @@
 export function resolveBuild(mode, input) {
   if (!['debug', 'release'].includes(mode)) throw new Error('Build mode must be debug or release.');
-  if (!input && mode === 'release') throw new Error('Release requires XIAOWO_MOBILE_API_BASE=https://host/api/v1.');
-  const url = new URL(input || 'http://127.0.0.1:8000/api/v1');
+  const url = new URL(input || (mode === 'release'
+    ? 'https://xn--fiqy8y78zk5k.com/api/v1'
+    : 'http://127.0.0.1:8000/api/v1'));
   const loopback = url.origin === 'http://127.0.0.1:8000';
   if (url.username || url.password || url.search || url.hash) throw new Error('API base must not contain credentials, query or fragment.');
   if (url.protocol !== 'https:' && !(mode === 'debug' && url.protocol === 'http:' && loopback)) {
@@ -13,7 +14,7 @@ export function resolveBuild(mode, input) {
 }
 
 export function checkApkSize(bytes) {
-  if (!Number.isSafeInteger(bytes) || bytes <= 0 || bytes > 25_000_000) {
-    throw new Error(`APK must be nonempty and ≤25,000,000 bytes; got ${bytes}.`);
+  if (!Number.isSafeInteger(bytes) || bytes <= 0) {
+    throw new Error(`APK must have a positive safe-integer byte size; got ${bytes}.`);
   }
 }

@@ -14,6 +14,19 @@ final class SchoolPolicy {
         "SOURCEID_TGC", "SESSION", "SVRNAME", "rememberToken", "deviceID", "device"));
     private SchoolPolicy() {}
 
+    static boolean allowedAutofillPage(String value) {
+        URI uri = secureUri(value);
+        return uri != null && "id.ustc.edu.cn".equalsIgnoreCase(uri.getHost())
+            && "/cas/login".equals(uri.getRawPath()) && uri.getRawFragment() == null;
+    }
+
+    static boolean allowedAutofillOrigin(String value) {
+        URI uri = secureUri(value);
+        return uri != null && "id.ustc.edu.cn".equalsIgnoreCase(uri.getHost())
+            && (uri.getRawPath() == null || uri.getRawPath().isEmpty() || "/".equals(uri.getRawPath()))
+            && uri.getRawQuery() == null && uri.getRawFragment() == null;
+    }
+
     static boolean allowedCookieUrl(String value) {
         URI uri = secureUri(value);
         return uri != null && ("id.ustc.edu.cn".equalsIgnoreCase(uri.getHost())

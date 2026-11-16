@@ -1,0 +1,30 @@
+[
+  {
+    "width": 375,
+    "previewRows": 3,
+    "expandedRows": 8,
+    "historyRestored": true,
+    "finalMarkdownPreserved": true,
+    "pageOverflow": false,
+    "consoleErrors": 0,
+    "viewport": 375,
+    "documentWidth": 375,
+    "answerTop": 143.59375,
+    "tableTop": 350.390625,
+    "tableRight": 352
+  },
+  {
+    "width": 768,
+    "previewRows": 3,
+    "expandedRows": 8,
+    "historyRestored": true,
+    "finalMarkdownPreserved": true,
+    "pageOverflow": false,
+    "consoleErrors": 0,
+    "viewport": 768,
+    "documentWidth": 768,
+    "answerTop": 161.40625,
+    "tableTop": 332.375,
+    "tableRight": 734
+  }
+]

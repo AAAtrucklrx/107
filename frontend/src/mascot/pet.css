@@ -1,0 +1,17 @@
+.app-pet-root{position:fixed;inset:var(--app-viewport-top,0px) 0 auto;height:var(--app-viewport-height,100dvh);pointer-events:none;z-index:40;overflow:hidden;contain:layout style}
+.pet-shortcut{display:inline-flex;align-items:center;gap:5px;min-height:44px;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;padding:0 7px;cursor:pointer}
+.pet-settings button{min-height:48px}.pet-settings small{display:block;font-size:11px;line-height:1.6;font-weight:400;color:var(--muted)}
+.app-pet-root .pet-more{width:44px;height:44px}.app-pet-root .pet-menu header button{width:44px;height:44px}.app-pet-root .pet-action-grid button{min-height:44px}.app-pet-root .pet-size button{height:44px;min-width:44px}.app-pet-root .pet-menu footer button{min-height:44px}
+.app-pet-root .pet-menu{color:var(--ink);background:var(--surface-raised,#fffdf5);border-color:var(--line)}
+.app-pet-root .pet-menu button{font-family:inherit;cursor:pointer;border:0}.app-pet-root .pet-menu button:focus-visible,.app-pet-root .pet-more:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.app-pet-root .pet-bubble{font-family:inherit;max-width:174px}.login-connection-art{display:grid;place-items:center;margin:24px auto;width:80px;height:80px;border-radius:26px;color:var(--primary);background:var(--surface-soft)}
+.home-intro .home-description{margin:18px 0 8px;line-height:1.8}
+:root[data-theme=dark] .app-pet-root .pet-bubble{background:var(--surface-raised);color:var(--ink);border-color:var(--line)}
+:root[data-theme=dark] .app-pet-root .pet-bubble::after{background:var(--surface-raised);border-color:var(--line)}
+:root[data-theme=dark] .app-pet-root .pet-action-grid button{background:var(--surface-soft);color:var(--ink)}
+@keyframes bubble-enter{from{opacity:0;transform:translateY(3px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.app-pet-root .pet-bubble,.app-pet-root .pet-menu{animation:none}}
+
+.pet-settings .pet-follow-system{font-size:12px;color:var(--muted);justify-content:flex-end;min-height:44px;padding-block:6px}
+
+.app-pet-root .pet-motion{display:block;width:100%;min-height:44px;margin:8px 0 0;padding:8px;border-radius:10px;background:var(--surface-soft);color:var(--primary);font-size:12px}.app-pet-root .pet-motion[hidden]{display:none}

@@ -22,15 +22,39 @@
 .ui-skeleton span { display: block; height: 16px; border-radius: 6px; background: var(--surface-muted); animation: skeleton-pulse 1.5s ease-in-out infinite; }
 .ui-skeleton span:last-child { width: 65%; }
 .ui-spinner { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 800ms linear infinite; }
-.ui-sheet-overlay { position: fixed; inset: 0; z-index: 100; background: rgb(7 14 29 / 40%); animation: ui-fade 140ms ease-out; }
-.ui-sheet { position: fixed; right: 0; top: 0; bottom: 0; z-index: 101; width: min(440px, 100%); padding: 24px; padding-top: max(24px, var(--safe-top)); background: var(--surface-raised); color: var(--ink); box-shadow: var(--shadow); overflow-y: auto; animation: ui-fade 200ms ease-out; }
+.ui-sheet-overlay { position: fixed; inset: 0; z-index: 100; background: var(--scrim); }
+.ui-sheet { position: fixed; right: 0; top: 0; bottom: 0; z-index: 101; width: min(440px, 100%); padding: 24px; padding-top: max(24px, var(--safe-top)); background: var(--surface-raised); color: var(--ink); box-shadow: var(--shadow); overflow-y: auto; --sheet-offset: translateX(12px); }
 .ui-sheet__heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .ui-sheet__heading h2 { font-size: 20px; font-weight: 700; }
 .ui-sheet > p { color: var(--muted); line-height: 1.7; margin: 8px 0 20px; }
 .ui-sheet__body { padding-top: 16px; }
-@keyframes ui-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
 @keyframes skeleton-pulse { 50% { opacity: .5; } }
 @media (width < 640px) {
   .ui-card { padding: 16px; border-radius: 20px; }
-  .ui-sheet { top: auto; width: 100%; max-height: min(85dvh, 800px); border-radius: 20px 20px 0 0; padding: 16px; padding-bottom: max(20px, var(--safe-bottom)); }
+  .ui-sheet { --sheet-offset: translateY(12px); top: auto; width: 100%; max-height: min(85dvh, 800px); border-radius: 20px 20px 0 0; padding: 16px; padding-bottom: max(20px, var(--safe-bottom)); }
+}
+
+/* Radix keeps closing portals mounted until these short exit animations finish. */
+:is(.ui-sheet-overlay, .dialog-overlay, .scaffold-drawer-overlay)[data-state="open"] { animation: material-fade-in 140ms var(--ease-out); }
+:is(.ui-sheet-overlay, .dialog-overlay, .scaffold-drawer-overlay)[data-state="closed"] { animation: material-fade-out 100ms var(--ease-out); }
+.ui-sheet[data-state="open"] { animation: sheet-enter 180ms var(--ease-out); }
+.ui-sheet[data-state="closed"] { animation: sheet-leave 120ms var(--ease-out); }
+.dialog-content { --dialog-position: translate(-50%, -50%); }
+.dialog-content[data-state="open"] { animation: detail-enter 180ms var(--ease-out); }
+.dialog-content[data-state="closed"] { animation: detail-leave 120ms var(--ease-out); }
+:is(.family-menu, .campus-filter-menu, .account-menu) { transform-origin: var(--radix-dropdown-menu-content-transform-origin); }
+:is(.family-menu, .campus-filter-menu, .account-menu)[data-state="open"] { animation: menu-enter 150ms var(--ease-out); }
+:is(.family-menu, .campus-filter-menu, .account-menu)[data-state="closed"] { animation: material-fade-out 100ms var(--ease-out); }
+@keyframes material-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes material-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes sheet-enter { from { opacity: 0; transform: var(--sheet-offset) scale(.985); } to { opacity: 1; transform: translate(0) scale(1); } }
+@keyframes sheet-leave { from { opacity: 1; transform: translate(0) scale(1); } to { opacity: 0; transform: var(--sheet-offset) scale(.985); } }
+@keyframes detail-enter { from { opacity: 0; transform: var(--dialog-position) scale(.98); } to { opacity: 1; transform: var(--dialog-position) scale(1); } }
+@keyframes detail-leave { from { opacity: 1; transform: var(--dialog-position) scale(1); } to { opacity: 0; transform: var(--dialog-position) scale(.98); } }
+@keyframes menu-enter { from { opacity: 0; transform: translateY(-3px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.ui-sheet, .dialog-content, .family-menu, .campus-filter-menu, .account-menu)[data-state="open"] { animation-name: material-fade-in; }
+  :is(.ui-sheet, .dialog-content, .family-menu, .campus-filter-menu, .account-menu)[data-state="closed"] { animation-name: material-fade-out; }
+  .ui-button:active:not(:disabled) { transform: none; }
 }

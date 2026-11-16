@@ -1,0 +1,13 @@
+{
+  "apk": "mobile/artifacts/xiaowa-1.2.2-debug.apk",
+  "bytes": 39198000,
+  "sha256": "488fe3dcfd03b23e99632d710e3620d7d8454b7d8c9d9373fa286bef4ab03d94",
+  "version": "1.2.2",
+  "versionCode": 5,
+  "build": {
+    "mode": "debug",
+    "apiBase": "https://150.158.32.37/api/v1"
+  },
+  "originalFilesVerified": 455,
+  "forbiddenFiles": []
+}

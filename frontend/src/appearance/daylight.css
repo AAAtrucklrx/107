@@ -1,0 +1,126 @@
+/* Shared layout finishing; all materials come from the theme tokens. */
+:root[data-style="frog"]:not([data-theme="dark"]) {
+  --daylight-panel: var(--glass);
+  --daylight-control: var(--glass-control);
+}
+:root[data-style="frog"]:not([data-theme="dark"]) :is(body, .app-scaffold, .login-page) {
+  background: radial-gradient(ellipse at 90% 0%, #fff4c4 0%, transparent 62%), linear-gradient(150deg, #fffdf5, #fffbed);
+}
+:root[data-style="frog"]:not([data-theme="dark"]) .workspace-header { border-bottom: 0; }
+:root[data-style="frog"]:not([data-theme="dark"]) :is(.scaffold-tab-bar, .scaffold-rail) { background: var(--daylight-panel); }
+:root[data-style="frog"]:not([data-theme="dark"]) :is(.pocket-shortcuts, .ui-card, .composer, .campus-quick-service) { background: var(--daylight-panel); border-color: var(--line); box-shadow: none; }
+.app-scaffold :is(h1, h2, h3, strong, b) { font-weight: 600; }
+.app-scaffold :is(button, select) { font-family: var(--font-sans); }
+.app-scaffold .workspace-header h1 { letter-spacing: 0; font-weight: 600; }
+.app-scaffold .tabs-list button { font-weight: 500; }
+/* Equal-width segments; one moving background keeps selection visually continuous. */
+.app-scaffold .academic-workspace .academic-segments {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 4px 16px 8px; padding: 4px; gap: 0; min-height: 52px; overflow: visible;
+  border: 0; border-radius: 16px; background: var(--surface-muted);
+}
+.app-scaffold .academic-segments::before {
+  content: ""; position: absolute; z-index: -1; inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / 4); border-radius: 12px; background: var(--primary-soft);
+  transform: translateX(0); transition: transform 200ms var(--ease-out);
+}
+.app-scaffold .academic-segments[data-selected="overview"]::before { transform: translateX(100%); }
+.app-scaffold .academic-segments[data-selected="program"]::before { transform: translateX(200%); }
+.app-scaffold .academic-segments[data-selected="courses"]::before { transform: translateX(300%); }
+.app-scaffold .academic-workspace .academic-segments [role="tab"] {
+  display: flex; justify-content: center; gap: 5px; height: 44px; padding: 0 4px; border: 0; border-radius: 12px;
+  background: transparent; color: var(--muted); font-size: 13px; font-weight: 500;
+}
+.app-scaffold .academic-workspace .academic-segments [data-state="active"] { color: var(--ink); }
+:root[data-style="frog"]:not([data-theme="dark"]) .academic-segments { background: var(--glass); }
+:root[data-style="frog"]:not([data-theme="dark"]) .academic-segments::before { background: var(--primary-soft); }
+.app-scaffold .academic-workspace :is(.academic-metrics, .program-progress-summary, .academic-grade-list, .program-module-list, .academic-current-courses) {
+  background: var(--daylight-panel); border: 1px solid var(--gborder-soft); border-radius: 16px;
+  padding-inline: 14px;
+}
+.app-scaffold .academic-workspace .academic-metrics { gap: 0; padding: 4px; }
+.app-scaffold .academic-workspace .academic-metric { padding: 12px; min-height: 68px; background: transparent; border-radius: 0; }
+.app-scaffold .academic-workspace .academic-metric > strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.app-scaffold .academic-workspace .academic-more-metrics { border-bottom: 0; padding-inline: 12px; }
+.app-scaffold .academic-workspace .academic-more-metrics > summary { color: var(--muted); }
+.app-scaffold .academic-workspace .program-progress-summary { padding-block: 14px; margin-top: 12px; }
+.app-scaffold .academic-workspace .academic-semester-select { align-items: center; font-size: 13px; margin-bottom: 12px; }
+.app-scaffold .academic-workspace .academic-semester-select select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 16px; font-weight: 400; }
+:root[data-style="frog"]:not([data-theme="dark"]) .academic-semester-select select { background: var(--daylight-control); }
+.app-scaffold .academic-workspace .ask-xiaowo { min-height: 44px; border: 0; border-radius: 12px; padding: 8px 12px; background: var(--primary-soft); font-weight: 500; }
+.app-scaffold .academic-workspace .academic-section .section-heading .ask-xiaowo { padding-inline: 10px; }
+/* Press feedback is limited to controls, leaving reading surfaces still. */
+.app-scaffold :is(.ask-xiaowo, .secondary-button, .ui-button, .profile-primary, .campus-tools-entry, .campus-quick-service, .scaffold-tab-bar button) { transition: transform 140ms var(--ease-out); }
+.app-scaffold :is(.ask-xiaowo, .secondary-button, .ui-button, .profile-primary, .campus-tools-entry, .campus-quick-service, .scaffold-tab-bar button):active:not(:disabled) { transform: scale(.97); }
+.app-scaffold details > summary > svg:last-child { transition: transform 180ms var(--ease-out); }
+.app-scaffold details[open] > summary > svg:last-child { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .app-scaffold .academic-segments::before { transition: none; }
+  .app-scaffold button:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-style="frog"]:not([data-theme="dark"]) { --daylight-panel: #fffef8; --daylight-control: #fff; }
+}
+
+.app-scaffold .academic-segments:has(:focus-visible)::before { transition: none; }
+.app-scaffold details[open] > :not(summary) { opacity: 1; transition: opacity 180ms var(--ease-out); }
+@starting-style { .app-scaffold details[open] > :not(summary) { opacity: 0; } }
+:root[data-style="frog"]:not([data-theme="dark"]) .campus-workspace :is(.campus-quick-services, .campus-service-list) { background: var(--daylight-panel); border-radius: 16px; padding-inline: 12px; }
+:root[data-style="frog"]:not([data-theme="dark"]) .campus-workspace .campus-quick-service { background: transparent; }
+.app-scaffold .campus-workspace :is(.campus-quick-service, .campus-service-row):last-child { border-bottom: 0; }
+:root[data-style="frog"]:not([data-theme="dark"]) .campus-search button { background: var(--accent); color: var(--on-accent); }
+/* Campus categories and dated activities share calm, recognizable color families. */
+.app-scaffold [data-module] { --activity-tint: rgb(175 159 107 / 10%); --activity-color: #837341; }
+.app-scaffold [data-module="d"] { --activity-tint: rgb(223 145 114 / 13%); --activity-color: #a65e47; }
+.app-scaffold [data-module="z"] { --activity-tint: rgb(114 162 217 / 14%); --activity-color: #4f79a5; }
+.app-scaffold [data-module="t"] { --activity-tint: rgb(111 179 139 / 14%); --activity-color: #527e61; }
+.app-scaffold [data-module="m"] { --activity-tint: rgb(177 140 204 / 14%); --activity-color: #866798; }
+.app-scaffold [data-module="l"] { --activity-tint: rgb(224 181 69 / 15%); --activity-color: #927327; }
+.app-scaffold .campus-workspace .campus-module-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.app-scaffold .campus-workspace .campus-module-row { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 8px; min-height: 124px; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--activity-tint); }
+.app-scaffold .campus-module-row .campus-module-mark { background: var(--daylight-panel, var(--surface)); color: var(--activity-color); }
+.app-scaffold .campus-module-row strong { grid-column: 1; }
+.app-scaffold .campus-module-row > span:not(.campus-module-mark) { grid-column: 1; color: var(--muted); font-size: 12px; }
+.app-scaffold .campus-module-row > svg { position: absolute; right: 14px; bottom: 16px; color: var(--activity-color); }
+.app-scaffold .campus-workspace .campus-activity-list { display: grid; gap: 12px; }
+.app-scaffold .campus-workspace .campus-activity-row { min-height: 100px; padding: 18px 16px; border: 1px solid var(--line); border-left: 3px solid var(--activity-color); border-radius: 16px; background: var(--activity-tint); }
+.app-scaffold .campus-activity-row .campus-activity-info { gap: 10px; }
+.app-scaffold .campus-activity-row .campus-activity-chevron { color: var(--activity-color); }
+.app-scaffold .campus-filter { display: flex; gap: 10px; align-items: center; }
+.app-scaffold .campus-filter-trigger { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-width: 132px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--daylight-control, var(--surface)); color: var(--ink); font-size: 14px; font-weight: 500; cursor: pointer; }
+.campus-filter-menu { z-index: 150; min-width: var(--radix-dropdown-menu-trigger-width); max-width: calc(100vw - 24px); max-height: var(--radix-dropdown-menu-content-available-height); overflow-y: auto; padding: 5px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-raised); color: var(--ink); box-shadow: var(--shadow); }
+.campus-filter-option { display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 44px; padding: 10px 12px; border-radius: 10px; font-size: 14px; cursor: pointer; outline: none; }
+.campus-filter-option[data-state="checked"] { background: var(--primary-soft); color: var(--ink); font-weight: 500; }
+.campus-filter-option[data-highlighted] { box-shadow: inset 0 0 0 2px var(--primary); }
+.app-scaffold .academic-course-trigger { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 10px 54px 10px 0; border: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+.app-scaffold .academic-course-trigger strong { font-size: 13px; font-weight: 500; line-height: 1.55; overflow-wrap: anywhere; }
+.app-scaffold .academic-course-trigger > span { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.course-glass-overlay { background: var(--scrim); }
+.dialog-content.course-glass-dialog { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 64px); padding: 22px; border: 1px solid var(--line); border-radius: 24px; background: var(--glass-strong); -webkit-backdrop-filter: var(--gblur); backdrop-filter: var(--gblur); box-shadow: var(--shadow); overflow-y: auto; }
+.course-glass-dialog .dialog-heading { align-items: flex-start; gap: 12px; }
+.course-glass-dialog .dialog-heading h2 { font-size: 18px; line-height: 1.5; font-weight: 600; }
+.course-glass-dialog .dialog-heading p { font-size: 12px; color: var(--muted); }
+.course-glass-dialog .icon-button { flex-shrink: 0; min-width: 44px; min-height: 44px; border-radius: 50%; background: var(--surface-muted); }
+.course-glass-dialog .academic-course-arrangements { padding: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.course-glass-dialog .academic-course-arrangements p { margin: 0 0 10px; }
+.course-glass-dialog .academic-course-arrangements ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+.course-glass-dialog .academic-course-arrangements li { padding: 14px; border-radius: 14px; background: var(--glass-weak); }
+.course-glass-dialog .academic-course-arrangements li strong { color: var(--ink); font-weight: 500; }
+.course-glass-dialog .academic-course-arrangements li span { display: block; }
+
+.app-select-trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 120px; max-width: 100%; min-height: 44px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--daylight-control, var(--surface)); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; font-weight: 400; cursor: pointer; }
+.app-select-trigger > span { min-width: 0; overflow-wrap: anywhere; text-align: left; }
+.app-select-trigger > svg { flex-shrink: 0; color: var(--muted); }
+.app-select-trigger[data-state="open"] { border-color: var(--primary); }
+.app-select-trigger:disabled, .campus-filter-option[data-disabled] { opacity: .5; cursor: not-allowed; }
+.app-select-menu { min-width: max(160px, var(--radix-dropdown-menu-trigger-width)); }
+.app-select-menu .campus-filter-option > span { overflow-wrap: anywhere; }
+.app-scaffold .academic-workspace .academic-semester-select .app-select-trigger { font-size: 14px; }
+.app-scaffold .academic-workspace .phone-week-axis > time { font-size: 9px; line-height: 12px; }
+
+:root[data-theme="dark"] .app-scaffold [data-module] { --activity-tint: rgb(220 202 143 / 12%); --activity-color: #dfcf9c; }
+:root[data-theme="dark"] .app-scaffold [data-module="d"] { --activity-tint: rgb(235 164 141 / 12%); --activity-color: #f0baa3; }
+:root[data-theme="dark"] .app-scaffold [data-module="z"] { --activity-tint: rgb(147 190 234 / 13%); --activity-color: #b5d7fa; }
+:root[data-theme="dark"] .app-scaffold [data-module="t"] { --activity-tint: rgb(149 204 171 / 12%); --activity-color: #b9e0c6; }
+:root[data-theme="dark"] .app-scaffold [data-module="m"] { --activity-tint: rgb(199 170 227 / 13%); --activity-color: #dfc6f5; }
+:root[data-theme="dark"] .app-scaffold [data-module="l"] { --activity-tint: rgb(229 199 105 / 13%); --activity-color: #f1daa0; }

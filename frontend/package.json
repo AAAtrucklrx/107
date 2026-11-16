@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && npm run verify:build-css",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "build:mobile-debug": "tsc -b && vite build --mode mobile-debug",
-    "build:mobile-release": "tsc -b && vite build --mode mobile-release"
+    "verify:build-css": "node verification/check-built-glass.mjs",
+    "build:mobile-debug": "tsc -b && vite build --mode mobile-debug && npm run verify:build-css",
+    "build:mobile-release": "tsc -b && vite build --mode mobile-release && npm run verify:build-css"
   },
   "dependencies": {
     "@capacitor/app": "7.1.2",

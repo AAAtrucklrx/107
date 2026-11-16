@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-const mobile = vi.hoisted(() => ({ native: true, online: true, token: "a".repeat(43), clear: vi.fn(async () => {}) }));
+const mobile = vi.hoisted(() => ({ native: true, online: true, token: "a".repeat(43), record: null as {owner:string}|null, refresh: vi.fn(async()=>false), clear: vi.fn(async () => {}) }));
 vi.mock("./mobile", () => ({
   isNativeMobile: () => mobile.native,
   mobileApiBase: () => "http://127.0.0.1:8000/api/v1",
   isMobileOnline: () => mobile.online,
-  mobileTokens: { get value() { return mobile.token; }, clear: mobile.clear },
+  mobileTokens: { get value() { return mobile.token; }, get record() { return mobile.record; }, refreshAccess: mobile.refresh, clear: mobile.clear },
 }));
 import { apiGet, apiMutation, streamRunEvents } from "./api";
 
-beforeEach(() => { mobile.native = true; mobile.online = true; mobile.token = "a".repeat(43); mobile.clear.mockReset(); mobile.clear.mockResolvedValue(undefined); });
+beforeEach(() => { mobile.native = true; mobile.online = true; mobile.record=null;mobile.refresh.mockReset(); mobile.token = "a".repeat(43); mobile.clear.mockReset(); mobile.clear.mockResolvedValue(undefined); });
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 test("mobile GET and mutation use bearer, omit cookies and never put credentials in URL", async () => {
@@ -94,4 +94,38 @@ test("network failure and request timeout do not discard the saved login", async
   await vi.advanceTimersByTimeAsync(30001);
   await request;
   expect(mobile.clear).not.toHaveBeenCalled();
+});
+
+test("web 401 invalidates the verified session once, including chat requests", async () => {
+  mobile.native = false;
+  const expired = vi.fn(); window.addEventListener("xiaowo:session-expired", expired);
+  vi.stubGlobal("fetch", async () => new Response("{}", { status: 401 }));
+  await expect(apiGet("/conversations")).rejects.toMatchObject({ status: 401 });
+  expect(expired).toHaveBeenCalledOnce(); window.removeEventListener("xiaowo:session-expired", expired);
+});
+
+test("late web 401 cannot clear an identity validated after dispatch", async () => {
+  mobile.native = false;
+  const { advanceAuthEpoch } = await import("./authEpoch");
+  const expired = vi.fn(); window.addEventListener("xiaowo:session-expired", expired);
+  let finish!: (value: Response) => void;
+  vi.stubGlobal("fetch", () => new Promise<Response>((resolve) => { finish = resolve; }));
+  const pending = expect(apiGet("/conversations")).rejects.toMatchObject({ status: 401 });
+  advanceAuthEpoch(); finish(new Response("{}", { status: 401 })); await pending;
+  expect(expired).not.toHaveBeenCalled(); window.removeEventListener("xiaowo:session-expired", expired);
+});
+
+test('an expired v2 access token rotates and retries the API with its new bearer',async()=>{
+ mobile.record={owner:'owner-a'};mobile.refresh.mockImplementation(async()=>{mobile.token='b'.repeat(43);return true;});
+ const calls:string[]=[];vi.stubGlobal('fetch',async(_url:string,init:RequestInit)=>{const token=new Headers(init.headers).get('Authorization')!;calls.push(token);return token===`Bearer ${'a'.repeat(43)}`?new Response('{}',{status:401}):new Response('{"ok":true}');});
+ expect(await apiGet('/academic/overview')).toEqual({ok:true});expect(calls).toEqual([`Bearer ${'a'.repeat(43)}`,`Bearer ${'b'.repeat(43)}`]);expect(mobile.clear).not.toHaveBeenCalled();
+});
+test('late 401 from another account does not refresh or erase the new account',async()=>{
+ mobile.record={owner:'owner-a'};let finish!:(r:Response)=>void;vi.stubGlobal('fetch',()=>new Promise<Response>(resolve=>finish=resolve));
+ const pending=expect(apiGet('/academic/overview')).rejects.toMatchObject({status:401});mobile.record={owner:'owner-b'};mobile.token='b'.repeat(43);finish(new Response('{}',{status:401}));await pending;
+ expect(mobile.refresh).not.toHaveBeenCalled();expect(mobile.clear).not.toHaveBeenCalled();
+});
+test('a school reconnect response leaves the App token intact',async()=>{
+ mobile.record={owner:'owner-a'};vi.stubGlobal('fetch',async()=>new Response('{"error":{"code":"YOUNG_AUTH_REQUIRED","message":"请重新连接学校账号"}}',{status:409}));
+ await expect(apiGet('/academic/young')).rejects.toMatchObject({status:409});expect(mobile.refresh).not.toHaveBeenCalled();expect(mobile.clear).not.toHaveBeenCalled();
 });

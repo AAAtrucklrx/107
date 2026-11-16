@@ -22,14 +22,23 @@ import java.nio.charset.StandardCharsets;
 /** Synthetic, same-UID instrumentation fixture. Removed by the release source set. */
 public final class NativeProbeService extends Service {
     static final String SENTINEL="XIAOWO_SYNTHETIC_PROFILE_PROBE_91d3";
+    static final int INSPECT_EXISTING=1;
     private final Handler main=new Handler(Looper.getMainLooper());
     private WebView web;
     private Messenger reply;
     private final Messenger endpoint=new Messenger(new Handler(Looper.getMainLooper(),message->{
         if(message.sendingUid!=Process.myUid() || message.replyTo==null) return true;
-        reply=message.replyTo;seed();return true;
+        reply=message.replyTo;
+        if(message.what==INSPECT_EXISTING) inspectExisting();else seed();
+        return true;
     }));
     @Override public IBinder onBind(Intent intent) {return endpoint.getBinder();}
+    private void inspectExisting() {
+        // Test-only: report whether the fixed synthetic sentinel survived process restart.
+        // Do not seed a cookie, read a password, expose values, or load a network URL.
+        try {web=new WebView(this);web.getSettings().setBlockNetworkLoads(true);finish(false);}
+        catch(Exception ignored){finish(false);}
+    }
     private WebResourceResponse response(String path) {
         String source=path.endsWith("xiaowo-probe-sw.js")
             ? "self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));"

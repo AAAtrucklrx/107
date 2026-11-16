@@ -49,3 +49,20 @@ PLAYWRIGHT_BROWSERS_PATH=/home/aaatrucklrx/.cache/xiaowo-playwright node verific
 ## 小蛙助手双风格验收
 
 `responsive-check.mjs` 新增 `--style=frog` / `--style=ustc`，分别配合 `--output=docs/xiaowa-styles/frog` 和 `--output=docs/xiaowa-styles/ustc` 保存证据。两种风格各覆盖浅深色与三端宽度。`style-switch-check.mjs` 验证真实控件切换后草稿、答复、身份与离线状态不丢失，刷新保持偏好。
+
+## 个人缓存与 Young 验收（2026-10-28）
+
+`personal-cache-check.mjs` 使用完全合成的学校身份、本人学业与17个 Young 标签，拦截全部API并阻断外部请求。启动本机Vite 5189后运行：
+
+```sh
+PLAYWRIGHT_BROWSERS_PATH=/home/aaatrucklrx/.cache/xiaowo-playwright node verification/personal-cache-check.mjs
+```
+
+输出 `docs/personal-cache-verification/`，覆盖375/768宽度、浅深色：本人概览、刷新失败保留、切页面缓存复用、真实来源语义的个人培养方案展示、退出隐藏身份、WebStorage不持久存个人数据。截图与报告只含合成数据，不代替Android Keystore真机验收。
+
+## 正式使用与缓存状态走查（2026-10-29）
+
+`production-readiness-check.mjs` 使用合成API，覆盖375/768/1440宽度与浅深色：Young及培养方案、失败保留旧值、数据管理入口、离线禁用远端删除而保留本机清理、退出身份隐藏、WebStorage不保存本人数据。输出到 `docs/production-readiness-verification/`。需先启动5189的Vite，运行方式与上方相同。离线冷启动及v2轮换另由 `mobileSessionV2.test.ts` / `SessionProvider.mobile.test.tsx` 验证；浏览器截图不证明Android文件加密或学校真实登录。
+# 1.2.1 奶蛙动效修复（2026-10-29）
+
+`floating-pet-fix-2026-10-29/` 保存静态模式恢复入口、原始大笑帧前进截图与 APK 素材哈希核验结果。用户已确认原包静止由“减少动画”开启导致，关闭后真机恢复；新包已覆盖安装。详细测试与听感验收边界见 `../../docs/floating-naiwa-fix-2026-10-29.md`。

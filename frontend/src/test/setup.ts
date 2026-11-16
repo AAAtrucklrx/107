@@ -25,3 +25,6 @@ if (!("ResizeObserver" in globalThis)) {
     value: ResizeObserverStub,
   });
 }
+
+// Canvas has no renderer in jsdom; actor tests provide a dedicated pixel mock.
+Object.defineProperty(HTMLCanvasElement.prototype, "getContext", { configurable: true, value: () => null });
