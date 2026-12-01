@@ -662,3 +662,9 @@
   .academic-workspace .schedule-toolbar__title h2 { font-size: 16px; }
   .academic-workspace .schedule-view-switch button { min-width: 44px; min-height: 44px; }
 }
+/* A quiet, complete outline groups the course reminder below the timetable. */
+.academic-workspace .schedule-course-note { margin: 16px 0 8px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--glass-weak); color: var(--muted); font-size: 11px; line-height: 1.7; }
+.schedule-course-note > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.schedule-course-note h3 { margin: 0; font-size: 11px; font-weight: 500; }
+.schedule-course-note p { margin: 4px 0; }
+.schedule-course-note .schedule-course-note__names { font-size: 12px; color: var(--ink); }

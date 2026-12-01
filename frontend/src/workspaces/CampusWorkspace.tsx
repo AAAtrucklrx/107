@@ -1,5 +1,5 @@
 import { RetainedTabContent, useTabScroll, useWorkspaceActive, useWorkspaceDialog } from "./WorkspaceActivity";
-import { YoungCard } from "../data/YoungCard";
+import { YoungCard, YoungActivityNotes, canShowYoung } from "../data/YoungCard";
 import { usePersonalData } from "../data/PersonalDataProvider";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -19,13 +19,14 @@ import {
   Library,
   Megaphone,
   Search,
+  RefreshCw,
   Sparkles,
   UserRound,
   Wrench,
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Limitations, SourceBadge, WorkspaceError, WorkspaceLoading } from "../components/WorkspacePrimitives";
 import { apiGet } from "../lib/api";
 import type { CampusActivities, CampusActivity, CampusServiceItem, CampusServices, SessionPayload } from "../types";
@@ -264,6 +265,7 @@ export function CampusWorkspace({ session, activeTab: controlledTab, onTabChange
   const [activityModule, setActivityModule] = useState<ActivityModule | null>(null);
   const moduleButtons = useRef(new Map<ActivityModule, HTMLButtonElement>());
   const returnModuleFocus = useRef<ActivityModule | null>(null);
+  const overviewScrollTop = useRef(0);
   const [openCategories, setOpenCategories] = useState<Map<string, boolean>>(() => new Map());
   const [serviceError, setServiceError] = useState<string | null>(null);
   const [localActivityError, setActivityError] = useState<string | null>(null);
@@ -295,12 +297,16 @@ export function CampusWorkspace({ session, activeTab: controlledTab, onTabChange
     }
     return counts;
   }, [fullActivities]);
+  useLayoutEffect(() => {
+    if (tabScroll.ref.current) tabScroll.ref.current.scrollTop = activityModule === null ? overviewScrollTop.current : 0;
+  }, [activityModule, tabScroll.ref]);
   useEffect(() => {
     if (active && activityModule === null && returnModuleFocus.current) {
-      moduleButtons.current.get(returnModuleFocus.current)?.focus(); returnModuleFocus.current = null;
+      moduleButtons.current.get(returnModuleFocus.current)?.focus({ preventScroll: true }); returnModuleFocus.current = null;
     }
   }, [active, activityModule]);
   const openActivityModule = (key: ActivityModule) => {
+    overviewScrollTop.current = tabScroll.ref.current?.scrollTop ?? 0;
     setActivityModule(key); setActivitySearch(""); setActivityQuery(""); setActivityCategory("");
   };
   const backToActivityModules = () => {
@@ -465,9 +471,9 @@ export function CampusWorkspace({ session, activeTab: controlledTab, onTabChange
     </button>;
   };
 
-  return (
-    <Tabs.Root className="workspace-tabs campus-workspace" data-controlled={controlledTab !== undefined} data-campus-tab={activeTab} data-activity-overview={activeTab === "activities" && activityModule === null} value={activeTab} onValueChange={(value) => setActiveTab(value as CampusTab)}>
-      <header className="workspace-header campus-header">
+  const showPersonalOverview = activeTab === "activities" && activityModule === null && canShowYoung(session);
+  const workspaceHeading = <>
+      {!showPersonalOverview && <header className="workspace-header campus-header">
         <div className="campus-heading-row">
           {activeTab === "tools" && <button className="icon-button campus-module-back" type="button" aria-label="返回校园服务" onClick={() => setActiveTab("services")}><ChevronRight size={18} aria-hidden="true" /></button>}
           {activeTab === "activities" && activityModule !== null && <button className="icon-button campus-module-back" type="button" aria-label="返回活动分类" onClick={backToActivityModules}><ChevronRight size={18} aria-hidden="true" /></button>}
@@ -487,7 +493,7 @@ export function CampusWorkspace({ session, activeTab: controlledTab, onTabChange
           />
           <button type="submit" disabled={currentLoading}>搜索</button>
         </form>}
-      </header>
+      </header>}
       <div className="campus-toolbar">
         <Tabs.List className="tabs-list tabs-list--compact campus-primary-tabs" aria-label="校园信息类型">
           <Tabs.Trigger value="services"><Landmark size={15} />办事入口</Tabs.Trigger>
@@ -508,22 +514,22 @@ export function CampusWorkspace({ session, activeTab: controlledTab, onTabChange
           <button className="text-command" type="button" onClick={clearFilters}>清除筛选</button>
         )}
       </div>
+  </>;
+  return (
+    <Tabs.Root data-personal-overview={showPersonalOverview} className="workspace-tabs campus-workspace" data-controlled={controlledTab !== undefined} data-campus-tab={activeTab} data-activity-overview={activeTab === "activities" && activityModule === null} value={activeTab} onValueChange={(value) => setActiveTab(value as CampusTab)}>
+      {activeTab === "activities" && workspaceHeading}
       <div className="tabs-scroll" {...tabScroll}>
+        {activeTab !== "activities" && workspaceHeading}
         <RetainedTabContent activeValue={activeTab} value="services" className="campus-content" data-loading={serviceLoading}>
           {serviceError && services && <div className="inline-alert" role="alert">{serviceError}</div>}
           {serviceLoading && !services ? <ServicesSkeleton /> : !services ? (
             <WorkspaceError message={serviceError ?? "校园入口暂不可用。"} onRetry={() => void loadServices(serviceSearch, serviceCategory)} />
           ) : (
             <>
-              <div className="content-source-row">
-                <span>{servicesFiltered ? `${allServices.length} 个匹配入口` : `${allServices.length} 个经过配置审核的入口`}</span>
-                <SourceBadge source={services.source} />
-              </div>
               {!servicesFiltered && featuredServices.length > 0 && (
                 <section className="campus-featured" aria-labelledby="campus-featured-title">
                   <header className="campus-section-heading">
                     <div><span>QUICK ACCESS</span><h2 id="campus-featured-title">常用入口</h2></div>
-                    <p>{visibleFeatured.length} 项常用服务</p>
                   </header>
                   <div className="campus-quick-services">
                     {visibleFeatured.map((service, index) => serviceEntry(service, index, true))}
@@ -532,8 +538,7 @@ export function CampusWorkspace({ session, activeTab: controlledTab, onTabChange
               )}
               <section className="campus-directory" aria-labelledby="campus-directory-title">
                 <header className="campus-section-heading campus-section-heading--directory">
-                  <div><span>{servicesFiltered ? "SEARCH RESULT" : "DIRECTORY"}</span><h2 id="campus-directory-title">{servicesFiltered ? "筛选结果" : "完整分类目录"}</h2></div>
-                  <p>{directoryServices.length} 个入口</p>
+                  <div><span>{servicesFiltered ? "SEARCH RESULT" : "DIRECTORY"}</span><h2 id="campus-directory-title">{servicesFiltered ? "筛选结果" : "全部服务"}</h2></div>
                 </header>
                 {directoryServices.length ? (
                   <div className="catalog-groups catalog-groups--tiles">
@@ -542,17 +547,12 @@ export function CampusWorkspace({ session, activeTab: controlledTab, onTabChange
                       return (
                         <section className="catalog-group catalog-group--tiles" data-open={open} key={category}>
                           <header className="catalog-group__heading">
-                            <h3>{category}</h3>
-                            <span>{items.length} 个入口</span>
-                            {mobileCatalog && <button
-                              className="catalog-group__toggle"
-                              type="button"
-                              aria-label={`${open ? "收起" : "展开"}${category}`}
-                              aria-expanded={open}
-                              onClick={() => toggleCategory(category)}
-                            >
-                              <ChevronDown size={17} aria-hidden="true" />
-                            </button>}
+                            <h3>{mobileCatalog ? <button className="catalog-category-toggle" type="button"
+                              aria-label={`${open ? "收起" : "展开"}${category}`} aria-expanded={open}
+                              onClick={() => toggleCategory(category)}>
+                              <span>{category}</span><small>{items.length}</small><ChevronDown size={17} aria-hidden="true" />
+                            </button> : category}</h3>
+                            {!mobileCatalog && <span>{items.length} 个入口</span>}
                           </header>
                           {open && <div className="campus-service-list">
                             {items.map((service, index) => serviceEntry(service, index))}
@@ -563,6 +563,7 @@ export function CampusWorkspace({ session, activeTab: controlledTab, onTabChange
                   </div>
                 ) : <div className="empty-result">{servicesFiltered ? "没有匹配的校园入口" : "所有入口已显示在常用服务中"}</div>}
               </section>
+              <div className="campus-source-note"><SourceBadge source={services.source} /></div>
             </>
           )}
           {mobileCatalog && <button className="campus-tools-entry" type="button" onClick={() => setActiveTab("tools")}>
@@ -570,21 +571,23 @@ export function CampusWorkspace({ session, activeTab: controlledTab, onTabChange
           </button>}
         </RetainedTabContent>
         <RetainedTabContent activeValue={activeTab} value="activities" className="campus-content" data-loading={activityLoading}>
-          {accountActivities && <div className="personal-sync" role="status">
-            <span>{activityLoading ? "正在更新活动…" : activityEntry?.stale ? "本机保存的活动 · 待更新" : activities ? "活动已更新" : "尚未获取活动"}
+          {activityModule === null && <YoungCard session={session} />}
+          {showPersonalOverview && <h2 className="campus-activities-title">校园活动</h2>}
+          {accountActivities && <div className="personal-sync campus-activity-meta" role="status">
+            <span>{activities && `${activities.items.length} 项活动 · `}{activityLoading ? "正在更新…" : activityEntry?.stale ? "本机缓存 · 待更新" : activities ? "已更新" : "尚未获取活动"}
               {activityEntry?.fetchedAt && ` · ${new Date(activityEntry.fetchedAt).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })}`}
             </span>
-            <button type="button" aria-label="刷新活动" disabled={activityLoading || !personal.state.youngRefreshAllowed} onClick={() => void loadActivities(activitySearch, activityCategory, true)}>刷新</button>
+            <button type="button" aria-label="刷新活动" disabled={activityLoading || !personal.state.youngRefreshAllowed} onClick={() => void loadActivities(activitySearch, activityCategory, true)}><RefreshCw size={15} aria-hidden="true" /></button>
           </div>}
           {activityError && activities && <div className="inline-alert" role="alert">{activityError}</div>}
           {activityLoading && !activities ? <WorkspaceLoading label="正在汇集校园公开活动" /> : !activities ? (
             <WorkspaceError message={activityError ?? (accountActivities && !personal.state.youngRefreshAllowed ? "当前离线，尚无本机活动数据。" : "校园活动暂不可用。")} onRetry={() => void loadActivities(activitySearch, activityCategory, true)} />
           ) : (
             <>
-              <div className="content-source-row">
+              {!accountActivities && <div className="content-source-row">
                 <span>{activitiesFiltered ? `${activities.items.length} 条匹配活动` : `${activities.items.length} 条公开活动`}</span>
-                <SourceBadge source={activities.source} />
-              </div>
+                <SourceBadge source={activityEntry?.stale ? { ...activities.source, stale: true, label: "本机缓存 · 青春科大" } : activities.source} />
+              </div>}
               {activityModule === null ? (
                 <ul className="campus-module-list" aria-label="按五育分类的活动">
                   {ACTIVITY_MODULES.map((module) => {
@@ -623,7 +626,7 @@ export function CampusWorkspace({ session, activeTab: controlledTab, onTabChange
               <Limitations items={activities.limitations} />
             </>
           )}
-          {activityModule === null && <YoungCard session={session} />}
+          {activityModule === null && <YoungActivityNotes session={session} />}
         </RetainedTabContent>
         <Dialog.Root open={active && activeTab === "activities" && selectedActivity !== null} onOpenChange={(open) => { if (!open) setSelectedActivity(null); }}>
           <Dialog.Portal>

@@ -76,16 +76,24 @@ export class MobileTokenStore {
       return value;
     });
   }
-  async authenticateBundle(bundle:TokenBundle,apiBase:string,current:()=>boolean=()=>true):Promise<boolean>{
+  async authenticateBundle(bundle:TokenBundle,apiBase:string,current:()=>boolean=()=>true,preservePreviousOnCancel=false):Promise<boolean>{
     const session=descriptor(bundle.session); const now=Date.now()/1000;
     if(!TOKEN.test(bundle.access_token)||!TOKEN.test(bundle.refresh_token)||![bundle.expires_at,bundle.refresh_expires_at,bundle.refresh_idle_expires_at,bundle.offline_expires_at].every(v=>Number.isFinite(v)&&v>now)||bundle.offline_expires_at>bundle.refresh_expires_at)throw new Error('登录凭据格式无效，请重试。');
-    const revision=this.revision; const previous=this.record?.revision??this.legacy?.revision??null;
+    const revision=this.revision; const previousRecord=this.record; const previous=this.record?.revision??this.legacy?.revision??null;
     const record:CredentialRecord={schema_version:2,session_version:2,access_token:bundle.access_token,refresh_token:bundle.refresh_token,expires_in:bundle.expires_in,expires_at:bundle.expires_at,refresh_expires_at:bundle.refresh_expires_at,refresh_idle_expires_at:bundle.refresh_idle_expires_at,offline_expires_at:bundle.offline_expires_at,session,api_base:apiBase,owner:await credentialOwner(apiBase,session.principal.id!),revision:crypto.randomUUID()};
     return this.enqueue(async()=>{
       if(revision!==this.revision||!current())return false;
       // Do not delete the old durable pending request after a failed rotation write.
       await this.native.set({record:JSON.stringify(record),expectedRevision:previous});
-      if(revision!==this.revision||!current()){await this.native.remove();return false;}
+      if(revision!==this.revision||!current()){
+        // Opting out while a same-owner school exchange is being persisted must
+        // roll back only that exchange. Logout's revision still wins and clears it.
+        if(preservePreviousOnCancel && revision===this.revision && previousRecord && this.record===previousRecord && previousRecord.owner===record.owner){
+          try{await this.native.set({record:JSON.stringify(previousRecord),expectedRevision:record.revision});}
+          catch{await this.native.remove();throw new Error('安全登录状态恢复失败，请重新检查连接。');}
+        }else await this.native.remove();
+        return false;
+      }
       this.value=record.access_token;this.record=record;this.legacy=null;return true;
     });
   }

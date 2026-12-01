@@ -46,11 +46,11 @@ public final class SyntheticRecoveryService extends Service {
         try {
             SchoolCredentialVault vault = new SchoolCredentialVault(this);
             vault.forget();
-            if (!mode.equals("sso") && !mode.equals("no-account") && !mode.startsWith("manual-first-save"))
+            if (!mode.equals("sso-no-account") && !mode.equals("no-account") && !mode.startsWith("manual-first-save"))
                 vault.save(SyntheticVaultService.ACCOUNT, SyntheticVaultService.ACCOUNT, SyntheticVaultService.PASSWORD);
             observed.putBoolean("vaultInitiallyEnabled", vault.enabled());
             String expected = mode.equals("other-owner") ? "SA20999999" : SyntheticVaultService.ACCOUNT;
-            session = new SchoolBrowserSession(getApplicationContext(), !mode.startsWith("manual"), expected, new SchoolBrowserSession.Listener() {
+            session = new SchoolBrowserSession(getApplicationContext(), !mode.startsWith("manual"), !mode.equals("manual-fill-only"), expected, new SchoolBrowserSession.Listener() {
                 @Override public void status(String state, String message) { if (state.equals("success")) observed.putBoolean("statusAccepted", true); }
                 @Override public void landed() {
                     observed.putBoolean("landedActive", session != null && session.isActive() && session.view() != null);
@@ -77,7 +77,7 @@ public final class SyntheticRecoveryService extends Service {
                 @Override public void unavailable() { finish("unavailable"); }
             });
             WebView browser = session.view();
-            if (mode.startsWith("manual-first-save")) {
+            if (mode.startsWith("manual")) {
                 // This fixture has no window, so supply the viewport a visible manual Activity owns.
                 browser.measure(android.view.View.MeasureSpec.makeMeasureSpec(1080, android.view.View.MeasureSpec.EXACTLY),
                     android.view.View.MeasureSpec.makeMeasureSpec(1920, android.view.View.MeasureSpec.EXACTLY));
@@ -116,9 +116,10 @@ public final class SyntheticRecoveryService extends Service {
                         observed.putBoolean("geometry", "1".equals(landed.getQueryParameter("geometry")));
                         observed.putBoolean("matching", "1".equals(landed.getQueryParameter("matching")));
                         observed.putInt("submissions", "1".equals(landed.getQueryParameter("submissions")) ? 1 : 0);
+                        observed.putBoolean("filledWhileDisabled", "1".equals(landed.getQueryParameter("filledWhileDisabled")));
                     }
                     production.onPageFinished(view, url);
-                    if (mode.equals("manual") && url.startsWith(LOGIN)) observeManual(view);
+                    if (mode.equals("manual-fill-only") && url.startsWith(LOGIN)) observeManual(view);
                     if (mode.equals("manual-first-save") && url.startsWith(LOGIN)) submitFirstManual(view);
                 }
                 @Override public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) { production.onReceivedSslError(view, handler, error); }
@@ -137,7 +138,7 @@ public final class SyntheticRecoveryService extends Service {
                 return true;
             }
             main.postDelayed(deadline, 25000);
-            CookieManager.getInstance().setCookie(LOGIN, "SYNTHETIC_SSO=" + (mode.equals("sso") ? "1" : "0") + "; Path=/; Secure", accepted -> {
+            CookieManager.getInstance().setCookie(LOGIN, "SYNTHETIC_SSO=" + (mode.startsWith("sso") ? "1" : "0") + "; Path=/; Secure", accepted -> {
                 if (!completed && session != null) session.start();
             });
         } catch (Exception error) { observed.putString("failure", error.getClass().getSimpleName()); finish("setup_error"); }
@@ -184,18 +185,20 @@ public final class SyntheticRecoveryService extends Service {
         });
     }
     private String page() {
-        if (mode.equals("sso")) return "<!doctype html><html><body><script>if(document.cookie.includes('SYNTHETIC_SSO=1')) location.href='https://jw.ustc.edu.cn/synthetic-landing';</script></body></html>";
+        if (mode.startsWith("sso")) return "<!doctype html><html><body><script>if(document.cookie.includes('SYNTHETIC_SSO=1')) location.href='https://jw.ustc.edu.cn/synthetic-landing';</script></body></html>";
         if (mode.equals("js-dialog")) return "<!doctype html><html><body><script>alert('Synthetic school verification');</script></body></html>";
         String challenge = mode.equals("challenge") ? "<input id='smsCode' placeholder='短信验证码'>" : "";
         String action;
         if (mode.equals("password-error")) action = "const error=document.createElement('div');error.id='login-error-msg';error.textContent='合成密码错误';document.body.appendChild(error);";
         else if (mode.equals("post-submit-challenge")) action = "const challenge=document.createElement('input');challenge.id='smsCode';challenge.placeholder='短信验证码';document.body.appendChild(challenge);";
-        else action = "location.href='https://jw.ustc.edu.cn/synthetic-landing?geometry='+(geometry?1:0)+'&matching='+(matching?1:0)+'&submissions='+window.submitTotal;";
+        else action = "location.href='https://jw.ustc.edu.cn/synthetic-landing?geometry='+(geometry?1:0)+'&matching='+(matching?1:0)+'&submissions='+window.submitTotal+'&filledWhileDisabled='+(window.filledWhileDisabled?1:0);";
+        String delayButton = mode.equals("delayed-button")
+            ? "const button=document.getElementById('submitBtn');button.disabled=true;document.querySelector('input[type=password]').addEventListener('input',()=>{window.filledWhileDisabled=button.disabled;setTimeout(()=>button.disabled=false,100);},{once:true});" : "";
         return "<!doctype html><html><body><form id='fm1' action='/cas/login'><input id='nameInput'><input type='password'>" + challenge
             + "<button id='submitBtn' type='button'>登录</button></form><script>window.submitTotal=0;document.getElementById('submitBtn').onclick=()=>{window.submitTotal++;const u=document.getElementById('nameInput'),p=document.querySelector('input[type=password]');"
             + "const geometry=u.getClientRects().length>0&&p.getClientRects().length>0;"
             + "const matching=u.value===" + JSONObject.quote(SyntheticVaultService.ACCOUNT) + "&&p.value===" + JSONObject.quote(SyntheticVaultService.PASSWORD) + ";"
-            + action + "};</script></body></html>";
+            + action + "};" + delayButton + "</script></body></html>";
     }
     private WebResourceResponse html(String body) { return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(body.getBytes(StandardCharsets.UTF_8))); }
     private void finish(String outcome) {

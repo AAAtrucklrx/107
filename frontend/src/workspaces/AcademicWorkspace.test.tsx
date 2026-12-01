@@ -176,7 +176,10 @@ test("schedule filters by week, marks overlaps, and opens one course action", as
   expect(screen.getByLabelText("课时划分")).toHaveTextContent("第一节07:50-09:25");
   expect(screen.getByLabelText("课时划分")).toHaveTextContent("第四节15:55-18:20");
   expect(screen.getAllByLabelText("与同时间课程重叠")).toHaveLength(2);
-  expect(screen.getByText("待确认的排课")).toBeInTheDocument();
+  expect(screen.getByText("暂无排课时间")).toBeVisible();
+  expect(screen.getByText("可能是 MOOC 或实践课，记得按课程要求参加并完成。")).toBeVisible();
+  expect(screen.queryByText("查看排课信息")).not.toBeInTheDocument();
+  expect(screen.queryByText("时间待定")).not.toBeInTheDocument();
 
   await user.click(screen.getByRole("button", { name: /数据结构A/ }));
   expect(screen.getByRole("dialog")).toHaveTextContent("周一 07:50-09:25");
@@ -457,7 +460,7 @@ test("phone day view follows official date overrides and never calls uncertain a
   expect(screen.getByRole("region", { name: "当天课程" })).toHaveTextContent("合成数字电路实验");
   await userEvent.click(screen.getByRole("button", { name: /10月27日/ }));
   expect(screen.getByRole("region", { name: "当天课程" })).toHaveTextContent("当天暂无可确认课程");
-  expect(screen.getByRole("region", { name: "当天课程" })).toHaveTextContent("仍有 1 门课程排课待确认");
+  expect(screen.getByRole("region", { name: "当天课程" })).toHaveTextContent("另有 1 门课程暂无排课时间");
   expect(screen.queryByText(/今天没课|今日无课/)).not.toBeInTheDocument();
 });
 

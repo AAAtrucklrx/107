@@ -12,7 +12,7 @@ export interface SchoolSavedAccountState {
   saveResult?: SchoolSaveResult;
 }
 export interface SchoolLoginBridge {
-  open(options?: { automatic?: boolean; expectedStudentId?: string }): Promise<void>;
+  open(options?: { automatic?: boolean; allowAutoSubmit?: boolean; expectedStudentId?: string }): Promise<void>;
   recover?(options: { expectedStudentId: string }): Promise<SchoolRecoveryResult>;
   /** Presence only. Account passwords never cross the native bridge. */
   savedAccount?(): Promise<SchoolSavedAccountState>;
@@ -29,6 +29,7 @@ export interface LoginSnapshot {
   offline?: boolean;
   verifying?: boolean;
   schoolSyncUnavailable?: boolean;
+  schoolRecoveryStopped?: boolean;
   error?: string;
   schoolLoginError?: string;
 }
@@ -67,9 +68,18 @@ export class MobileLoginController {
   private checking?: Promise<void>;
   private recovery?: Promise<void>;
   private schoolPreparation?: Promise<boolean>;
-  // Cancellation and foreground events must not repeatedly submit a saved password.
-  // Only a verified healthy school connection ends this owner's failed episode.
-  private automaticAttempted = new Map<string, "interaction_required" | "unavailable">();
+  private interactionRequired = new Map<string, string>();
+  private manualAutoAttempted = new Set<string>();
+  private recoveryAttempts = new Map<string, { count: number; nextAt: number }>();
+  private retryTimer?: ReturnType<typeof setTimeout>;
+  private networkOnline = true;
+  private networkType?: string;
+  private networkRevision = 0;
+  private wakePending = false;
+  private automaticDisabled = false;
+  private credentialConsentRevision = 0;
+  private unownedManualAttempted = false;
+  private recoveryPauseRevision = 0;
   private expectedStudentId?: string;
   private automatic = false;
   // undefined: initial native read pending; null: its bounded reads failed.
@@ -78,9 +88,78 @@ export class MobileLoginController {
   constructor(private readonly dependencies: LoginDependencies) {
     dependencies.tokens.refreshAccess = () => this.refreshAccess();
   }
+  private clearRetry(): void {
+    clearTimeout(this.retryTimer); this.retryTimer = undefined;
+  }
+  private scheduleRecoveryCheck(epoch: number, nextAt: number): void {
+    if (!this.networkOnline || this.appActive !== true || this.automaticDisabled) return;
+    this.clearRetry();
+    this.retryTimer = setTimeout(() => {
+      this.retryTimer = undefined;
+      if (epoch === this.epoch) void this.checkConnections({ force: true });
+    }, Math.max(0, nextAt - Date.now()));
+  }
+  private clearRecovery(owner: string): void {
+    this.interactionRequired.delete(owner);
+    this.manualAutoAttempted.delete(owner);
+    this.recoveryAttempts.delete(owner);
+    this.clearRetry();
+  }
+  private resumePendingCheck(): void {
+    if (!this.wakePending || this.checking || this.recovery || !this.networkOnline || this.appActive !== true) return;
+    this.wakePending = false;
+    void this.checkConnections({ force: true });
+  }
+  setNetworkOnline(online: boolean, connectionType?: string): void {
+    const changed = online !== this.networkOnline || (online && !!connectionType
+      && this.networkType !== undefined && connectionType !== this.networkType);
+    this.networkOnline = online;
+    if (connectionType) this.networkType = connectionType;
+    if (changed) this.networkRevision++;
+    if (!online) {
+      if (changed) this.recoveryPauseRevision++;
+      this.clearRetry();
+      if (this.recovery && this.windowOpen) {
+        this.windowOpen = false; this.abort?.abort();
+        this.schoolPreparation = this.settleSchoolWindow(this.epoch);
+      }
+      if (this.snapshot.phase === "ready") this.update({ ...this.snapshot, offline: true, verifying: false });
+    } else if (changed) {
+      // Recheck the backend immediately. An ambiguous submission still observes its cooldown.
+      this.wakePending = true;
+      this.resumePendingCheck();
+    }
+  }
+  /** Runtime API observations share the same server/session-first recovery path. */
+  async schoolDisconnected(): Promise<void> {
+    if (!this.dependencies.tokens.record || this.snapshot.phase !== "ready") return;
+    await this.checkConnections({ force: true });
+  }
+  async disableAutomaticLogin(): Promise<void> {
+    // Block before awaiting native deletion: consent reads and late exchanges lose authority.
+    this.automaticDisabled = true;
+    this.credentialConsentRevision++;
+    const epoch = this.next();
+    this.windowOpen = false;
+    this.update({ ...this.snapshot, verifying: false });
+    if (!this.dependencies.school.forgetSavedAccount) throw new Error("本机自动登录设置暂不可用，请重试。");
+    await this.dependencies.school.forgetSavedAccount();
+    if (epoch === this.epoch) {
+      // Deletion cancels the old attempt, but later Cookie-only recovery needs no
+      // password consent. Native deletion/close has completed before reopening it.
+      this.automaticDisabled = false;
+      const record = this.dependencies.tokens.record;
+      if (record) {
+        this.clearRecovery(record.owner);
+        this.update({ phase: "ready", session: record.session });
+      }
+    }
+  }
   setAppActive(active: boolean | null | undefined): void {
     const previous = this.appActive;
     this.appActive = active;
+    if (!active && previous === true) this.recoveryPauseRevision++;
+    if (!active) this.clearRetry();
     if (!active && this.recovery && this.automatic && this.windowOpen) {
       this.windowOpen = false;
       this.abort?.abort();
@@ -91,7 +170,11 @@ export class MobileLoginController {
       this.update({ ...this.snapshot, verifying: false, schoolSyncUnavailable: true });
     }
     // The native initial-state result may arrive after an otherwise finished check.
-    if (active && this.lastCheck) void this.checkConnections({ force: previous === null });
+    if (active && this.lastCheck) {
+      if (previous === false && (this.recovery || this.checking)) this.wakePending = true;
+      this.resumePendingCheck();
+      void this.checkConnections({ force: previous === null || previous === false });
+    }
   }
   async refreshAccess(): Promise<boolean> {
     if (this.rotation) return this.rotation;
@@ -130,8 +213,11 @@ export class MobileLoginController {
     if (this.windowOpen || this.recovery) return;
     if (!["ready", "booting", "login"].includes(this.snapshot.phase)) return;
     if (this.checking) return this.checking;
-    const run = this.checkOnline(!!options.force); this.checking = run;
-    try { await run; } finally { if (this.checking === run) this.checking = undefined; }
+    const run = Promise.resolve().then(() => this.checkOnline(!!options.force)); this.checking = run;
+    try { await run; } finally {
+      if (this.checking === run) this.checking = undefined;
+      this.resumePendingCheck();
+    }
   }
   waitForConnectionCheck(signal?: AbortSignal): Promise<void> {
     const pending = this.checking;
@@ -148,7 +234,15 @@ export class MobileLoginController {
     const { tokens, request } = this.dependencies; if (!tokens.record) return;
     const epoch = this.epoch;
     const owner = tokens.record.owner;
-    const current = () => epoch === this.epoch && tokens.record?.owner === owner;
+    if (!this.networkOnline) {
+      this.update(tokens.record.offline_expires_at > Date.now() / 1000
+        ? { phase: "ready", session: tokens.record.session, offline: true, verifying: false }
+        : { phase: "login", error: "本机身份验证已过期，请联网后重试。" });
+      return;
+    }
+    if (this.appActive === false) return;
+    const networkRevision = this.networkRevision;
+    const current = () => epoch === this.epoch && tokens.record?.owner === owner && networkRevision === this.networkRevision;
     let checkingSchool = false;
     let renewalAttempted = false;
     const renewAccess = () => { renewalAttempted = true; return this.refreshAccess(); };
@@ -189,17 +283,18 @@ export class MobileLoginController {
       if (current()) {
         this.lastCheck = { owner, apiBase: this.dependencies.apiBase, finishedAt: Date.now(), success: !!session.jw_session };
         if (session.jw_session) {
-          this.automaticAttempted.delete(owner);
+          this.clearRecovery(owner);
           this.update({ phase: "ready", session });
         } else {
           // Keep the existing restoring state until the local path is scheduled.
           this.update({ phase: "ready", session, verifying: true });
           const scheduled = session.connections?.jw.status === "reconnect_required" && this.restoreSchoolOnce(owner, epoch);
           if (!scheduled) {
-            const waitingForActivity = !!this.dependencies.school.recover && !this.automaticAttempted.has(owner)
+            const waitingForActivity = !!this.dependencies.school.recover && !this.interactionRequired.has(owner)
               && session.connections?.jw.status === "reconnect_required" && this.appActive !== true && this.appActive !== null;
             this.update({ phase: "ready", session, verifying: waitingForActivity,
-              schoolSyncUnavailable: this.automaticAttempted.get(owner) === "unavailable"
+              error: this.interactionRequired.get(owner),
+              schoolSyncUnavailable: ((this.recoveryAttempts.get(owner)?.count ?? 0) > 0 && !this.interactionRequired.has(owner))
                 || (!!this.dependencies.school.recover && this.appActive === null) });
           }
         }
@@ -210,10 +305,21 @@ export class MobileLoginController {
       this.lastCheck = { owner, apiBase: this.dependencies.apiBase, finishedAt: Date.now(), success: false };
       const record = tokens.record;
       const code = error && typeof error === "object" && "code" in error ? error.code : undefined;
-      const offline = !checkingSchool || code === "OFFLINE" || code === "NETWORK_ERROR";
+      // The backend's school probe can fail before checking the local profile.
+      // A fresh school session from this phone can still be accepted by authorize.
+      if (checkingSchool && code === "SCHOOL_UNAVAILABLE" && record) {
+        this.update({ phase: "ready", session: record.session, schoolSyncUnavailable: true,
+          error: this.interactionRequired.get(owner) ?? "学校暂时无法同步，显示上次数据。" });
+        this.restoreSchoolOnce(owner, epoch);
+        return;
+      }
+      // A metadata/refresh 5xx is a service failure, not evidence that this
+      // device lost its network. Keep the same classification at every stage.
+      const offline = code === "OFFLINE" || code === "NETWORK_ERROR";
       if (record && record.offline_expires_at > Date.now() / 1000) this.update({ phase: "ready", session: record.session, offline,
-        schoolSyncUnavailable: checkingSchool,
-        error: checkingSchool && !offline ? "学校暂时无法同步，显示上次数据。" : "暂时无法同步，显示本机保存的数据。" });
+        schoolSyncUnavailable: !offline,
+        error: offline ? "暂时无法同步，显示本机保存的数据。"
+          : checkingSchool ? "学校暂时无法同步，显示上次数据。" : "连接服务暂时不可用，显示本机保存的数据。" });
       else this.update({ phase: "login", error: "本机身份验证已过期，请联网后重试。" });
     }
   }
@@ -221,58 +327,75 @@ export class MobileLoginController {
   private restoreSchoolOnce(owner: string, epoch: number): boolean {
     const { school, tokens } = this.dependencies;
     const current = () => epoch === this.epoch && tokens.record?.owner === owner
-      && this.snapshot.phase === "ready" && !this.windowOpen && this.appActive === true;
-    if (!school.recover || this.recovery || this.automaticAttempted.has(owner) || !current()) return false;
+      && this.snapshot.phase === "ready" && !this.windowOpen && this.appActive === true && this.networkOnline;
+    const attempts = this.recoveryAttempts.get(owner);
+    if (!school.recover || this.recovery || this.automaticDisabled || this.interactionRequired.has(owner) || !current()) return false;
+    if (attempts && Date.now() < attempts.nextAt) {
+      this.scheduleRecoveryCheck(epoch, attempts.nextAt);
+      return false;
+    }
+    this.clearRetry();
     this.update({ phase: "ready", session: this.snapshot.session, verifying: true });
     // Schedule after installing the single-flight marker, including instant native results.
     const run = Promise.resolve().then(() => this.recoverSchool(owner, epoch));
     this.recovery = run;
-    void run.finally(() => { if (this.recovery === run) this.recovery = undefined; });
+    void run.finally(() => {
+      if (this.recovery === run) this.recovery = undefined;
+      this.resumePendingCheck();
+    });
     return true;
   }
 
   private async recoverSchool(owner: string, epoch: number): Promise<void> {
     const { school, tokens } = this.dependencies;
     const current = () => epoch === this.epoch && tokens.record?.owner === owner;
-    let result: SchoolRecoveryResult | undefined;
-    let started = false;
+    const pauseRevision = this.recoveryPauseRevision;
+    const count = (this.recoveryAttempts.get(owner)?.count ?? 0) + 1;
     try {
       // Startup/foreground cleanup must finish before another native session begins.
-      if (this.schoolPreparation && !await this.schoolPreparation) return;
-      if (!current() || !this.appActive || this.schoolLoginError) return;
+      if (this.schoolPreparation && !await this.schoolPreparation && current()) {
+        this.schoolPreparation = this.settleSchoolWindow(epoch);
+        if (!await this.schoolPreparation) {
+          if (current()) this.recoveryAttempts.set(owner, { count, nextAt: 0 });
+          return;
+        }
+      }
+      if (!current() || !this.appActive || !this.networkOnline || this.automaticDisabled) return;
       const expectedStudentId = tokens.record?.session.principal.id;
       if (!expectedStudentId || !school.recover) return;
       this.expectedStudentId = expectedStudentId;
       this.automatic = true;
       this.abort = new AbortController();
       this.windowOpen = true;
-      started = true;
-      result = await school.recover({ expectedStudentId });
+      this.recoveryAttempts.set(owner, { count, nextAt: 0 });
+      const result = await school.recover({ expectedStudentId });
       if (!current()) return;
-      if (result.passwordSubmitted || result.outcome === "interaction_required") {
-        this.automaticAttempted.set(owner, result.outcome === "interaction_required" ? "interaction_required" : "unavailable");
+      // A known background cancellation before submission is not a failed login.
+      if (result.outcome === "not_started" && !result.passwordSubmitted && pauseRevision !== this.recoveryPauseRevision) {
+        if (count === 1) this.recoveryAttempts.delete(owner);
+        else this.recoveryAttempts.set(owner, { count: count - 1, nextAt: Date.now() });
       }
-      if (result.outcome === "landed" && this.appActive && this.windowOpen) {
+      if (result.outcome === "interaction_required") {
+        this.interactionRequired.set(owner, "请打开学校验证完成登录、验证码或账号密码确认。");
+      }
+      if (result.outcome === "landed" && this.appActive && this.networkOnline && this.windowOpen) {
         this.landedUrl = JW;
         await this.exchange();
       } else {
         this.windowOpen = false; // Native non-success results have already closed their session.
         this.lastCheck = { owner, apiBase: this.dependencies.apiBase, finishedAt: Date.now(), success: false };
-        this.update({ phase: "ready", session: tokens.record!.session, verifying: true,
-          schoolSyncUnavailable: result.outcome !== "interaction_required" });
+        const session = this.snapshot.session;
+        const interaction = result.outcome === "interaction_required";
+        this.update({ phase: "ready", session: interaction && session ? { ...session, jw_session: false } : session, verifying: true,
+          schoolSyncUnavailable: !interaction, error: interaction ? undefined : "学校暂时无法同步，将自动重试。" });
       }
     } catch (error) {
       if (!current()) return;
       const code = error && typeof error === "object" && "code" in error ? error.code : undefined;
-      const status = error && typeof error === "object" && "status" in error ? error.status : undefined;
-      const interaction = status === 401 || (typeof code === "string" && [
-        "SCHOOL_IDENTITY_REQUIRED", "SCHOOL_IDENTITY_MISMATCH", "SCHOOL_SESSION_REQUIRED",
-        "MISSING_TGC", "SCHOOL_SESSION_INVALID", "SCHOOL_IDENTITY_UNAVAILABLE", "MOBILE_CODE_INVALID",
-      ].includes(code));
-      // An IPC failure cannot prove that a password was never submitted.
-      if ((started && !result) || result?.passwordSubmitted || interaction) this.automaticAttempted.set(owner, interaction ? "interaction_required" : "unavailable");
+      const interaction = code === "SCHOOL_IDENTITY_MISMATCH";
+      if (interaction) this.interactionRequired.set(owner, message(error));
       this.lastCheck = { owner, apiBase: this.dependencies.apiBase, finishedAt: Date.now(), success: false };
-      this.update({ phase: "ready", session: tokens.record!.session, verifying: true, schoolSyncUnavailable: !interaction,
+      this.update({ phase: "ready", session: this.snapshot.session, verifying: true, schoolSyncUnavailable: !interaction,
         error: interaction ? message(error) : "学校暂时无法同步，本机数据仍可查看。" });
     } finally {
       if (current()) {
@@ -283,7 +406,13 @@ export class MobileLoginController {
           this.pending = false;
           this.automatic = false;
           this.recovery = undefined;
-          this.update({ ...this.snapshot, verifying: false });
+          const attempts = this.recoveryAttempts.get(owner);
+          if (attempts?.nextAt === 0 && this.lastCheck?.success === false && !this.interactionRequired.has(owner)) {
+            attempts.nextAt = Date.now() + Math.min(300_000, 30_000 * 2 ** Math.min(attempts.count - 1, 4));
+            this.scheduleRecoveryCheck(epoch, attempts.nextAt);
+          }
+          this.update({ ...this.snapshot, verifying: false, offline: !this.networkOnline || this.snapshot.offline,
+            error: this.interactionRequired.get(owner) ?? this.snapshot.error });
         }
       }
     }
@@ -294,15 +423,19 @@ export class MobileLoginController {
     return () => { this.listeners.delete(listener); };
   };
   private update(snapshot: LoginSnapshot): void {
-    this.snapshot = { ...snapshot, schoolLoginError: this.schoolLoginError };
+    const owner = this.dependencies.tokens.record?.owner;
+    const stopped = this.automaticDisabled || (!!owner && this.interactionRequired.has(owner));
+    this.snapshot = { ...snapshot, schoolLoginError: this.schoolLoginError,
+      schoolRecoveryStopped: snapshot.phase === "ready" && !snapshot.verifying && !snapshot.session?.jw_session && stopped };
     this.listeners.forEach((listener) => listener());
   }
   private next(): number {
-    // Replacing a running native operation loses its submission outcome. Only a
-    // known background-close result can safely leave the automatic budget unused.
+    this.clearRetry(); this.wakePending = false;
+    // A superseded native operation may have submitted just before its close.
     if (this.recovery && this.automatic && this.dependencies.tokens.record) {
       const owner = this.dependencies.tokens.record.owner;
-      if (!this.automaticAttempted.has(owner)) this.automaticAttempted.set(owner, "unavailable");
+      const attempts = this.recoveryAttempts.get(owner);
+      if (attempts?.nextAt === 0) attempts.nextAt = Date.now() + 30_000;
     }
     this.epoch += 1;
     this.abort?.abort();
@@ -352,6 +485,9 @@ export class MobileLoginController {
       const preparing = this.settleSchoolWindow(epoch);
       this.schoolPreparation = preparing;
       const token = await this.dependencies.tokens.restore(this.dependencies.apiBase);
+      // Storage can finish after logout, cancellation or a newer login starts.
+      // Its result must not publish a ready screen or schedule another check.
+      if (epoch !== this.epoch) return;
       if (this.dependencies.tokens.record) {
         const record = this.dependencies.tokens.record;
         if (record.offline_expires_at > Date.now() / 1000) this.update({ phase: "ready", session: record.session, verifying: true });
@@ -402,7 +538,18 @@ export class MobileLoginController {
           return;
         }
       }
-      await this.dependencies.school.open({ automatic: this.automatic, expectedStudentId: this.expectedStudentId });
+      const owner = this.dependencies.tokens.record?.owner;
+      const allowAutoSubmit = !this.automaticDisabled && (owner
+        ? !this.interactionRequired.has(owner) && !this.manualAutoAttempted.has(owner)
+          && !(Date.now() < (this.recoveryAttempts.get(owner)?.nextAt ?? 0))
+        : !this.unownedManualAttempted);
+      // Reserve before crossing the bridge: cancellation can lose the submit outcome.
+      // Reopening a challenged/failed window may fill, but cannot submit again.
+      if (allowAutoSubmit) {
+        if (owner) this.manualAutoAttempted.add(owner);
+        else this.unownedManualAttempted = true;
+      }
+      await this.dependencies.school.open({ automatic: this.automatic, allowAutoSubmit, expectedStudentId: this.expectedStudentId });
       if (epoch !== this.epoch) return;
       this.windowOpen = true;
       if (this.landedUrl) await this.exchange();
@@ -428,12 +575,14 @@ export class MobileLoginController {
     if (this.pending) return;
     const epoch = this.epoch;
     const automatic = this.automatic;
-    const current = () => epoch === this.epoch && this.windowOpen && (!automatic || this.appActive === true);
+    const consentRevision = this.credentialConsentRevision;
+    const current = () => epoch === this.epoch && this.windowOpen && (!automatic || (this.appActive === true && this.networkOnline && !this.automaticDisabled));
     const { school, cookies, tokens, request } = this.dependencies;
     const owner = tokens.record?.owner;
     // A verified same-account write survives school-window cancellation. Explicit
     // logout still invalidates it through TokenStore's own revision and cleared owner.
-    const commitCurrent = automatic ? () => tokens.record?.owner === owner : current;
+    const commitCurrent = automatic ? () => tokens.record?.owner === owner && !this.automaticDisabled
+      && consentRevision === this.credentialConsentRevision : current;
     this.pending = true;
     this.update(automatic ? { phase: "ready", session: tokens.record?.session, verifying: true } : { phase: "authorizing" });
     let issued: string | null = null;
@@ -467,12 +616,12 @@ export class MobileLoginController {
       if (this.expectedStudentId && session.jw_identity.student_id !== this.expectedStudentId) {
         throw Object.assign(new Error("学校账号与当前账号不一致。如需切换账号，请先退出登录。"), { code: "SCHOOL_IDENTITY_MISMATCH" });
       }
-      const stored = result.session_version === 2 && this.dependencies.apiBase ? await tokens.authenticateBundle(result, this.dependencies.apiBase, commitCurrent) : await tokens.authenticate(issued, commitCurrent);
+      const stored = result.session_version === 2 && this.dependencies.apiBase ? await tokens.authenticateBundle(result, this.dependencies.apiBase, commitCurrent, automatic) : await tokens.authenticate(issued, commitCurrent);
       if (!stored || !commitCurrent()) return;
       committed = true;
       if (epoch !== this.epoch) return;
       if (automatic && owner) {
-        this.automaticAttempted.delete(owner);
+        this.clearRecovery(owner);
         this.lastCheck = { owner, apiBase: this.dependencies.apiBase, finishedAt: Date.now(), success: true };
       }
       this.update(automatic ? { phase: "ready", session, verifying: true } : { phase: "welcome", session });
@@ -486,7 +635,9 @@ export class MobileLoginController {
       if (epoch !== this.epoch) return;
       this.windowOpen = false;
       issued = null;
-      if (tokens.record) this.automaticAttempted.delete(tokens.record.owner);
+      if (tokens.record) this.clearRecovery(tokens.record.owner);
+      if (!automatic) this.automaticDisabled = false;
+      this.unownedManualAttempted = false;
       this.update({ phase: "ready", session });
     } catch (error) {
       if (!committed && issued && tokens.value === issued) await tokens.clear();
@@ -500,6 +651,7 @@ export class MobileLoginController {
   }
 
   async cancel(): Promise<void> {
+    if (this.automaticDisabled && this.snapshot.phase === "ready") return;
     const hadWelcome = this.snapshot.phase === "welcome";
     const epoch = this.next();
     this.windowOpen = false;

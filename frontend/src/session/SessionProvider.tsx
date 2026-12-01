@@ -56,6 +56,7 @@ interface SessionContextValue {
   enterAnonymous: () => void;
   retryMobile: () => void;
   beforeChatSend?: (signal?: AbortSignal) => Promise<void>;
+  disableAutomaticLogin: () => Promise<void>;
 }
 
 const SessionContext = createContext<SessionContextValue | null>(null);
@@ -203,6 +204,8 @@ export function SessionProvider({ children, onNavigate }: { children: ReactNode;
     });
     const expired = (event: Event) => { personalCache.deactivate(); setSession(null); void mobileController.expired((event as CustomEvent<{ message?: string }>).detail?.message).catch(() => { if (!disposed) setError("安全凭据清理失败，请重启后重新登录。"); }); };
     window.addEventListener("xiaowo:mobile-auth-expired", expired);
+    const disconnected = () => { if (!disposed) void mobileController.schoolDisconnected(); };
+    window.addEventListener("xiaowo:school-disconnected", disconnected);
     document.documentElement.dataset.mobile = "true";
     void attachMobileLifecycle(mobileController, (online) => {
       if (!disposed) {
@@ -221,6 +224,7 @@ export function SessionProvider({ children, onNavigate }: { children: ReactNode;
       unsubscribe();
       detach?.();
       window.removeEventListener("xiaowo:mobile-auth-expired", expired);
+      window.removeEventListener("xiaowo:school-disconnected", disconnected);
       delete document.documentElement.dataset.mobile;
     };
   }, [mobileController, onNavigate, reload, acceptPersonalSession, personalCache, loadMobileConfig]);
@@ -293,5 +297,6 @@ export function SessionProvider({ children, onNavigate }: { children: ReactNode;
     enterAnonymous: () => { if (mobileController?.snapshot.phase === "ready") setLoginOpen(false); else { personalCache.deactivate(); void mobileController?.anonymous(); } },
     retryMobile: () => { void mobileController?.initialize(); },
     beforeChatSend: mobileController ? beforeChatSend : undefined,
+    disableAutomaticLogin: () => mobileController?.disableAutomaticLogin() ?? Promise.resolve(),
   }}><PersonalDataProvider store={personalCache}>{children}</PersonalDataProvider></SessionContext.Provider>;
 }

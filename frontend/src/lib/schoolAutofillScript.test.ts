@@ -81,6 +81,61 @@ function submit(method: "button" | "enter") {
 }
 function captures() { return messages.filter(message => message.kind === "capture"); }
 
+function fill(submit = true) {
+  for (const listener of replies) listener({ data: JSON.stringify({ kind: "fill", nonce: "synthetic-document",
+    username: "SYNTHETIC_SAVED", password: "SYNTHETIC_SAVED_PASSWORD", submit }) });
+}
+
+test.each(['disabled', 'absent'])("fills before the %s submit button becomes usable, then submits once", async state => {
+  const button = document.querySelector<HTMLButtonElement>('#submitBtn')!;
+  const clicked = vi.fn(); button.addEventListener('click', clicked);
+  if (state === 'disabled') button.disabled = true; else button.remove();
+  install();
+  expect(messages.some(message => message.kind === 'ready')).toBe(true);
+  fill();
+  expect(username().value).toBe('SYNTHETIC_SAVED');
+  expect(password().value).toBe('SYNTHETIC_SAVED_PASSWORD');
+  expect(clicked).not.toHaveBeenCalled();
+  expect(messages.some(message => message.kind === 'submitted')).toBe(false);
+  button.disabled = false; document.querySelector('form')!.append(button);
+  await vi.waitFor(() => expect(clicked).toHaveBeenCalledOnce());
+  button.disabled = true; button.disabled = false; fill();
+  await Promise.resolve();
+  expect(clicked).toHaveBeenCalledOnce();
+  expect(captures()).toHaveLength(1);
+});
+
+test.each(['captcha', 'error', 'changed fields', 'replaced form', 'revoked'])("stops a pending automatic submit after %s", async change => {
+  const button = document.querySelector<HTMLButtonElement>('#submitBtn')!;
+  button.disabled = true;
+  const clicked = vi.fn(); button.addEventListener('click', clicked);
+  install(); fill();
+  expect(username().value).toBe('SYNTHETIC_SAVED');
+  if (change === 'captcha') document.body.insertAdjacentHTML('beforeend', '<input id="captcha">');
+  if (change === 'error') document.body.insertAdjacentHTML('beforeend', '<div id="login-error-msg">密码错误</div>');
+  if (change === 'changed fields') password().value = 'MANUAL_EDIT';
+  if (change === 'replaced form') document.body.innerHTML = form;
+  if (change === 'revoked') window.eval('window.__xiaowoSchoolAutofill.remember(false)');
+  button.disabled = false;
+  await Promise.resolve();
+  expect(clicked).not.toHaveBeenCalled();
+  expect(messages.some(message => message.kind === 'submitted')).toBe(false);
+});
+
+test('repeated installation cannot repeat a saved-password submission', () => {
+  const clicked = vi.fn(); document.querySelector('#submitBtn')!.addEventListener('click', clicked);
+  install(); fill(); install(); fill();
+  expect(clicked).toHaveBeenCalledOnce();
+});
+
+test('a delayed fill reply cannot overwrite or resubmit an early manual submission', () => {
+  const clicked = vi.fn(); document.querySelector('#submitBtn')!.addEventListener('click', clicked);
+  install(); submit('button'); fill();
+  expect(username().value).toBe('SYNTHETIC_A');
+  expect(clicked).toHaveBeenCalledOnce();
+  expect(captures()).toHaveLength(1);
+});
+
 test.each(["button", "enter"] as const)("captures a masked school password on %s submission", method => {
   install();
   submit(method);
@@ -192,4 +247,33 @@ test("ignores a hidden password input from an unrelated form", () => {
   install();
   submit("button");
   expect(captures()).toEqual([expect.objectContaining({ password: "SYNTHETIC_PASSWORD_ONLY" })]);
+});
+
+
+test("waits for a late CAS form rather than reporting human verification at twelve seconds", async () => {
+  vi.useFakeTimers();
+  try {
+    document.body.replaceChildren();
+    install();
+    await vi.advanceTimersByTimeAsync(13_000);
+    expect(messages).toEqual([]);
+    document.body.innerHTML = form;
+    await Promise.resolve();
+    expect(messages.map(message => message.kind)).toEqual(["ready"]);
+  } finally { vi.useRealTimers(); }
+});
+
+test("checks only the visible trust-device box with local consent", async () => {
+  document.body.insertAdjacentHTML("beforeend", `
+    <label><input class="ant-checkbox-input" type="checkbox">其他选项</label>
+    <label><input id="trust-device" class="ant-checkbox-input" type="checkbox">信任此设备</label>`);
+  install();
+  expect(document.querySelector<HTMLInputElement>("#trust-device")!.checked).toBe(true);
+  expect(document.querySelector<HTMLInputElement>(".ant-checkbox-input")!.checked).toBe(false);
+});
+
+test("an unrelated information alert does not prevent autofill", () => {
+  document.body.insertAdjacentHTML("beforeend", '<div role="alert">系统通知</div>');
+  install();
+  expect(messages.map(message => message.kind)).toEqual(["ready"]);
 });

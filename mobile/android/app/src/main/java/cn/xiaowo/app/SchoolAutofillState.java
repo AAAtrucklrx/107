@@ -17,6 +17,7 @@ final class SchoolAutofillState {
         this.expectedStudentId=expectedStudentId==null?"":expectedStudentId.trim();
     }
     String navigate(String url) { documentUrl=url==null?"":url;nonce=UUID.randomUUID().toString();return nonce; }
+    String syncDocument(String url) { return documentUrl.equals(url) ? nonce : navigate(url); }
     String nonce() { return nonce; }
     boolean accepts(String origin, boolean mainFrame, String currentUrl, String suppliedNonce) {
         return active && mainFrame && nonce.equals(suppliedNonce) && !nonce.isEmpty()
@@ -24,8 +25,11 @@ final class SchoolAutofillState {
             && documentUrl.equals(currentUrl);
     }
     boolean offer(String savedStudentId) {
-        if(!active || !remember || offered || !sameOwner(savedStudentId)) return false;
+        if(!canRecover(savedStudentId) || offered) return false;
         offered=true;return true;
+    }
+    boolean canRecover(String savedStudentId) {
+        return active && remember && sameOwner(savedStudentId);
     }
     boolean automatic() { return active && automatic; }
     void stopAutomatic() { automatic=false; }

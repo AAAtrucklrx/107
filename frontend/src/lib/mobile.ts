@@ -34,6 +34,8 @@ export async function attachMobileLifecycle(
   const handles: PluginListenerHandle[] = [];
   let disposed = false;
   let activityRevision = 0;
+  let networkRevision = 0;
+  let connectionMonitor: ReturnType<typeof setInterval> | undefined;
   let stateRead: Promise<void> | undefined;
   let stateTimeout: ReturnType<typeof setTimeout> | undefined;
   const readNativeActivity = (retry = false): Promise<void> => {
@@ -66,6 +68,7 @@ export async function attachMobileLifecycle(
   // Visibility is a wake-up hint only: a WebView can remain visible in the background.
   const recheckActivity = () => { void readNativeActivity(); };
   const removeActivityFallback = () => {
+    clearInterval(connectionMonitor);
     clearTimeout(stateTimeout);
     window.removeEventListener("focus", recheckActivity);
     document.removeEventListener("visibilitychange", recheckActivity);
@@ -77,10 +80,10 @@ export async function attachMobileLifecycle(
     handles.push(await SchoolLogin.addListener("retry", () => { void controller.retry(); }));
     handles.push(await Network.addListener("networkStatusChange", (status) => {
       if (disposed) return;
-      const restored = !connected && status.connected;
+      networkRevision++;
       connected = status.connected;
+      controller.setNetworkOnline?.(connected, status.connectionType);
       onNetwork(connected);
-      if (restored) void controller.checkConnections?.();
     }));
     handles.push(await CapacitorApp.addListener("appStateChange", ({ isActive }) => {
       if (disposed) return;
@@ -113,8 +116,16 @@ export async function attachMobileLifecycle(
       else if (window.location.pathname !== "/") navigate("/");
       else void CapacitorApp.minimizeApp();
     }));
-    connected = (await Network.getStatus()).connected;
+    const initialNetworkRevision = networkRevision;
+    const initialNetwork = await Network.getStatus();
+    if (initialNetworkRevision === networkRevision) {
+      connected = initialNetwork.connected;
+      controller.setNetworkOnline?.(connected, initialNetwork.connectionType);
+    }
     onNetwork(connected);
+    // App-wide observation: no workspace visit is needed. The controller owns
+    // foreground, cooldown, retry and single-flight decisions.
+    connectionMonitor = setInterval(() => { if (!disposed) void controller.checkConnections?.(); }, 60_000);
     const launch = await CapacitorApp.getLaunchUrl();
     if (launch) {
       const path = mobileDeepLinkPath(launch.url);

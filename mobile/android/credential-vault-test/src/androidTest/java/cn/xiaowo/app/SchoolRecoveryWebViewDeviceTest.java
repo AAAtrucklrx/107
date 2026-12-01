@@ -22,13 +22,20 @@ import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public class SchoolRecoveryWebViewDeviceTest {
-    @Test public void detachedServiceBrowserReusesSyntheticSchoolStateWithoutPassword() throws Exception {
+    @Test public void enabledRecoveryReusesSyntheticSchoolStateWithoutSubmittingPassword() throws Exception {
         Bundle result = run("sso");
         assertEquals(result.toString(), "landed", result.getString("outcome"));
         assertTrue("A landing must retain the session for the backend identity exchange", result.getBoolean("landedActive"));
         assertTrue(result.getBoolean("syntheticCookieAvailable"));
         assertTrue(result.getBoolean("statusAccepted"));
         assertTrue(result.getBoolean("activeAfterStatus"));
+        assertEquals(0, result.getInt("submissions"));
+        assertFalse(result.getBoolean("passwordSubmitted"));
+    }
+    @Test public void savedSchoolCookiesWithoutAutoLoginConsentReconnectWithoutPassword() throws Exception {
+        Bundle result = run("sso-no-account");
+        assertEquals(result.toString(), "landed", result.getString("outcome"));
+        assertTrue(result.getBoolean("landedActive"));
         assertEquals(0, result.getInt("submissions"));
         assertFalse(result.getBoolean("passwordSubmitted"));
     }
@@ -45,6 +52,13 @@ public class SchoolRecoveryWebViewDeviceTest {
         assertTrue("The actual script must fill both synthetic fields", result.getBoolean("matching"));
         assertEquals(1, result.getInt("submissions"));
         assertTrue(result.getBoolean("passwordSubmitted"));
+    }
+    @Test public void realWebViewFillsWhileButtonDisabledAndSubmitsOnlyAfterEnabled() throws Exception {
+        Bundle result = run("delayed-button");
+        assertEquals(result.toString(), "landed", result.getString("outcome"));
+        assertTrue("Filling must precede submit readiness", result.getBoolean("filledWhileDisabled"));
+        assertTrue(result.getBoolean("matching"));
+        assertEquals(1, result.getInt("submissions"));
     }
     @Test public void detachedServiceBrowserStopsAtChallengeWithoutSubmitting() throws Exception {
         Bundle result = run("challenge");
@@ -73,11 +87,18 @@ public class SchoolRecoveryWebViewDeviceTest {
         assertTrue(result.getBoolean("passwordSubmitted"));
     }
     @Test public void manualSessionFillsSavedAccountWithoutAutomaticSubmission() throws Exception {
-        Bundle result = run("manual");
+        Bundle result = run("manual-fill-only");
         assertEquals(result.toString(), "manual_ready", result.getString("outcome"));
         assertTrue(result.getBoolean("matching"));
         assertEquals(0, result.getInt("submissions"));
         assertFalse(result.getBoolean("passwordSubmitted"));
+    }
+    @Test public void authorizedManualSessionSubmitsSavedAccountOnce() throws Exception {
+        Bundle result = run("manual");
+        assertEquals(result.toString(), "landed", result.getString("outcome"));
+        assertTrue(result.getBoolean("matching"));
+        assertEquals(1, result.getInt("submissions"));
+        assertTrue(result.getBoolean("passwordSubmitted"));
     }
     @Test public void firstManualPasswordLoginSavesAfterOptInAndImmediateNavigation() throws Exception {
         Bundle result = run("manual-first-save");

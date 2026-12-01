@@ -20,7 +20,7 @@ public final class SchoolLoginPlugin extends Plugin {
     }
     SchoolProcessClient client() { return client; }
     @PluginMethod public void open(PluginCall call) {
-        client.open(Boolean.TRUE.equals(call.getBoolean("automatic",false)),call.getString("expectedStudentId"),(data,error)->complete(call,error));
+        client.open(Boolean.TRUE.equals(call.getBoolean("automatic",false)),Boolean.TRUE.equals(call.getBoolean("allowAutoSubmit",false)),call.getString("expectedStudentId"),(data,error)->complete(call,error));
     }
     @PluginMethod public void recover(PluginCall call) {
         client.recover(call.getString("expectedStudentId"),(data,error)->{

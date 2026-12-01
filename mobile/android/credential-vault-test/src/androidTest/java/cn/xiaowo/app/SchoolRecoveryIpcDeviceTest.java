@@ -41,7 +41,7 @@ public class SchoolRecoveryIpcDeviceTest {
             channel.send(2, SchoolProtocol.CLOSE, new Bundle());
             Bundle recovery = channel.await(1);
             assertNull(recovery.getString("error"));
-            assertTrue("Only a cancellation/network failure is possible without network permission", stopped(recovery));
+            assertTrue("Only cancellation, unavailable network or missing local consent is possible", stopped(recovery));
             assertFalse(recovery.getBundle("result").getBoolean("passwordSubmitted"));
             assertNull(channel.await(2).getString("error"));
             assertUnavailableAfterClose(channel, 3);
@@ -59,7 +59,7 @@ public class SchoolRecoveryIpcDeviceTest {
             if (!"not_started".equals(outcome)) {
                 // A provider may reject a no-permission request synchronously before the duplicate is handled.
                 // Such a new attempt is legal only after the previous one completed and released the browser.
-                assertEquals("unavailable", outcome);
+                assertTrue("unavailable".equals(outcome) || "interaction_required".equals(outcome));
                 assertTrue("A second attempt must not finish before the first is released", channel.order(1) < channel.order(2));
             }
             assertFalse(second.getBundle("result").getBoolean("passwordSubmitted"));
@@ -85,7 +85,7 @@ public class SchoolRecoveryIpcDeviceTest {
     private static Bundle identity() { Bundle data = new Bundle(); data.putString("expectedStudentId", SyntheticVaultService.ACCOUNT); return data; }
     private static boolean stopped(Bundle envelope) {
         Bundle result = envelope.getBundle("result");
-        return result != null && ("not_started".equals(result.getString("outcome")) || "unavailable".equals(result.getString("outcome")));
+        return result != null && ("not_started".equals(result.getString("outcome")) || "unavailable".equals(result.getString("outcome")) || "interaction_required".equals(result.getString("outcome")));
     }
     private static void assertUnavailableAfterClose(Channel channel, int firstId) throws Exception {
         Bundle cookies = new Bundle(); cookies.putString("url", "https://jw.ustc.edu.cn/");

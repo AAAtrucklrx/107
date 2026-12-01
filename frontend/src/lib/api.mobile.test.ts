@@ -6,7 +6,7 @@ vi.mock("./mobile", () => ({
   isMobileOnline: () => mobile.online,
   mobileTokens: { get value() { return mobile.token; }, get record() { return mobile.record; }, refreshAccess: mobile.refresh, clear: mobile.clear },
 }));
-import { apiGet, apiMutation, streamRunEvents } from "./api";
+import { apiGet, apiMutation, mobileAuthRequest, streamRunEvents } from "./api";
 
 beforeEach(() => { mobile.native = true; mobile.online = true; mobile.record=null;mobile.refresh.mockReset(); mobile.token = "a".repeat(43); mobile.clear.mockReset(); mobile.clear.mockResolvedValue(undefined); });
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
@@ -128,4 +128,39 @@ test('late 401 from another account does not refresh or erase the new account',a
 test('a school reconnect response leaves the App token intact',async()=>{
  mobile.record={owner:'owner-a'};vi.stubGlobal('fetch',async()=>new Response('{"error":{"code":"YOUNG_AUTH_REQUIRED","message":"请重新连接学校账号"}}',{status:409}));
  await expect(apiGet('/academic/young')).rejects.toMatchObject({status:409});expect(mobile.refresh).not.toHaveBeenCalled();expect(mobile.clear).not.toHaveBeenCalled();
+});
+
+
+test.each([401, 409])('school expiry %s notifies recovery without erasing app identity', async status => {
+  mobile.record = { owner: 'owner-a' };
+  const observed = vi.fn(); window.addEventListener('xiaowo:school-disconnected', observed);
+  try {
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ error: { code: 'SCHOOL_SESSION_EXPIRED', message: '学校未连接' } }), { status }));
+    await expect(apiGet('/academic/overview')).rejects.toMatchObject({ code: 'SCHOOL_SESSION_EXPIRED', status: 409 });
+    expect(observed).toHaveBeenCalledOnce(); expect(mobile.clear).not.toHaveBeenCalled(); expect(mobile.refresh).not.toHaveBeenCalled();
+  } finally { window.removeEventListener('xiaowo:school-disconnected', observed); }
+});
+test.each(['old-owner', 'network'])('%s response does not trigger school credential recovery', async kind => {
+  mobile.record = { owner: 'owner-a' }; const observed = vi.fn(); window.addEventListener('xiaowo:school-disconnected', observed);
+  let finish!: (r: Response) => void; vi.stubGlobal('fetch', () => new Promise<Response>(resolve => { finish = resolve; }));
+  try {
+    const pending = expect(apiGet('/academic/overview')).rejects.toBeDefined();
+    if (kind === 'old-owner') { mobile.record = { owner: 'owner-b' }; mobile.token = 'b'.repeat(43); }
+    finish(new Response(JSON.stringify({ error: { code: kind === 'network' ? 'SCHOOL_UNAVAILABLE' : 'SCHOOL_SESSION_EXPIRED' } }), { status: kind === 'network' ? 503 : 409 }));
+    await pending; expect(observed).not.toHaveBeenCalled();
+  } finally { window.removeEventListener('xiaowo:school-disconnected', observed); }
+});
+
+
+test('school-error normalization does not change the explicit authentication API contract', async () => {
+  mobile.record = { owner: 'owner-a' };
+  vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ error: { code: 'SCHOOL_SESSION_EXPIRED', message: 'expired' } }), { status: 401 }));
+  await expect(mobileAuthRequest('/auth/mobile/session', {}, mobile.token)).rejects.toMatchObject({ status: 401 });
+  expect(mobile.clear).not.toHaveBeenCalled();
+});
+test('legacy credentials still expire when school authentication expires', async () => {
+  mobile.record = null;
+  vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ error: { code: 'SCHOOL_SESSION_EXPIRED', message: 'expired' } }), { status: 401 }));
+  await expect(apiGet('/academic/overview')).rejects.toMatchObject({ status: 401 });
+  expect(mobile.clear).toHaveBeenCalledOnce();
 });

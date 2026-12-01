@@ -14,6 +14,7 @@ import { ProfileWorkspace } from "./workspaces/ProfileWorkspace";
 import { MascotLayer } from "./mascot/MascotLayer";
 import { WallpaperProvider } from "./appearance/WallpaperProvider";
 import { AppearanceProvider } from "./appearance/AppearanceProvider";
+import { AppUpdateNotice, useAppUpdate } from "./update/AppUpdate";
 import type { Workspace } from "./types";
 
 const academicModule = preloadableModule(() => import("./workspaces/AcademicWorkspace"));
@@ -82,6 +83,7 @@ function Application() {
   const { config, session, mobile, mobileState, offline, error, busy, theme, toggleTheme,
     loginOpen, openLogin, closeLogin, reload, demoLogin, logout, demoReset, demoResetVersion,
     startSchoolLogin, enterAnonymous, retryMobile, beforeChatSend } = useSession();
+  const appUpdate = useAppUpdate(Boolean(config && session && mobileState?.phase === "ready" && !loginOpen));
   const [workspace, setWorkspace] = useState<Workspace>(workspaceFromPath);
   const [adminPage, setAdminPage] = useState<AdminPage | null>(adminPageFromPath);
   const ownerKey = `${authEpoch()}:${demoResetVersion}:${session?.session_version ?? 1}:${session?.principal.auth_mode}:${session?.principal.id ?? "anonymous"}:${session?.principal.authenticated}:${session?.capabilities.server_history}`;
@@ -162,16 +164,22 @@ function Application() {
     </AdminShell>;
   }
 
+  const schoolNotice = session.session_version === 2 && !mobileState?.verifying && !offline && (mobileState?.schoolSyncUnavailable || !session.jw_session);
+  const manualSchoolAction = mobileState?.schoolRecoveryStopped
+    || (!mobileState?.schoolSyncUnavailable && session.connections?.jw.status === "reconnect_required");
   return <AppShell schoolConnectionLabel={mobileState?.verifying ? "正在恢复学校连接" : mobileState?.schoolSyncUnavailable ? "学校暂时无法同步" : offline ? "离线 · 使用本机数据" : undefined} config={config} session={session} workspace={workspace} onWorkspaceChange={(next) => navigateWorkspace(next, false, true, next === "campus" ? () => setCampusTab("services") : undefined)} theme={theme} onThemeToggle={toggleTheme} onDemoLogin={handleDemoLogin} onOpenLogin={handleOpenLogin} onLogout={handleLogout} onDemoReset={handleDemoReset} onOpenAdmin={() => navigateAdmin("knowledge")} busy={busy} mobile={mobile}>
     <div className="workspace-transition" key={ownerKey}>
-      {offline && <div className="inline-alert" role="status">当前离线，可查看上次成功获取的个人数据；发送消息和刷新需要网络连接。</div>}
-      {session.session_version === 2 && mobileState?.verifying && <div className="inline-alert" role="status">正在恢复学校连接，本机数据可继续查看。</div>}
-      {session.session_version === 2 && !mobileState?.verifying && !offline && (mobileState?.schoolSyncUnavailable || !session.jw_session) && <div className="inline-alert" role="status">
-        {mobileState?.schoolSyncUnavailable ? "学校暂时无法同步，本机数据仍可查看。" : session.connections?.jw.status === "reconnect_required" ? "学校需要重新验证，本机数据仍可查看。" : "学校连接尚未确认，本机数据仍可查看。"}
-        <button type="button" onClick={() => { if (!mobileState?.schoolSyncUnavailable && session.connections?.jw.status === "reconnect_required") handleOpenLogin(); else void reload(); }}>{!mobileState?.schoolSyncUnavailable && session.connections?.jw.status === "reconnect_required" ? "学校验证" : "重试连接"}</button>
-      </div>}
-      {error && !mobileState?.schoolSyncUnavailable && <div className="inline-alert" role="alert">{error}</div>}
-      {mobileState?.schoolLoginError && <div className="inline-alert" role="alert">{mobileState.schoolLoginError}</div>}
+      <div className="workspace-notices">
+        {workspace !== "profile" && <AppUpdateNotice update={appUpdate} />}
+        {offline && <div className="inline-alert" role="status">当前离线，可查看上次成功获取的个人数据；发送消息和刷新需要网络连接。</div>}
+        {session.session_version === 2 && mobileState?.verifying && <div className="inline-alert" role="status">正在恢复学校连接，本机数据可继续查看。</div>}
+        {schoolNotice && <div className="inline-alert" role="status">
+          {mobileState?.error ?? (mobileState?.schoolSyncUnavailable ? "学校暂时无法同步，本机数据仍可查看。" : session.connections?.jw.status === "reconnect_required" ? "学校需要重新验证，本机数据仍可查看。" : "学校连接尚未确认，本机数据仍可查看。")}
+          <button type="button" onClick={() => { if (manualSchoolAction) handleOpenLogin(); else void reload(); }}>{manualSchoolAction ? "学校验证" : "重试连接"}</button>
+        </div>}
+        {error && !mobileState?.schoolSyncUnavailable && !(schoolNotice && error === mobileState?.error) && <div className="inline-alert" role="alert">{error}</div>}
+        {mobileState?.schoolLoginError && <div className="inline-alert" role="alert">{mobileState.schoolLoginError}</div>}
+      </div>
       <WorkspacePanel className="persistent-chat" active={workspace === "chat"}>
         <ChatWorkspace beforeChatSend={beforeChatSend} active={workspace === "chat"} config={config} session={session} theme={theme} onThemeToggle={toggleTheme} seededQuestion={seededQuestion} onSeedConsumed={() => setQuestionSeed(undefined)} />
       </WorkspacePanel>
@@ -183,7 +191,7 @@ function Application() {
         </Suspense>
       </WorkspacePanel>
       <WorkspacePanel active={workspace === "profile"}>
-        <ProfileWorkspace onNavigate={navigateWorkspace} onLogout={handleLogout} onDemoReset={handleDemoReset} onOpenAdmin={() => navigateAdmin("knowledge")} />
+        <ProfileWorkspace appUpdate={appUpdate} onNavigate={navigateWorkspace} onLogout={handleLogout} onDemoReset={handleDemoReset} onOpenAdmin={() => navigateAdmin("knowledge")} />
       </WorkspacePanel>
       <WorkspacePanel active={workspace === "campus"}>
         <Suspense fallback={<WorkspaceLoading label="正在载入工作区" />}>

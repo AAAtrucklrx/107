@@ -5,6 +5,17 @@ import org.junit.Test;
 
 public class SchoolAutofillStateTest {
     private static final String LOGIN = "https://id.ustc.edu.cn/cas/login?service=school";
+    @Test public void automaticRecoveryRequiresValidSavedConsentForTheExpectedOwner() {
+        SchoolAutofillState state = new SchoolAutofillState(true, true, "PB123456");
+        assertFalse(state.canRecover(null));
+        assertFalse(state.canRecover("SA654321"));
+        assertTrue(state.canRecover("pb123456"));
+        state.remember(false);
+        assertFalse(state.canRecover("PB123456"));
+        state.close();
+        assertFalse(state.canRecover("PB123456"));
+        assertFalse(new SchoolAutofillState(true, false, "PB123456").canRecover("PB123456"));
+    }
     @Test public void onlyCurrentMainFrameCanProvideCredentials() {
         SchoolAutofillState state = new SchoolAutofillState(false, true, "PB123456");
         String nonce = state.navigate(LOGIN);
@@ -29,6 +40,15 @@ public class SchoolAutofillStateTest {
         assertNotNull(saved); assertEquals("pb123456", saved.username);
         assertEquals(" synthetic password ", saved.password);
         assertNull(state.verified("PB123456"));
+    }
+    @Test public void aCommittedCasRedirectReplacesThePreviousDocumentNonce() {
+        SchoolAutofillState state = new SchoolAutofillState(true, true, "PB123456");
+        String initial = state.navigate(SchoolPolicy.LOGIN_URL);
+        String cas = state.syncDocument(LOGIN);
+        assertNotEquals(initial, cas);
+        assertEquals(cas, state.syncDocument(LOGIN));
+        assertFalse(state.accepts("https://id.ustc.edu.cn", true, LOGIN, initial));
+        assertTrue(state.accepts("https://id.ustc.edu.cn", true, LOGIN, cas));
     }
     @Test public void uncheckAndCloseDestroyPendingCapture() {
         SchoolAutofillState state = new SchoolAutofillState(false, true, null);

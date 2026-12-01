@@ -72,8 +72,8 @@ public final class SchoolLoginActivity extends Activity {
         content.getViewTreeObserver().addOnDrawListener(firstDraw);
     }
     private void createSchoolBrowser() throws Exception {
-        // User-opened pages never auto-submit, including after a failed silent attempt.
-        browser=new SchoolBrowserSession(this,false,getIntent().getStringExtra("expectedStudentId"),new SchoolBrowserSession.Listener() {
+        // The controller reserves submission once; the school process checks saved consent.
+        browser=new SchoolBrowserSession(this,false,getIntent().getBooleanExtra("allowAutoSubmit",false),getIntent().getStringExtra("expectedStudentId"),new SchoolBrowserSession.Listener() {
             @Override public void status(String state,String message) {renderStatus(state,message);}
             @Override public void landed() {
                 if(isActive() && SchoolSessionService.current!=null) {

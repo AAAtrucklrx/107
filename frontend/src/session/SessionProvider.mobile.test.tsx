@@ -13,6 +13,7 @@ vi.mock("../lib/mobile", async () => {
     isNativeMobile: () => true, isMobileOnline: () => native.online, mobileApiBase: () => "http://127.0.0.1:8000/api/v1",
     attachMobileLifecycle: async (controller: MobileLoginController) => { native.controller = controller; return () => {}; },
     SchoolLogin: { cleanup: async () => {}, open: async () => {}, close: async () => {}, showStatus: async () => {},
+      savedAccount: async () => ({ enabled: true }),
       recover: () => native.recover?.() ?? Promise.resolve({ outcome: 'interaction_required', passwordSubmitted: false }) },
     schoolCookies: { getCookies: async ({ url }: { url: string }) => url.includes("id.ustc.edu.cn") ? { SOURCEID_TGC: "synthetic-sso" } : { SESSION: "synthetic-jw" } },
     mobileTokens: new MobileTokenStore({ get: async () => ({ value: native.stored?.startsWith("{") ? JSON.parse(native.stored).access_token : native.stored, record: native.stored?.startsWith("{") ? native.stored : undefined }), set: async ({ value,record }) => { if(record||value) native.stored = record??value!; }, remove: async () => { native.stored = null; } }),
@@ -119,6 +120,7 @@ test('offline cold start renders protected identity and personal snapshot before
 });
 
 test('manual refresh recovers a temporary school-check503 without OS network or foreground events',async()=>{
+ native.recover=async()=>({outcome:'unavailable',passwordSubmitted:false});
  const session={...account(),session_version:2 as const,connections:{jw:{status:'connected' as const,checked_at:1},young:{status:'unknown' as const,checked_at:null}}};const now=Date.now()/1000;
  await mobileTokens.authenticateBundle({session_version:2,access_token:'a'.repeat(43),refresh_token:'r'.repeat(43),expires_at:now+100,expires_in:100,refresh_expires_at:now+90*86400,refresh_idle_expires_at:now+30*86400,offline_expires_at:now+30*86400,session},'http://127.0.0.1:8000/api/v1');
  let checks=0,academic=0;
@@ -164,6 +166,7 @@ test('public config joins pending work and a success survives same-account ready
 });
 
 test('school503 does not report the whole app offline or disable Young refresh',async()=>{
+ native.recover=async()=>({outcome:'unavailable',passwordSubmitted:false});
  const session=await rememberV2();
  vi.stubGlobal('fetch',async(url:string)=>url.endsWith('/connections/check')?json({error:{code:'SCHOOL_UNAVAILABLE',message:'school temporarily unavailable'}},503):url.endsWith('/config/public')?json(config):json(session));
  render(<SessionProvider onNavigate={navigate}><Consumer/></SessionProvider>);

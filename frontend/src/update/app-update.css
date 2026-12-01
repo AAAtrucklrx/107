@@ -1,0 +1,82 @@
+.profile-app-update {
+  padding-bottom: 12px;
+}
+
+.app-scaffold .profile-settings.profile-app-update {
+  padding-bottom: 12px;
+}
+
+.profile-app-update p, .profile-app-filing p, .app-update-notice p {
+  margin: 6px 0;
+}
+
+.profile-app-update__version, .app-update-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.profile-app-update__version {
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.profile-app-update__release {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.profile-app-update__release ul {
+  margin: 6px 0 8px;
+  padding-inline-start: 1.5em;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.app-update-notice {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.app-update-notice button.profile-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.app-update-actions {
+  min-width: 0;
+}
+
+.app-update-progress {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.app-update-progress progress {
+  accent-color: var(--primary);
+  width: 100%;
+}
+
+.app-update-buttons button, .profile-app-update__version button {
+  min-height: 44px;
+}
+
+.profile-app-filing {
+  padding: 4px 0 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.profile-app-filing a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -3,6 +3,7 @@ import type { ApiErrorShape, PublicConfig, SessionPayload, SseEnvelope } from ".
 import { isMobileOnline, isNativeMobile, mobileApiBase, mobileTokens } from "./mobile";
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? "/api/v1";
+const schoolExpiryCodes = new Set(["SCHOOL_SESSION_EXPIRED", "SCHOOL_SESSION_INVALID", "SCHOOL_SESSION_REQUIRED", "YOUNG_AUTH_REQUIRED"]);
 
 export class ApiClientError extends Error {
   constructor(
@@ -15,7 +16,7 @@ export class ApiClientError extends Error {
   }
 }
 
-async function parseResponse<T>(response: Response): Promise<T> {
+async function parseResponse<T>(response: Response, schoolConnectionOnly = false): Promise<T> {
   if (response.ok) {
     return (await response.json()) as T;
   }
@@ -28,7 +29,7 @@ async function parseResponse<T>(response: Response): Promise<T> {
   throw new ApiClientError(
     payload?.error?.code ?? "NETWORK_ERROR",
     payload?.error?.message ?? (isNativeMobile() && response.status === 401 ? "登录已过期，请重新登录。" : "请求失败，请稍后重试。"),
-    response.status,
+    schoolConnectionOnly && response.status === 401 && schoolExpiryCodes.has(payload?.error?.code ?? "") ? 409 : response.status,
   );
 }
 
@@ -92,6 +93,18 @@ async function send(path: string, init: RequestInit, token: string | null | unde
     if (value) headers.set("Authorization", `Bearer ${value}`);
   }
   let response = await fetch(apiUrl(path), { ...init, headers, credentials: native ? "omit" : "include", redirect: native ? "error" : "follow" });
+  // A school-session failure is not a revoked App identity. Only the active
+  // owner's response may wake recovery; the controller never receives secrets.
+  const schoolExpired = async (candidate: Response): Promise<boolean> => {
+    if (!native || !invalidate || !credentialOwner || path.startsWith("/auth/") || ![401, 409].includes(candidate.status)) return false;
+    const payload = await candidate.clone().json().catch(() => null) as ApiErrorShape | null;
+    if (!schoolExpiryCodes.has(payload?.error?.code ?? "")) return false;
+    if (credentialOwner && credentialOwner === mobileTokens.record?.owner && requestEpoch === authEpoch() && !init.signal?.aborted) {
+      window.dispatchEvent(new Event("xiaowo:school-disconnected"));
+    }
+    return true;
+  };
+  if (await schoolExpired(response)) return response;
   if (!native && invalidate && response.status === 401 && !path.startsWith("/auth/") && requestEpoch === authEpoch()) {
     advanceAuthEpoch();
     window.dispatchEvent(new Event("xiaowo:session-expired"));
@@ -104,6 +117,7 @@ async function send(path: string, init: RequestInit, token: string | null | unde
       value = mobileTokens.value;
       headers.set("Authorization", `Bearer ${value}`);
       response = await fetch(apiUrl(path), { ...init, headers, credentials: "omit", redirect: "error" });
+      if (await schoolExpired(response)) return response;
     }
   }
   if (native && invalidate && response.status === 401 && value && value === mobileTokens.value && requestEpoch === authEpoch()) {
@@ -120,11 +134,12 @@ async function send(path: string, init: RequestInit, token: string | null | unde
 }
 
 async function requestJson<T>(path: string, init: RequestInit = {}, token?: string | null, invalidate = true): Promise<T> {
+  const schoolConnectionOnly = invalidate && isNativeMobile() && !!mobileTokens.record && !path.startsWith("/auth/");
   const lifetime = requestLifetime(init.signal, 30000);
   const headers = new Headers(init.headers);
   headers.set("Accept", "application/json");
   if (init.body !== undefined && init.body !== null) headers.set("Content-Type", "application/json");
-  try { return await parseResponse<T>(await send(path, { ...init, headers, signal: lifetime.signal }, token, invalidate)); }
+  try { return await parseResponse<T>(await send(path, { ...init, headers, signal: lifetime.signal }, token, invalidate), schoolConnectionOnly); }
   catch (error) { throw lifetime.error(error); }
   finally { lifetime.close(); }
 }
@@ -142,6 +157,7 @@ export async function streamRunEvents(
     onEvent: (event: SseEnvelope) => void;
   },
 ): Promise<void> {
+  const schoolConnectionOnly = isNativeMobile() && !!mobileTokens.record && !path.startsWith("/auth/");
   const lifetime = requestLifetime(options.signal, 45000);
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
   try {
@@ -153,7 +169,7 @@ export async function streamRunEvents(
     },
   }, undefined, true);
   if (!response.ok) {
-    await parseResponse<never>(response);
+    await parseResponse<never>(response, schoolConnectionOnly);
   }
   if (!response.body) {
     throw new ApiClientError("STREAM_UNAVAILABLE", "浏览器无法读取回答流。", 503);

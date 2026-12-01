@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import { PersonalCache } from "./personalCache";
 import { PersonalDataProvider } from "./PersonalDataProvider";
-import { YoungCard } from "./YoungCard";
+import { YoungCard, YoungActivityNotes } from "./YoungCard";
 import { TodayPopup } from "../workspaces/ChatWorkspace";
 import type { SessionPayload, YoungOverview } from "../types";
 
@@ -17,10 +17,11 @@ test("Young keeps last successful section visible on partial failure and labels 
   const user = userEvent.setup();
   const request = vi.fn(async (key: string) => { if (key === "young") return fixture; throw new Error("unavailable"); });
   const store = new PersonalCache({ request, prefetchOnActivate: false }); await load(store);
-  render(<PersonalDataProvider store={store}><YoungCard session={session} /></PersonalDataProvider>);
-  expect(request).not.toHaveBeenCalled();
-  await user.click(screen.getByText("青春科大 · 本人概览"));
-  expect(await screen.findByText("运动")).toBeVisible(); expect(screen.getByText("仅包含待参与活动，不是全部报名历史。")).toBeVisible();
+  render(<PersonalDataProvider store={store}><YoungCard session={session} /><YoungActivityNotes session={session} /></PersonalDataProvider>);
+
+  expect(await screen.findByText("运动")).toBeVisible();
+  await user.click(screen.getByText("我的待参与活动"));
+  expect(screen.getByText("仅包含待参与活动，不是全部报名历史。")).toBeVisible();
   expect(request.mock.calls.map(([key]) => key)).toEqual(["young"]);
   request.mockResolvedValue({ ...fixture, labels: [], sections: { ...fixture.sections, labels: { status: "unavailable", complete: false, fetched_at: null } } });
   await user.click(screen.getByRole("button", { name: "刷新青春科大" }));
@@ -43,5 +44,22 @@ test("Young personal card never presents another account's data and is absent fo
   const { rerender } = render(<PersonalDataProvider store={store}><YoungCard session={other} /></PersonalDataProvider>);
   expect(screen.queryByText("运动")).not.toBeInTheDocument();
   rerender(<PersonalDataProvider store={store}><YoungCard session={{ ...other, principal: { ...other.principal, auth_mode: "anonymous", authenticated: false } }} /></PersonalDataProvider>);
-  expect(screen.queryByText("青春科大 · 本人概览")).not.toBeInTheDocument(); store.dispose();
+  expect(screen.queryByRole("heading", { name: "个人概览" })).not.toBeInTheDocument(); store.dispose();
+});
+
+test("Young renders missing metrics honestly and does not cap scores at the mock axis", async () => {
+  const data: YoungOverview = { ...fixture, profile: { total_hours: null, modules: [
+    { key: "virtue", name: "德", hours: null, score: null },
+    { key: "wisdom", name: "智", hours: 0, score: 0 },
+    { key: "body", name: "体", hours: 6, score: 8 },
+  ] } };
+  const store = new PersonalCache({ request: async () => data, prefetchOnActivate: false }); await load(store);
+  const { container } = render(<PersonalDataProvider store={store}><YoungCard session={session} /></PersonalDataProvider>);
+  expect(await screen.findByRole("img", { name: /五育学时分布.*德：待确认.*智：0 学时.*体：6 学时/ })).toBeVisible();
+  expect(screen.getByText("学时待确认")).toBeVisible();
+  expect(screen.getByLabelText("德：评分待确认")).toHaveTextContent("—");
+  expect(screen.getByLabelText("智：评分 0")).toHaveTextContent("0.00");
+  expect(screen.getByLabelText("体：评分 8")).toHaveTextContent("8.00");
+  expect(container.innerHTML).not.toMatch(/NaN|Infinity/);
+  store.dispose();
 });

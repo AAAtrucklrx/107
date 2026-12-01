@@ -64,8 +64,8 @@ final class SchoolProcessClient {
     }
     void release(Activity owner) {if(activity.get()==owner) {activity.clear();events=(name,data)->{};}}
     boolean isActive() { return active && !cleaning; }
-    void open(Result result) { open(false,null,result); }
-    void open(boolean automatic, String expectedStudentId, Result result) {
+    void open(Result result) { open(false,false,null,result); }
+    void open(boolean automatic, boolean allowAutoSubmit, String expectedStudentId, Result result) {
         final Result outcome=once(result);
         main.post(()->{
             if(expectedStudentId!=null && !expectedStudentId.matches("[A-Za-z0-9]{1,128}")) {outcome.complete(null,"INVALID_IDENTITY");return;}
@@ -95,6 +95,7 @@ final class SchoolProcessClient {
                             throw new IllegalStateException();
                         Intent intent=new Intent(owner,SchoolLoginActivity.class);
                         intent.putExtra("automatic",automatic);intent.putExtra("expectedStudentId",expectedStudentId);
+                        intent.putExtra("allowAutoSubmit",allowAutoSubmit);
                         owner.startActivityForResult(intent, 7103);
                     }
                     catch(Exception ignoredLaunch) {
@@ -149,7 +150,7 @@ final class SchoolProcessClient {
                         }
                         active=false;
                         cleanupInternal((a,closeError)->outcome.complete(data,closeError!=null?closeError:recoverError));
-                    },30_000);
+                    },SchoolBrowserSession.RECOVERY_TIMEOUT_MS+15_000);
                 });
             });
         });

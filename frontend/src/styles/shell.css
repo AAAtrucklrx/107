@@ -176,8 +176,17 @@
   .scaffold-tab-bar button { min-width: 0; font-size: 11px; line-height: 1.3; }
 }
 
-/* Connection notices keep their own space above the flexible chat pane. */
-.app-scaffold .workspace-transition > .inline-alert { position: relative; inset: auto; transform: none; flex-shrink: 0; align-self: center; margin: 8px 16px 0; }
+/* Global notices float over every workspace without resizing its content. */
+.workspace-notices {
+  position: absolute; z-index: 30; inset: 8px 16px auto;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  pointer-events: none;
+}
+.workspace-notices > .inline-alert {
+  position: relative; inset: auto; transform: none; margin: 0;
+  max-width: min(520px, 100%); overflow-wrap: anywhere;
+}
+.workspace-notices > .inline-alert button { pointer-events: auto; min-height: 44px; }
 
 /* Keep live glass layers stationary. Opacity on their ancestor changes the
    backdrop root and makes the wallpaper snap as the animation finishes. */
@@ -197,3 +206,10 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* The row remains the accessible switch; its trailing track is decorative. */
+.profile-settings > button[role="switch"] .profile-switch-track { position: relative; display: block; flex: 0 0 46px; width: 46px; height: 28px; border: 1.5px solid var(--muted); border-radius: 999px; background: var(--surface-muted); }
+.profile-switch-track > span { position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; border-radius: 50%; background: var(--muted); }
+.profile-settings > button[aria-checked="true"] .profile-switch-track { border-color: var(--primary); background: var(--primary); }
+.profile-settings > button[aria-checked="true"] .profile-switch-track > span { transform: translateX(18px); background: var(--on-primary); }
+.profile-settings > button[role="switch"]:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 8px; }

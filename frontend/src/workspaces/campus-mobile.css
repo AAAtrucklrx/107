@@ -228,3 +228,35 @@
 @media (hover: hover) and (pointer: fine) {
   .campus-workspace .campus-module-row:hover, .campus-workspace .campus-service-row:hover, .campus-workspace .campus-activity-row:hover { background: var(--surface-muted); }
 }
+/* Secondary metadata is plain, compact text; no prominent source badge. */
+.app-scaffold .campus-workspace .content-source-row { justify-content: flex-end; flex-wrap: wrap; gap: 4px 12px; font-size: 10px; color: var(--muted); }
+.app-scaffold .campus-workspace .content-source-row .data-source,
+.app-scaffold .campus-workspace .campus-source-note .data-source { border: 0; background: none; padding: 0; font-size: 10px; font-weight: 400; color: var(--muted); white-space: normal; }
+.campus-workspace .content-source-row .data-source svg, .campus-source-note .data-source svg { display: none; }
+.campus-source-note { text-align: right; margin-top: 14px; line-height: 1.6; }
+.campus-workspace .personal-sync.campus-activity-meta { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: -4px 0 2px; font-size: 10px; line-height: 1.5; }
+.app-scaffold .campus-workspace .campus-activity-meta button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); }
+@media (max-width: 639px) {
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .campus-content { padding: 8px 18px 30px; }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .campus-content .campus-quick-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0; border: 0; border-radius: 0; background: none; }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .campus-content .campus-quick-service { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; min-height: 94px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--glass-weak); }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .campus-quick-service > svg { display: none; }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .campus-quick-service strong { font-size: 13px; line-height: 1.6; font-weight: 550; }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .campus-service-icon { color: var(--ink); }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .campus-service-icon svg { width: 21px; height: 21px; }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .campus-section-heading { margin-bottom: 12px; }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .campus-section-heading h2 { color: var(--ink); font-size: 15px; font-weight: 600; }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .campus-directory { margin-top: 28px; }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .catalog-groups { gap: 8px; }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .catalog-group { padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass-weak); }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .catalog-group__heading { display: flex; padding: 0; min-height: 54px; }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .catalog-group__heading h3 { flex: 1; min-width: 0; margin: 0; }
+  .app-scaffold .campus-workspace .catalog-category-toggle { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 10px 0; border: 0; background: none; color: var(--ink); font-size: 14px; font-weight: 500; text-align: left; }
+  .catalog-category-toggle > span { flex: 1; }
+  .catalog-category-toggle small { font-size: 11px; font-weight: 400; color: var(--muted); }
+  .catalog-category-toggle svg { color: var(--muted); }
+  .catalog-category-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .campus-content .campus-service-list { padding: 0; border-radius: 0; background: none; }
+  .app-scaffold[data-form] .campus-workspace[data-campus-tab="services"] .campus-service-row { min-height: 54px; }
+  .catalog-category-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+}

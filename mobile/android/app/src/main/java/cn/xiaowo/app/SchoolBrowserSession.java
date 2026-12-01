@@ -34,7 +34,7 @@ final class SchoolBrowserSession {
         void interactionRequired();
         void unavailable();
     }
-    static final long RECOVERY_TIMEOUT_MS = 20_000;
+    static final long RECOVERY_TIMEOUT_MS = 60_000;
     private final Context context;
     private final boolean automatic;
     private final Listener listener;
@@ -46,13 +46,17 @@ final class SchoolBrowserSession {
     private SchoolCredentialVault.Saved savedAccount;
     private WebView browser;
     private Runnable slowNotice, deadline;
-    private boolean started, closed, terminal, pageFailed, importFailure, submitted;
+    private String installedNonce, installingNonce;
+    private boolean started, closed, terminal, pageFailed, importFailure, submitted, casFallback;
     private boolean autofillSupported;
 
     SchoolBrowserSession(Context context, boolean automatic, String expectedStudentId, Listener listener) {
+        this(context,automatic,automatic,expectedStudentId,listener);
+    }
+    SchoolBrowserSession(Context context, boolean automatic, boolean allowAutoSubmit, String expectedStudentId, Listener listener) {
         this.context=context; this.automatic=automatic; this.listener=listener;
         try { savedAccount=new SchoolCredentialVault(context).get(); } catch(Exception ignored) { savedAccount=null; }
-        autofill=new SchoolAutofillState(automatic,savedAccount!=null,expectedStudentId);
+        autofill=new SchoolAutofillState(allowAutoSubmit,savedAccount!=null,expectedStudentId);
         attempt=session.begin();session.activate(attempt);
         try { createBrowser(); } catch(RuntimeException error) {close();throw error;}
     }
@@ -65,7 +69,15 @@ final class SchoolBrowserSession {
     void start() {
         if(!isActive() || started) return;
         started=true;
-        if(automatic) {deadline=()->unavailable("学校连接恢复超时，请稍后重试。");main.postDelayed(deadline,RECOVERY_TIMEOUT_MS);}
+        // Navigation first reuses school Cookies. Local consent/owner validation
+        // is required only when an actual trusted password form requests filling.
+        if(automatic) {
+            deadline=()->{
+                Log.i("SchoolRecovery","stage=deadline result="+SchoolPolicy.navigationStage(browser.getUrl()));
+                unavailable("学校连接恢复超时，请稍后重试。");
+            };
+            main.postDelayed(deadline,RECOVERY_TIMEOUT_MS);
+        }
         status("loading",automatic?"正在恢复学校连接…":"正在连接学校登录页…");
         browser.loadUrl(SchoolPolicy.LOGIN_URL);
     }
@@ -107,7 +119,7 @@ final class SchoolBrowserSession {
     boolean importFailed() { return importFailure; }
     void retry() {
         if(!isActive() || automatic) return;
-        cancelTimers();browser.stopLoading();pageFailed=false;importFailure=false;session.retry();
+        cancelTimers();browser.stopLoading();pageFailed=false;importFailure=false;casFallback=false;session.retry();
         browser.setVisibility(View.VISIBLE);browser.loadUrl(SchoolPolicy.LOGIN_URL);
     }
 
@@ -126,6 +138,9 @@ final class SchoolBrowserSession {
         CookieManager.getInstance().setAcceptCookie(true);CookieManager.getInstance().setAcceptThirdPartyCookies(browser,false);
         configureAutofill();
         browser.setWebChromeClient(new WebChromeClient() {
+            @Override public void onProgressChanged(WebView view,int progress) {
+                if(progress>0)installAutofill(view,view.getUrl());
+            }
             @Override public boolean onConsoleMessage(ConsoleMessage message) {return true;}
             @Override public void onPermissionRequest(PermissionRequest request) {request.deny();}
             @Override public void onGeolocationPermissionsShowPrompt(String origin, android.webkit.GeolocationPermissions.Callback callback) {callback.invoke(origin,false,false);}
@@ -149,42 +164,48 @@ final class SchoolBrowserSession {
             @Override public void onPageStarted(WebView view,String url,android.graphics.Bitmap icon) {
                 if(!session.current(attempt) || closed || terminal) {view.stopLoading();return;}
                 autofill.navigate(url);if(!pageLoad.started(url))return;
+                Log.i("SchoolRecovery","stage=page_start result="+SchoolPolicy.navigationStage(url));
                 pageFailed=false;status("loading",automatic?"正在恢复学校连接…":"正在连接学校登录页…");scheduleSlowNotice();
             }
             @Override public void onPageCommitVisible(WebView view,String url) {
                 if(!isActive() || terminal || pageFailed || !currentMainFrame(view,url) || !pageLoad.visible(url))return;
+                installAutofill(view,url);
                 status("loading","学校页面已响应，正在加载登录内容…");scheduleSlowNotice();
             }
             @Override public void onPageFinished(WebView view,String url) {
                 if(!isActive() || terminal || pageFailed || !currentMainFrame(view,url) || !pageLoad.finished(url))return;
+                Log.i("SchoolRecovery","stage=page_finish result="+SchoolPolicy.navigationStage(url));
                 cancelSlowNotice();
                 status(automatic?"loading":"ready",automatic?"正在恢复学校连接…":"请在学校页面完成验证；保存账号仅在本机生效。");
-                if(SchoolPolicy.isLanding(url) && session.land(attempt)) {
-                    terminal=true;cancelTimers();pageLoad.pause();view.stopLoading();
+                if(SchoolPolicy.isLanding(url)) {
+                    if(!casFallback && !hasCasSession()) {
+                        casFallback=true;
+                        Log.i("SchoolRecovery","stage=page_fallback result=cas_login");
+                        view.loadUrl(SchoolPolicy.CAS_LOGIN_URL);
+                        return;
+                    }
+                    if(!session.land(attempt))return;
+                    terminal=true;cancelTimers();pageLoad.pause();
                     status("loading","正在验证教务登录状态…");listener.landed();
                 } else if(SchoolPolicy.allowedAutofillPage(url)) {
-                    if(!autofillSupported) {interaction("自动填充暂不可用，请在学校页面完成登录。");return;}
-                    try {
-                        view.evaluateJavascript(SchoolAutofillScript.install(context,autofill.nonce(),autofill.remembering()),null);
-                        Log.i("SchoolAutofill","stage=script result=dispatched");
-                    }
-                    catch(Exception ignored) {Log.i("SchoolAutofill","stage=script result=failed");interaction("自动填充暂不可用，请在学校页面完成登录。");}
-                } else if(!automatic || !SchoolPolicy.allowedCookieUrl(url)) {
-                    interaction("请在学校页面完成验证。");
+                    if(!autofillSupported && automatic) {unavailable("自动填充暂不可用，请在学校页面完成登录。");return;}
+                    installAutofill(view,url);
                 }
-                // A school-owned intermediate page can finish before its JS SSO redirect.
-                // Allow that redirect to settle within the existing bounded deadline.
+                // The Passport and CAS success pages may still redirect through JavaScript.
+                // Only an explicit form or challenge can require interaction.
             }
             @Override public void onReceivedSslError(WebView view,SslErrorHandler handler,SslError error) {
-                handler.cancel();pageError(view,error.getUrl(),"学校网站安全连接校验失败，请稍后重试。");
+                handler.cancel();pageError(view,error.getUrl(),"tls",error.getPrimaryError(),"学校网站安全连接校验失败，请稍后重试。");
             }
             @Override public void onReceivedError(WebView view,WebResourceRequest request,WebResourceError error) {
-                if(request.isForMainFrame())pageError(view,request.getUrl().toString(),"学校登录页面加载失败，请检查网络后重试。");
+                if(request.isForMainFrame())pageError(view,request.getUrl().toString(),"network",error.getErrorCode(),"学校登录页面加载失败，请检查网络后重试。");
             }
             @Override public void onReceivedHttpError(WebView view,WebResourceRequest request,WebResourceResponse response) {
-                if(request.isForMainFrame() && response.getStatusCode()>=400)pageError(view,request.getUrl().toString(),"学校登录页面暂时不可用，请稍后重试。");
+                if(request.isForMainFrame() && response.getStatusCode()>=400)
+                    pageError(view,request.getUrl().toString(),"http",response.getStatusCode(),"学校登录页面暂时不可用，请稍后重试。");
             }
             @Override public boolean onRenderProcessGone(WebView view,android.webkit.RenderProcessGoneDetail detail) {
+                Log.i("SchoolRecovery","stage=renderer result="+(detail.didCrash()?"crashed":"exited"));
                 if(isActive()) {close();listener.unavailable();}return true;
             }
         });
@@ -208,13 +229,18 @@ final class SchoolBrowserSession {
                     String kind=payload.optString("kind");
                     if("capture".equals(kind))Log.i("SchoolAutofill","stage=capture result=received");
                     if(!autofill.accepts(origin.toString(),isMainFrame,view.getUrl(),payload.optString("nonce"))) {
-                        if("capture".equals(kind))Log.i("SchoolAutofill","stage=capture result=context_rejected");
+                        Log.i("SchoolAutofill","stage=callback result=context_rejected");
                         return;
                     }
                     switch(kind) {
                         case "capture":autofill.capture(payload.optString("username"),payload.optString("password"));break;
-                        case "interaction":interaction("请在学校页面完成验证码或检查账号密码；本次不再自动提交。");break;
+                        case "interaction":
+                            Log.i("SchoolAutofill","stage=form result=interaction_required");
+                            interaction("请在学校页面完成验证码或检查账号密码；本次不再自动提交。");break;
                         case "error":autofill.rejectSubmission();Log.i("SchoolAutofill","stage=candidate result=cleared_login_error");interaction("学校登录未通过，请检查账号密码；本次不再自动提交。");break;
+                        case "transient":
+                            Log.i("SchoolAutofill","stage=form result=unavailable");
+                            unavailable("学校登录暂未完成，请稍后重试。");break;
                         case "ready":
                             Log.i("SchoolAutofill","stage=ready result=received");
                             if(savedAccount!=null && autofill.offer(savedAccount.studentId)) {
@@ -223,17 +249,49 @@ final class SchoolBrowserSession {
                                 boolean submit=autofill.automatic();fill.put("submit",submit);
                                 if(submit)submitted=true; // Mark before crossing threads, including a lost JS acknowledgement.
                                 reply.postMessage(fill.toString());
-                            } else if(automatic)interaction("请在学校页面完成登录。");
+                            } else if(automatic) {
+                                Log.i("SchoolAutofill","stage=fill result=no_saved_consent");
+                                interaction("请在学校页面完成登录。");
+                            }
                             break;
-                        case "submitted":submitted=true;status("loading","已填入本机保存的账号，正在连接学校…");break;
+                        case "filled":Log.i("SchoolAutofill","stage=fill result=completed");status("ready","已填入本机保存的账号密码。");break;
+                        case "submitted":submitted=true;Log.i("SchoolAutofill","stage=submit result=dispatched");status("loading","已提交学校登录，正在确认连接…");break;
                         default:break;
                     }
-                } catch(Exception ignored) {interaction("自动填充暂不可用，请在学校页面完成登录。");}
+                } catch(Exception ignored) {unavailable("自动填充暂不可用，请在学校页面完成登录。");}
             });
     }
+    private void installAutofill(WebView view,String url) {
+        if(!isActive() || terminal || pageFailed || !autofillSupported || !SchoolPolicy.allowedAutofillPage(url)
+            || !currentMainFrame(view,url))return;
+        // Some providers coalesce redirect starts. Bind the nonce to the actual
+        // main-frame URL before injection, then observe the CAS form as it renders.
+        String nonce=autofill.syncDocument(url);
+        if(nonce.equals(installedNonce) || nonce.equals(installingNonce))return;
+        installingNonce=nonce;
+        try {
+            view.evaluateJavascript(SchoolAutofillScript.install(context,nonce,autofill.remembering()),result->{
+                if(nonce.equals(installingNonce))installingNonce=null;
+                if(isActive() && nonce.equals(autofill.nonce()) && "true".equals(result)) {
+                    installedNonce=nonce;
+                    Log.i("SchoolAutofill","stage=document result=installed");
+                }
+            });
+        } catch(Exception ignored) {
+            installingNonce=null;
+            unavailable("自动填充暂不可用，请在学校页面完成登录。");
+        }
+    }
     private boolean currentMainFrame(WebView view,String url) {return url!=null && url.equals(view.getUrl()) && pageLoad.syncCurrentMainFrame(url);}
-    private void pageError(WebView view,String url,String message) {
+    private boolean hasCasSession() {
+        try {
+            String header=CookieManager.getInstance().getCookie(SchoolPolicy.CAS_URL);
+            return SchoolPolicy.cookies(SchoolPolicy.CAS_URL,header,true).containsKey("SOURCEID_TGC");
+        } catch(IllegalArgumentException ignored) {return false;}
+    }
+    private void pageError(WebView view,String url,String kind,int code,String message) {
         if(!isActive() || terminal || !pageLoad.failedCurrentMainFrame(url,view.getUrl()))return;
+        Log.i("SchoolRecovery","stage=page_error result="+kind+" code="+code);
         pageFailed=true;importFailure=false;unavailable(message);
     }
     private void interaction(String message) {

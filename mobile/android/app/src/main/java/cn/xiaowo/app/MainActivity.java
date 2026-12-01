@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(SchoolCookiesPlugin.class);
         registerPlugin(SecureTokenPlugin.class);
         registerPlugin(PersonalDataPlugin.class);
+        registerPlugin(AppUpdatePlugin.class);
         super.onCreate(savedInstanceState);
         WebView.setWebContentsDebuggingEnabled(false);
         if (getBridge() != null) {

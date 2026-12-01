@@ -497,7 +497,7 @@ function PhoneSchedule({ dates, events, unknownCount, onSelect }: {
             {conflict && <small className="schedule-mobile-conflict"><AlertTriangle size={13} aria-label="与同时间课程重叠" />时间重叠，请核对</small>}
           </button>
         </li>;
-      })}</ol> : <div className="phone-schedule-empty" role="status"><CalendarDays size={25} /><strong>当天暂无可确认课程</strong><p>{unknownCount ? `仍有 ${unknownCount} 门课程排课待确认，请查看下方说明。` : "当前课表没有返回这一天的上课安排。"}</p></div>}
+      })}</ol> : <div className="phone-schedule-empty" role="status"><CalendarDays size={25} /><strong>当天暂无可确认课程</strong><p>{unknownCount ? `另有 ${unknownCount} 门课程暂无排课时间，可查看下方提醒。` : "当前课表没有返回这一天的上课安排。"}</p></div>}
     </section> : <section className="phone-week-overview" aria-label="整周课程概览">
       <div className="phone-week-grid">
         <div className="phone-week-dates schedule-date-strip" role="group" aria-label="选择课表日期"><span className="phone-week-month" aria-hidden="true">{dates[0].getMonth() + 1}月</span>{dateButtons}</div>
@@ -522,7 +522,6 @@ function PhoneSchedule({ dates, events, unknownCount, onSelect }: {
       </div>
       {!timedEvents.length && <p className="academic-section-note" role="status">本周暂无可确认课程。{pendingCount > 0 && `仍有 ${pendingCount} 门课程排课待确认。`}</p>}
       {unpositionedCount > 0 && <p className="academic-section-note" role="status">{unpositionedCount} 门课程起止时间待确认，未放入时间轴；切换日视图可核对原始排课。</p>}
-      {timedEvents.length > 0 && unknownCount > 0 && <p className="academic-section-note">另有 {unknownCount} 门课程排课待确认，请查看下方说明。</p>}
     </section>}
   </div>;
 }
@@ -682,21 +681,12 @@ function ScheduleView({ data, onAsk, phone }: { data: AcademicSchedule; onAsk: (
       </>}
 
       {data.unparsed_courses.length > 0 && (
-        <section className="schedule-unparsed" aria-labelledby="schedule-unparsed-title">
-          <div className="schedule-unparsed__heading">
-            <AlertTriangle size={18} />
-            <div><h3 id="schedule-unparsed-title">待确认的排课</h3><p>以下课程缺少可验证的星期、周次或起止时间，未放入课表。</p></div>
-          </div>
-          <div className="schedule-unparsed__list">
-            {data.unparsed_courses.map((course, index) => (
-              <article key={`${course.course_code}-${index}`}>
-                <strong>{course.course_name || course.course_code || "未命名课程"}</strong>
-                <span>{course.raw_schedule || "暂无原始排课文本"}</span>
-                <small>{course.reason}</small>
-              </article>
-            ))}
-          </div>
-        </section>
+        <aside className="schedule-course-note" aria-label="暂无排课时间的课程">
+          <header><h3>暂无排课时间</h3><span>{data.unparsed_courses.length} 门</span></header>
+          <p className="schedule-course-note__names">{data.unparsed_courses.map((course) => course.course_name || course.course_code || "未命名课程").join("、")}</p>
+          <p>可能是 MOOC 或实践课，记得按课程要求参加并完成。</p>
+
+        </aside>
       )}
       <Limitations items={data.limitations} />
 
@@ -824,18 +814,18 @@ export function AcademicWorkspace({ session, onAsk }: AcademicWorkspaceProps) {
       pendingTab.current = value;
       void workspaceTransition.run(() => { pendingTab.current = null; setActiveTab(value as keyof AcademicData); }, { current: () => visible.current, scope: tabTransitionScope.current });
     }}>
-      <header className="workspace-header">
-        <div><h1>我的学业</h1><p>{[identity?.major, identity?.grade].filter(Boolean).join(" · ") || "身份档案待确认"}</p></div>
-        {data[activeTab] && <SourceBadge source={data[activeTab]!.source} />}
-      </header>
-      {cas && personal.state.storageError && <p role="status" className="personal-notice">{personal.state.storageError}</p>}
-      <Tabs.List className="tabs-list academic-segments" data-selected={activeTab} aria-label="学业视图">
-        <Tabs.Trigger value="schedule" {...tabIntent("schedule")}><CalendarDays size={15} />课表</Tabs.Trigger>
-        <Tabs.Trigger value="overview" {...tabIntent("overview")}><TrendingUp size={15} />成绩</Tabs.Trigger>
-        <Tabs.Trigger value="program" {...tabIntent("program")}><BookOpenCheck size={15} />培养方案</Tabs.Trigger>
-        <Tabs.Trigger value="courses" {...tabIntent("courses")}><ListChecks size={15} />课程</Tabs.Trigger>
-      </Tabs.List>
       <div className="tabs-scroll" {...tabScroll}>
+        <header className="workspace-header">
+          <div><h1>我的学业</h1><p>{[identity?.major, identity?.grade].filter(Boolean).join(" · ") || "身份档案待确认"}</p></div>
+          {data[activeTab] && <SourceBadge source={data[activeTab]!.source} />}
+        </header>
+        {cas && personal.state.storageError && <p role="status" className="personal-notice">{personal.state.storageError}</p>}
+        <Tabs.List className="tabs-list academic-segments" data-selected={activeTab} aria-label="学业视图">
+          <Tabs.Trigger value="schedule" {...tabIntent("schedule")}><CalendarDays size={15} />课表</Tabs.Trigger>
+          <Tabs.Trigger value="overview" {...tabIntent("overview")}><TrendingUp size={15} />成绩</Tabs.Trigger>
+          <Tabs.Trigger value="program" {...tabIntent("program")}><BookOpenCheck size={15} />培养方案</Tabs.Trigger>
+          <Tabs.Trigger value="courses" {...tabIntent("courses")}><ListChecks size={15} />课程</Tabs.Trigger>
+        </Tabs.List>
         <RetainedTabContent activeValue={activeTab} value="overview">{status("overview")}{data.overview ? <OverviewView data={data.overview} onAsk={onAsk} phone={phone} /> : unavailable("overview")}</RetainedTabContent>
         <RetainedTabContent activeValue={activeTab} value="program">{status("program")}{data.program ? <ProgramView data={data.program} onAsk={onAsk} /> : unavailable("program")}</RetainedTabContent>
         <RetainedTabContent activeValue={activeTab} value="courses">{status("courses")}{data.courses ? <CoursesView data={data.courses} onAsk={onAsk} phone={phone} /> : unavailable("courses")}</RetainedTabContent>

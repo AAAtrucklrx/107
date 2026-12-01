@@ -308,6 +308,7 @@ test("mobile limits quick services to four and keeps overflow entries in expanda
   expect(within(quick).getAllByRole("button")).toHaveLength(4);
   expect(screen.queryByText("服务1的详细办事说明")).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "查看 官方服务5" })).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "展开教务学习" })).toHaveTextContent("教务学习");
   await user.click(screen.getByRole("button", { name: "展开教务学习" }));
   await user.click(screen.getByRole("button", { name: "查看 官方服务5" }));
   const detail = await screen.findByRole("dialog");
@@ -554,4 +555,18 @@ test("leaving activities preserves the module and filters without another reques
   expect(screen.getByRole("button", { name: "返回活动分类" })).toBeVisible();
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(apiGetMock).not.toHaveBeenCalled();
+});
+
+test("activity category navigation starts at top and restores the overview scroll position", async () => {
+  const user = userEvent.setup();
+  const { container } = render(<CampusWorkspace session={anonymousSession} activeTab="activities" />);
+  const category = await screen.findByRole("button", { name: "未分类，1 项活动" });
+  const scroller = container.querySelector(".tabs-scroll") as HTMLDivElement;
+  scroller.scrollTop = 640;
+  await user.click(category);
+  expect(scroller.scrollTop).toBe(0);
+  scroller.scrollTop = 90;
+  await user.click(screen.getByRole("button", { name: "返回活动分类" }));
+  expect(scroller.scrollTop).toBe(640);
+  expect(screen.getByRole("button", { name: "未分类，1 项活动" })).toHaveFocus();
 });

@@ -15,7 +15,7 @@
 .wallpaper-settings p { margin: 10px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); }
 /* Wallpaper belongs to the shell; every workspace keeps the same continuous canvas. */
 :root {
-  --wallpaper-wash: rgb(255 252 237 / 40%);
+  --wallpaper-wash: rgb(255 252 237 / 20%);
   --wallpaper-panel: var(--glass);
   --daylight-panel: var(--glass);
   --daylight-control: var(--glass-control);
@@ -72,9 +72,44 @@
 .admin-sidebar, .admin-tool-review-grid { -webkit-backdrop-filter: var(--gblur); backdrop-filter: var(--gblur); }
 .admin-main :is(.review-workspace, .admin-tools-workspace) { background: var(--glass); }
 
-.app-scaffold[data-form] .profile-workspace { border-radius: 18px; }
-.app-scaffold[data-form] .profile-workspace :is(.profile-settings, .family-style-settings, .wallpaper-settings, .young-card) { background: var(--glass-weak); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.app-scaffold[data-form] .profile-workspace {
+  width: calc(100% - 16px); margin: 8px; border: 1px solid var(--line-strong); border-radius: 18px;
+  background: var(--workspace-panel); background-clip: padding-box;
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); box-shadow: none;
+}
+.app-scaffold[data-form] .profile-workspace :is(.profile-settings, .family-style-settings, .wallpaper-settings, .young-card) { background: var(--workspace-inset); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 .app-scaffold[data-form] :is(.academic-login-gate, .workspace-state) { border: 1px solid var(--gborder-soft); border-radius: 18px; }
 .boot-loader, .boot-error { padding: 24px; border: 1px solid var(--gborder-soft); border-radius: 18px; background: var(--glass); -webkit-backdrop-filter: var(--gblur); backdrop-filter: var(--gblur); }
 /* The pet menu is opaque, so filtering its backdrop only adds rendering work. */
 .app-pet-root .pet-menu { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Keep the academic header, tabs and scrolling content on one continuous surface. */
+.app-scaffold[data-form] .academic-workspace {
+  border-radius: 0 0 18px 18px;
+}
+.app-scaffold[data-form] .academic-workspace .workspace-header,
+.app-scaffold[data-form] .academic-workspace .academic-section {
+  background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+}
+.app-scaffold[data-form] .academic-workspace > .tabs-scroll {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8px);
+  mask-image: linear-gradient(to bottom, transparent, #000 8px);
+}
+
+/* These four workspaces share the transparency approved on the profile page. */
+:root { --workspace-panel: rgb(255 252 237 / 46%); --workspace-inset: rgb(255 252 237 / 22%); --workspace-blur: blur(2px); }
+:root[data-theme="dark"] { --workspace-panel: rgb(40 57 71 / 46%); --workspace-inset: rgb(53 70 88 / 24%); }
+.app-scaffold[data-form] :is(.profile-workspace, .academic-workspace, .campus-workspace) {
+  --glass-weak: var(--workspace-inset);
+  background: var(--workspace-panel);
+  -webkit-backdrop-filter: var(--workspace-blur); backdrop-filter: var(--workspace-blur);
+}
+.app-scaffold[data-form] .campus-workspace :is(.workspace-header, .campus-toolbar, .campus-content) {
+  background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root, :root[data-theme="dark"] { --workspace-panel: var(--surface); --workspace-inset: var(--surface-muted); --workspace-blur: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root, :root[data-theme="dark"] { --workspace-panel: var(--surface); --workspace-inset: var(--surface-muted); --workspace-blur: none; }
+}

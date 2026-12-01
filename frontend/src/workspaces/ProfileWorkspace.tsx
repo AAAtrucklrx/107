@@ -7,8 +7,10 @@ import type { Workspace } from "../types";
 import { WallpaperPicker } from "../appearance/WallpaperPicker";
 import { StylePicker } from "../appearance/StylePicker";
 import { SchoolAutofillSetting } from "./SchoolAutofillSetting";
+import { AppFilingLink, ProfileAppUpdate, type AppUpdateController } from "../update/AppUpdate";
 
-export function ProfileWorkspace({ onNavigate, onLogout, onDemoReset, onOpenAdmin }: {
+export function ProfileWorkspace({ appUpdate, onNavigate, onLogout, onDemoReset, onOpenAdmin }: {
+  appUpdate?: AppUpdateController;
   onNavigate: (workspace: Workspace) => void;
   onLogout: () => Promise<void>;
   onDemoReset: () => Promise<void>;
@@ -62,6 +64,8 @@ export function ProfileWorkspace({ onNavigate, onLogout, onDemoReset, onOpenAdmi
     </section>
     <SchoolAutofillSetting key={`${session.principal.auth_mode}:${session.principal.id}`} />
     <DataManagement />
-    <details className="profile-about"><summary><Info size={17} aria-hidden="true" />关于小蛙助手</summary><p>中国科学技术大学校园 AI 助手。</p><p>界面字体：MiSans · 小米</p><small>版本 {config.version} · 问答可能使用云模型处理必要上下文</small></details>
+    {appUpdate && <ProfileAppUpdate update={appUpdate} />}
+    <details className="profile-about"><summary><Info size={17} aria-hidden="true" />关于小蛙助手</summary><p>中国科学技术大学校园 AI 助手。</p><p>界面字体：MiSans · 小米</p><small>{!appUpdate?.enabled && `版本 ${config.version} · `}问答可能使用云模型处理必要上下文</small></details>
+    <AppFilingLink />
   </div>;
 }

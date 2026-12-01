@@ -9,7 +9,9 @@ import java.util.Map;
 import java.util.Set;
 
 final class SchoolPolicy {
-    static final String LOGIN_URL = "https://id.ustc.edu.cn/cas/login?service=https%3A%2F%2Fjw.ustc.edu.cn%2Fucas-sso%2Flogin";
+    static final String LOGIN_URL = "https://jw.ustc.edu.cn/ucas-sso/login";
+    static final String CAS_URL = "https://id.ustc.edu.cn/cas/login";
+    static final String CAS_LOGIN_URL = CAS_URL + "?service=https%3A%2F%2Fjw.ustc.edu.cn%2Fucas-sso%2Flogin";
     private static final Set<String> COOKIE_NAMES = new HashSet<>(Arrays.asList(
         "SOURCEID_TGC", "SESSION", "SVRNAME", "rememberToken", "deviceID", "device"));
     private SchoolPolicy() {}
@@ -31,6 +33,17 @@ final class SchoolPolicy {
         URI uri = secureUri(value);
         return uri != null && ("id.ustc.edu.cn".equalsIgnoreCase(uri.getHost())
             || "jw.ustc.edu.cn".equalsIgnoreCase(uri.getHost()));
+    }
+
+    /** Fixed diagnostic labels for main-frame navigation. Never log a URL or redirect query. */
+    static String navigationStage(String value) {
+        URI uri = secureUri(value);
+        if (uri == null) return "other";
+        if (allowedAutofillPage(value)) return "cas_login";
+        if ("passport.ustc.edu.cn".equalsIgnoreCase(uri.getHost())) return "school_passport";
+        if ("id.ustc.edu.cn".equalsIgnoreCase(uri.getHost())) return "cas_other";
+        if ("jw.ustc.edu.cn".equalsIgnoreCase(uri.getHost())) return isLanding(value) ? "academic" : "academic_login";
+        return "other";
     }
 
     private static URI secureUri(String value) {

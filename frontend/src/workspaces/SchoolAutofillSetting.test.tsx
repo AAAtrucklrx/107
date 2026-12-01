@@ -11,6 +11,7 @@ const native = vi.hoisted(() => ({
 }));
 const session = vi.hoisted(() => ({
   mobile: true,
+  disableAutomaticLogin: () => native.forgetSavedAccount(),
   mobileState: { phase: "ready" },
   session: { principal: { id: "owner-a", auth_mode: "cas" } },
 }));
@@ -43,7 +44,7 @@ test("opt-in instructions are shown without collecting passwords or enabling sto
   render(<SchoolAutofillSetting />);
   expect(await screen.findByText("未开启")).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: '本机密码自动填充' })).toBeInTheDocument();
-  expect(screen.getByText(/未保存密码，仍会尝试恢复已有学校连接/)).toBeInTheDocument();
+  expect(screen.getByText(/未保存密码时仍会尝试复用学校会话/)).toBeInTheDocument();
   expect(screen.getByText(/在学校登录页勾选/)).toBeInTheDocument();
   expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();

@@ -1,10 +1,11 @@
-import { describe, expect, test, vi } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import { webcrypto } from 'node:crypto';
 import { MobileLoginController } from '../../../mobile/src/login/controller';
 import { MobileTokenStore, type TokenBundle } from '../../../mobile/src/login/token';
 import type { SessionPayload } from '../types';
 
 vi.stubGlobal('crypto', webcrypto);
+afterEach(() => vi.useRealTimers());
 const BASE = 'https://service.example/api/v1';
 const session = (id = 'SYNTHETIC_A', connected = false): SessionPayload => ({
   session_version: 2,
@@ -31,7 +32,7 @@ async function harness() {
   const school = {
     recover: vi.fn(async (_options: { expectedStudentId: string }) => ({ outcome: 'landed' as 'landed' | 'interaction_required' | 'unavailable' | 'not_started', passwordSubmitted: false })),
     open: vi.fn(async (_options?: { automatic?: boolean; expectedStudentId?: string }) => {}),
-    close: vi.fn(async () => {}), cleanup: vi.fn(async () => {}),
+    forgetSavedAccount: vi.fn(async () => {}), close: vi.fn(async () => {}), cleanup: vi.fn(async () => {}),
     savedAccount: vi.fn(async () => ({ enabled: true })),
     showStatus: vi.fn(async (_options: { state: 'loading' | 'success' | 'error'; message: string; verifiedStudentId?: string }) => {}),
   };
@@ -49,8 +50,28 @@ async function harness() {
 }
 
 describe('silent school recovery', () => {
-  test('stored school cookies recover without saved passwords or leaving the main screen', async () => {
-    const h = await harness(); h.school.savedAccount.mockResolvedValue({ enabled: false });
+  test('a late startup storage read cannot replace a newer manual login screen', async () => {
+    const h = await harness(); const reading = deferred<void>(); const release = deferred<void>();
+    const get = h.storage.get;
+    h.storage.get = async () => { reading.resolve(); await release.promise; return get(); };
+    const initializing = h.controller.initialize();
+    await reading.promise;
+    await h.controller.start();
+    expect(h.controller.snapshot.phase).toBe('opening');
+    release.resolve(); await initializing;
+    expect(h.controller.snapshot.phase).toBe('opening');
+    expect(h.request).not.toHaveBeenCalled();
+  });
+  test('metadata service failure keeps cached identity without misreporting the phone as offline', async () => {
+    const h = await harness();
+    h.request.mockRejectedValue({ status: 503, code: 'SERVICE_UNAVAILABLE' });
+    await h.controller.initialize();
+    expect(h.controller.snapshot).toMatchObject({ phase: 'ready', offline: false, schoolSyncUnavailable: true });
+    expect(h.controller.snapshot.session?.principal.id).toBe('SYNTHETIC_A');
+    expect(h.school.recover).not.toHaveBeenCalled();
+  });
+  test('enabled recovery reuses school cookies before credentials without leaving the main screen', async () => {
+    const h = await harness();
     const phases: string[] = [];
     h.controller.subscribe(() => { if (h.controller.snapshot.phase !== 'booting') phases.push(h.controller.snapshot.phase); });
     await h.controller.initialize();
@@ -90,14 +111,17 @@ describe('silent school recovery', () => {
       expect(h.school.recover).toHaveBeenCalledTimes(2);
     } finally { clock.mockRestore(); }
   });
-  test('network failure after a submitted password retains unavailable status without another automatic submission', async () => {
-    const h = await harness(); h.school.recover.mockResolvedValue({ outcome: 'unavailable', passwordSubmitted: true });
-    await h.controller.initialize();
-    await vi.waitFor(() => expect(h.controller.snapshot).toMatchObject({ schoolSyncUnavailable: true, verifying: false }));
+  test('network failure after a submitted password retries after the cooldown', async () => {
+    vi.useFakeTimers();
+    const h = await harness();
+    h.school.recover.mockResolvedValueOnce({ outcome: 'unavailable', passwordSubmitted: true });
+    await h.controller.initialize(); await vi.advanceTimersByTimeAsync(0);
+    expect(h.controller.snapshot).toMatchObject({ schoolSyncUnavailable: true, verifying: false, schoolRecoveryStopped: false });
     await h.controller.checkConnections({ force: true });
     expect(h.school.recover).toHaveBeenCalledOnce();
-    expect(h.controller.snapshot).toMatchObject({ phase: 'ready', schoolSyncUnavailable: true });
-    expect(h.tokens.value).toBe('a'.repeat(43));
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(h.school.recover).toHaveBeenCalledTimes(2);
+    await vi.waitFor(() => expect(h.tokens.value).toBe('b'.repeat(43)));
   });
   test('a submitted unavailable result survives reinitializing the same account without turning into a password prompt', async () => {
     const h = await harness(); h.school.recover.mockResolvedValue({ outcome: 'unavailable', passwordSubmitted: true });
@@ -189,18 +213,27 @@ describe('silent school recovery', () => {
 });
 
 describe('silent recovery boundaries', () => {
-  test.each(['offline', '503', 'unknown', 'healthy'])('%s does not enter native recovery', async kind => {
+  test.each(['offline', 'generic 503', 'unknown', 'healthy'])('%s does not enter native recovery', async kind => {
     const h = await harness();
     h.request.mockImplementation(async path => {
       if (!path.endsWith('/connections/check')) return session();
       if (kind === 'offline') throw { code: 'NETWORK_ERROR' };
-      if (kind === '503') throw { status: 503, code: 'SCHOOL_UNAVAILABLE' };
+      if (kind === 'generic 503') throw { status: 503, code: 'SERVICE_UNAVAILABLE' };
       if (kind === 'unknown') return { ...session(), connections: { jw: { status: 'unknown', checked_at: 1 } } };
       return session('SYNTHETIC_A', true);
     });
     await h.controller.initialize();
     expect(h.school.recover).not.toHaveBeenCalled();
     expect(h.tokens.value).toBe('a'.repeat(43));
+  });
+  test('school-specific 503 falls back to the local school WebView', async () => {
+    const h = await harness();
+    const original = h.request.getMockImplementation()!;
+    h.request.mockImplementation((path, init, token) => path.endsWith('/connections/check')
+      ? Promise.reject({ status: 503, code: 'SCHOOL_UNAVAILABLE' }) : original(path, init, token));
+    await h.controller.initialize();
+    await vi.waitFor(() => expect(h.tokens.value).toBe('b'.repeat(43)));
+    expect(h.school.recover).toHaveBeenCalledOnce();
   });
   test('startup waits for its preserving close before attempting recovery', async () => {
     const h = await harness(); const preparation = deferred<void>();
@@ -267,7 +300,7 @@ describe('silent recovery boundaries', () => {
     closing.resolve(); await manual;
     native.resolve({ outcome: 'landed', passwordSubmitted: false }); await Promise.resolve(); await Promise.resolve();
     expect(h.controller.snapshot.phase).toBe('opening');
-    expect(h.school.open).toHaveBeenCalledExactlyOnceWith({ automatic: false, expectedStudentId: 'SYNTHETIC_A' });
+    expect(h.school.open).toHaveBeenCalledExactlyOnceWith({ automatic: false, allowAutoSubmit: false, expectedStudentId: 'SYNTHETIC_A' });
     expect(h.request.mock.calls.some(([p]) => p.endsWith('/authorize'))).toBe(false);
     await h.controller.handleLanded({ url: 'https://jw.ustc.edu.cn/home' });
     expect(h.tokens.value).toBe('b'.repeat(43));
@@ -328,4 +361,191 @@ describe('silent recovery boundaries', () => {
     native.resolve({ outcome: 'interaction_required', passwordSubmitted: false });
     await vi.waitFor(() => expect(h.controller.snapshot.verifying).not.toBe(true));
   });
+});
+
+
+describe('automatic recovery triggers and limits', () => {
+  test('missing saved credentials still permits school Cookie reuse and verified recovery', async () => {
+    const h = await harness(); h.school.savedAccount.mockResolvedValue({ enabled: false });
+    await h.controller.initialize();
+    await vi.waitFor(() => expect(h.controller.snapshot.verifying).not.toBe(true));
+    expect(h.school.recover).toHaveBeenCalledOnce();
+    expect(h.tokens.value).toBe('b'.repeat(43));
+    expect(h.controller.snapshot.session?.jw_session).toBe(true);
+  });
+  test('no saved password and no school session asks for interaction without a retry loop', async () => {
+    const h = await harness(); h.school.savedAccount.mockResolvedValue({ enabled: false });
+    h.school.recover.mockResolvedValue({ outcome: 'interaction_required', passwordSubmitted: false });
+    await h.controller.initialize();
+    await vi.waitFor(() => expect(h.controller.snapshot.verifying).not.toBe(true));
+    await h.controller.schoolDisconnected();
+    expect(h.school.recover).toHaveBeenCalledOnce();
+    expect(h.controller.snapshot.schoolRecoveryStopped).toBe(true);
+    expect(h.tokens.value).toBe('a'.repeat(43));
+  });
+  test('turning off saved passwords still allows a later Cookie-only recovery', async () => {
+    const h = await harness(); const original = h.request.getMockImplementation()!;
+    h.request.mockResolvedValue(session('SYNTHETIC_A', true)); await h.controller.initialize();
+    await h.controller.disableAutomaticLogin();
+    h.school.savedAccount.mockResolvedValue({ enabled: false }); h.request.mockImplementation(original);
+    await h.controller.schoolDisconnected();
+    await vi.waitFor(() => expect(h.tokens.value).toBe('b'.repeat(43)));
+    expect(h.school.recover).toHaveBeenCalledOnce();
+  });
+  test('manual entry permits saved-password submission once, even after cancelling and reopening', async () => {
+    const h = await harness();
+    await h.controller.start();
+    expect(h.school.open).toHaveBeenLastCalledWith({ automatic: false, allowAutoSubmit: true, expectedStudentId: 'SYNTHETIC_A' });
+    await h.controller.cancel(); await h.controller.start();
+    expect(h.school.open).toHaveBeenLastCalledWith({ automatic: false, allowAutoSubmit: false, expectedStudentId: 'SYNTHETIC_A' });
+  });
+  test('offline startup waits, then immediately recovers on network restoration', async () => {
+    const h = await harness(); h.controller.setNetworkOnline(false);
+    await h.controller.initialize();
+    expect(h.school.recover).not.toHaveBeenCalled(); expect(h.request).not.toHaveBeenCalled();
+    expect(h.controller.snapshot).toMatchObject({ phase: 'ready', offline: true, verifying: false });
+    h.controller.setNetworkOnline(true);
+    await vi.waitFor(() => expect(h.tokens.value).toBe('b'.repeat(43)));
+  });
+  test('runtime disconnect bypasses the healthy cache and deduplicates concurrent observers', async () => {
+    const h = await harness(); const original = h.request.getMockImplementation()!;
+    h.request.mockResolvedValue(session('SYNTHETIC_A', true)); await h.controller.initialize();
+    h.request.mockImplementation(original);
+    await Promise.all(Array.from({ length: 5 }, () => h.controller.schoolDisconnected()));
+    await vi.waitFor(() => expect(h.tokens.value).toBe('b'.repeat(43)));
+    expect(h.school.recover).toHaveBeenCalledOnce();
+  });
+  test('unsubmitted failures back off and can recover after the third failure', async () => {
+    vi.useFakeTimers(); const h = await harness();
+    for (let i = 0; i < 3; i++) h.school.recover.mockResolvedValueOnce({ outcome: 'unavailable', passwordSubmitted: false });
+    await h.controller.initialize(); await vi.advanceTimersByTimeAsync(0);
+    expect(h.school.recover).toHaveBeenCalledTimes(1);
+    await h.controller.checkConnections({ force: true }); await vi.advanceTimersByTimeAsync(29999);
+    expect(h.school.recover).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1); expect(h.school.recover).toHaveBeenCalledTimes(2);
+    await vi.advanceTimersByTimeAsync(60000); expect(h.school.recover).toHaveBeenCalledTimes(3);
+    await vi.advanceTimersByTimeAsync(120000);
+    expect(h.school.recover).toHaveBeenCalledTimes(4);
+    await vi.waitFor(() => expect(h.tokens.value).toBe('b'.repeat(43)));
+  });
+  test('losing network while the school browser is preparing cannot start a native login', async () => {
+    const h = await harness(); const preparing = deferred<void>();
+    h.school.close.mockReturnValueOnce(preparing.promise);
+    const initializing = h.controller.initialize();
+    await vi.waitFor(() => expect(h.controller.snapshot.verifying).toBe(true));
+    h.controller.setNetworkOnline(false); preparing.resolve(); await initializing;
+    expect(h.school.recover).not.toHaveBeenCalled();
+    h.controller.setNetworkOnline(true); await vi.waitFor(() => expect(h.school.recover).toHaveBeenCalledOnce());
+  });
+  test('disabling automatic login cancels pending startup before later Cookie-only recovery', async () => {
+    const h = await harness(); const preparing = deferred<void>();
+    h.school.close.mockReturnValueOnce(preparing.promise);
+    const initializing = h.controller.initialize();
+    await vi.waitFor(() => expect(h.controller.snapshot.verifying).toBe(true));
+    await h.controller.disableAutomaticLogin(); preparing.resolve(); await initializing;
+    expect(h.school.forgetSavedAccount).toHaveBeenCalledOnce(); expect(h.school.recover).not.toHaveBeenCalled();
+    expect(h.controller.snapshot.phase).toBe('ready'); expect(h.tokens.record).not.toBeNull();
+    await h.controller.checkConnections({ force: true });
+    await vi.waitFor(() => expect(h.tokens.value).toBe('b'.repeat(43)));
+    expect(h.school.recover).toHaveBeenCalledOnce();
+  });
+  test('logout cancels a scheduled retry and late connection events cannot sign in again', async () => {
+    vi.useFakeTimers(); const h = await harness(); h.school.recover.mockResolvedValue({ outcome: 'unavailable', passwordSubmitted: false });
+    await h.controller.initialize(); await vi.advanceTimersByTimeAsync(0); await h.controller.logout();
+    await vi.advanceTimersByTimeAsync(300000); h.controller.setNetworkOnline(false); h.controller.setNetworkOnline(true);
+    await h.controller.schoolDisconnected();
+    expect(h.school.recover).toHaveBeenCalledOnce(); expect(h.controller.snapshot.phase).toBe('login');
+  });
+});
+
+
+test('foreground wake checks immediately even while the healthy cache is still fresh', async () => {
+  const h = await harness(); const original = h.request.getMockImplementation()!;
+  h.request.mockResolvedValue(session('SYNTHETIC_A', true)); await h.controller.initialize();
+  h.controller.setAppActive(false); h.request.mockImplementation(original); h.controller.setAppActive(true);
+  await vi.waitFor(() => expect(h.school.recover).toHaveBeenCalledOnce());
+});
+test('network wake arriving during an old check waits for its single flight then immediately retries', async () => {
+  const h = await harness(); const pending = deferred<SessionPayload>(); const original = h.request.getMockImplementation()!;
+  h.request.mockImplementationOnce(() => pending.promise);
+  const init = h.controller.initialize(); await vi.waitFor(() => expect(h.request).toHaveBeenCalledOnce());
+  h.controller.setNetworkOnline(false); h.controller.setNetworkOnline(true); pending.resolve(session()); await init;
+  h.request.mockImplementation(original);
+  await vi.waitFor(() => expect(h.tokens.value).toBe('b'.repeat(43)));
+  expect(h.school.recover).toHaveBeenCalledOnce();
+});
+test('a failed startup close can be repaired by the next preserving close', async () => {
+  const h = await harness(); h.school.close.mockRejectedValueOnce(new Error('native unavailable'));
+  await h.controller.initialize();
+  await vi.waitFor(() => expect(h.tokens.value).toBe('b'.repeat(43)));
+  expect(h.school.recover).toHaveBeenCalledOnce();
+  expect(h.controller.snapshot.schoolLoginError).toBeUndefined();
+});
+test('switching between online transports bypasses the recent health check', async () => {
+  const h = await harness(); const original = h.request.getMockImplementation()!;
+  h.controller.setNetworkOnline(true, 'wifi');
+  h.request.mockResolvedValue(session('SYNTHETIC_A', true)); await h.controller.initialize();
+  h.request.mockImplementation(original);
+  h.controller.setNetworkOnline(true, 'cellular');
+  await vi.waitFor(() => expect(h.tokens.value).toBe('b'.repeat(43)));
+  expect(h.school.recover).toHaveBeenCalledOnce();
+});
+test('disabling during an exchange rejects late credentials and retains cached identity', async () => {
+  const h = await harness(); const response = deferred<TokenBundle>(); const original = h.request.getMockImplementation()!;
+  h.request.mockImplementation((path, init, token) => path.endsWith('/exchange') ? response.promise : original(path, init, token));
+  await h.controller.initialize(); await vi.waitFor(() => expect(h.request.mock.calls.some(([p]) => p.endsWith('/exchange'))).toBe(true));
+  await h.controller.disableAutomaticLogin(); response.resolve(bundle('SYNTHETIC_A', true));
+  await vi.waitFor(() => expect(h.request).toHaveBeenCalledWith('/auth/logout', expect.anything(), 'b'.repeat(43)));
+  expect(h.tokens.value).toBe('a'.repeat(43)); expect(h.controller.snapshot.phase).toBe('ready');
+  h.request.mockImplementation(original);
+  await h.controller.checkConnections({ force: true });
+  await vi.waitFor(() => expect(h.school.recover).toHaveBeenCalledTimes(2));
+});
+test('offline after an automatic submission wakes server checks without repeating the password', async () => {
+  const h = await harness(); const result = deferred<{ outcome: 'unavailable'; passwordSubmitted: boolean }>();
+  h.school.recover.mockReturnValue(result.promise);
+  await h.controller.initialize(); await vi.waitFor(() => expect(h.school.recover).toHaveBeenCalledOnce());
+  h.controller.setNetworkOnline(false); result.resolve({ outcome: 'unavailable', passwordSubmitted: true });
+  await Promise.resolve(); await Promise.resolve(); h.controller.setNetworkOnline(true);
+  await vi.waitFor(() => expect(h.request.mock.calls.filter(([p]) => p.endsWith('/connections/check')).length).toBe(2));
+  expect(h.school.recover).toHaveBeenCalledOnce(); expect(h.tokens.value).toBe('a'.repeat(43));
+});
+
+
+test('only an explicit challenge stops automatic password recovery', async () => {
+  const h = await harness(); h.school.recover.mockResolvedValue({ outcome: 'interaction_required', passwordSubmitted: true });
+  await h.controller.initialize();
+  await vi.waitFor(() => expect(h.controller.snapshot.verifying).not.toBe(true));
+  expect(h.controller.snapshot.schoolRecoveryStopped).toBe(true);
+});
+test('offline initialization does not renew an expired protected identity', async () => {
+  const h = await harness(); h.controller.setNetworkOnline(false);
+  const now = Date.now(); const clock = vi.spyOn(Date, 'now').mockReturnValue(now + 31 * 86400_000);
+  try {
+    await h.controller.initialize();
+    expect(h.controller.snapshot.phase).toBe('login'); expect(h.school.recover).not.toHaveBeenCalled();
+  } finally { clock.mockRestore(); }
+});
+
+
+test('disabling during atomic token persistence restores the previous record and revokes the new token', async () => {
+  const h = await harness(); const written = deferred<void>(); const finish = deferred<void>(); const original = h.storage.set;
+  h.storage.set = async value => {
+    await original(value);
+    if (value.record && JSON.parse(value.record).access_token === 'b'.repeat(43)) { written.resolve(); await finish.promise; }
+  };
+  await h.controller.initialize(); await written.promise;
+  await h.controller.disableAutomaticLogin(); finish.resolve();
+  await vi.waitFor(() => expect(h.request).toHaveBeenCalledWith('/auth/logout', expect.anything(), 'b'.repeat(43)));
+  expect(h.tokens.value).toBe('a'.repeat(43)); expect(JSON.parse(h.persisted()!).access_token).toBe('a'.repeat(43));
+  expect(h.controller.snapshot).toMatchObject({ phase: 'ready', session: { jw_session: false } });
+});
+test('foreground during native close preserves the wake-up and does not spend an unsubmitted attempt', async () => {
+  const h = await harness(); const native = deferred<{ outcome: 'not_started'; passwordSubmitted: boolean }>();
+  const closed = deferred<void>(); h.school.recover.mockReturnValueOnce(native.promise);
+  await h.controller.initialize(); await vi.waitFor(() => expect(h.school.recover).toHaveBeenCalledOnce());
+  h.school.close.mockImplementationOnce(async () => { await closed.promise; native.resolve({ outcome: 'not_started', passwordSubmitted: false }); });
+  h.controller.setAppActive(false); h.controller.setAppActive(true); closed.resolve();
+  await vi.waitFor(() => expect(h.school.recover).toHaveBeenCalledTimes(2));
+  await vi.waitFor(() => expect(h.tokens.value).toBe('b'.repeat(43)));
 });

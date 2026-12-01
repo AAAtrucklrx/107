@@ -4,6 +4,7 @@ import { beforeEach, expect, test, vi } from "vitest";
 import { PersonalCache } from "../data/personalCache";
 import { PersonalDataProvider } from "../data/PersonalDataProvider";
 import { YoungCard } from "../data/YoungCard";
+import { WorkspacePanel } from "./WorkspaceActivity";
 import { AcademicWorkspace } from "./AcademicWorkspace";
 import { TodayPopup } from "./ChatWorkspace";
 import type { SessionPayload } from "../types";
@@ -35,11 +36,13 @@ test("a visible academic tab resumes its own request after the cold-start check 
   await waitFor(() => expect(request.mock.calls.map((c) => c[0])).toEqual(["schedule"]));
   store.dispose();
 });
-test("Young stays idle until expanded and can refresh while JW is unavailable", async () => {
+test("Young opens directly, refreshes only while visible, and works while JW is unavailable", async () => {
   const user = userEvent.setup(); const { store, request } = await setup(false, true);
-  render(<PersonalDataProvider store={store}><YoungCard session={{ ...session, jw_session: false }} /></PersonalDataProvider>);
+  const content = <PersonalDataProvider store={store}><YoungCard session={{ ...session, jw_session: false }} /></PersonalDataProvider>;
+  const view = render(<WorkspacePanel active={false}>{content}</WorkspacePanel>);
   expect(request).not.toHaveBeenCalled();
-  await user.click(screen.getByText("青春科大 · 本人概览"));
+  view.rerender(<WorkspacePanel active>{content}</WorkspacePanel>);
+  expect(screen.getByRole("heading", { name: "个人概览" })).toBeVisible();
   await waitFor(() => expect(request.mock.calls.map((c) => c[0])).toEqual(["young"]));
   await user.click(screen.getByRole("button", { name: "刷新青春科大" }));
   await waitFor(() => expect(request.mock.calls.map((c) => c[0])).toEqual(["young", "young"]));

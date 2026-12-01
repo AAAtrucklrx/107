@@ -49,6 +49,7 @@ async function disconnectedController() {
     refresh_expires_at: now + 86400, refresh_idle_expires_at: now + 86400, offline_expires_at: now + 86400, session }, 'https://service.example/api/v1');
   let finish!: () => void;
   const school = { open: vi.fn(async () => {}), close: vi.fn(async () => {}), cleanup: vi.fn(async () => {}), showStatus: vi.fn(async () => {}),
+    savedAccount: async () => ({ enabled: true }),
     recover: vi.fn(() => new Promise<{ outcome: 'interaction_required'; passwordSubmitted: boolean }>(resolve => { finish = () => resolve({ outcome: 'interaction_required', passwordSubmitted: false }); })) };
   const controller = new MobileLoginController({ tokens, school, cookies: { getCookies: async () => ({}) }, request: (async () => session) as never, apiBase: 'https://service.example/api/v1' });
   return { controller, school, finish: () => finish() };
@@ -312,12 +313,22 @@ test("a pending initial state cannot publish after detach", async () => {
   expect(readAppActive()).toBe(true);
 });
 
-test('only a transition from disconnected to connected triggers a network recovery check', async () => {
- const controller={snapshot:{phase:'ready'},handleLanded:vi.fn(),cancel:vi.fn(),retry:vi.fn(),checkConnections:vi.fn(async()=>{})};
+test('network observations reach the controller and detach stops delivery', async () => {
+ const controller={snapshot:{phase:'ready'},handleLanded:vi.fn(),cancel:vi.fn(),retry:vi.fn(),setNetworkOnline:vi.fn(),checkConnections:vi.fn(async()=>{})};
  const online=vi.fn();const detach=await attachMobileLifecycle(controller as unknown as MobileLoginController,online,()=>{});
  const network=bridge.callbacks.get('networkStatusChange')!;
- network({connected:true} as never);expect(controller.checkConnections).not.toHaveBeenCalled();
- network({connected:false} as never);network({connected:true} as never);network({connected:true} as never);
- expect(controller.checkConnections).toHaveBeenCalledOnce();detach();network({connected:false} as never);network({connected:true} as never);
- expect(controller.checkConnections).toHaveBeenCalledOnce();
+ expect(controller.setNetworkOnline).toHaveBeenLastCalledWith(true, undefined);
+ network({connected:false,connectionType:'none'} as never); expect(controller.setNetworkOnline).toHaveBeenLastCalledWith(false, 'none');
+ network({connected:true,connectionType:'cellular'} as never); expect(controller.setNetworkOnline).toHaveBeenLastCalledWith(true, 'cellular');
+ const delivered=controller.setNetworkOnline.mock.calls.length;detach();network({connected:false} as never);
+ expect(controller.setNetworkOnline).toHaveBeenCalledTimes(delivered);
+});
+test('app-wide monitor checks without a workspace visit and stops after detach', async () => {
+ vi.useFakeTimers();
+ const controller={snapshot:{phase:'ready'},checkConnections:vi.fn(async()=>{})};
+ const detach=await attachMobileLifecycle(controller as unknown as MobileLoginController,()=>{},()=>{});
+ try {
+   await vi.advanceTimersByTimeAsync(60000); expect(controller.checkConnections).toHaveBeenCalledOnce();
+   detach(); await vi.advanceTimersByTimeAsync(120000); expect(controller.checkConnections).toHaveBeenCalledOnce();
+ } finally {detach();vi.useRealTimers();}
 });

@@ -113,6 +113,14 @@
   color-scheme: dark;
 }
 
+/* Light surfaces preserve more of the wallpaper's texture and original color.
+   :where keeps the opaque accessibility fallbacks below authoritative. */
+:root:where(:not([data-theme="dark"])) {
+  --glass: color-mix(in srgb, var(--surface) 72%, transparent);
+  --glass-rail: color-mix(in srgb, var(--surface) 80%, transparent);
+  --gblur: blur(2px);
+}
+
 /* Brand color is independent from light/dark mode. Primary is readable text;
    accent is the stronger filled control color. Yellow must never carry white text. */
 :root[data-style="frog"] {
