@@ -22,6 +22,7 @@ scripts/.jw_profile2/
 
 # 向量库持久化目录
 knowledge/chroma_db/
+knowledge/chroma_campus/
 
 # Python 缓存
 __pycache__/
@@ -170,3 +171,9 @@ frontend/src/appearance/fonts/*.woff2
 frontend/public/naiwa/audio/*.wav
 frontend/public/naiwa/audio/*.mp3
 frontend/public/naiwa/audio/*.ogg
+
+# 官网构建、依赖与预览抓取缓存（不入库）
+website/node_modules/
+website/dist/
+website/demo-preview/.vite-cache/
+website/docs/qa/.capture-cache-*/

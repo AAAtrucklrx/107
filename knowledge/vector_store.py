@@ -7,6 +7,7 @@
 
 import math
 import os
+import re
 import threading
 from typing import Any
 
@@ -22,6 +23,44 @@ log = get_logger("xiaowo.vector")
 THRESHOLD_MAP = {"api": 0.42, "local": 0.35, "fallback": 0.25}
 
 RRF_K = 60
+LEXICAL_RECOVERY_MIN_SIMILARITY = 0.28
+
+
+def _faq_document_id(chunk_id: str) -> str:
+    return re.sub(r"_chunk\d+$", "", chunk_id)
+
+
+def _recovery_terms(query: str) -> set[str]:
+    # Keep absent terms in the denominator so familiar campus words do not
+    # certify an otherwise unrelated question.
+    parts = re.split(
+        r"中国科学技术大学|到?科大|怎样|如何|怎么|什么|哪儿|能不能|能不报|能去|"
+        r"得带|携带证件|流程|看|咋|啥|啊|呀|吗|(?:的|那次)|[^\w]+",
+        query.casefold(),
+    )
+    return {term for part in parts for term in _tokenize_cjk(part)
+            if len(term) >= 2 and not term.isdecimal()}
+
+
+def _lexical_recovery_ids(query, scored, vec_scores, bm25, bm25_ids):
+    terms = _recovery_terms(query)
+    if len(terms) < 2 or not scored or scored[0][1] <= 0:
+        return []
+    best = scored[0][1]
+    leading_documents = {_faq_document_id(doc_id) for doc_id, score in scored[:4] if score >= .72 * best}
+    coverage = {doc_id: set() for doc_id in leading_documents}
+    direct = {}
+    for chunk_id, frequencies in zip(bm25_ids, bm25.doc_freqs):
+        document = _faq_document_id(chunk_id)
+        if document in coverage:
+            matches = terms.intersection(frequencies)
+            coverage[document].update(matches)
+            direct[chunk_id] = matches
+    return [
+        doc_id for doc_id, score in scored[:4]
+        if score >= .40 * best and vec_scores.get(doc_id, 0) >= LEXICAL_RECOVERY_MIN_SIMILARITY
+        and direct.get(doc_id) and len(coverage[_faq_document_id(doc_id)]) >= max(2, .56 * len(terms))
+    ]
 
 # P3-2：进程级嵌入器缓存（FAQVectorStore 非单例，避免多实例重复探测/加载模型）
 _EMBEDDER_CACHE: dict = {}
@@ -288,6 +327,7 @@ class FAQVectorStore:
 
         # 2) BM25 候选
         bm_ranking: list[str] = []
+        bm25, scored = None, []
         try:
             bm25 = self._get_bm25_index()
             query_tokens = _tokenize_cjk(query)
@@ -322,15 +362,21 @@ class FAQVectorStore:
         except Exception as e:
             log.warning(f"rerank 精排跳过, 使用 RRF 顺序: {e}")
 
+        threshold = THRESHOLD_MAP.get(self._embed_method, FAQ_SIMILARITY_THRESHOLD)
+        top_score = max((vec_scores.get(doc_id, 0.0) for doc_id in ranked_ids), default=0.0)
+        recovered = []
+        if bm25 is not None and LEXICAL_RECOVERY_MIN_SIMILARITY <= top_score < threshold:
+            recovered = _lexical_recovery_ids(query, scored, vec_scores, bm25, self._bm25_ids)[:top_k]
+            if recovered:
+                ranked_ids = recovered
+
         results = []
-        top_score = 0.0
         if ranked_ids:
             fetched = self.collection.get(ids=ranked_ids)
             id_to_doc = dict(zip(fetched["ids"], fetched["documents"]))
             id_to_meta = dict(zip(fetched["ids"], fetched["metadatas"])) if fetched["metadatas"] else {}
-            for doc_id in ranked_ids:
+            for position, doc_id in enumerate(ranked_ids, 1):
                 score = vec_scores.get(doc_id, 0.0)
-                top_score = max(top_score, score)
                 meta = id_to_meta.get(doc_id) or {}
                 results.append({
                     "id": doc_id,
@@ -341,10 +387,11 @@ class FAQVectorStore:
                     "subcategory": meta.get("subcategory", ""),
                     "is_official": meta.get("is_official", True),
                     "title": meta.get("title", ""),
+                    **({"lexical_recovery_rank": position} if recovered else {}),
                 })
 
         return {
-            "found": top_score >= THRESHOLD_MAP.get(self._embed_method, FAQ_SIMILARITY_THRESHOLD),
+            "found": top_score >= threshold or bool(recovered),
             "results": results,
             "top_score": round(top_score, 4),
         }
