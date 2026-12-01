@@ -26,6 +26,7 @@ import time
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -49,6 +50,12 @@ _OFFICIAL_ACCOUNT_NAMES = frozenset(
         "中国科大研究生",
         "中国科大芳草社",
         "中国科学技术大学社团管指委",
+        "科大基建",
+        "中科大医院",
+        "中国科大图书馆",
+        "科大饮食",
+        "中国科大心理中心",
+        "中国科大保卫与校园管理处",
     }
 )
 _OFFICIAL_ACCOUNT_NAMES_LC = frozenset(n.lower() for n in _OFFICIAL_ACCOUNT_NAMES)
@@ -302,6 +309,17 @@ class WechatClient:
         self._note(True)
         return articles
 
+    async def fetch_article_url(self, url: str, *, ocr_budget: int = 0) -> WechatArticle | None:
+        """Fetch a public WeChat article directly, without using the search channel."""
+        if not _is_direct_wechat_url(url):
+            raise WechatUnavailable("article URL must use https://mp.weixin.qq.com")
+        article = await self._fetch_article(url, "", "", direct=True)
+        if article and ocr_budget > 0 and len(article.markdown) < 400:
+            article.ocr_spans, _ = await self._ocr_images(
+                article.raw_html, min(ocr_budget, _OCR_MAX_IMAGES_PER_ARTICLE),
+            )
+        return article
+
     async def close(self) -> None:
         await self._client.aclose()
 
@@ -360,11 +378,14 @@ class WechatClient:
             return None
         return await self._fetch_article(real_url, hit.title, hit.account)
 
-    async def _fetch_article(self, url: str, fallback_title: str, account: str) -> WechatArticle | None:
+    async def _fetch_article(
+        self, url: str, fallback_title: str, account: str, *, direct: bool = False,
+    ) -> WechatArticle | None:
         if not self._domain_ok(url, _ALLOWED_JUMP_DOMAINS):
             self.last_error = "reject domain: " + url[:60]
             raise WechatUnavailable("article URL domain not allowed")
-        await self._bucket.wait("article", self._article_throttle)
+        interval = max(2.0, self._article_throttle) if direct else self._article_throttle
+        await self._bucket.wait("article", interval)
         headers = {"Referer": "https://weixin.qq.com/"}
         # 手动逐跳跟随：每跳先过域白名单再请求，杜绝中间跳指向内网的盲 SSRF
         #（follow_redirects=True 会先实际请求中间跳，之后才校验最终域名）
@@ -375,10 +396,9 @@ class WechatClient:
                 if not resp.is_redirect:
                     break
                 nxt = str(resp.next_request.url) if resp.next_request is not None else ""
-                if not nxt or not (
-                    self._domain_ok(nxt, _ALLOWED_JUMP_DOMAINS)
-                    or self._domain_ok(nxt, _ALLOWED_FINAL_DOMAINS)
-                ):
+                allowed = (_is_direct_wechat_url(nxt) if direct
+                           else self._domain_ok(nxt, _ALLOWED_JUMP_DOMAINS))
+                if not allowed:
                     self.last_error = "redirect target not allowed: " + nxt[:60]
                     return None
                 current = nxt
@@ -456,10 +476,16 @@ class WechatClient:
 
     @staticmethod
     def _domain_ok(url: str, allowed: frozenset[str]) -> bool:
-        from urllib.parse import urlsplit
-
         host = urlsplit(url).hostname or ""
         return host in allowed
+
+
+def _is_direct_wechat_url(url: str) -> bool:
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        return False
+    return parsed.scheme == "https" and parsed.netloc.lower() in _ALLOWED_FINAL_DOMAINS
 
 
 # ── 提取工具（纯函数，便于单测） ─────────────────────────────

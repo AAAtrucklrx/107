@@ -129,13 +129,13 @@ def test_tool_result_uses_its_official_link_and_hashed_relation() -> None:
     assert len(answer.claims[0]["evidence"][0]["excerpt_hash"]) == 64
 
 
-def test_chitchat_question_skips_qa_pipeline() -> None:
-    """短问候句走入口快路径：不调用 QA 图（无 LLM、无检索），模板秒回。"""
+def test_chitchat_question_uses_qa_pipeline() -> None:
+    """自由聊天交给主模型，不再走关键词模板。"""
     calls = {"count": 0}
 
     def fake_run_qa(_question: str, **_kwargs) -> dict:
         calls["count"] += 1
-        return {"answer": "不应走到这里", "intent": "知识问答", "candidates": [],
+        return {"answer": "你好，我是小蛙助手。", "intent": "闲聊", "candidates": [],
                 "candidates_found": False, "tool_results": [], "error": ""}
 
     runner = LegacyQaRunner(fake_run_qa)
@@ -152,7 +152,7 @@ def test_chitchat_question_skips_qa_pipeline() -> None:
     finally:
         runner.close()
 
-    assert calls["count"] == 0
+    assert calls["count"] == 1
     assert "小蛙助手" in answer.markdown
     assert answer.claims[0]["kind"] == "chitchat"
     assert answer.claims[0]["status"] == "confirmed"

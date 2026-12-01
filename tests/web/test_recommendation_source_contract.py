@@ -42,7 +42,7 @@ def test_runner_discovery_sources_match_compose_evidence(kind, retain_candidates
     local_sources = [s for s in answer.sources if not s.get('tool')]
     assert bool(local_sources) is retain_candidates
     assert answer.retrieval['candidates_found'] is retain_candidates
-    assert answer.retrieval['candidate_count'] == (2 if retain_candidates else 0)
+    assert answer.retrieval['candidate_count'] == (1 if retain_candidates else 0)
     assert bool(answer.cache_source_hashes) is retain_candidates
     local_evidence = [e for claim in answer.claims for e in claim['evidence'] if e['evidence_type'] == 'local']
     assert bool(local_evidence) is retain_candidates

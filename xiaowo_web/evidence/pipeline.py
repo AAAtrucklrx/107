@@ -234,6 +234,57 @@ class EvidencePipeline:
         self.rewriter = rewriter or QueryRewriter()
         self.wechat = wechat
 
+    async def retrieve(self, query: str) -> dict:
+        """One bounded public search for the main model; no rewrite or composition."""
+        try:
+            sanitized = sanitize_public_query(query)
+            batch = await asyncio.wait_for(self.search.search(sanitized.text, limit=8),
+                                           timeout=self._search_timeout())
+        except QuerySafetyError:
+            return {"outcome": "unsupported", "sources": [], "message": "私人内容不能用于公开搜索。", "retryable": False}
+        except Exception:
+            return {"outcome": "unavailable", "sources": [], "message": "公开搜索暂不可用或超时。", "retryable": False}
+        refs = [{"url": hit.url, "title": hit.title, "content": hit.snippet,
+                 "date": hit.published_at} for hit in batch.hits]
+        sources, official, dropped = self._smart_sources(refs)
+        sources = list({source["display_url"]: source for source in sources}.values())
+        # Native search commonly returns links without snippets. Reuse the
+        # existing guarded fetcher, once per URL and at most three pages; this
+        # is retrieval within the tool, never another model/decision loop.
+        missing = [s for s in sources if not s.get("excerpt")]
+        for source in missing:
+            source["excerpt_kind"] = "link_only"
+
+        async def fetch(source):
+            try:
+                validated = await asyncio.to_thread(self.url_guard.validate, source["display_url"])
+                if unquote(validated.path).casefold().endswith(_NODE_BINARY_SUFFIXES):
+                    return
+                page = await self._crawl_one(None, validated, self.trust_store.classify(validated))
+                if page.page.markdown.strip():
+                    source.update(self._public_source(page, source["citation"]))
+            except Exception:
+                return  # Keep the real link, explicitly without body evidence.
+
+        if missing:
+            try:
+                await asyncio.wait_for(asyncio.gather(*(fetch(s) for s in missing[:3])),
+                                       timeout=self._fetch_timeout())
+            except TimeoutError:
+                pass
+        for source in sources:
+            source["source_id"] = "web-" + hashlib.sha256(source["display_url"].encode()).hexdigest()[:16]
+        limitations = ["引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。"]
+        links_only = any(s["excerpt_kind"] == "link_only" for s in sources)
+        if links_only:
+            limitations.append("部分结果仅标题和链接，未取得正文，不能据此推断开放时间、政策条款或新闻细节。")
+        if batch.partial:
+            limitations.append("搜索结果不完整。")
+        if sources and not any(s["level"] == "official_primary" for s in sources):
+            limitations.append("本次未取得本校官方来源。")
+        return {"outcome": ("partial" if batch.partial or links_only else "ok") if sources else "empty",
+                "sources": sources, "limitations": limitations, "scope": "public", "retryable": False}
+
     async def answer(
         self,
         question: str,

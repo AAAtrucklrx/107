@@ -7,8 +7,12 @@ import hashlib
 import inspect
 import json
 import re
+import threading
+import unicodedata
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
+from itertools import zip_longest
 from typing import Any, Callable, Protocol
 from urllib.parse import urlsplit, urlunsplit
 
@@ -23,8 +27,10 @@ from agents.qa.domain import is_pure_greeting
 from xiaowo_web.chat.privacy import is_personal_query
 
 
-_URL_PATTERN = re.compile(r"https?://[^\s<>\]】)）]+", re.IGNORECASE)
+_URL_PATTERN = re.compile(r"https?://[^\s<>\]】)），。；？！、`]+", re.IGNORECASE)
 _INLINE_CITATION = re.compile(r"\[\d+\]")
+_CAMPUS_TOOL_SOURCE_LIMIT = 5
+_CAMPUS_SOURCE_TOOLS = {"query_faculty_and_org", "search_campus_notices"}
 
 # ── 闲聊入口快路径（2026-09-03：短问候句走模板，跳过知识库检索与整个 QA 图） ──
 _CHITCHAT_WORDS_CACHE: tuple[str, ...] | None = None
@@ -84,6 +90,8 @@ _TOOL_TITLES = {
     "get_my_young_overview": "青春科大本人五育",
     "get_my_young_pending": "青春科大本人待参与活动",
     "search_faq": "小蛙助手校园知识库",
+    "search_campus_notices": "校内官方通知与公示",
+    "query_faculty_and_org": "官方师资与院系资料",
 }
 _RESULT_COLLECTION_KEYS = frozenset({
     "activities", "conflicts", "courses", "data", "events", "exams", "grades",
@@ -122,7 +130,10 @@ def _public_url(value: Any) -> str | None:
     if match is None:
         return None
     raw = match.group(0).rstrip(".,;:!?，。；：！？'\"")
-    parts = urlsplit(raw)
+    try:
+        parts = urlsplit(raw)
+    except ValueError:
+        return None
     if parts.scheme.casefold() not in {"http", "https"} or not parts.hostname:
         return None
     if parts.username is not None or parts.password is not None:
@@ -217,14 +228,30 @@ def _candidate_records(
     return records
 
 
-def _tool_records(tool_results: list[dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
-    records: list[tuple[dict[str, Any], dict[str, Any]]] = []
-    seen: set[str] = set()
+def _tool_source_rows(tool_results):
     for entry in tool_results:
         if not _tool_result_is_usable(entry):
             continue
         result = entry["result"]
         tool_name = str(entry.get("tool") or "campus_tool")
+        if tool_name == "query_faculty_and_org":
+            for scholar, unit, lab in zip_longest(
+                result.get("scholars") or (), result.get("org_units") or (), result.get("labs") or (),
+            ):
+                for row, label, url_field in ((scholar, "name_zh", "faculty_url"),
+                                              (unit, "canonical_name", "source_url"),
+                                              (lab, "name", "lab_url")):
+                    if not row:
+                        continue
+                    url = _public_url(row.get(url_field)) or _public_url(row.get("source_url"))
+                    if url:
+                        yield tool_name, row, url, row.get(label) or _TOOL_TITLES[tool_name], True
+            continue
+        if tool_name == "search_campus_notices":
+            for row in result.get("results") or ():
+                if url := _public_url(row.get("source_url")):
+                    yield tool_name, row, url, row.get("title") or _TOOL_TITLES[tool_name], True
+            continue
         url = _public_url(
             result.get("url")
             or result.get("official_url")
@@ -232,21 +259,95 @@ def _tool_records(tool_results: list[dict[str, Any]]) -> list[tuple[dict[str, An
             or ""
         )
         title = str(result.get("name") or result.get("title") or _TOOL_TITLES.get(tool_name) or tool_name)
+        yield tool_name, result, url, title, False
+
+
+def _source_label_key(value: str) -> str:
+    return "".join(char for char in unicodedata.normalize("NFKC", value).casefold() if char.isalnum())
+
+
+def _prioritized_tool_source_rows(tool_results: list[dict[str, Any]], answer: str):
+    rows = _tool_source_rows(tool_results)
+    if not answer:
+        return rows
+    # Abbreviations inside parentheses can interrupt the wording of a notice title.
+    def prose_key(text):
+        return _source_label_key(re.sub(r"[（(][A-Za-z][A-Za-z0-9+ /-]*[）)]", "", text))
+
+    # Count URL mentions in the same coordinates as the normalized answer text.
+    urls, parts = {}, []
+    cursor = offset = 0
+    for match in _URL_PATTERN.finditer(answer):
+        part = prose_key(answer[cursor:match.start()])
+        parts.append(part)
+        offset += len(part)
+        if url := _public_url(match[0]):
+            urls.setdefault(url, offset)
+        cursor = match.end()
+    parts.append(prose_key(answer[cursor:]))
+    body = "".join(parts)
+    unmatched = len(body) + 1
+
+    def priority(item):
+        tool, row, url, title, campus_row = item
+        if not campus_row:
+            return unmatched, True
+        label = _source_label_key(str(title))
+        labels = [label, *(_source_label_key(str(alias)) for alias in row.get("aliases") or ())]
+        if tool == "search_campus_notices":
+            short_title = re.sub(r"^(?:关于)?(?:20\d{2}(?:20\d{2})?学年)?", "", label)
+            short_title = re.sub(r"的(?:通知|公告|公示)$", "", short_title)
+            if len(short_title) >= 6:
+                labels.append(short_title)
+        title_position = min((position for text in labels if len(text) >= 2
+                              and (position := body.find(text)) != -1), default=unmatched)
+        url_position = min(urls.get(url, unmatched), urls.get(_public_url(row.get("source_url")), unmatched))
+        return min(title_position, url_position), title_position == unmatched
+
+    ranked = sorted(rows, key=priority)
+    faculty_indexes = {}
+    for index, item in enumerate(ranked):
+        if item[0] == "query_faculty_and_org":
+            faculty_indexes.setdefault(item[2], index)
+    faculty_order = list(faculty_indexes.values())
+    if len(faculty_order) > _CAMPUS_TOOL_SOURCE_LIMIT:
+        last_visible = faculty_order[_CAMPUS_TOOL_SOURCE_LIMIT - 1]
+        for index in faculty_order:
+            item = ranked[index]
+            if (item[1].get("unit_type") in {"laboratory", "research_center", "institute", "platform"}
+                    and priority(item)[0] < unmatched):
+                # Keep one source for a mentioned platform even when the answer lists mentors first.
+                if index > last_visible:
+                    ranked.insert(last_visible, ranked.pop(index))
+                break
+    return ranked
+
+
+def _tool_records(tool_results: list[dict[str, Any]], answer: str = "") -> list[tuple[dict[str, Any], dict[str, Any]]]:
+    records: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    seen: set[str] = set()
+    campus_counts: Counter[str] = Counter()
+    for tool_name, result, url, title, campus_row in _prioritized_tool_source_rows(tool_results, answer):
         identity = url or f"tool:{tool_name}:{title}"
-        if identity in seen:
+        if identity in seen or (campus_row and campus_counts[tool_name] >= _CAMPUS_TOOL_SOURCE_LIMIT):
             continue
         seen.add(identity)
+        if campus_row:
+            campus_counts[tool_name] += 1
         source_label = str(result.get("source") or "").strip()
         cached = source_label.casefold() in {"fallback", "cache", "cached", "personal_cache", "course_cache"} or "缓存" in source_label
-        institution = (
-            source_label
-            if source_label and source_label.casefold() not in {"real", "fallback", "cache", "cached"}
-            else ("小蛙助手本地缓存" if cached else "小蛙助手校园数据工具")
-        )
+        if campus_row:
+            institution = str(result.get("department") or result.get("org_unit") or "中国科学技术大学")
+        else:
+            institution = (
+                source_label
+                if source_label and source_label.casefold() not in {"real", "fallback", "cache", "cached"}
+                else ("小蛙助手本地缓存" if cached else "小蛙助手校园数据工具")
+            )
         source_id = "tool-" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]
         source = {
             "source_id": source_id,
-            "title": title,
+            "title": str(title),
             "display_url": url,
             "institution": institution,
             "domain": (urlsplit(url).hostname or "") if url else None,
@@ -275,7 +376,22 @@ def _with_citations(
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     sources: list[dict[str, Any]] = []
     evidence: list[dict[str, Any]] = []
-    for citation, (source, relation) in enumerate(records, start=1):
+    campus_urls = {source["display_url"] for source, _ in records
+                   if source.get("tool") in _CAMPUS_SOURCE_TOOLS and source.get("display_url")}
+    seen: dict[str, int] = {}
+    for source, relation in records:
+        url = source.get("display_url")
+        if url in campus_urls:
+            if url in seen:
+                index = seen[url]
+                previous = sources[index]
+                if source.get("excerpt") and not previous.get("excerpt"):
+                    previous.update({key: source[key] for key in ("excerpt", "excerpt_kind", "excerpt_hash")
+                                     if key in source})
+                    evidence[index] = {**relation, "source_id": previous["source_id"], "citation": previous["citation"]}
+                continue
+            seen[url] = len(sources)
+        citation = len(sources) + 1
         sources.append({**source, "citation": citation})
         evidence.append({**relation, "citation": citation})
     return sources, evidence
@@ -300,8 +416,10 @@ class LegacyQaRunner:
         approved_retriever: ApprovedRetriever | None = None,
         semantic_cache: Any | None = None,
         defer_cache_write: bool = False,
+        public_pipeline: Any | None = None,
     ) -> None:
         self._run_qa_func = run_qa_func
+        self.public_pipeline = public_pipeline
         self._executor = ThreadPoolExecutor(max_workers=max_workers, thread_name_prefix="xiaowo-qa")
         self._trust_store = SourceTrustStore()
         self._approved_retriever = approved_retriever
@@ -330,9 +448,6 @@ class LegacyQaRunner:
         return self._run_qa_func
 
     async def run(self, request: QaRunRequest) -> AnswerBundle:
-        # 闲聊入口快路径：问候/道谢等短句直接模板回应，跳过批准索引检索与 QA 图
-        if is_chitchat_query(request.question):
-            return chitchat_reply()
         # Shared-cache eligibility must be checked before lookup, so old answers
         # cannot bypass live tools, current authorization or conversation context.
         namespace = "demo" if request.principal.auth_mode == "demo" else "production"
@@ -385,25 +500,63 @@ class LegacyQaRunner:
         runner = self._resolve_runner()
         profile = dict(request.principal.profile) if request.principal.is_authenticated else {}
         student_id = request.principal.principal_id if request.principal.is_authenticated else None
-        approved_candidates: list[dict[str, Any]] = []
-        approved_found = False
         approved_limitations: list[str] = []
-        if self._approved_retriever is not None:
+        cancel_event = threading.Event()
+        loop = asyncio.get_running_loop()
+        web_futures = set()
+        future_lock = threading.Lock()
+
+        def knowledge_search(query: str) -> dict:
+            from agents.qa.graph import _ensure_services
+            from agents.qa.unified import check_cancelled
+            from campus_kb.retrieval import fused_knowledge_search
+
+            approved = self._approved_retriever
+            return fused_knowledge_search(
+                query, lambda q: _ensure_services().faq_store.search(q),
+                (lambda q: approved.search(q, request.principal)) if approved is not None else None,
+                check_cancelled=lambda: check_cancelled({"cancel_event": cancel_event}),
+                approved_limitations=approved_limitations,
+            )
+
+        from agents.qa.domain import young_tasks
+        public_rules_only = is_personal_query(request.question) and "rules" in young_tasks(request.question)
+        from xiaowo_web.evidence.privacy import contains_sensitive_text
+        private_history = any(is_personal_query(str(item.get("content") or ""))
+                              or contains_sensitive_text(str(item.get("content") or ""))
+                              or '"scope": "account"' in str(item.get("content") or "")
+                              for item in request.chat_history)
+
+        def public_search(query: str) -> dict:
+            from agents.qa.unified import check_cancelled
+            from xiaowo_web.evidence.privacy import contains_personal_identity, sanitize_public_query, QuerySafetyError
+            check_cancelled({"cancel_event": cancel_event})
+            if public_rules_only:
+                query = "中国科学技术大学第二课堂学分与学时认定规则"
+            elif private_history:
+                query = request.question
+            # No history/profile/tool payload is sent to the search service.
             try:
-                approved = await asyncio.to_thread(
-                    self._approved_retriever.search,
-                    request.question,
-                    request.principal,
-                )
-                approved_candidates = [
-                    item for item in (approved.get("results") or []) if isinstance(item, dict)
-                ]
-                approved_found = bool(approved.get("found"))
-                approved_limitations = [
-                    str(value) for value in (approved.get("limitations") or []) if str(value).strip()
-                ]
-            except Exception:
-                approved_limitations.append("已批准知识索引暂不可用，本轮已回退既有本地知识库。")
+                if contains_personal_identity(query, student_id=student_id or ""):
+                    raise QuerySafetyError("WEB_QUERY_UNSAFE", "私人内容不能公开搜索")
+                name = str(profile.get("name") or "")
+                if len(name) >= 2 and name in query:
+                    raise QuerySafetyError("WEB_QUERY_UNSAFE", "本人姓名不能公开搜索")
+                public = sanitize_public_query(query, profile).text
+            except QuerySafetyError:
+                return {"outcome": "unsupported", "sources": [], "message": "查询包含私人信息，未发送到公网。"}
+            with future_lock:
+                check_cancelled({"cancel_event": cancel_event})
+                future = asyncio.run_coroutine_threadsafe(self.public_pipeline.retrieve(public), loop)
+                web_futures.add(future)
+            try:
+                return future.result()
+            finally:
+                with future_lock:
+                    web_futures.discard(future)
+
+        allow_web = (self.public_pipeline is not None and request.effective_mode != "local"
+                     and not request.history_context_private and (not is_personal_query(request.question) or public_rules_only))
 
         call_args: dict[str, Any] = {
             "module_signal": "智能问答",
@@ -418,10 +571,13 @@ class LegacyQaRunner:
         except (TypeError, ValueError):
             accepts_kwargs = False
             parameter_names = set()
-        if accepts_kwargs or "supplemental_candidates" in parameter_names:
-            call_args["supplemental_candidates"] = approved_candidates
-        if accepts_kwargs or "supplemental_candidates_found" in parameter_names:
-            call_args["supplemental_candidates_found"] = approved_found
+        for name, value in {"knowledge_search": knowledge_search,
+                            "public_search": public_search if allow_web else None,
+                            "cancel_event": cancel_event,
+                            "force_web": request.effective_mode == "web",
+                            "public_rules_only": public_rules_only}.items():
+            if accepts_kwargs or name in parameter_names:
+                call_args[name] = value
         # A 方案动作播报：agent 决策/工具动作经 emit_stage("action", msg) 实时推给前端
         if (
             (accepts_kwargs or "action_sink" in parameter_names)
@@ -442,27 +598,16 @@ class LegacyQaRunner:
         loop = asyncio.get_running_loop()
         from services.jw_session import in_thread_context
         local_started = loop.time()
-        result = dict(await loop.run_in_executor(self._executor, in_thread_context(call)))
-        merged_candidates: list[dict[str, Any]] = []
-        seen_candidates: set[str] = set()
-        for candidate in [
-            *(value for value in (result.get("candidates") or []) if isinstance(value, dict)),
-            *approved_candidates,
-        ]:
-            identity = str(
-                candidate.get("id")
-                or candidate.get("chunk_id")
-                or f"{candidate.get('source')}:{_digest(candidate.get('content') or '')}"
-            )
-            if identity in seen_candidates:
-                continue
-            seen_candidates.add(identity)
-            merged_candidates.append(candidate)
-        result["candidates"] = merged_candidates
-        result["candidates_found"] = bool(result.get("candidates_found") or approved_found)
+        try:
+            result = dict(await loop.run_in_executor(self._executor, in_thread_context(call)))
+        except BaseException:
+            cancel_event.set()
+            with future_lock:
+                for future in web_futures:
+                    future.cancel()
+            raise
         # Public discovery composition uses only recommendation tool evidence.
-        # Keep retrieval metadata aligned with the evidence actually consumed,
-        # including approved candidates merged above after QA has returned.
+        # Keep retrieval metadata aligned with the evidence actually consumed.
         discovery_results = result.get("tool_results") or []
         discovery_only = bool(discovery_results) and all(
             isinstance(entry, dict)
@@ -506,8 +651,8 @@ class LegacyQaRunner:
             for thought in thoughts:
                 thought["reason"] = "根据当前账号工具状态处理本次查询。"
         thoughts.sort(key=lambda item: (item["round"], len(str(item["reason"]))))
-        tool_records = _tool_records(tool_results)
-        candidate_records = _candidate_records(candidates, self._trust_store)
+        tool_records = _tool_records(tool_results, answer)
+        candidate_records = _candidate_records(candidates, self._trust_store) if result.get("candidates_found") else []
         candidate_supports = candidate_records if result.get("candidates_found") else []
         # 结构信号（见 AnswerBundle.retrieval 的说明）：只把**可靠**的判据往外传，
         # 相关度分数一并带上仅供排查，切勿用于判定。
@@ -548,7 +693,33 @@ class LegacyQaRunner:
             )
         except (TypeError, ValueError):
             retrieval_signal["top_score"] = 0.0
-        sources, evidence = _with_citations(tool_records + candidate_records)
+        web_records = [(source, {"source_id": source["source_id"], "evidence_type": "web",
+                                "relation": "context", "excerpt_hash": _digest(source.get("excerpt", ""))})
+                       for source in result.get("web_sources") or []]
+        # Different query terms can return the same cited page. Keep one
+        # source row so source IDs and rendered citation numbers stay unique.
+        web_records = list({source["source_id"]: (source, relation) for source, relation in web_records}.values())
+        if result.get("unified"):
+            tool_records = _tool_records(
+                [entry for entry in tool_results if entry.get("tool") not in {"search_faq", "search_web"}],
+                answer,
+            )
+        sources, evidence = _with_citations(tool_records + candidate_records + web_records)
+        if result.get("unified"):
+            for item in [*candidates, *(result.get("web_sources") or [])]:
+                marker = item.get("citation_marker")
+                if not marker:
+                    continue
+                target_id = item.get("source_id") or _candidate_records([item], self._trust_store)[0][0]["source_id"]
+                matching = next((source for source in sources if source["source_id"] == target_id), None)
+                if matching is None and (url := _public_url(item.get("display_url") or item.get("source"))):
+                    matching = next((source for source in sources if source.get("display_url") == url
+                                     and source.get("tool") in _CAMPUS_SOURCE_TOOLS), None)
+                answer = answer.replace(marker, f"[{matching['citation']}]" if matching else "")
+            answer = re.sub(r"【[KW]\d+】", "", answer)
+            answer = re.sub(r"(\[\d+\])(?:\s*\1)+", r"\1", answer)
+            retrieval_signal.update({"completion_reason": "unified_answer", "tool_rounds": result.get("rounds", 0),
+                                     "web_attempted": any(entry.get("tool") == "search_web" for entry in tool_results)})
         supporting_ids = {
             relation["source_id"]
             for _, relation in (tool_records + candidate_supports)
@@ -574,6 +745,8 @@ class LegacyQaRunner:
             if (supporting_ids or claim_kind == "chitchat") and not result.get("error")
             else "insufficient"
         )
+        if result.get("unified"):
+            claim_status = "generated"  # Provenance is not whole-answer verification.
         claim = {
             "claim_id": "c1",
             "verification_scope": "answer",
@@ -583,6 +756,11 @@ class LegacyQaRunner:
             "evidence": evidence if claim_kind != "chitchat" else [],
         }
         limitations: list[str] = []
+        if result.get("unified"):
+            for entry in tool_results:
+                for note in (entry.get("result") or {}).get("limitations") or []:
+                    if note not in limitations:
+                        limitations.append(str(note))
         if result.get("error"):
             limitations.append("本地问答链路发生降级，回答可能不完整。")
         limitations.extend(value for value in approved_limitations if value not in limitations)
@@ -602,7 +780,7 @@ class LegacyQaRunner:
         if (
             not self._defer_cache_write
             and self._semantic_cache is not None
-            and claim_status == "confirmed"
+            and (claim_status == "confirmed" or (result.get("unified") and bool(candidate_records)))
             and not result.get("error")
             and retrieval_signal["cache_eligible"]
             and not _used_personal_tools(tool_results)
@@ -641,6 +819,9 @@ class LegacyQaRunner:
             terminal_reason="local_answer",
             thoughts=thoughts,
             truncated=bool(result.get("truncated")),
+            ingestion_urls=[source["display_url"] for source in result.get("web_sources") or [] if source.get("display_url")],
+            ingestion_snippets={source["display_url"]: {"content": source.get("excerpt", ""), "title": source.get("title", "")}
+                                for source in result.get("web_sources") or [] if source.get("display_url")},
         )
 
     def close(self) -> None:

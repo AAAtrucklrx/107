@@ -32,7 +32,6 @@ from xiaowo_web.evidence.extractor import StructuredClaimExtractor
 from xiaowo_web.evidence.pipeline import EvidencePipeline
 from xiaowo_web.evidence.rewrite import QueryRewriter
 from xiaowo_web.evidence.wechat import WechatClient
-from xiaowo_web.evidence.runner import EvidenceAwareRunner
 from xiaowo_web.knowledge import ApprovedKnowledgeRetriever
 from xiaowo_web.settings import PROJECT_ROOT, WebSettings
 from xiaowo_web.storage import WebStore
@@ -78,8 +77,6 @@ def create_app(
             approved_retriever=approved_retriever,
             max_workers=min(resolved_settings.max_concurrent_runs, 16),
             semantic_cache=semantic_cache,
-            # 会被 EvidenceAwareRunner 包住时，缓存写入交给外层（外层才知道最终答案）
-            defer_cache_write=bool(resolved_settings.web_search_enabled),
         )
         if resolved_settings.web_search_enabled:
             if resolved_settings.web_sidecar_enabled:
@@ -130,20 +127,8 @@ def create_app(
                 rewriter=QueryRewriter(),
                 wechat=None if resolved_settings.web_sidecar_enabled else WechatClient(),
             )
-            shadow_comparer = None
-            if resolved_settings.shadow_compare_enabled and not resolved_settings.web_sidecar_enabled:
-                # Phase 2 影子对比（2026-09-17）：独立 sqlite，默认关
-                from xiaowo_web.evidence.shadow import ShadowComparer, ShadowStore
-
-                shadow_store = ShadowStore(
-                    resolved_settings.review_db_path.parent / "shadow_compare.db"
-                )
-                shadow_store.initialize()
-                shadow_comparer = ShadowComparer(shadow_store, search_client)
-            resolved_runner = EvidenceAwareRunner(
-                local_runner, evidence_pipeline, shadow=shadow_comparer,
-                semantic_cache=semantic_cache,
-            )
+            local_runner.public_pipeline = evidence_pipeline
+            resolved_runner = local_runner
             if resolved_health_provider is None:
                 resolved_health_provider = SidecarHealthProvider(search_client, crawl_client)
         else:
@@ -200,6 +185,8 @@ def create_app(
             with suppress(asyncio.CancelledError):
                 await cleanup
             await chat_manager.close()
+            if evidence_pipeline is not None:
+                await evidence_pipeline.close()
             configure_personal_cache(previous_cache)
 
     app = FastAPI(

@@ -233,6 +233,8 @@ def add_event(
     if _is_locked(student_id):
         return {"success": False, "source": "locked", "error": "学校会话已失效，请重新登录"}
 
+    from services.session_ctx import check_qa_cancelled
+    check_qa_cancelled()
     event_id = _db().execute(
         """INSERT INTO events (student_id, title, event_type, start_time, end_time,
            location, description, source)
@@ -528,6 +530,8 @@ def import_schedule(student_id: str) -> dict:
 
     db = _db()
     with db.transaction() as conn:
+        from services.session_ctx import check_qa_cancelled
+        check_qa_cancelled()
         conn.execute(
             """DELETE FROM reminders
                WHERE event_id IN (
@@ -547,6 +551,7 @@ def import_schedule(student_id: str) -> dict:
                VALUES (?, ?, 'course', ?, ?, ?, ?, 0, 'schedule_import')""",
             event_rows,
         )
+        check_qa_cancelled()  # Raising here rolls back the entire import transaction.
 
     note = (
         f"已按实际周次导入 {len(imported)} 门课程、{len(event_rows)} 个上课时段，"

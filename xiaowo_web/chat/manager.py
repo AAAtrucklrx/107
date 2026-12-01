@@ -194,7 +194,7 @@ class ChatManager:
                     if request.effective_mode == "web":
                         self._stage(request.run_id, "web_search", "正在联网搜索")
                     else:
-                        self._stage(request.run_id, "local_retrieval", "正在检索本地资料")
+                        self._stage(request.run_id, "local_retrieval", "正在理解问题")
                     # 占位段先给出进度；completed.markdown 是唯一最终正文。
                     self.store.append_event(request.run_id, "answer.segment", {
                         "segment_id": "__placeholder__",
@@ -367,7 +367,7 @@ class ChatManager:
             },
         )
         if finished is not None:
-            diagnostic_log.info("run_diagnostics %s", json.dumps({"run_id": request.run_id, **diagnostics}, ensure_ascii=False, allow_nan=False))
+            diagnostic_log.info("run_diagnostics %s", json.dumps({"run_id": request.run_id, "status": "completed", **diagnostics}, ensure_ascii=False, allow_nan=False))
         if finished is not None and bundle.ingestion_candidates and self.ingestion_sink is not None:
             namespace = "demo" if request.principal.auth_mode == "demo" else "production"
             task = asyncio.create_task(
@@ -474,21 +474,34 @@ class ChatManager:
         return run is None or run.cancel_requested or run.status in {"completed", "failed", "cancelled"}
 
     def _finish_cancelled(self, run_id: str) -> None:
-        self.store.finish_run(
+        finished = self.store.finish_run(
             run_id,
             "cancelled",
             "run.cancelled",
             {"stage": "cancelled", "message": "已停止生成。"},
         )
 
+        if finished is not None:
+            self._log_terminal(run_id, "cancelled", "cancelled")
+
     def _fail(self, run_id: str, code: str, message: str) -> None:
-        self.store.finish_run(
+        finished = self.store.finish_run(
             run_id,
             "failed",
             "run.failed",
             {"code": code, "message": message},
             error_code=code,
         )
+
+        if finished is not None:
+            self._log_terminal(run_id, "failed", code)
+
+    def _log_terminal(self, run_id: str, status: str, reason: str) -> None:
+        run = self.store.get_run(run_id)
+        elapsed = max(0, (time.time() - run.created_at) * 1000) if run else 0
+        diagnostics = run_diagnostics(AnswerBundle(markdown="", terminal_reason=reason), elapsed)
+        diagnostic_log.info("run_diagnostics %s", json.dumps(
+            {"run_id": run_id, "status": status, **diagnostics}, ensure_ascii=False, allow_nan=False))
 
     async def close(self) -> None:
         tasks = list(self._tasks.values())

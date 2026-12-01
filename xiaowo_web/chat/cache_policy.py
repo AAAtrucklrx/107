@@ -7,8 +7,10 @@ from __future__ import annotations
 
 import re
 
-CACHE_POLICY_VERSION = 2
-SAFE_CACHE_TOOLS = frozenset({"search_faq", "get_faq_categories"})
+CACHE_POLICY_VERSION = 3
+SAFE_CACHE_TOOLS = frozenset({
+    "search_faq", "get_faq_categories", "search_campus_notices", "query_faculty_and_org",
+})
 PERSONAL_TOOLS = frozenset({
     "query_schedule", "query_daily_schedule", "query_grade", "calc_gpa", "query_exam",
     "query_course_selection", "query_program", "get_my_program", "get_program_progress",
@@ -17,7 +19,8 @@ PERSONAL_TOOLS = frozenset({
     "collect_preferences", "recommend_courses", "get_my_young_overview", "get_my_young_pending",
 })
 PUBLIC_TOOLS = frozenset({
-    "render_link", "query_activities", "search_faq", "get_faq_categories",
+    "search_web",
+    "render_link", "query_activities", *SAFE_CACHE_TOOLS,
     "search_courses", "search_all_lessons", "analyze_teacher", "get_course_reviews",
     "compare_courses", "find_empty_room",
 })

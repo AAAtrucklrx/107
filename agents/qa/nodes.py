@@ -324,6 +324,8 @@ def _ecosystem_tool_fragment() -> str:
 _TOOL_ENTRIES = (
     "search_faq(知识库检索)",
     "get_faq_categories(知识库分类)",
+    "search_campus_notices(校内官方通知、公告、答辩公示)",
+    "query_faculty_and_org(官方师资、院系和实验室资料)",
     "query_schedule(课表)",
     "query_daily_schedule(某天课表)",
     "find_empty_room(空教室)",
@@ -2350,6 +2352,8 @@ def _extract_event_title(query: str) -> str:
 
 def act(state: QaState) -> dict:
     """按 think 决策执行：retrieve 重检索知识库 / call_tool 调用工具，rounds+1"""
+    from agents.qa.unified import check_cancelled, QaCancelled
+    check_cancelled(state)
     decision = state.get("decision") or "compose"
     rounds = (state.get("rounds") or 0) + 1
     update: dict = {"rounds": rounds}
@@ -2358,7 +2362,7 @@ def act(state: QaState) -> dict:
         base_query = state.get("retrieve_query") or _effective_query(state)
         # 查询发散: 改写词 + 并列子检索词(去重去空, 最多 3 个), 并行检索合并候选
         queries: list[str] = []
-        for q in [base_query, *(state.get("sub_queries") or [])]:
+        for q in [base_query, *(state.get("sub_queries") or [])][:3]:
             q = (q or "").strip()
             if q and q not in queries:
                 queries.append(q)
@@ -2371,8 +2375,11 @@ def act(state: QaState) -> dict:
                 identity = str(c.get("id") or c.get("chunk_id") or "")
                 if identity:
                     seen.add(identity)
+            found = bool(state.get("candidates_found"))
             for q in queries:
+                check_cancelled(state)
                 res = store.search(q, top_k=12)
+                found = found or bool(res.get("found"))
                 added = 0
                 for c in res.get("results") or []:
                     # 口径与 embedding_parse 一致：空 id 不入 seen，不参与去重
@@ -2388,15 +2395,17 @@ def act(state: QaState) -> dict:
                     "reason": f"补充检索: 新增 {added} 条候选",
                 })
             update["candidates"] = candidates
-            update["candidates_found"] = bool(state.get("candidates_found"))
+            update["candidates_found"] = found
             update["retrieval_log"] = retrieval_log
             log.info("act[retrieve] queries=%s candidates=%s", len(queries), len(candidates))
+        except QaCancelled:
+            raise
         except Exception as e:
             log.warning(f"act 重检索失败: {type(e).__name__}")
         return update
 
     if decision == "call_tool":
-        registry = _build_tool_registry()
+        registry = state.get("tool_registry") or _build_tool_registry()
         plan = state.get("tool_calls") or []
         sid = state.get("student_id") or ""
         if not plan:
@@ -2408,11 +2417,17 @@ def act(state: QaState) -> dict:
             """单工具执行（并行 worker）。ContextVar 不跨线程传播，
             每个 worker 内显式设置学生上下文，工具才能读到当前学号。"""
             token = None
+            from services.session_ctx import set_qa_cancel_event, reset_qa_cancel_event
+            cancel_token = set_qa_cancel_event(state.get("cancel_event"))
             try:
+                check_cancelled(state)
                 from services.session_ctx import set_student, reset_student
                 if sid:
                     token = set_student(sid)
                 tool_name = call.get("tool", "")
+                if "allowed_tools" in state and tool_name not in state["allowed_tools"]:
+                    return {"tool": tool_name, "status": "error", "result": {
+                        "outcome": "unsupported", "message": "当前工具不可用。"}}
                 # 畸形 args 防御：推理模型偶发输出字符串/列表，dict() 会中断整个图执行
                 raw_args = call.get("args")
                 args = dict(raw_args) if isinstance(raw_args, dict) else {}
@@ -2440,8 +2455,10 @@ def act(state: QaState) -> dict:
                     return {"tool": tool_name, "status": "error",
                             "result": {"error": f"未知工具: {tool_name}，可用工具: {_TOOL_LIST}"}}
                 try:
+                    check_cancelled(state)
                     tool_started = time.monotonic()
                     result = func.invoke(args) if hasattr(func, "invoke") else func(**args)
+                    check_cancelled(state)
                     log.info(f"工具 {tool_name} 执行成功")
                     _emit_action(state, f"✅ {tool_name} 已获取结果",
                                  payload=_tool_to_structured([{
@@ -2451,11 +2468,14 @@ def act(state: QaState) -> dict:
                                  }]) else None)
                     return {"tool": tool_name, "args": call_args, "status": "done", "elapsed_ms": round((time.monotonic() - tool_started) * 1000, 2),
                             "result": result if isinstance(result, dict) else {"output": str(result)}}
+                except QaCancelled:
+                    raise
                 except Exception as e:
                     log.error(f"工具 {tool_name} 执行失败: {type(e).__name__}")
                     return {"tool": tool_name, "args": call_args, "status": "error",
-                            "result": {"error": f"工具 {tool_name} 执行失败: {str(e)}"}}
+                            "result": {"error": f"工具 {tool_name} 暂不可用，请稍后重试。", "outcome": "unavailable", "retryable": False}}
             finally:
+                reset_qa_cancel_event(cancel_token)
                 if token is not None:
                     reset_student(token)
 

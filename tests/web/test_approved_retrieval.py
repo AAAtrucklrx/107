@@ -178,7 +178,9 @@ def test_expired_or_tampered_active_documents_fail_closed(tmp_path) -> None:
     assert tampered["reason"] == "APPROVED_INDEX_INVALID"
 
 
-def test_legacy_runner_injects_approved_candidates_into_supported_graphs() -> None:
+def test_runner_queries_approved_index_only_when_model_requests_knowledge(monkeypatch) -> None:
+    from types import SimpleNamespace
+    monkeypatch.setattr("agents.qa.graph._ensure_services", lambda: SimpleNamespace(faq_store=SimpleNamespace(search=lambda q: {"found": False, "results": []})))
     captured: dict = {}
 
     class _Retriever:
@@ -199,10 +201,12 @@ def test_legacy_runner_injects_approved_candidates_into_supported_graphs() -> No
     def fake_run_qa(
         _question: str,
         *,
-        supplemental_candidates: list[dict],
-        supplemental_candidates_found: bool,
+        knowledge_search,
         **_kwargs,
     ) -> dict:
+        found = knowledge_search(_question)
+        supplemental_candidates = found["results"]
+        supplemental_candidates_found = found["found"]
         captured["candidates"] = supplemental_candidates
         captured["found"] = supplemental_candidates_found
         return {

@@ -1,13 +1,13 @@
 """
 小蜗 — QA LangGraph 装配与入口
-流程: embedding_parse(意图分类+候选召回双通道) → think(LLM 自主决策, 循环 ≤4 轮)
-      → act(执行检索/工具) → compose(统一组织回答)
-think 决策: clarify → 结束追问; compose → 合成; 否则循环回 act
+流程：原问题和历史 → 统一模型 → 最多两轮工具 → 最终回答。
+旧节点函数保留用于离线对照，生产图不再连接旧路由。
 """
 
 from __future__ import annotations
 
 from typing import Callable
+from threading import RLock
 
 from langgraph.graph import END, START, StateGraph
 
@@ -41,33 +41,17 @@ def _route_after_think(state: QaState) -> str:
 
 
 def build_graph():
-    """装配 QA 状态机并编译"""
+    """生产入口只有统一模型循环，不经过旧分类/改写/关键词路径。"""
+    from agents.qa.unified import run_agent
     g = StateGraph(QaState)
-    g.add_node("embedding_parse", embedding_parse)
-    g.add_node("world_knowledge", world_knowledge)
-    g.add_node("think", think)
-    g.add_node("act", act)
-    g.add_node("compose", compose)
-
-    g.add_edge(START, "embedding_parse")
-    g.add_conditional_edges(
-        "embedding_parse",
-        _route_after_parse,
-        {"world_knowledge": "world_knowledge", "think": "think"},
-    )
-    g.add_conditional_edges(
-        "think",
-        _route_after_think,
-        {"act": "act", "compose": "compose", "end": END},
-    )
-    g.add_edge("act", "think")
-    g.add_edge("compose", END)
-    g.add_edge("world_knowledge", END)
-
+    g.add_node("agent", run_agent)
+    g.add_edge(START, "agent")
+    g.add_edge("agent", END)
     return g.compile()
 
 
 _compiled_graph = None
+_services_lock = RLock()
 
 
 def _get_graph():
@@ -77,18 +61,29 @@ def _get_graph():
     return _compiled_graph
 
 
-def _ensure_services():
-    """确保服务容器已初始化（应用启动时已初始化则直接复用）"""
+def _ensure_database():
+    """日程等工具冷启动也需要数据库，不能依赖一次先行FAQ检索。"""
     from services.service_container import ServiceContainer
     sc = ServiceContainer()
-    try:
-        sc.db
-        sc.faq_store
-    except RuntimeError:
-        from config import CHROMA_PERSIST_DIR, DATABASE_PATH, KNOWLEDGE_DATA_DIR, SCHEMA_PATH
-        from database.seed_data import SEED_SQL
-        sc.init_database(DATABASE_PATH, SCHEMA_PATH, seed_sql=SEED_SQL)
-        sc.init_vector_store(CHROMA_PERSIST_DIR, knowledge_data_dir=KNOWLEDGE_DATA_DIR)
+    with _services_lock:
+        try:
+            sc.db
+        except RuntimeError:
+            from config import DATABASE_PATH, SCHEMA_PATH
+            from database.seed_data import SEED_SQL
+            sc.init_database(DATABASE_PATH, SCHEMA_PATH, seed_sql=SEED_SQL)
+    return sc
+
+
+def _ensure_services():
+    """知识索引只在真正需要检索时加载。"""
+    sc = _ensure_database()
+    with _services_lock:
+        try:
+            sc.faq_store
+        except RuntimeError:
+            from config import CHROMA_PERSIST_DIR, KNOWLEDGE_DATA_DIR
+            sc.init_vector_store(CHROMA_PERSIST_DIR, knowledge_data_dir=KNOWLEDGE_DATA_DIR)
     return sc
 
 
@@ -97,7 +92,9 @@ def run_qa(query: str, module_signal: str = "自动判断",
            chat_history: list[dict] = None,
            supplemental_candidates: list[dict] = None,
            supplemental_candidates_found: bool = False,
-           action_sink: "Callable[[str, dict | None], None] | None" = None) -> dict:
+           action_sink: "Callable[[str, dict | None], None] | None" = None,
+           knowledge_search=None, public_search=None, cancel_event=None,
+           force_web: bool = False, public_rules_only: bool = False) -> dict:
     """
     统一问答入口（替换原 router/agent 分发）。
 
@@ -118,8 +115,44 @@ def run_qa(query: str, module_signal: str = "自动判断",
         from services.session_ctx import reset_student, set_student
         _ctx_token = set_student(student_id or "")
         try:
-            _ensure_services()
+            from agents.qa.unified import check_cancelled
+            check_cancelled({"cancel_event": cancel_event})
+            _ensure_database()
+            if knowledge_search is None:
+                from campus_kb.retrieval import fused_knowledge_search
+
+                def approved_search(text: str) -> dict:
+                    from contextlib import closing
+                    import sqlite3
+
+                    from config import DEMO_STUDENT_ID
+                    from xiaowo_web.auth.models import Principal
+                    from xiaowo_web.knowledge import ApprovedKnowledgeRetriever
+                    from xiaowo_web.review import ReviewStore
+                    from xiaowo_web.settings import WebSettings
+
+                    class ReadOnlyReviewStore(ReviewStore):
+                        def _connect(self):
+                            conn = sqlite3.connect(self.db_path.as_uri() + "?mode=ro", uri=True)
+                            conn.row_factory = sqlite3.Row
+                            return closing(conn)
+
+                    settings = WebSettings.from_env()
+                    auth_mode = "demo" if student_id == DEMO_STUDENT_ID else "anonymous"
+                    principal = Principal(student_id or "", auth_mode, {}, False, "")
+                    return ApprovedKnowledgeRetriever(ReadOnlyReviewStore(settings), settings).search(text, principal)
+
+                def knowledge_search(query: str) -> dict:
+                    return fused_knowledge_search(
+                        query, lambda q: _ensure_services().faq_store.search(q), approved_search,
+                        check_cancelled=lambda: check_cancelled({"cancel_event": cancel_event}),
+                    )
             initial: QaState = {
+                "knowledge_search": knowledge_search,
+                "public_search": public_search,
+                "cancel_event": cancel_event,
+                "force_web": force_web,
+                "public_rules_only": public_rules_only,
                 "query": query,
                 "module_signal": module_signal or "自动判断",
                 "intent": "",
@@ -153,6 +186,9 @@ def run_qa(query: str, module_signal: str = "自动判断",
         finally:
             reset_student(_ctx_token)
     except Exception as e:
+        from agents.qa.unified import QaCancelled
+        if isinstance(e, QaCancelled):
+            raise
         # 错误文案脱敏：answer 面向用户必须用固定文案，原始异常只进 error 诊断字段
         # 与日志（str(e) 可能含 pydantic schema/SQL/内部路径，不得透出）
         log.error("QA 流程执行失败 (%s)", type(e).__name__)

@@ -3,10 +3,10 @@ from math import isfinite
 from agents.qa.intents import INTENTS
 from xiaowo_web.chat.models import AnswerBundle
 
-TOOLS = frozenset("search_faq get_faq_categories query_schedule query_daily_schedule find_empty_room query_grade calc_gpa query_exam search_all_lessons search_courses get_semester_list query_course_selection query_program collect_preferences recommend_courses compare_courses analyze_teacher get_course_reviews get_my_program get_program_progress plan_semester compare_programs add_event get_day_view get_week_view check_conflict import_schedule check_course_conflict evaluate_selection_pressure render_link query_activities get_my_young_overview get_my_young_pending".split())
-OUTCOMES = frozenset("ok empty partial auth_required unavailable unsupported error legacy".split())
-TERMINALS = frozenset("completed local_answer cache_hit web_answer EVIDENCE_INSUFFICIENT GENERATION_TIMEOUT_PARTIAL WEB_DISABLED WEB_UNAVAILABLE CRAWL_BLOCKED web_evidence_conflict web_evidence_reference web_evidence_confirmed AI_GENERATED".split())
-COMPLETIONS = frozenset("conversation_complete clarification_needed local_answer_sufficient web_result web_error_local_fallback web_insufficient_local_fallback local_mode private_boundary web_cache tool_terminal login_required world_answer public_subtask_result preserve_local_partial".split())
+TOOLS = frozenset("search_web search_faq get_faq_categories query_schedule query_daily_schedule find_empty_room query_grade calc_gpa query_exam search_all_lessons search_courses get_semester_list query_course_selection query_program collect_preferences recommend_courses compare_courses analyze_teacher get_course_reviews get_my_program get_program_progress plan_semester compare_programs add_event get_day_view get_week_view check_conflict import_schedule check_course_conflict evaluate_selection_pressure render_link query_activities get_my_young_overview get_my_young_pending".split())
+OUTCOMES = frozenset("needs_input ok empty partial auth_required unavailable unsupported error legacy".split())
+TERMINALS = frozenset("cancelled failed UPSTREAM_TIMEOUT INTERNAL_ERROR completed local_answer cache_hit web_answer EVIDENCE_INSUFFICIENT GENERATION_TIMEOUT_PARTIAL WEB_DISABLED WEB_UNAVAILABLE CRAWL_BLOCKED web_evidence_conflict web_evidence_reference web_evidence_confirmed AI_GENERATED".split())
+COMPLETIONS = frozenset("unified_answer conversation_complete clarification_needed local_answer_sufficient web_result web_error_local_fallback web_insufficient_local_fallback local_mode private_boundary web_cache tool_terminal login_required world_answer public_subtask_result preserve_local_partial".split())
 PHASES = frozenset("classify_retrieve local_qa public_evidence search fetch compose".split())
 
 
@@ -41,6 +41,7 @@ def run_diagnostics(bundle: AnswerBundle, total_ms: float) -> dict:
             "tools": tools, "tool_timings_ms": tool_timings,
             "phase_timings_ms": {key: _number(value) for key, value in timings.items()
                                  if key in PHASES and _number(value) is not None},
+            "tool_rounds": signal.get("tool_rounds") if type(signal.get("tool_rounds")) is int and 0 <= signal["tool_rounds"] <= 2 else None,
             "total_ms": _number(total_ms), "answer_chars": len(bundle.markdown),
             "card_count": len(bundle.structured),
             "row_count": sum(len(t.get("rows") or []) for t in bundle.structured if isinstance(t, dict)),

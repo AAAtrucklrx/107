@@ -177,20 +177,34 @@ def test_actual_graph_and_both_runners_preserve_young_terminal_without_search(mo
     monkeypatch.setattr(graph, "_compiled_graph", None)
     monkeypatch.setattr(nodes, "classify", lambda q: {"intent": "活动推荐", "top3": [{"intent": "活动推荐", "score": .8}]})
     monkeypatch.setattr(nodes, "_get_faq_store", lambda: SimpleNamespace(search=lambda *a, **k: {"found": False, "results": []}))
-    monkeypatch.setattr(nodes, "_build_tool_registry", lambda: {"get_my_young_pending": current_data})
+    from langchain_core.tools import StructuredTool
+    from langchain_core.messages import AIMessageChunk
+    from tests.test_unified_qa import reply
+    from agents.qa import unified
+    import json
+    registry = {"get_my_young_pending": StructuredTool.from_function(current_data, name="get_my_young_pending", description="读取本人待参与活动")}
+    monkeypatch.setattr(unified, "_build_tool_registry", lambda: registry)
+    class YoungModel:
+        def bind_tools(self, *args, **kwargs):
+            return self
+        def stream(self, messages):
+            if messages[-1].type == "tool":
+                yield AIMessageChunk(content=nodes._young_result_text({"tool": "get_my_young_pending", "status": "done", "result": json.loads(messages[-1].content)}))
+            else:
+                yield reply("", ("get_my_young_pending", {}))
+    monkeypatch.setattr(unified, "create_llm", lambda **kw: YoungModel())
     searches = []
     async def forbidden_search(*args, **kwargs):
         searches.append(args)
         raise AssertionError("personal branch must not use public search")
-    local = LegacyQaRunner(graph.run_qa)
-    runner = EvidenceAwareRunner(local, SimpleNamespace(answer=forbidden_search))
+    local = runner = LegacyQaRunner(graph.run_qa, public_pipeline=SimpleNamespace(retrieve=forbidden_search))
     request = QaRunRequest("r", "我已报名的活动", "auto", "auto", Principal("SYNTH-A", "cas", {}, False, "s"), None)
     try:
         result = asyncio.run(runner.run(request))
     finally:
         local.close()
     assert called == ["get_my_young_pending"] and searches == []
-    assert result.intent == "活动推荐"
+    assert result.retrieval["completion_reason"] == "unified_answer"
     assert result.retrieval["tool_outcomes"][0]["outcome"] == outcome
     assert result.retrieval["tool_timings_ms"][0]["elapsed_ms"] >= 0
     if outcome == "empty":

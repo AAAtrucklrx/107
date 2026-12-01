@@ -173,7 +173,8 @@ def test_app_node_path_does_not_construct_any_legacy_provider(tmp_path, monkeypa
     assert isinstance(pipeline.search, _module().NodeSearchClient)
     assert isinstance(pipeline.crawler, _module().NodeFetchClient)
     assert pipeline.wechat is None
-    assert app.state.chat_manager.runner.shadow is None
+    assert app.state.chat_manager.runner.public_pipeline is pipeline
+    assert not hasattr(app.state.chat_manager.runner, "shadow")
     asyncio.run(app.state.chat_manager.close())
 
 

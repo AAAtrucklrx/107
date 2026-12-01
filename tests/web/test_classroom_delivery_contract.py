@@ -6,6 +6,10 @@ room inventory, occupancy calculation, compose and AnswerBundle mapper run.
 from __future__ import annotations
 
 import asyncio
+import json
+from langchain_core.messages import AIMessageChunk
+from tests.test_unified_qa import reply
+from agents.qa import unified
 from types import SimpleNamespace
 
 import pytest
@@ -56,7 +60,15 @@ def test_anonymous_classroom_result_reaches_client_without_web_replacement(monke
     monkeypatch.setattr(nodes, "_get_faq_store", lambda: SimpleNamespace(
         search=lambda *a, **kw: {"found": False, "results": []}))
     monkeypatch.setattr(nodes, "_get_rewrite_worker", lambda: SimpleNamespace(enabled=lambda: False))
-    monkeypatch.setattr(nodes, "create_llm", lambda **kw: pytest.fail("classroom compose must not use a model"))
+    class ClassroomModel:
+        def bind_tools(self, *args, **kwargs):
+            return self
+        def stream(self, messages):
+            if messages[-1].type == "tool":
+                yield AIMessageChunk(content=nodes._classroom_result_text({"tool": "find_empty_room", "status": "done", "result": json.loads(messages[-1].content)}))
+            else:
+                yield reply("", ("find_empty_room", {"building": "三教", "time_desc": "2026-11-01晚上"}))
+    monkeypatch.setattr(unified, "create_llm", lambda **kw: ClassroomModel())
     monkeypatch.setattr("knowledge.reranker.prewarm", lambda: None)
     monkeypatch.setattr("knowledge.vector_store.prewarm_embedder", lambda: None)
     monkeypatch.setattr("xiaowo_web.evidence.runner._is_world_query", lambda q: False)
@@ -71,8 +83,7 @@ def test_anonymous_classroom_result_reaches_client_without_web_replacement(monke
 
     request = QaRunRequest("classroom-audit", "三教2026-11-01晚上空教室", "auto", "auto",
                            Principal("", "anonymous", {}, False, "anonymous-audit"), None)
-    local = LegacyQaRunner(graph.run_qa)
-    runner = EvidenceAwareRunner(local, SimpleNamespace(answer=search, close=close_pipeline))
+    runner = LegacyQaRunner(graph.run_qa, public_pipeline=SimpleNamespace(retrieve=search))
 
     async def run():
         token = jw_session.set_client(None)
@@ -80,7 +91,7 @@ def test_anonymous_classroom_result_reaches_client_without_web_replacement(monke
             return await runner.run(request)
         finally:
             jw_session.reset_client(token)
-            await runner.close()
+            runner.close()
 
     result = asyncio.run(run())
     assert len(http_calls) == 1, "anonymous users must reach the public school's read endpoint"

@@ -9,6 +9,15 @@ from typing import Callable, TypedDict
 class QaState(TypedDict):
     """统一问答流程状态"""
 
+    knowledge_search: Callable | None
+    public_search: Callable | None
+    cancel_event: object
+    public_rules_only: bool
+    force_web: bool
+    unified: bool
+    web_sources: list[dict]
+    tool_registry: dict
+    allowed_tools: set[str]
     recommendation_request: dict  # 当前会话的显式推荐条件
     effective_query: str  # 已确认上下文与别名归一后的任务问句
     public_query: str  # 仅公共岗位/学院范围，不含个人标识
@@ -34,7 +43,7 @@ class QaState(TypedDict):
     retrieval_log: list[dict]  # 检索过程记录 [{round, decision, reason}] → thought.step 上屏
     tool_calls: list[dict]  # call_tool 决策的工具调用 [{tool, args}]
     tool_results: list[dict]  # 工具执行结果 [{tool, result, status}]
-    rounds: int  # 已执行工具轮次（上限 4）
+    rounds: int  # 已执行工具轮次（上限 2）
     thought_log: list[dict]  # think 决策记录 [{round, decision, reason}]
     llm_down: bool  # P3-2 熔断标记：本轮内 LLM 已失败，后续轮次直接确定性规则
     clarify_question: str  # clarify 决策时向用户提出的追问

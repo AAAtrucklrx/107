@@ -14,6 +14,25 @@ from __future__ import annotations
 from contextvars import ContextVar
 
 _STUDENT: ContextVar[str] = ContextVar("xiaowo_current_student", default="")
+_QA_CANCEL: ContextVar[object] = ContextVar("xiaowo_qa_cancel", default=None)
+
+
+class QaCancelled(Exception):
+    """The caller stopped this QA run; do not continue side effects."""
+
+
+def set_qa_cancel_event(event):
+    return _QA_CANCEL.set(event)
+
+
+def reset_qa_cancel_event(token):
+    _QA_CANCEL.reset(token)
+
+
+def check_qa_cancelled():
+    event = _QA_CANCEL.get()
+    if event is not None and event.is_set():
+        raise QaCancelled()
 
 
 def set_student(student_id: str | None) -> object:

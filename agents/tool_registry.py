@@ -7,6 +7,9 @@ from __future__ import annotations
 
 
 def _build_tool_registry() -> dict:
+    from langchain_core.tools import StructuredTool
+
+    from tools.campus_kb_tools import search_campus_notices, query_faculty_and_org
     from tools.faq_tools import search_faq, get_faq_categories
     from tools.course_tools import (
         query_schedule, query_daily_schedule, find_empty_room, query_grade, calc_gpa, query_exam,
@@ -31,6 +34,8 @@ def _build_tool_registry() -> dict:
     registry = {
         "search_faq": search_faq,
         "get_faq_categories": get_faq_categories,
+        "search_campus_notices": StructuredTool.from_function(search_campus_notices),
+        "query_faculty_and_org": StructuredTool.from_function(query_faculty_and_org),
         "query_schedule": query_schedule,
         "query_daily_schedule": query_daily_schedule,
         "find_empty_room": find_empty_room,
