@@ -1,0 +1,27 @@
+{
+  "preparedAt": "2026-11-18",
+  "items": [
+    { "id": "chat-schedule-answer", "category": "校园问答", "title": "问一句，查看明日课程", "description": "用自然语言询问明天的课程，查看上课时间与地点摘要。", "image": "demo-v2/chat-schedule-answer.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：明日课程问答及课程时间、地点摘要" },
+    { "id": "academic-overview", "category": "学业", "title": "整周课表", "description": "按周浏览课程时间与教室，点开课程查看详细安排。", "image": "demo-v2/academic-overview.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：学业页整周课表、日期切换及课程时间网格" },
+    { "id": "services-home", "category": "校园服务", "title": "校园办事入口", "description": "搜索校园服务，快速找到教务、课程目录和图书馆等常用入口。", "image": "demo-v2/services-home.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：校园服务搜索、常用入口和服务分类" },
+    { "id": "activities-overview", "category": "校园活动", "title": "学时与五育概览", "description": "查看个人学时分布，以及德、智、体、美、劳五育评分。", "image": "demo-v2/activities-overview.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：个人活动学时分布图与五育评分" },
+    { "id": "academic-program", "category": "学业", "title": "个人培养方案", "description": "查看必修学分进度和课程模块，了解培养方案中的修读要求。", "image": "demo-v2/academic-program.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：个人培养方案、必修学分进度与专业课程模块" },
+    { "id": "chat-sources", "category": "校园问答", "title": "展开回答的参考来源", "description": "查看示例图书馆资料的来源、引用片段与读取时间。", "image": "demo-v2/chat-sources.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：示例图书馆借阅回答的资料来源、引用片段和读取时间" },
+    { "id": "pet-companion", "category": "奶蛙与设置", "title": "奶蛙在身边", "description": "从欢迎页的快捷入口开始提问，奶蛙在一旁陪伴。", "image": "demo-v2/pet-companion.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：问答首页上的欢迎卡片、快捷提问入口和奶蛙角色" },
+    { "id": "academic-grades", "category": "学业", "title": "成绩与已获学分", "description": "查看教务 GPA、已获学分，并按学期浏览课程成绩。", "image": "demo-v2/academic-grades.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：成绩页的教务 GPA、已获学分和学期成绩列表" },
+    { "id": "academic-day", "category": "学业", "title": "今日课程安排", "description": "切换到日视图，按时间查看当天课程、教室与上课节次。", "image": "demo-v2/academic-day.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：课表日视图中的今日课程时间、教室及节次" },
+    { "id": "academic-course-detail", "category": "学业", "title": "课程时间与地点", "description": "点开课表课程，在详情中查看上课时间、地点、周次和授课教师。", "image": "demo-v2/academic-course-detail.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：课表课程详情弹窗中的上课时间、地点、周次和教师" },
+    { "id": "academic-grade-stats", "category": "学业", "title": "更多成绩统计", "description": "展开成绩统计，查看本学期学分、平均分与不及格学分。", "image": "demo-v2/academic-grade-stats.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：展开的成绩统计，包含学期学分、平均分及不及格学分" },
+    { "id": "academic-courses", "category": "学业", "title": "在修课程", "description": "浏览在修课程与学分，从列表进入课程点评。", "image": "demo-v2/academic-courses.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：在修课程列表、学分和课程点评入口" },
+    { "id": "services-study-abroad", "category": "校园服务", "title": "出国交流入口", "description": "展开出国交流分类，查看交流项目、语言学习和行前准备等入口。", "image": "demo-v2/services-study-abroad.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：校园服务出国交流分类中的交流项目、语言学习和行前准备入口" },
+    { "id": "services-personal", "category": "校园服务", "title": "个人事务入口", "description": "集中查看成绩证明、校园卡服务和学生事务等入口。", "image": "demo-v2/services-personal.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：个人事务服务列表中的成绩证明、校园卡服务和学生事务入口" },
+    { "id": "services-tools", "category": "校园服务", "title": "校园工具", "description": "浏览已审核的社区工具，也可从页面提交新的工具申请。", "image": "demo-v2/services-tools.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：校园工具搜索、提交入口及已审核工具列表" },
+    { "id": "activities-progress", "category": "校园活动", "title": "兴趣标签与活动入口", "description": "查看兴趣标签，并从校园活动分类继续浏览感兴趣的活动。", "image": "demo-v2/activities-progress.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：我的兴趣标签与校园活动分类入口" },
+    { "id": "activities-categories", "category": "校园活动", "title": "按五育分类找活动", "description": "按德、智、体、美、劳查看活动数量，继续进入对应分类。", "image": "demo-v2/activities-categories.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：校园活动五育分类、活动数量与待参与活动入口" },
+    { "id": "activities-list", "category": "校园活动", "title": "分类活动列表", "description": "在活动分类中搜索和筛选，按日期浏览活动名称与时间。", "image": "demo-v2/activities-list.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：智育活动分类中的搜索、项目类型筛选和活动列表" },
+    { "id": "pet-settings", "category": "奶蛙与设置", "title": "奶蛙互动设置", "description": "调整互动声效、成绩页互动和减少动画，也可召回或收起奶蛙。", "image": "demo-v2/pet-settings.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：奶蛙互动声效、成绩页互动、减少动画以及召回和收起设置" },
+    { "id": "pet-menu", "category": "奶蛙与设置", "title": "和奶蛙玩一会儿", "description": "打开互动菜单，查看动作选项，调整奶蛙大小、声音与位置。", "image": "demo-v2/pet-menu.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：奶蛙互动菜单、动作选项和大小音效控制" },
+    { "id": "chat-table", "category": "校园问答", "title": "展开回答中的成绩表", "description": "从回答中的成绩卡片打开详情，逐项查看示例课程、学分与成绩。", "image": "demo-v2/chat-table.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：课程成绩详情面板中的示例课程、学分和成绩" },
+    { "id": "chat-current", "category": "校园问答", "title": "一起整理学习计划", "description": "用自然语言提出学习安排需求，查看分时段的示例计划。", "image": "demo-v2/chat-current.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：整理学习计划的提问和按时段安排学习、复盘与休息的示例回答" }
+  ]
+}

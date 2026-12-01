@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "approved": true,
+  "approvedAt": "2026-11-29",
+  "websiteUrl": "https://xn--fiqy8y78zk5k.com/",
+  "displayDomain": "中科奶蛙.com",
+  "scope": "用户批准 1.3.17 官网公开下载。App 演示图仅限既有 22 张虚构数据截图。公开运营署名和联系邮箱沿用原授权。",
+  "screenshotIds": [
+    "chat-schedule-answer",
+    "academic-overview",
+    "services-home",
+    "activities-overview",
+    "academic-program",
+    "chat-sources",
+    "pet-companion",
+    "academic-grades",
+    "academic-day",
+    "academic-course-detail",
+    "academic-grade-stats",
+    "academic-courses",
+    "services-study-abroad",
+    "services-personal",
+    "services-tools",
+    "activities-progress",
+    "activities-categories",
+    "activities-list",
+    "pet-settings",
+    "pet-menu",
+    "chat-table",
+    "chat-current"
+  ],
+  "operator": "小蛙助手项目组",
+  "privacyContact": "211277318@qq.com",
+  "screenshotAssetDirectory": "demo-v2",
+  "screenshotData": "fictional",
+  "revokedScreenshotAuthorization": {
+    "revokedAt": "2026-11-18",
+    "assetDirectory": "phone",
+    "publiclyApproved": false,
+    "scope": "旧个人截图的公开展示授权已撤回，不得再用于官网预览、发布包或公开下载；旧记录不构成继续展示的授权。"
+  }
+}

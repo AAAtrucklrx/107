@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "title": "校园里的这些问题，\n都可以问小蛙。",
+  "description": "选课规则、办事流程、第二课堂……从已整理的校园资料里，找一找你需要的说明。",
+  "documentCount": 95,
+  "checkedAt": "2026-11-18",
+  "checkedLabel": "本地资料核对于2026年11月18日",
+  "interactionHint": "展开分类查看具体主题，点击示例问题即可复制。",
+  "personalDataNote": "这里介绍的是校园规则与办事资料。查看自己的课表、成绩和个人培养方案，需要在 App 中登录学校账号。",
+  "freshnessNote": "资料有适用年份，具体政策与办理时间以学校最新通知为准。",
+  "categories": [
+    {
+      "id": "academic",
+      "name": "教务与选课",
+      "sourceCategory": "教务",
+      "documentCount": 31,
+      "topics": ["选课与退课", "成绩与 GPA", "缓考与补考", "转专业与辅修", "学籍与毕业", "校历与四六级"],
+      "example": "GPA 怎么计算？"
+    },
+    {
+      "id": "campus-affairs",
+      "name": "校园办事",
+      "sourceCategory": "办事",
+      "documentCount": 18,
+      "topics": ["成绩单与证明", "学生证与校园卡", "请假流程", "奖助学金与贷款", "学费住宿费缴纳", "户籍迁移"],
+      "example": "成绩单和在学证明怎么办理？"
+    },
+    {
+      "id": "campus-life",
+      "name": "校园生活",
+      "sourceCategory": "生活",
+      "documentCount": 15,
+      "topics": ["新生报到", "学生优惠火车票", "图书馆与校园网络", "住宿与交通", "校医院与心理支持", "食堂与生活服务"],
+      "example": "学生优惠火车票如何核验资质？"
+    },
+    {
+      "id": "second-classroom",
+      "name": "第二课堂",
+      "sourceCategory": "第二课堂",
+      "documentCount": 13,
+      "topics": ["五育模块与学时", "活动报名与签到", "志愿服务时长转换", "第二课堂成绩单", "综合素质评价", "学时申诉"],
+      "example": "志愿服务时长怎样转换为劳育学时？"
+    },
+    {
+      "id": "research",
+      "name": "科研与升学",
+      "sourceCategory": "科研与升学",
+      "documentCount": 9,
+      "topics": ["大研、大创与竞赛", "毕业论文", "推免与考研", "出国交流", "学术会议", "实验室安全"],
+      "example": "大研计划有哪些申请和结题要求？"
+    },
+    {
+      "id": "graduation",
+      "name": "就业与离校",
+      "sourceCategory": "就业",
+      "documentCount": 6,
+      "topics": ["实习与就业协议", "毕业离校手续", "档案转递", "创业支持"],
+      "example": "毕业离校前需要办哪些手续？"
+    },
+    {
+      "id": "contacts",
+      "name": "校内联系",
+      "sourceCategory": "通讯",
+      "documentCount": 3,
+      "topics": ["教务处工作人员分工", "学院教学秘书", "第二课堂联系信息"],
+      "example": "在哪里找学院教学秘书的联系方式？"
+    }
+  ]
+}

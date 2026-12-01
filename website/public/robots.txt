@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://xn--fiqy8y78zk5k.com/sitemap.xml

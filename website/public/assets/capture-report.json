@@ -1,0 +1,19 @@
+{
+  "capturedOn": "2026-11-18",
+  "renderer": "Unmodified current frontend/ source, isolated Playwright context",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "deviceScaleFactor": 2,
+  "syntheticDataOnly": true,
+  "remoteRequests": [],
+  "unknownApiRequests": [],
+  "errors": [],
+  "screenshots": [
+    "app-academic-demo.png",
+    "app-schedule-demo.png",
+    "app-chat-demo.png"
+  ],
+  "documentOverflow": false
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-18",
+  "status": "ready",
+  "title": "帮助与反馈",
+  "publicContact": "211277318@qq.com",
+  "publicContactNotice": "小蛙助手项目组 · 支持、隐私与数据删除请求邮箱：211277318@qq.com。",
+  "inAppFeedback": {
+    "available": true,
+    "title": "反馈一条回答",
+    "entry": "回答下方的“回答有帮助”或“回答有问题”按钮",
+    "description": "选择“内容不正确”“信息已过期”“来源有问题”等类型，可补充说明并提交。",
+    "scope": "针对该条回答的反馈，不是人工客服会话，也不承诺回复时限。"
+  },
+  "selfService": [
+    {
+      "id": "connection",
+      "title": "学校连接",
+      "entry": "我的 → 重试学校连接，或页面提示的学校验证入口"
+    },
+    {
+      "id": "data",
+      "title": "缓存与聊天记录",
+      "entry": "我的 → 数据与设备"
+    },
+    {
+      "id": "autofill",
+      "title": "关闭本机密码自动填充",
+      "entry": "我的 → 本机密码自动填充 → 关闭并删除已保存账号"
+    }
+  ],
+  "missingFields": [
+    {
+      "id": "operator",
+      "label": "运营主体",
+      "value": "小蛙助手项目组"
+    },
+    {
+      "id": "supportEmailOrPage",
+      "label": "公开支持邮箱或反馈页面",
+      "value": "211277318@qq.com"
+    },
+    {
+      "id": "privacyContact",
+      "label": "隐私与删除请求渠道",
+      "value": "211277318@qq.com"
+    }
+  ]
+}
