@@ -1,0 +1,648 @@
+{
+  "snapshot_date": "2026-11-17",
+  "timezone": "Asia/Shanghai",
+  "local_head": "edd5c5a",
+  "windows": {
+    "current_process_start": "2026-11-10T22:48:00+08:00",
+    "current_diagnostics_n": 15,
+    "current_joined_history_n": 12,
+    "current_joined_conversations_n": 6,
+    "current_joined_followup_n": 7,
+    "expanded_history": {
+      "start": "2026-10-26T00:00:00+08:00",
+      "n": 88,
+      "conversation_count": 29,
+      "multi_turn_rows": 59,
+      "terminal": {
+        "null": 8,
+        "local_answer": 76,
+        "web_evidence_reference": 3,
+        "EVIDENCE_INSUFFICIENT": 1
+      },
+      "modes": {
+        "auto": 88
+      },
+      "card_tools": {
+        "find_empty_room": 10,
+        "recommend_courses": 6,
+        "analyze_teacher": 6,
+        "query_activities": 2,
+        "query_grade": 3,
+        "query_daily_schedule": 4
+      }
+    }
+  },
+  "runtime_allowlist": {
+    "XIAOWO_WEB_SEARCH_ENABLED": "true",
+    "XIAOWO_WEB_SIDECAR_ENABLED": "true",
+    "XIAOWO_INGESTION_WORKER_ENABLED": "false",
+    "XIAOWO_WECHAT_ENABLED": "false",
+    "XIAOWO_SHADOW_COMPARE": "false",
+    "XIAOWO_RUN_EVENT_RETENTION_SECONDS": "<unset>",
+    "XIAOWO_GENERATION_TIMEOUT_SECONDS": "120",
+    "XIAOWO_RUN_TIMEOUT_SECONDS": "150",
+    "XIAOWO_MAX_CONCURRENT_RUNS": "<unset>",
+    "XIAOWO_MAX_QUEUED_RUNS": "<unset>",
+    "XIAOWO_REWRITE_ENABLED": "<unset>",
+    "LLM_PROVIDER": "<unset>",
+    "LLM_MODEL": "deepseek-v4-flash",
+    "LLM_TIMEOUT": "<unset>",
+    "LLM_MAX_RETRIES": "<unset>",
+    "XIAOWO_API_ONLY": "true",
+    "XIAOWO_MOBILE_AUTH_ENABLED": "true"
+  },
+  "runtime_extra": {
+    "XIAOWO_WEB_SEARCH_ROUNDS": "<unset>",
+    "XIAOWO_WEB_QUERY_REWRITE": "<unset>",
+    "XIAOWO_WEB_SIDECAR_SEARCH_TIMEOUT_SECONDS": "45",
+    "XIAOWO_WEB_SIDECAR_FETCH_TIMEOUT_SECONDS": "20",
+    "XIAOWO_EVIDENCE_EXTRACTOR_ENABLED": "true",
+    "XIAOWO_EVIDENCE_EXTRACTOR_MODEL": "<unset>",
+    "XIAOWO_REWRITE_TIMEOUT": "<unset>",
+    "LLM_MAX_TOKENS": "<unset>",
+    "LLM_MAX_RETRIES": "<unset>",
+    "XIAOWO_EMBEDDING_API_MODEL": "text-embedding-v4",
+    "XIAOWO_CHROMA_DIR": "/opt/xiaowo/knowledge/chroma_db"
+  },
+  "provider_hosts": {
+    "llm_host": "api.deepseek.com",
+    "embedding_host": "dashscope.aliyuncs.com"
+  },
+  "journal_inventory": {
+    "records": 26307,
+    "first": "2026-10-26T23:43:54.414031+08:00",
+    "last": "2026-11-17T10:00:20.451967+08:00",
+    "daily": {
+      "2026-10-26": 1231,
+      "2026-10-27": 15952,
+      "2026-10-28": 1564,
+      "2026-10-29": 1994,
+      "2026-10-30": 635,
+      "2026-10-31": 396,
+      "2026-11-01": 1093,
+      "2026-11-02": 323,
+      "2026-11-03": 658,
+      "2026-11-04": 232,
+      "2026-11-05": 885,
+      "2026-11-06": 140,
+      "2026-11-07": 97,
+      "2026-11-08": 11,
+      "2026-11-09": 15,
+      "2026-11-10": 547,
+      "2026-11-11": 229,
+      "2026-11-12": 56,
+      "2026-11-13": 87,
+      "2026-11-14": 94,
+      "2026-11-15": 18,
+      "2026-11-16": 41,
+      "2026-11-17": 9
+    },
+    "diag_daily": {
+      "2026-11-10": 12,
+      "2026-11-12": 1,
+      "2026-11-13": 4,
+      "2026-11-14": 4
+    },
+    "logger_counts": {
+      "xiaowo.rerank": 35,
+      "xiaowo.vector": 99,
+      "xiaowo.tools.activities": 6,
+      "xiaowo.ecosystem": 28,
+      "xiaowo.intent": 120,
+      "xiaowo.db": 33,
+      "xiaowo.qa.nodes": 676,
+      "xiaowo.api.catalog": 46,
+      "xiaowo.rewrite": 39,
+      "xiaowo.cas": 216,
+      "xiaowo.tools.course": 131,
+      "xiaowo.qa.graph": 8,
+      "xiaowo.chat.diagnostics": 21
+    },
+    "chat_create_http": [
+      {
+        "day": "2026-10-27",
+        "status": "200",
+        "n": 27
+      },
+      {
+        "day": "2026-10-28",
+        "status": "200",
+        "n": 33
+      },
+      {
+        "day": "2026-10-29",
+        "status": "200",
+        "n": 36
+      },
+      {
+        "day": "2026-10-29",
+        "status": "401",
+        "n": 3
+      },
+      {
+        "day": "2026-10-29",
+        "status": "403",
+        "n": 1
+      },
+      {
+        "day": "2026-10-30",
+        "status": "200",
+        "n": 13
+      },
+      {
+        "day": "2026-10-31",
+        "status": "200",
+        "n": 2
+      },
+      {
+        "day": "2026-11-01",
+        "status": "200",
+        "n": 26
+      },
+      {
+        "day": "2026-11-02",
+        "status": "200",
+        "n": 8
+      },
+      {
+        "day": "2026-11-03",
+        "status": "200",
+        "n": 7
+      },
+      {
+        "day": "2026-11-04",
+        "status": "200",
+        "n": 5
+      },
+      {
+        "day": "2026-11-05",
+        "status": "200",
+        "n": 11
+      },
+      {
+        "day": "2026-11-06",
+        "status": "200",
+        "n": 5
+      },
+      {
+        "day": "2026-11-10",
+        "status": "200",
+        "n": 23
+      },
+      {
+        "day": "2026-11-12",
+        "status": "200",
+        "n": 1
+      },
+      {
+        "day": "2026-11-13",
+        "status": "200",
+        "n": 4
+      },
+      {
+        "day": "2026-11-14",
+        "status": "200",
+        "n": 4
+      }
+    ],
+    "markers": [
+      {
+        "day": "2026-10-26",
+        "marker": "Traceback (most recent call last)",
+        "n": 24
+      },
+      {
+        "day": "2026-10-27",
+        "marker": "401 Unauthorized",
+        "n": 7
+      },
+      {
+        "day": "2026-10-27",
+        "marker": "Traceback (most recent call last)",
+        "n": 15
+      },
+      {
+        "day": "2026-10-27",
+        "marker": "达到轮次上限",
+        "n": 1
+      },
+      {
+        "day": "2026-10-28",
+        "marker": "401 Unauthorized",
+        "n": 32
+      },
+      {
+        "day": "2026-10-28",
+        "marker": "Traceback (most recent call last)",
+        "n": 3
+      },
+      {
+        "day": "2026-10-29",
+        "marker": "401 Unauthorized",
+        "n": 5
+      },
+      {
+        "day": "2026-10-29",
+        "marker": "达到轮次上限",
+        "n": 1
+      },
+      {
+        "day": "2026-10-30",
+        "marker": "401 Unauthorized",
+        "n": 1
+      },
+      {
+        "day": "2026-10-30",
+        "marker": "达到轮次上限",
+        "n": 2
+      },
+      {
+        "day": "2026-10-31",
+        "marker": "401 Unauthorized",
+        "n": 1
+      },
+      {
+        "day": "2026-11-01",
+        "marker": "401 Unauthorized",
+        "n": 6
+      },
+      {
+        "day": "2026-11-01",
+        "marker": "达到轮次上限",
+        "n": 3
+      },
+      {
+        "day": "2026-11-02",
+        "marker": "401 Unauthorized",
+        "n": 3
+      },
+      {
+        "day": "2026-11-03",
+        "marker": "401 Unauthorized",
+        "n": 1
+      },
+      {
+        "day": "2026-11-03",
+        "marker": "达到轮次上限",
+        "n": 1
+      },
+      {
+        "day": "2026-11-04",
+        "marker": "401 Unauthorized",
+        "n": 1
+      },
+      {
+        "day": "2026-11-05",
+        "marker": "401 Unauthorized",
+        "n": 16
+      },
+      {
+        "day": "2026-11-06",
+        "marker": "401 Unauthorized",
+        "n": 1
+      },
+      {
+        "day": "2026-11-07",
+        "marker": "401 Unauthorized",
+        "n": 1
+      },
+      {
+        "day": "2026-11-10",
+        "marker": "401 Unauthorized",
+        "n": 5
+      },
+      {
+        "day": "2026-11-11",
+        "marker": "401 Unauthorized",
+        "n": 1
+      },
+      {
+        "day": "2026-11-12",
+        "marker": "401 Unauthorized",
+        "n": 1
+      },
+      {
+        "day": "2026-11-13",
+        "marker": "401 Unauthorized",
+        "n": 1
+      },
+      {
+        "day": "2026-11-14",
+        "marker": "401 Unauthorized",
+        "n": 1
+      },
+      {
+        "day": "2026-11-16",
+        "marker": "401 Unauthorized",
+        "n": 1
+      }
+    ]
+  },
+  "history_inventory": {
+    "columns": [
+      "message_id",
+      "conversation_id",
+      "run_id",
+      "role",
+      "content_value",
+      "metadata_json",
+      "created_at"
+    ],
+    "count": 1790,
+    "range": {
+      "first": 1788433427.9370162,
+      "last": 1794666211.2194297
+    },
+    "role_counts": [
+      {
+        "role": "assistant",
+        "n": 895
+      },
+      {
+        "role": "user",
+        "n": 895
+      }
+    ],
+    "daily": [
+      {
+        "day": "2026-09-03",
+        "n": 32
+      },
+      {
+        "day": "2026-09-04",
+        "n": 119
+      },
+      {
+        "day": "2026-09-05",
+        "n": 39
+      },
+      {
+        "day": "2026-09-06",
+        "n": 24
+      },
+      {
+        "day": "2026-09-07",
+        "n": 24
+      },
+      {
+        "day": "2026-09-10",
+        "n": 2
+      },
+      {
+        "day": "2026-09-15",
+        "n": 60
+      },
+      {
+        "day": "2026-09-16",
+        "n": 49
+      },
+      {
+        "day": "2026-09-17",
+        "n": 182
+      },
+      {
+        "day": "2026-09-18",
+        "n": 186
+      },
+      {
+        "day": "2026-09-19",
+        "n": 81
+      },
+      {
+        "day": "2026-09-20",
+        "n": 9
+      },
+      {
+        "day": "2026-10-26",
+        "n": 4
+      },
+      {
+        "day": "2026-10-27",
+        "n": 4
+      },
+      {
+        "day": "2026-10-29",
+        "n": 5
+      },
+      {
+        "day": "2026-10-30",
+        "n": 12
+      },
+      {
+        "day": "2026-10-31",
+        "n": 2
+      },
+      {
+        "day": "2026-11-01",
+        "n": 9
+      },
+      {
+        "day": "2026-11-02",
+        "n": 8
+      },
+      {
+        "day": "2026-11-03",
+        "n": 7
+      },
+      {
+        "day": "2026-11-04",
+        "n": 5
+      },
+      {
+        "day": "2026-11-05",
+        "n": 5
+      },
+      {
+        "day": "2026-11-06",
+        "n": 5
+      },
+      {
+        "day": "2026-11-10",
+        "n": 13
+      },
+      {
+        "day": "2026-11-12",
+        "n": 1
+      },
+      {
+        "day": "2026-11-13",
+        "n": 4
+      },
+      {
+        "day": "2026-11-14",
+        "n": 4
+      }
+    ],
+    "distinct_runs": 895
+  },
+  "cache_aggregate": [
+    {
+      "kind": "local",
+      "policy_version": 0,
+      "rows": 44,
+      "hits_sum": 25
+    },
+    {
+      "kind": "local",
+      "policy_version": 2,
+      "rows": 3,
+      "hits_sum": 0
+    },
+    {
+      "kind": "web",
+      "policy_version": 0,
+      "rows": 15,
+      "hits_sum": 7
+    },
+    {
+      "kind": "web",
+      "policy_version": 2,
+      "rows": 1,
+      "hits_sum": 0
+    }
+  ],
+  "review_summary": {
+    "ingestion_jobs": {
+      "fields": [
+        "job_id",
+        "namespace",
+        "idempotency_key",
+        "snapshot_hash",
+        "evidence_span_hash",
+        "payload_json",
+        "status",
+        "attempts",
+        "max_attempts",
+        "available_at",
+        "lease_owner",
+        "lease_expires_at",
+        "last_error_code",
+        "created_at",
+        "updated_at"
+      ],
+      "n": 642,
+      "status": [
+        {
+          "status": "dead",
+          "n": 452
+        },
+        {
+          "status": "done",
+          "n": 167
+        },
+        {
+          "status": "queued",
+          "n": 23
+        }
+      ],
+      "range": {
+        "first": 1789365061.935983,
+        "last": 1794322142.7395027
+      }
+    },
+    "review_items": {
+      "fields": [
+        "item_id",
+        "namespace",
+        "snapshot_id",
+        "title",
+        "scope",
+        "category",
+        "ttl_days",
+        "status",
+        "current_version",
+        "active_generation_id",
+        "created_at",
+        "updated_at"
+      ],
+      "n": 233,
+      "status": [
+        {
+          "status": "active",
+          "n": 50
+        },
+        {
+          "status": "draft",
+          "n": 137
+        },
+        {
+          "status": "expired",
+          "n": 17
+        },
+        {
+          "status": "in_review",
+          "n": 10
+        },
+        {
+          "status": "rejected",
+          "n": 11
+        },
+        {
+          "status": "revoked",
+          "n": 8
+        }
+      ],
+      "range": {
+        "first": 1788351706.0,
+        "last": 1789784552.9877944
+      }
+    },
+    "publish_generations": {
+      "fields": [
+        "generation_id",
+        "namespace",
+        "status",
+        "manifest_path",
+        "manifest_hash",
+        "created_at",
+        "activated_at",
+        "orphaned_at"
+      ],
+      "n": 32,
+      "status": [
+        {
+          "status": "active",
+          "n": 1
+        },
+        {
+          "status": "orphan",
+          "n": 30
+        },
+        {
+          "status": "verified",
+          "n": 1
+        }
+      ],
+      "range": {
+        "first": 1789262695.8505175,
+        "last": 1789782152.3590117
+      }
+    },
+    "active_index_state": {
+      "fields": [
+        "namespace",
+        "generation_id",
+        "previous_generation_id",
+        "activated_at"
+      ],
+      "n": 1
+    }
+  },
+  "current_stats": {
+    "median_ms": 6364.96,
+    "min_ms": 15.26,
+    "max_ms": 12295.63,
+    "over_10s": 3,
+    "completion_reason_counts": {
+      "conversation_complete": 1,
+      "local_mode": 1,
+      "web_result": 2,
+      "clarification_needed": 3,
+      "local_answer_sufficient": 4,
+      "web_insufficient_local_fallback": 2,
+      "tool_terminal": 2
+    },
+    "web_attempted_n": 4,
+    "rewritten_n": 6
+  }
+}

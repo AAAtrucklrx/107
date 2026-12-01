@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-17",
+  "selected_recommendations": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "not_implemented": "cross-process persistent failure ledger (recommendation 4)",
+  "frontend": {
+    "files": 54,
+    "passed": 644
+  },
+  "typescript": "passed",
+  "backend": {
+    "passed": 2024
+  },
+  "android_jvm": {
+    "tests": 58,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "device": {
+    "package": "cn.xiaowo.vaulttest",
+    "provider": "com.huawei.webview 114.0.5.302",
+    "android": "12",
+    "passed": 35,
+    "failed": 0,
+    "school_pages": "offline synthetic fixtures",
+    "internet_permission": false,
+    "backend_identity": "simulated callback; production controller covered by frontend tests",
+    "baseline_selected_tests": {
+      "tests": 14,
+      "failures": 3
+    },
+    "installation": "Gradle split installation timed out; adb --no-streaming installation and am instrument succeeded"
+  },
+  "real_school_expired_session": "not verified",
+  "formal_apk": {
+    "versionName": "1.3.14",
+    "versionCode": 23,
+    "lastUpdateTime": "2026-11-17 13:35:22",
+    "modified": false
+  },
+  "source_sha256": {
+    "mobile/src/login/controller.ts": "6cb50166514dac05f8def1726862b0a237d88c8e9500ffeb29c5b88def28b4af",
+    "mobile/android/app/src/main/java/cn/xiaowo/app/SchoolBrowserSession.java": "1e82f95ea65ff3afb1872ed0d6166d5a1f86583c1b048929c12fdec5a5b5e184",
+    "mobile/android/app/src/main/java/cn/xiaowo/app/SchoolLoginPlugin.java": "8f547f16d7c6b9efc556d0173434d957f5be6483732d769eaf2ff095cf9832f4",
+    "mobile/android/app/src/main/java/cn/xiaowo/app/SchoolProcessClient.java": "9d7ba49a65f39b465f793c000f488699d74233384a7b694a46e05339c7a23be3",
+    "mobile/android/app/src/main/java/cn/xiaowo/app/SchoolLoginActivity.java": "2db029f7b6cf5d6c02bb02144b8cb3d048b69dadfa4c502f4ea87fdcd149f8c6",
+    "mobile/android/app/src/main/res/raw/school_autofill.js": "99750c690cc645e40d053361fe5731050cc3431769215532ebbafa1efaa53a1e",
+    "frontend/src/lib/mobileAutofill.test.ts": "4c4f7fb8a68aabd4328179c520ef2ebd5e9af886b227e45e99196f1c19622007",
+    "frontend/src/lib/schoolAutofillScript.test.ts": "8fb9966c269cd95754260415c307a92c77991aa4e1a26b55d16780784942f69e",
+    "frontend/src/workspaces/SchoolAutofillSetting.tsx": "23a3d20bedf636a26ce476f680b779c8e01653a88d100bdcf65132234e41ef07",
+    "mobile/android/credential-vault-test/src/main/java/cn/xiaowo/app/SyntheticRecoveryService.java": "89a83c3cadbd6165e28ad1d1285bb1fe0e61a2fc8c3ae8dc1ea481f245b98b5d",
+    "mobile/android/credential-vault-test/src/androidTest/java/cn/xiaowo/app/SchoolRecoveryWebViewDeviceTest.java": "a2f535dcced0a0fe39606ba1a6e292192ffa2ec714a5bf1e96aaa34f2ca59f89"
+  }
+}

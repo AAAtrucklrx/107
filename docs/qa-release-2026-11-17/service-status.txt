@@ -1,0 +1,18 @@
+ExecMainStartTimestamp=Tue 2026-11-17 12:10:06 CST
+Id=xiaowo-web.service
+ActiveState=active
+SubState=running
+
+ExecMainStartTimestamp=Wed 2026-10-28 08:47:04 CST
+Id=xiaowo-web-sidecar.service
+ActiveState=active
+SubState=running
+
+ExecMainStartTimestamp=Mon 2026-10-26 23:50:07 CST
+Id=nginx.service
+ActiveState=active
+SubState=running
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      2048       127.0.0.1:8000      0.0.0.0:*          
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      511        127.0.0.1:11300      0.0.0.0:*          

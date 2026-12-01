@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-17",
+  "timezone": "Asia/Shanghai",
+  "frontend": {
+    "command": "cd frontend && npx vitest run",
+    "files": 54,
+    "passed": 632,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "typescript": {
+    "command": "cd frontend && npx tsc -b",
+    "exit_code": 0
+  },
+  "backend": {
+    "command": "env -u ALL_PROXY -u all_proxy -u HTTP_PROXY -u http_proxy -u HTTPS_PROXY -u https_proxy -u NO_PROXY -u no_proxy .venv-local/bin/python -m pytest tests -q",
+    "passed": 2024,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "android_jvm": {
+    "command": "./gradlew --no-daemon :app:testDebugUnitTest --rerun",
+    "passed": 58,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "android_isolated_device": {
+    "command": ":credential-vault-test:connectedDebugAndroidTest",
+    "package": "cn.xiaowo.vaulttest",
+    "internet_permission": false,
+    "passed": 32,
+    "failed": 1,
+    "exit_code": 1,
+    "failure": "SchoolRecoveryWebViewDeviceTest.firstManualPasswordLoginBeforePageFinishedStillSavesAfterOptIn",
+    "diagnosis": {
+      "autofillInstalledBeforeSubmit": false,
+      "formVisibleBeforeSubmit": true,
+      "outcome": "landed",
+      "saveResult": "no_candidate",
+      "vaultSaved": false
+    },
+    "status": "Existing baseline failure; native script timing unchanged pending product decision"
+  },
+  "regressions": {
+    "before_fix_failed": 2,
+    "after_fix_included_in_frontend_full": true,
+    "cases": [
+      "late startup storage read cannot replace newer login",
+      "metadata service 503 is not device offline"
+    ]
+  },
+  "scope": {
+    "server_deployed": false,
+    "production_apk_installed_or_replaced": false,
+    "git_committed_or_pushed": false,
+    "reference_source_modified": false,
+    "real_school_expired_session_autologin_verified": false
+  },
+  "known_limits": [
+    "Synthetic scripts do not establish real school submission timing",
+    "Device tests use synthetic pages and credentials, not real school success",
+    "Automatic retry budget is in process memory",
+    "Early manual submit credential capture remains unresolved"
+  ]
+}

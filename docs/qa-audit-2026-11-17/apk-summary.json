@@ -1,0 +1,20 @@
+{
+  "apk_exists": true,
+  "bytes": 48183001,
+  "sha256": "71bbde3d95a639f99b7f5a8a560d3073bbf28c94d4a87bcc097f85d3e9492e7a",
+  "js_chunks": 13,
+  "chat_behavior_markers": {
+    "Last-Event-ID": true,
+    "回答流意外中断": true,
+    "请从刚才的回答截断处继续": true,
+    "本次回答未完成": true,
+    "answer.completed": true,
+    "查看全部数据": true
+  },
+  "chat_chunks": [
+    {
+      "path": "assets/public/assets/index-Dq5gE0MF.js",
+      "sha256": "2e4dae291d01dc2a3f5497f406713a71dcb059c6684f8d8096636dd606821ad5"
+    }
+  ]
+}

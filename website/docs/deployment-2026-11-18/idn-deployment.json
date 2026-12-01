@@ -1,0 +1,11 @@
+{
+  "deployed_at": "2026-11-18T04:43:57.383414+00:00",
+  "before_sha256": "df04742ac6ecc6d61aeb536acce980e1e20fd6c70fa9e4862b5caccaa240410f",
+  "after_sha256": "2b636d10a9ebd43eb0f376fb8024f9243d814128c63d109290d8450c3bf02153",
+  "backup": "/var/backups/xiaowa-website/idn-20261118T044355Z",
+  "change": "Only the two server_name directives gained literal Unicode aliases",
+  "nginx_test": "passed",
+  "unicode_https_homepage": "passed",
+  "api_health": "passed",
+  "backend_restarted": false
+}

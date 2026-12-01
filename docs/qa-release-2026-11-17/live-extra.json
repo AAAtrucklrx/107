@@ -1,0 +1,443 @@
+{
+  "phase": "extra",
+  "cases": [
+    {
+      "case": "web_source",
+      "run_id": "8axVH1nnqun3lxQXIPbafWKp",
+      "question": "请联网查中国科学技术大学图书馆官网与开放服务，以官方信息为准",
+      "terminal": "answer.completed",
+      "seconds": 32.16,
+      "answer": "我查到了中国科大图书馆的官方页面，但这次搜索只返回了标题和链接，没有抓到正文内容，所以具体的开放时间、借阅规则、校外访问方式等细节我无法替你确认，也不能凭标题推断。\n\n**已确认存在的官方入口（lib.ustc.edu.cn，中国科大图书馆官网）：**\n\n| 内容 | 官方页面 |\n|---|---|\n| 日常开放时间 | https://lib.ustc.edu.cn/本馆概况/日常开放时间/ [1] |\n| 开放时间（汇总页） | https://lib.ustc.edu.cn/hour/ [2] |\n| 读者指南（须知） | https://lib.ustc.edu.cn/服务指南/读者须知/ [5] |\n| 读者注册 | https://lib.ustc.edu.cn/读者指南/读者注册/ [6] |\n| 常见问题 Top10 | https://lib.ustc.edu.cn/问图书馆员/常见top10问题/ [7] |\n| 本馆简介 | https://lib.ustc.edu.cn/本馆概况/本馆简介/ [4] |\n| 读者指南 PDF（2023 版） | https://lib.ustc.edu.cn/wp-content/uploads/2023/07/2023中国科大图书馆读者指南.pdf [3] |\n\n另外搜到一条微信公众号的暑期开放安排，但账号未核实，不作为依据[8]。\n\n**说明缺口：** 以上均为官方域名下的页面，但本次只拿到标题与链接（link_only），未取得正文，因此开放时段、节假日安排、借阅册数与期限、校外访问（VPN/CARSI）等具体条款我都没有核实到，不能给出数值。建议直接打开[1][2]看开放时间，[5][7]看借阅与常见问题；若你告诉我具体想了解哪一项（比如“现在晚上几点闭馆”“本科生能借几本”“校外怎么用数据库”），我可以再针对性检索一次。",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": true,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          },
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_web",
+            "elapsed_ms": 23728.29
+          },
+          {
+            "tool": "search_web",
+            "elapsed_ms": 26875.82
+          }
+        ],
+        "phase_timings_ms": {
+          "local_qa": 31092.0
+        },
+        "tool_rounds": 1,
+        "total_ms": 31798.2,
+        "answer_chars": 808,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 8,
+        "truncated": false
+      },
+      "sources": [
+        {
+          "source_id": "web-0d733b93a242501c",
+          "title": "日常开放时间",
+          "display_url": "https://lib.ustc.edu.cn/%e6%9c%ac%e9%a6%86%e6%a6%82%e5%86%b5/%e6%97%a5%e5%b8%b8%e5%bc%80%e6%94%be%e6%97%b6%e9%97%b4/",
+          "institution": "中国科学技术大学",
+          "domain": "lib.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "official_primary",
+          "validity": "active",
+          "citation": 1,
+          "tags": [
+            "ai_generated",
+            "official"
+          ],
+          "excerpt_kind": "link_only",
+          "citation_marker": "【W1】"
+        },
+        {
+          "source_id": "web-79f45c60fcff1ed9",
+          "title": "开放时间",
+          "display_url": "https://lib.ustc.edu.cn/hour/",
+          "institution": "中国科学技术大学",
+          "domain": "lib.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "official_primary",
+          "validity": "active",
+          "citation": 2,
+          "tags": [
+            "ai_generated",
+            "official"
+          ],
+          "excerpt_kind": "link_only",
+          "citation_marker": "【W2】"
+        },
+        {
+          "source_id": "web-a1088aa128afe13f",
+          "title": "读者指南",
+          "display_url": "https://lib.ustc.edu.cn/wp-content/uploads/2023/07/2023%e4%b8%ad%e5%9b%bd%e7%a7%91%e5%a4%a7%e5%9b%be%e4%b9%a6%e9%a6%86%e8%af%bb%e8%80%85%e6%8c%87%e5%8d%97.pdf#1#3#1",
+          "institution": "中国科学技术大学",
+          "domain": "lib.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "official_primary",
+          "validity": "active",
+          "citation": 3,
+          "tags": [
+            "ai_generated",
+            "official"
+          ],
+          "excerpt_kind": "link_only",
+          "citation_marker": "【W3】"
+        },
+        {
+          "source_id": "web-f9a07e577572ec8e",
+          "title": "本馆简介 | 中国科学技术大学图书馆",
+          "display_url": "https://lib.ustc.edu.cn/%e6%9c%ac%e9%a6%86%e6%a6%82%e5%86%b5/%e6%9c%ac%e9%a6%86%e7%ae%80%e4%bb%8b/",
+          "institution": "中国科学技术大学",
+          "domain": "lib.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "official_primary",
+          "validity": "active",
+          "citation": 4,
+          "tags": [
+            "ai_generated",
+            "official"
+          ],
+          "excerpt_kind": "link_only",
+          "citation_marker": "【W4】"
+        },
+        {
+          "source_id": "web-e2140409a0023578",
+          "title": "读者指南 | 中国科学技术大学图书馆 - 读者指南",
+          "display_url": "https://lib.ustc.edu.cn/%e6%9c%8d%e5%8a%a1%e6%8c%87%e5%8d%97/%e8%af%bb%e8%80%85%e9%a1%bb%e7%9f%a5/#1",
+          "institution": "中国科学技术大学",
+          "domain": "lib.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "official_primary",
+          "validity": "active",
+          "citation": 5,
+          "tags": [
+            "ai_generated",
+            "official"
+          ],
+          "excerpt_kind": "link_only",
+          "citation_marker": "【W7】"
+        },
+        {
+          "source_id": "web-4de5d28993c10fed",
+          "title": "读者注册 | 中国科学技术大学图书馆",
+          "display_url": "https://lib.ustc.edu.cn/%e8%af%bb%e8%80%85%e6%8c%87%e5%8d%97/%e8%af%bb%e8%80%85%e6%b3%a8%e5%86%8c/",
+          "institution": "中国科学技术大学",
+          "domain": "lib.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "official_primary",
+          "validity": "active",
+          "citation": 6,
+          "tags": [
+            "ai_generated",
+            "official"
+          ],
+          "excerpt_kind": "link_only",
+          "citation_marker": "【W8】"
+        },
+        {
+          "source_id": "web-fa7ffd6d94c38015",
+          "title": "常见问题 | 中国科学技术大学图书馆 - 常见问题",
+          "display_url": "https://lib.ustc.edu.cn/%e9%97%ae%e5%9b%be%e4%b9%a6%e9%a6%86%e5%91%98/%e5%b8%b8%e8%a7%81top10%e9%97%ae%e9%a2%98/#1",
+          "institution": "中国科学技术大学",
+          "domain": "lib.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "official_primary",
+          "validity": "active",
+          "citation": 7,
+          "tags": [
+            "ai_generated",
+            "official"
+          ],
+          "excerpt_kind": "link_only",
+          "citation_marker": "【W12】"
+        },
+        {
+          "source_id": "web-c10bb4016436c64e",
+          "title": "中国科学技术大学图书馆暑期（7.20-8.20）开放安排",
+          "display_url": "http://mp.weixin.qq.com/s?__biz=MzAxNDAwMzA4OA==&mid=2705947969&idx=1&sn=ff9aa4567169f815374998c1c24ae148",
+          "institution": "微信公众号（账号未核实）",
+          "domain": "mp.weixin.qq.com",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "unverified",
+          "validity": "unverified",
+          "citation": 8,
+          "tags": [
+            "ai_generated",
+            "wechat_unverified"
+          ],
+          "excerpt_kind": "link_only",
+          "citation_marker": "【W13】"
+        }
+      ],
+      "limitations": [
+        "引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。",
+        "部分结果仅标题和链接，未取得正文，不能据此推断开放时间、政策条款或新闻细节。",
+        "搜索结果不完整。"
+      ],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "web_search",
+          "message": "正在联网搜索"
+        },
+        {
+          "stage": "action",
+          "message": "正在查询：search_web、search_web"
+        },
+        {
+          "stage": "action",
+          "message": "✅ search_web 已获取结果"
+        },
+        {
+          "stage": "action",
+          "message": "✅ search_web 已获取结果"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    },
+    {
+      "case": "card",
+      "run_id": "0dQVLtAtR_IrPVOcDhJ8ffXa",
+      "question": "推荐几门轻松的艺术类课程",
+      "terminal": "answer.completed",
+      "seconds": 5.53,
+      "answer": "根据历史评课数据，下面几门艺术类课程在“作业负担轻”这一维度上评价较好（数据来自 icourse.club 学生评课，属于社区观点，不是官方结论）：\n\n| 课程 | 教师 | 历史评分 | 作业负担 | 备注 |\n|---|---|---|---|---|\n| 交响乐赏析 | 汪源 | 9.7（88 条） | 9.9/10 | 不点名、无小测；有课程论文或大作业；有评论提到需要一定音乐基础 |\n| 西方油画艺术赏析 | 郭浩 | 9.8（39 条） | 9.9/10 | 平时不点名；期末论文和大作业；考勤说法不一致 |\n| 速写技法 | 郭浩 | 10.0（19 条） | 10.0/10 | 不点名；考核方式暂无明确证据 |\n| 歌唱艺术 | 叶晓雯 | 8.6（41 条） | 10.0/10 | 从不点名；考核方式暂无明确证据 |\n| 气象与摄影 | 傅云飞 | 9.8（19 条） | 10.0/10 | 基本不点名；只有一次大作业，但评论建议认真做 |\n\n几点提醒：\n- 这些是**历史评价**，不能保证 2026 秋这学期一定开课，也不代表能算作你的通识学分。\n- 你目前未登录，我无法核对你的课表和已修课程，所以**没有做冲突检查**，选课前请自己确认时间。\n- 如果只想“最省事”，速写技法和歌唱艺术的不点名记录最一致；交响乐赏析评价样本最多，但有人提到需要基础。\n\n想让我细看某门课的具体评论，或者对比两门课，告诉我就行。",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [
+          {
+            "tool": "recommend_courses",
+            "outcome": "ok",
+            "scope": "account"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "recommend_courses",
+            "elapsed_ms": 1522.45
+          }
+        ],
+        "phase_timings_ms": {
+          "local_qa": 5460.0
+        },
+        "tool_rounds": 1,
+        "total_ms": 5484.41,
+        "answer_chars": 623,
+        "card_count": 1,
+        "row_count": 5,
+        "source_count": 1,
+        "truncated": false
+      },
+      "sources": [
+        {
+          "source_id": "tool-90152f0c1d49916d",
+          "title": "课程推荐",
+          "display_url": null,
+          "institution": "小蛙助手校园数据工具",
+          "domain": null,
+          "published_at": null,
+          "fetched_at": null,
+          "level": "tool_result",
+          "validity": "active",
+          "tool": "recommend_courses",
+          "scope": "account",
+          "tags": [
+            "personal"
+          ],
+          "citation": 1
+        }
+      ],
+      "limitations": [
+        "历史评课不能确认本学期开课、选课资格或个人毕业学分认定。",
+        "部分页面缺少硬条件的可核验证据或不符合条件，未放宽这些条件。"
+      ],
+      "tables": [
+        {
+          "title": "发现适合你的课",
+          "columns": [
+            "课程",
+            "教师",
+            "适合原因",
+            "作业负担",
+            "考核与考勤",
+            "评分·样本",
+            "难度与给分",
+            "其他班级",
+            "开课状态",
+            "证据摘录",
+            "评课来源"
+          ],
+          "rows": [
+            [
+              "交响乐赏析",
+              "汪源",
+              "该教师页历史作业负担维度 9.9/10（88 条；高分分别表示作业较少、较易或给分较好）。；课程名或开课单位的领域线索：艺术；不等同官方通识学分认定。",
+              "作业较少 · 88 条评价",
+              "历史评论提及课程论文；历史评论提及项目作业；历史评论提及不点名",
+              "9.7分·88条",
+              "难度较低 · 88 条评价；给分较好 · 87 条评价；历史评论提及需要相关基础",
+              "本次没有其他符合条件的班级",
+              "历史评课；本学期开课及学分认定需核验",
+              "2025春 · 汪源：“对音乐感兴趣, 但是对交响乐实在没有啥了解. 发现老师不点名以及上课的教室不太适合自习后就没去过教室了(((”\n2025春 · 汪源：“所以汪老师不点名也不会有小测”\n2023秋 · 汪源：“我还以为这种莫得专业性的大作业顶多撑死了4.0”\n2017春 · 汪源：“小论文还没写”\n2023春 · 汪源：“应该是需要基础特别好”",
+              "https://icourse.club/course/294"
+            ],
+            [
+              "西方油画艺术赏析",
+              "郭浩",
+              "该教师页历史作业负担维度 9.9/10（39 条；高分分别表示作业较少、较易或给分较好）。；课程名或开课单位的领域线索：艺术；不等同官方通识学分认定。",
+              "作业较少 · 39 条评价",
+              "历史评论提及课程论文；历史评论提及项目作业；考勤历史评价不一致",
+              "9.8分·39条",
+              "难度较低 · 39 条评价；给分较好 · 39 条评价；先修要求暂无明确证据",
+              "本次没有其他符合条件的班级",
+              "历史评课；本学期开课及学分认定需核验",
+              "2019春 · 郭浩：“没有点名”\n2021秋 · 郭浩：“平时是不点名的”\n2024春 · 郭浩：“关于大作业”\n2021秋 · 郭浩：“关于期末论文”",
+              "https://icourse.club/course/6040"
+            ],
+            [
+              "速写技法",
+              "郭浩",
+              "该教师页历史作业负担维度 10.0/10（19 条；高分分别表示作业较少、较易或给分较好）。；课程名或开课单位的领域线索：艺术；不等同官方通识学分认定。",
+              "作业较少 · 19 条评价",
+              "考核暂无明确证据；历史评论提及不点名",
+              "10.0分·19条",
+              "难度较低 · 19 条评价；给分较好 · 19 条评价；先修要求暂无明确证据",
+              "本次没有其他符合条件的班级",
+              "历史评课；本学期开课及学分认定需核验",
+              "2026春 · 郭浩：“不点名”\n2024秋 · 郭浩：“平时不点名”",
+              "https://icourse.club/course/24252"
+            ],
+            [
+              "歌唱艺术",
+              "叶晓雯",
+              "该教师页历史作业负担维度 10.0/10（41 条；高分分别表示作业较少、较易或给分较好）。；课程名或开课单位的领域线索：艺术；不等同官方通识学分认定。",
+              "作业较少 · 41 条评价",
+              "考核暂无明确证据；历史评论提及不点名",
+              "8.6分·41条",
+              "难度较低 · 41 条评价；给分较好 · 39 条评价；先修要求暂无明确证据",
+              "本次没有其他符合条件的班级",
+              "历史评课；本学期开课及学分认定需核验",
+              "2024春 · 叶晓雯：“上课也不点名”\n2018秋 · 叶晓雯：“叶老师的课堂从不点名”",
+              "https://icourse.club/course/3920"
+            ],
+            [
+              "气象与摄影",
+              "傅云飞",
+              "该教师页历史作业负担维度 10.0/10（19 条；高分分别表示作业较少、较易或给分较好）。；课程名或开课单位的领域线索：艺术；不等同官方通识学分认定。",
+              "作业较少 · 19 条评价",
+              "历史评论提及考试；历史评论提及项目作业；历史评论提及不点名",
+              "9.8分·19条",
+              "难度较低 · 19 条评价；给分较好 · 19 条评价；先修要求暂无明确证据",
+              "本次没有其他符合条件的班级",
+              "历史评课；本学期开课及学分认定需核验",
+              "2024春 · 傅云飞：“老师刚开始是完全不点名的”\n2024春 · 傅云飞：“只有最后一次的大作业”\n2024春 · 傅云飞：“最好还是认真对待大作业”",
+              "https://icourse.club/course/24213"
+            ]
+          ],
+          "source_tool": "recommend_courses",
+          "source_label": "评课社区历史评价",
+          "range_label": "全校公开评课范围",
+          "row_questions": [
+            "交响乐赏析 汪源 老师怎么样？",
+            "西方油画艺术赏析 郭浩 老师怎么样？",
+            "速写技法 郭浩 老师怎么样？",
+            "歌唱艺术 叶晓雯 老师怎么样？",
+            "气象与摄影 傅云飞 老师怎么样？"
+          ],
+          "tool": "recommend_courses",
+          "scope": "account"
+        }
+      ],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "action",
+          "message": "正在查询：recommend_courses"
+        },
+        {
+          "stage": "action",
+          "message": "✅ recommend_courses 已获取结果"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    }
+  ],
+  "live": {
+    "status": "ok",
+    "version": "0.1.0"
+  },
+  "ready": {
+    "status": "ready",
+    "checks": {
+      "database": true,
+      "review_database": true,
+      "approved_index": false,
+      "search_quality": true,
+      "web_evidence": true,
+      "evidence_extractor": true
+    },
+    "intent_embedding": {
+      "initialized": false,
+      "example_count": 0,
+      "dimensions": null,
+      "last_failure_type": null,
+      "last_failure_status": null
+    }
+  },
+  "ready_after": 200,
+  "logout_status": 200,
+  "revoked_status": 401
+}

@@ -1,0 +1,58 @@
+{
+  "/health/live": {
+    "status": 200,
+    "cors": "https://localhost",
+    "body": {
+      "status": "ok",
+      "version": "0.1.0"
+    }
+  },
+  "/health/ready": {
+    "status": 200,
+    "cors": "https://localhost",
+    "body": {
+      "status": "ready",
+      "checks": {
+        "database": true,
+        "review_database": true,
+        "approved_index": false,
+        "search_quality": true,
+        "web_evidence": true,
+        "evidence_extractor": true
+      },
+      "intent_embedding": {
+        "initialized": false,
+        "example_count": 0,
+        "dimensions": null,
+        "last_failure_type": null,
+        "last_failure_status": null
+      }
+    }
+  },
+  "/config/public": {
+    "status": 200,
+    "cors": "https://localhost",
+    "environment": "production",
+    "auth_mode": "anonymous",
+    "features": {
+      "chat": true,
+      "web_search": true,
+      "personal_workspace": true,
+      "review_workspace": true,
+      "school_sso": true,
+      "cas_callback": false,
+      "mobile_session_v2": true,
+      "ingestion_worker": false,
+      "demo_reset_enabled": false
+    }
+  },
+  "/auth/mobile/session": {
+    "status": 401,
+    "cors": "https://localhost",
+    "error_code": "AUTH_REQUIRED"
+  },
+  "preflight": {
+    "status": 200,
+    "cors": "https://localhost"
+  }
+}

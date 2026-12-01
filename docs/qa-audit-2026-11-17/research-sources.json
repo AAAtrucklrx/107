@@ -1,0 +1,74 @@
+{
+  "scope": "Read-only source research; no external code executed; recommendations are unimplemented",
+  "sources": [
+    {
+      "url": "https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/tool_selection.py",
+      "git_blob_sha": "86d00004df06a1959e9a3943c2665772cf6ab014",
+      "lines": 509,
+      "checked_date": "2026-11-17",
+      "reference_kind": "source"
+    },
+    {
+      "url": "https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/tool_call_limit.py",
+      "git_blob_sha": "7b45a15e3ab3753b2db636636067e2a47425faee",
+      "lines": 496,
+      "checked_date": "2026-11-17",
+      "reference_kind": "source"
+    },
+    {
+      "url": "https://github.com/infiniflow/ragflow/blob/main/docs/guides/agent/agent_workflow/basic_component.md",
+      "git_blob_sha": "210032d1c44d4ab5d1078702a597ba553a8048ae",
+      "lines": 212,
+      "checked_date": "2026-11-17",
+      "reference_kind": "source"
+    },
+    {
+      "url": "https://github.com/langchain-ai/langchain/blob/92c7defb0ac54ca2be18fca1bcf89cc88d9356c6/libs/langchain_v1/langchain/agents/factory.py",
+      "commit": "92c7defb0ac54ca2be18fca1bcf89cc88d9356c6",
+      "checked_date": "2026-11-17",
+      "finding": "Model/tool loop; tool availability from request; model with no tool calls ends the normal loop."
+    },
+    {
+      "url": "https://github.com/langgenius/dify/blob/a7cc32a02ca796fe385d16a68636a3769a732139/api/pyproject.toml#L94",
+      "commit": "a7cc32a02ca796fe385d16a68636a3769a732139",
+      "checked_date": "2026-11-17",
+      "finding": "Pinned graphon dependency supplies current question classifier."
+    },
+    {
+      "url": "https://github.com/langgenius/graphon/blob/4fa22141774dff80e90e4dfa98ea3e6fbf0421bb/src/graphon/nodes/question_classifier/question_classifier_node.py",
+      "commit": "4fa22141774dff80e90e4dfa98ea3e6fbf0421bb",
+      "git_blob_sha": "1d1215a8c704e71dc97bee3047142f14b1f66b69",
+      "checked_date": "2026-11-17",
+      "finding": "LLM classification; missing category fields or unknown ID after parsed JSON defaults to first configured class; not a statement about malformed JSON or measured traffic."
+    },
+    {
+      "url": "https://github.com/langgenius/dify/blob/a7cc32a02ca796fe385d16a68636a3769a732139/api/core/agent/fc_agent_runner.py",
+      "commit": "a7cc32a02ca796fe385d16a68636a3769a732139",
+      "checked_date": "2026-11-17",
+      "finding": "FunctionCall agent path; bounded iteration, tool results returned to model; not every Dify workflow."
+    },
+    {
+      "url": "https://github.com/QwenLM/Qwen-Agent/blob/31a4d36d123688581a9e9744427272b33ce940e0/qwen_agent/agents/fncall_agent.py",
+      "commit": "31a4d36d123688581a9e9744427272b33ce940e0",
+      "checked_date": "2026-11-17",
+      "finding": "Registered tool definitions passed to model; stop when no tool call; settings default max LLM calls 20."
+    },
+    {
+      "url": "https://github.com/QwenLM/Qwen-Agent/blob/31a4d36d123688581a9e9744427272b33ce940e0/qwen_agent/agents/router.py",
+      "commit": "31a4d36d123688581a9e9744427272b33ce940e0",
+      "git_blob_sha": "99775fa4fa19ac456f12eff70cb5b0383b61e58a",
+      "checked_date": "2026-11-17",
+      "finding": "Invalid generated expert name defaults to first configured agent; not a measured selection bias."
+    },
+    {
+      "url": "https://api-docs.deepseek.com/guides/tool_calls/",
+      "checked_date": "2026-11-17",
+      "finding": "Official tool-calling protocol and optional beta strict schema; current local integration not tested against live provider."
+    },
+    {
+      "url": "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html",
+      "checked_date": "2026-11-17",
+      "finding": "Evaluation categories inform proposed local positive/negative/multi-turn/missing-parameter tests; leaderboard performance not imported."
+    }
+  ]
+}

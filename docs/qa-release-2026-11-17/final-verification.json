@@ -1,0 +1,199 @@
+{
+  "files": [
+    {
+      "path": "agents/qa/graph.py",
+      "sha256": "0ffd97f517ca2bb28cecae4ac115ad850b660606c67577cd7c821eeede203123",
+      "match": true
+    },
+    {
+      "path": "agents/qa/nodes.py",
+      "sha256": "ec31566788435f87ef396e6108bba4ed87707b6bf3849faec18a8bb0d54564e4",
+      "match": true
+    },
+    {
+      "path": "agents/qa/state.py",
+      "sha256": "7d72552b447574230edda6c7688168c2f72b16d306409a4b7cc2aaff16b57253",
+      "match": true
+    },
+    {
+      "path": "agents/qa/unified.py",
+      "sha256": "03f2c28422f8c3a44b8776c11407d38b38def159054489791661e244e8faec1f",
+      "match": true
+    },
+    {
+      "path": "services/session_ctx.py",
+      "sha256": "ff8ebb4dd72e14150757a3807df2c59c5bc2f08d8a1c66341078944af962f92c",
+      "match": true
+    },
+    {
+      "path": "tools/schedule_tools.py",
+      "sha256": "b1d0a6cbb95a828f3a27a5a3f3f733f4ee49a3d000eca640458ee3920469d3b3",
+      "match": true
+    },
+    {
+      "path": "xiaowo_web/chat/cache_policy.py",
+      "sha256": "60a6fb0cadcc190283c412d8158cf10891d0fe969f2fbb2dbfd3c8d6f6491f66",
+      "match": true
+    },
+    {
+      "path": "xiaowo_web/chat/diagnostics.py",
+      "sha256": "fe5d4d1b003e3837c56edfe04e29fd46c366e5a40a56ac1587d5d20e96a03a17",
+      "match": true
+    },
+    {
+      "path": "xiaowo_web/chat/manager.py",
+      "sha256": "a99750942bfb1c95850ec9870fc566f1d1f74b0d5736ced10c7cfeec540bb899",
+      "match": true
+    },
+    {
+      "path": "xiaowo_web/chat/runner.py",
+      "sha256": "3d8597b1e6cb1095f0931bbee37cc58a723e82046e8beaac8e0f3c8ea8974144",
+      "match": true
+    },
+    {
+      "path": "xiaowo_web/evidence/pipeline.py",
+      "sha256": "7deac4745c2a0904ae36e5e74cb91a3e70d96fe33f5135c27b5ae19dc2ad60f2",
+      "match": true
+    },
+    {
+      "path": "xiaowo_web/main.py",
+      "sha256": "9a78b29648c889d5c57e7c960e2105a70bccccee30bfe07b69ca834d1a51f177",
+      "match": true
+    }
+  ],
+  "health": {
+    "live": 200,
+    "ready": 200
+  },
+  "active": [
+    "active",
+    "active",
+    "active"
+  ],
+  "diagnostics": [
+    {
+      "run_id": "Y-ihS_UFaWClIvgKVDNk4kyR",
+      "status": "completed",
+      "tool_rounds": 0,
+      "tools": [],
+      "total_ms": 1448.78,
+      "completion_reason": "unified_answer",
+      "terminal_reason": "local_answer"
+    },
+    {
+      "run_id": "CHHmAV46KFIJ5TWX6Cj15dFQ",
+      "status": "completed",
+      "tool_rounds": 0,
+      "tools": [],
+      "total_ms": 2570.35,
+      "completion_reason": "unified_answer",
+      "terminal_reason": "local_answer"
+    },
+    {
+      "run_id": "kGRq8UgQSgVFaUzYfOj0_htc",
+      "status": "completed",
+      "tool_rounds": 0,
+      "tools": [],
+      "total_ms": 870.54,
+      "completion_reason": "unified_answer",
+      "terminal_reason": "local_answer"
+    },
+    {
+      "run_id": "B1C74nAZ_7nTTroAGXUK07-C",
+      "status": "completed",
+      "tool_rounds": 0,
+      "tools": [],
+      "total_ms": 1018.64,
+      "completion_reason": "unified_answer",
+      "terminal_reason": "local_answer"
+    },
+    {
+      "run_id": "yhqIBFk9olWoAnTjVK_MLBos",
+      "status": "completed",
+      "tool_rounds": null,
+      "tools": [],
+      "total_ms": 181.11,
+      "completion_reason": null,
+      "terminal_reason": "cache_hit"
+    },
+    {
+      "run_id": "iUJTGGWxRYw1QIHitKc4Ye6J",
+      "status": "completed",
+      "tool_rounds": 1,
+      "tools": [
+        {
+          "tool": "analyze_teacher",
+          "outcome": "ok",
+          "scope": "public"
+        }
+      ],
+      "total_ms": 2805.71,
+      "completion_reason": "unified_answer",
+      "terminal_reason": "local_answer"
+    },
+    {
+      "run_id": "IuuPhK2KyzEOR-Lu9VyD-YNG",
+      "status": "completed",
+      "tool_rounds": 1,
+      "tools": [
+        {
+          "tool": "search_web",
+          "outcome": "partial",
+          "scope": "public"
+        },
+        {
+          "tool": "search_web",
+          "outcome": "partial",
+          "scope": "public"
+        }
+      ],
+      "total_ms": 7667.67,
+      "completion_reason": "unified_answer",
+      "terminal_reason": "local_answer"
+    },
+    {
+      "run_id": "ROvHb5dV9MPUJSZ0H7WC22KF",
+      "status": "cancelled",
+      "tool_rounds": null,
+      "tools": [],
+      "total_ms": 586.4,
+      "completion_reason": null,
+      "terminal_reason": "cancelled"
+    },
+    {
+      "run_id": "8axVH1nnqun3lxQXIPbafWKp",
+      "status": "completed",
+      "tool_rounds": 1,
+      "tools": [
+        {
+          "tool": "search_web",
+          "outcome": "partial",
+          "scope": "public"
+        },
+        {
+          "tool": "search_web",
+          "outcome": "partial",
+          "scope": "public"
+        }
+      ],
+      "total_ms": 31798.2,
+      "completion_reason": "unified_answer",
+      "terminal_reason": "local_answer"
+    },
+    {
+      "run_id": "0dQVLtAtR_IrPVOcDhJ8ffXa",
+      "status": "completed",
+      "tool_rounds": 1,
+      "tools": [
+        {
+          "tool": "recommend_courses",
+          "outcome": "ok",
+          "scope": "account"
+        }
+      ],
+      "total_ms": 5484.41,
+      "completion_reason": "unified_answer",
+      "terminal_reason": "local_answer"
+    }
+  ]
+}

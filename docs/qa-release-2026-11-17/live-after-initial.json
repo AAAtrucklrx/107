@@ -1,0 +1,499 @@
+{
+  "phase": "after",
+  "cases": [
+    {
+      "case": "hungry",
+      "run_id": "4xuKPBy_BxM6ka4jiz8fwbAL",
+      "question": "我饿了",
+      "terminal": "answer.completed",
+      "seconds": 1.41,
+      "answer": "饿了就去吃点东西吧，别硬扛。食堂这会儿应该还有窗口开着，或者去便利店买点垫一垫也行。",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [],
+        "tool_timings_ms": [],
+        "phase_timings_ms": {
+          "local_qa": 1111.0
+        },
+        "tool_rounds": 0,
+        "total_ms": 1349.37,
+        "answer_chars": 42,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 0,
+        "truncated": false
+      },
+      "sources": [],
+      "limitations": [],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    },
+    {
+      "case": "knowledge",
+      "run_id": "JgFBrNFpLAQk6QvPv9B5UJAU",
+      "question": "月亮为什么有阴晴圆缺",
+      "terminal": "answer.completed",
+      "seconds": 2.47,
+      "answer": "月亮有阴晴圆缺，是因为它绕地球公转时，太阳照到月球上的亮面朝向地球的角度不断变化，所以我们看到的被照亮部分时多时少。\n\n具体来说：\n\n- **月亮自己不发光**，我们看到的是它反射的太阳光。\n- 月球绕地球转一圈约 29.5 天，它相对太阳和地球的位置一直在变，被照亮的那一半朝向我们的比例也随之变化。\n- 当月球位于太阳和地球之间时，朝向我们的那面是暗的，就是**新月（朔）**；当地球位于太阳和月球之间时，朝向我们的那面全亮，就是**满月（望）**；中间过渡就是上弦、凸月、下弦等。\n- 这个周期叫**朔望月**，约 29.53 天，农历月份就是按它排的。\n\n顺带一提，月相变化和月食不是一回事：月相是每月都有的正常现象，月食则是月球进入地球影子，只在满月且三者几乎成一线时才发生。\n\n（通用知识，非联网核实）",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [],
+        "tool_timings_ms": [],
+        "phase_timings_ms": {
+          "local_qa": 2204.0
+        },
+        "tool_rounds": 0,
+        "total_ms": 2430.7,
+        "answer_chars": 357,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 0,
+        "truncated": false
+      },
+      "sources": [],
+      "limitations": [],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    },
+    {
+      "case": "greeting",
+      "run_id": "OTFCleCF19Wti1XISue-2dMP",
+      "question": "你好",
+      "terminal": "answer.completed",
+      "seconds": 1.43,
+      "answer": "你好！有什么可以帮你的吗？",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [],
+        "tool_timings_ms": [],
+        "phase_timings_ms": {
+          "local_qa": 1224.0
+        },
+        "tool_rounds": 0,
+        "total_ms": 1402.46,
+        "answer_chars": 13,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 0,
+        "truncated": false
+      },
+      "sources": [],
+      "limitations": [],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    },
+    {
+      "case": "clarify",
+      "run_id": "5TyJuQsxm8628RIk3f1_WOu3",
+      "question": "帮我比较两门课",
+      "terminal": "answer.completed",
+      "seconds": 1.18,
+      "answer": "你想比较哪两门课？告诉我课程名（或课程代码）就行。",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [],
+        "tool_timings_ms": [],
+        "phase_timings_ms": {
+          "local_qa": 1125.0
+        },
+        "tool_rounds": 0,
+        "total_ms": 1142.56,
+        "answer_chars": 25,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 0,
+        "truncated": false
+      },
+      "sources": [],
+      "limitations": [],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    },
+    {
+      "case": "faq",
+      "run_id": "Gn1YjXG7dN2L3aWVl11rhcmy",
+      "question": "学生证丢了怎么补办",
+      "terminal": "answer.completed",
+      "seconds": 3.6,
+      "answer": "学生证丢了，按下面几步补办：\n\n1. **先挂失**：发现遗失后，先通过科大APP挂失[1]。挂失后原学生证不能恢复使用[1]。\n2. **下载并填写申请表**：在教务处网站下载《学生证补办申请表》，填写个人信息和补办原因[1][1]。\n3. **签字盖章**：请班主任签字，再由院系审核盖章[2]。\n4. **提交材料**：带上申请表和1寸照片，到学生工作处补办（东区老图书馆419）[2]。另有资料写的是教务处学籍科（东区老图书馆1楼），工作日即办即取[1]；两处说法略有出入，建议出发前先打电话确认具体窗口。\n5. **火车优惠卡**：补办学生证时需同时申请火车优惠卡[1]。\n\n另外两点：\n- 如果只是消磁，不用补办，直接去校园卡中心重新激活即可[1]。\n- 补办期间需要用学生证，可以向教务处申请临时学生证明[1]。\n\n以上信息来自教务处和学生工作部处的官方说明，具体以现场要求为准。",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": 5,
+        "candidates_found": true,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [
+          {
+            "tool": "search_faq",
+            "outcome": "ok",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_faq",
+            "elapsed_ms": 377.86
+          }
+        ],
+        "phase_timings_ms": {
+          "local_qa": 3151.0
+        },
+        "tool_rounds": 1,
+        "total_ms": 3563.59,
+        "answer_chars": 397,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 2,
+        "truncated": false
+      },
+      "sources": [
+        {
+          "source_id": "local-b142b5f26ae0ab31",
+          "title": "本地知识片段",
+          "display_url": "https://jwc.ustc.edu.cn/",
+          "institution": "ustc.edu.cn",
+          "domain": "jwc.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "general",
+          "validity": "active",
+          "tags": [],
+          "relevance_score": 0.668,
+          "excerpt": "1. 挂失：发现遗失后先通过科大APP挂失\n2. 补办流程：\n- 在教务处网站下载《学生证补办申请表》\n- 填写个人信息和补办原因",
+          "excerpt_truncated": false,
+          "excerpt_kind": "local_chunk",
+          "citation": 1
+        },
+        {
+          "source_id": "local-784f1d83c5eb7d79",
+          "title": "学生优惠火车票与资质核验",
+          "display_url": "http://stuhome.ustc.edu.cn/2025/0915/c2311a700860/page.htm",
+          "institution": "中国科学技术大学学生服务",
+          "domain": "stuhome.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "official_primary",
+          "validity": "active",
+          "tags": [],
+          "relevance_score": 0.5663,
+          "excerpt": "2. **学生证补办**\n   - 填写《学生证补办申请表》，班主任签字、院系审核盖章，凭申请表及 1 寸照片到学生工作处补办（东区老图书馆 419）。",
+          "excerpt_truncated": false,
+          "excerpt_kind": "local_chunk",
+          "citation": 2
+        }
+      ],
+      "limitations": [],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "action",
+          "message": "正在查询：search_faq"
+        },
+        {
+          "stage": "action",
+          "message": "✅ search_faq 已获取结果"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    },
+    {
+      "case": "course",
+      "run_id": "w91De-lqHBjU0Q0AatwxGh8t",
+      "question": "查询线性代数的学生评课",
+      "terminal": "answer.completed",
+      "seconds": 4.33,
+      "answer": "我查到的是**线性代数(B1)** 的评课（评课社区，共92条评价，平均8.5分，标签“好评”）。这些是学生社区观点，不是官方结论。\n\n**整体印象**\n- 给分普遍被认为很“奶”：多位同学提到优秀率给满、期末“海底捞”，总评97、100的例子都有。\n- 课程本身偏几何、概念多而杂，前期像解方程、后期抽象，容易“轻敌后去世”；建议重视线性空间与线性变换的概念，别把“线性变换”只当成矩阵。\n- 考试题多来自《线性代数学习指导》，有同学说背熟基本能95+。\n- 上课节奏偏慢、语调平稳，有人觉得容易犯困；课前预习讲义会跟得轻松些。\n\n**教师评价（主要是史毅茜老师）**\n- 正面：人美心善、关心学生、作业少、讲义有拓展、助教水平高；适合数学没自信的小白。\n- 负面：有同学反映上课逻辑偶尔混乱、会把自己绕进去，做题方法讲得不多；也有个别老评价提到卡绩点（2016秋，2.0分）。\n- 有助教长评指出B1课程设置本身的问题：线性空间篇幅少、相似与空间割裂、不讲Jordan标准型、内积空间草草略过——这更多是课程设计问题，不完全是老师的问题。\n\n**分数分布**：8条展示评价里5分3条、4.5分3条、2分和1.5分各1条，两极分化主要来自对“讲课清晰度”的感受差异。\n\n需要我按某位老师（比如史毅茜、童伟华）单独拉更多评论，或者对比两位老师吗？",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [
+          {
+            "tool": "get_course_reviews",
+            "outcome": "ok",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "get_course_reviews",
+            "elapsed_ms": 12.44
+          }
+        ],
+        "phase_timings_ms": {
+          "local_qa": 4266.0
+        },
+        "tool_rounds": 1,
+        "total_ms": 4289.1,
+        "answer_chars": 573,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 1,
+        "truncated": false
+      },
+      "sources": [
+        {
+          "source_id": "tool-b1c2cfd3402f83d7",
+          "title": "get_course_reviews",
+          "display_url": null,
+          "institution": "小蛙助手校园数据工具",
+          "domain": null,
+          "published_at": null,
+          "fetched_at": null,
+          "level": "tool_result",
+          "validity": "active",
+          "tool": "get_course_reviews",
+          "scope": "public",
+          "tags": [],
+          "citation": 1
+        }
+      ],
+      "limitations": [],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "action",
+          "message": "正在查询：get_course_reviews"
+        },
+        {
+          "stage": "action",
+          "message": "✅ get_course_reviews 已获取结果"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    },
+    {
+      "case": "web",
+      "run_id": "Q6h9iNqwPW7k1fpkjSuKAgxj",
+      "question": "请联网查询中国科学技术大学最近的公开校园新闻，附来源",
+      "terminal": "answer.completed",
+      "seconds": 7.75,
+      "answer": "两次联网搜索都没有返回结果，因此我无法提供可核实的近期校园新闻，也不会凭印象编造条目。\n\n建议你直接查看官方渠道：\n- 中国科学技术大学新闻网（news.ustc.edu.cn）\n- 学校主页“新闻中心”栏目\n- 官方微信公众号“中国科学技术大学”\n\n如果你愿意，可以告诉我具体想了解的方向（科研进展、招生、校园活动、人事等），我可以再试一次联网检索；或者你也可以把看到的新闻链接发给我，我帮你梳理要点。",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": true,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [
+          {
+            "tool": "search_web",
+            "outcome": "empty",
+            "scope": "public"
+          },
+          {
+            "tool": "search_web",
+            "outcome": "empty",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_web",
+            "elapsed_ms": 4986.37
+          },
+          {
+            "tool": "search_web",
+            "elapsed_ms": 5266.67
+          }
+        ],
+        "phase_timings_ms": {
+          "local_qa": 7695.0
+        },
+        "tool_rounds": 1,
+        "total_ms": 7714.44,
+        "answer_chars": 202,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 0,
+        "truncated": false
+      },
+      "sources": [],
+      "limitations": [
+        "来源为搜索摘要，未核验网页全文。",
+        "搜索结果不完整。"
+      ],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "web_search",
+          "message": "正在联网搜索"
+        },
+        {
+          "stage": "action",
+          "message": "正在查询：search_web、search_web"
+        },
+        {
+          "stage": "action",
+          "message": "✅ search_web 已获取结果"
+        },
+        {
+          "stage": "action",
+          "message": "✅ search_web 已获取结果"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    }
+  ],
+  "live": {
+    "status": "ok",
+    "version": "0.1.0"
+  },
+  "ready": {
+    "status": "ready",
+    "checks": {
+      "database": true,
+      "review_database": true,
+      "approved_index": false,
+      "search_quality": true,
+      "web_evidence": true,
+      "evidence_extractor": true
+    },
+    "intent_embedding": {
+      "initialized": false,
+      "example_count": 0,
+      "dimensions": null,
+      "last_failure_type": null,
+      "last_failure_status": null
+    }
+  },
+  "cancel": {
+    "run_id": "5-sJ1mdvINwF2xcldwOfax_0",
+    "events": [
+      "run.created",
+      "stage.changed",
+      "answer.segment",
+      "run.cancelled"
+    ]
+  },
+  "ready_after": 200,
+  "logout_status": 200,
+  "revoked_status": 401
+}

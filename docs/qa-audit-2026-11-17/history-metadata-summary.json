@@ -1,0 +1,2829 @@
+[
+  {
+    "case": "308a41d643c1",
+    "conversation": "6a4583af3bbf",
+    "at": "2026-10-26T13:02:55.490809+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "方案/选课",
+      "公共知识"
+    ],
+    "question_chars": 10,
+    "answer_chars": 735,
+    "mode": "auto",
+    "terminal": null,
+    "truncated": null,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 2,
+      "general": 2
+    },
+    "source_tools": {
+      "unknown": 4
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "ab1dbaf31550",
+    "conversation": "eecefbbd2cb0",
+    "at": "2026-10-26T13:02:59.312690+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "课表",
+      "公共知识"
+    ],
+    "question_chars": 11,
+    "answer_chars": 144,
+    "mode": "auto",
+    "terminal": null,
+    "truncated": null,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 3,
+      "local_curated": 2
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": [
+      "登录",
+      "非联网",
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "d77480dc92db",
+    "conversation": "13607f5101c1",
+    "at": "2026-10-26T13:05:03.661341+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "课表",
+      "公共知识"
+    ],
+    "question_chars": 11,
+    "answer_chars": 161,
+    "mode": "auto",
+    "terminal": null,
+    "truncated": null,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 3,
+      "local_curated": 2
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": [
+      "登录",
+      "非联网",
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "2632d2356e52",
+    "conversation": "54cda45068cb",
+    "at": "2026-10-26T13:05:16.413958+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "课表",
+      "公共知识"
+    ],
+    "question_chars": 11,
+    "answer_chars": 153,
+    "mode": "auto",
+    "terminal": null,
+    "truncated": null,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 3,
+      "local_curated": 2
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": [
+      "登录",
+      "非联网",
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "92ac7f4edd44",
+    "conversation": "5420223527da",
+    "at": "2026-10-27T00:35:31.120814+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 14,
+    "answer_chars": 2508,
+    "mode": "auto",
+    "terminal": null,
+    "truncated": null,
+    "cards": [],
+    "source_levels": {
+      "tool_cache": 1,
+      "general": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "find_empty_room": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 3,
+    "answer_flags": [
+      "暂无",
+      "登录",
+      "不可用",
+      "仅供参考",
+      "重试"
+    ]
+  },
+  {
+    "case": "a3f4ba371560",
+    "conversation": "5420223527da",
+    "at": "2026-10-27T00:35:39.095805+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "问候"
+    ],
+    "question_chars": 2,
+    "answer_chars": 26,
+    "mode": "auto",
+    "terminal": null,
+    "truncated": null,
+    "cards": [],
+    "source_levels": {},
+    "source_tools": {},
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "ec3bc62763f7",
+    "conversation": "5420223527da",
+    "at": "2026-10-27T00:35:50.066582+08:00",
+    "previous_turns": 2,
+    "question_categories": [],
+    "question_chars": 3,
+    "answer_chars": 195,
+    "mode": "auto",
+    "terminal": null,
+    "truncated": null,
+    "cards": [],
+    "source_levels": {},
+    "source_tools": {},
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "非联网",
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "09e92eb342cc",
+    "conversation": "5420223527da",
+    "at": "2026-10-27T00:36:05.042704+08:00",
+    "previous_turns": 3,
+    "question_categories": [],
+    "question_chars": 4,
+    "answer_chars": 226,
+    "mode": "auto",
+    "terminal": null,
+    "truncated": null,
+    "cards": [],
+    "source_levels": {
+      "unverified": 1
+    },
+    "source_tools": {
+      "unknown": 1
+    },
+    "claim_status": {
+      "generated": 1
+    },
+    "limitation_count": 5,
+    "answer_flags": [
+      "非联网",
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "15bbb5e3d03d",
+    "conversation": "24559116cd8f",
+    "at": "2026-10-29T21:07:08.083546+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 14,
+    "answer_chars": 19,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "714526b0d001",
+    "conversation": "24559116cd8f",
+    "at": "2026-10-29T21:07:22.204019+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "空教室",
+      "追问"
+    ],
+    "question_chars": 8,
+    "answer_chars": 13,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 5
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "4fa7edbddb4e",
+    "conversation": "24559116cd8f",
+    "at": "2026-10-29T21:07:42.397449+08:00",
+    "previous_turns": 2,
+    "question_categories": [],
+    "question_chars": 5,
+    "answer_chars": 593,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "find_empty_room",
+        "scope": "public",
+        "rows": 10,
+        "columns_count": 2,
+        "provenance_fields": [
+          "range_label",
+          "source_label"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 4,
+      "general": 1
+    },
+    "source_tools": {
+      "find_empty_room": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "6ec11002136a",
+    "conversation": "24559116cd8f",
+    "at": "2026-10-29T21:08:28.082546+08:00",
+    "previous_turns": 3,
+    "question_categories": [],
+    "question_chars": 8,
+    "answer_chars": 318,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "find_empty_room",
+        "scope": "public",
+        "rows": 10,
+        "columns_count": 2,
+        "provenance_fields": [
+          "range_label",
+          "source_label"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 4,
+      "general": 1
+    },
+    "source_tools": {
+      "find_empty_room": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "a4943d7abfc8",
+    "conversation": "24559116cd8f",
+    "at": "2026-10-29T21:09:57.062707+08:00",
+    "previous_turns": 4,
+    "question_categories": [
+      "追问"
+    ],
+    "question_chars": 10,
+    "answer_chars": 232,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "find_empty_room",
+        "scope": "public",
+        "rows": 1,
+        "columns_count": 2,
+        "provenance_fields": [
+          "range_label",
+          "source_label"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "local_curated": 1,
+      "official_primary": 3,
+      "general": 1
+    },
+    "source_tools": {
+      "find_empty_room": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "7f5de1362638",
+    "conversation": "6be1816419a6",
+    "at": "2026-10-30T14:05:59.046124+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 14,
+    "answer_chars": 19,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "e6bfeaa2595c",
+    "conversation": "6be1816419a6",
+    "at": "2026-10-30T14:06:08.107348+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 2,
+    "answer_chars": 13,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 4,
+      "local_curated": 1
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "c5c7978412fb",
+    "conversation": "6be1816419a6",
+    "at": "2026-10-30T14:06:22.489111+08:00",
+    "previous_turns": 2,
+    "question_categories": [],
+    "question_chars": 6,
+    "answer_chars": 378,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 5
+    },
+    "source_tools": {
+      "find_empty_room": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "c1974a8f3a24",
+    "conversation": "6be1816419a6",
+    "at": "2026-10-30T14:06:39.950046+08:00",
+    "previous_turns": 3,
+    "question_categories": [
+      "追问"
+    ],
+    "question_chars": 5,
+    "answer_chars": 380,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "find_empty_room",
+        "scope": "public",
+        "rows": 10,
+        "columns_count": 2,
+        "provenance_fields": [
+          "range_label",
+          "source_label"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 4,
+      "general": 1
+    },
+    "source_tools": {
+      "find_empty_room": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "c1fde39927a6",
+    "conversation": "6be1816419a6",
+    "at": "2026-10-30T14:07:05.410597+08:00",
+    "previous_turns": 4,
+    "question_categories": [],
+    "question_chars": 3,
+    "answer_chars": 296,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "find_empty_room",
+        "scope": "public",
+        "rows": 10,
+        "columns_count": 2,
+        "provenance_fields": [
+          "range_label",
+          "source_label"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 4,
+      "local_curated": 1
+    },
+    "source_tools": {
+      "find_empty_room": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "c340be6fecba",
+    "conversation": "6be1816419a6",
+    "at": "2026-10-30T14:07:24.289832+08:00",
+    "previous_turns": 5,
+    "question_categories": [],
+    "question_chars": 6,
+    "answer_chars": 251,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {},
+    "source_tools": {},
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "非联网",
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "8ced5455eac6",
+    "conversation": "6be1816419a6",
+    "at": "2026-10-30T14:07:56.677517+08:00",
+    "previous_turns": 6,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 11,
+    "answer_chars": 319,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "local_curated": 3,
+      "general": 1,
+      "official_primary": 1
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": []
+  },
+  {
+    "case": "6670248d3478",
+    "conversation": "6be1816419a6",
+    "at": "2026-10-30T14:08:18.603484+08:00",
+    "previous_turns": 7,
+    "question_categories": [],
+    "question_chars": 4,
+    "answer_chars": 79,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "local_curated": 4,
+      "official_primary": 1
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": [
+      "非联网",
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "40b345fe9967",
+    "conversation": "414af803591c",
+    "at": "2026-10-30T19:50:36.812619+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "方案/选课"
+    ],
+    "question_chars": 19,
+    "answer_chars": 1032,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "recommend_courses",
+        "scope": "account",
+        "rows": 5,
+        "columns_count": 6,
+        "provenance_fields": [
+          "row_questions"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 2,
+      "general": 1
+    },
+    "source_tools": {
+      "recommend_courses": 1,
+      "unknown": 3
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "登录",
+      "个人培养方案",
+      "非官方"
+    ]
+  },
+  {
+    "case": "a19bfc7700e0",
+    "conversation": "414af803591c",
+    "at": "2026-10-30T19:52:06.144645+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "方案/选课"
+    ],
+    "question_chars": 18,
+    "answer_chars": 3300,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "recommend_courses",
+        "scope": "account",
+        "rows": 5,
+        "columns_count": 6,
+        "provenance_fields": [
+          "row_questions"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "local_curated": 4,
+      "official_primary": 1
+    },
+    "source_tools": {
+      "recommend_courses": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "登录",
+      "个人培养方案",
+      "学时",
+      "非官方"
+    ]
+  },
+  {
+    "case": "61c7c9b4ec6a",
+    "conversation": "414af803591c",
+    "at": "2026-10-30T22:22:55.610450+08:00",
+    "previous_turns": 2,
+    "question_categories": [],
+    "question_chars": 17,
+    "answer_chars": 3378,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "recommend_courses",
+        "scope": "account",
+        "rows": 10,
+        "columns_count": 6,
+        "provenance_fields": [
+          "row_questions"
+        ]
+      },
+      {
+        "tool": "recommend_courses",
+        "scope": "account",
+        "rows": 1,
+        "columns_count": 6,
+        "provenance_fields": [
+          "row_questions"
+        ]
+      },
+      {
+        "tool": "recommend_courses",
+        "scope": "account",
+        "rows": 2,
+        "columns_count": 6,
+        "provenance_fields": [
+          "row_questions"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 2,
+      "official_primary": 1,
+      "local_curated": 4
+    },
+    "source_tools": {
+      "recommend_courses": 1,
+      "search_faq": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "不可用",
+      "个人培养方案",
+      "学时",
+      "非官方"
+    ]
+  },
+  {
+    "case": "07fddc1944e1",
+    "conversation": "414af803591c",
+    "at": "2026-10-30T22:23:37.825014+08:00",
+    "previous_turns": 3,
+    "question_categories": [
+      "方案/选课",
+      "追问"
+    ],
+    "question_chars": 15,
+    "answer_chars": 1140,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "recommend_courses",
+        "scope": "account",
+        "rows": 1,
+        "columns_count": 6,
+        "provenance_fields": [
+          "row_questions"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 2,
+      "local_curated": 1,
+      "general": 2
+    },
+    "source_tools": {
+      "recommend_courses": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "登录",
+      "不可用",
+      "仅供参考",
+      "个人培养方案",
+      "非官方"
+    ]
+  },
+  {
+    "case": "e2dea1d80b79",
+    "conversation": "9f0645f8e144",
+    "at": "2026-10-31T14:31:05.877733+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "课表"
+    ],
+    "question_chars": 22,
+    "answer_chars": 239,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 4,
+      "general": 1
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": [
+      "缓存",
+      "登录",
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "8f0fde2821f9",
+    "conversation": "9f0645f8e144",
+    "at": "2026-10-31T14:32:21.504646+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "教师/评课"
+    ],
+    "question_chars": 12,
+    "answer_chars": 1018,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "analyze_teacher",
+        "scope": "public",
+        "rows": 2,
+        "columns_count": 8,
+        "provenance_fields": [
+          "range_label",
+          "row_questions"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 2,
+      "local_curated": 3
+    },
+    "source_tools": {
+      "analyze_teacher": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "登录",
+      "仅供参考",
+      "非官方"
+    ]
+  },
+  {
+    "case": "0b4491748f4f",
+    "conversation": "1a043bbb44b8",
+    "at": "2026-11-01T20:29:07.011588+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 14,
+    "answer_chars": 19,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "0af24b22763d",
+    "conversation": "1a043bbb44b8",
+    "at": "2026-11-01T20:29:50.976865+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "空教室",
+      "追问"
+    ],
+    "question_chars": 24,
+    "answer_chars": 739,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "tool_result": 1,
+      "general": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "find_empty_room": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "f6cc15229aa5",
+    "conversation": "1a043bbb44b8",
+    "at": "2026-11-01T20:30:12.486754+08:00",
+    "previous_turns": 2,
+    "question_categories": [
+      "问候"
+    ],
+    "question_chars": 2,
+    "answer_chars": 28,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {},
+    "source_tools": {},
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "b2faaf0b77c5",
+    "conversation": "1a043bbb44b8",
+    "at": "2026-11-01T20:30:41.002880+08:00",
+    "previous_turns": 3,
+    "question_categories": [],
+    "question_chars": 9,
+    "answer_chars": 428,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "local_curated": 2,
+      "official_primary": 3
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": [
+      "暂无"
+    ]
+  },
+  {
+    "case": "9aec35e19679",
+    "conversation": "1a043bbb44b8",
+    "at": "2026-11-01T20:33:46.667964+08:00",
+    "previous_turns": 4,
+    "question_categories": [],
+    "question_chars": 19,
+    "answer_chars": 485,
+    "mode": "auto",
+    "terminal": "web_evidence_reference",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 2
+    },
+    "source_tools": {
+      "unknown": 2
+    },
+    "claim_status": {
+      "attributed": 11
+    },
+    "limitation_count": 5,
+    "answer_flags": []
+  },
+  {
+    "case": "158442dbaf1a",
+    "conversation": "1a043bbb44b8",
+    "at": "2026-11-01T20:34:42.859379+08:00",
+    "previous_turns": 5,
+    "question_categories": [],
+    "question_chars": 11,
+    "answer_chars": 517,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 2,
+      "local_curated": 3
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": [
+      "仅供参考",
+      "非官方"
+    ]
+  },
+  {
+    "case": "87e7b90f3d7f",
+    "conversation": "c1068d537674",
+    "at": "2026-11-01T23:01:15.506115+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 14,
+    "answer_chars": 19,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "6cdeeb8e62b6",
+    "conversation": "c1068d537674",
+    "at": "2026-11-01T23:01:23.279303+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 4,
+    "answer_chars": 13,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 4
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "3e00a21e1eba",
+    "conversation": "c1068d537674",
+    "at": "2026-11-01T23:01:31.908180+08:00",
+    "previous_turns": 2,
+    "question_categories": [],
+    "question_chars": 5,
+    "answer_chars": 181,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "find_empty_room",
+        "scope": "public",
+        "rows": 72,
+        "columns_count": 2,
+        "provenance_fields": [
+          "range_label",
+          "source_label"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 5
+    },
+    "source_tools": {
+      "find_empty_room": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "223cb7c7620d",
+    "conversation": "72af723cf42a",
+    "at": "2026-11-02T14:08:34.414247+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 9,
+    "answer_chars": 13,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 5
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "a54829f1fd5a",
+    "conversation": "72af723cf42a",
+    "at": "2026-11-02T14:08:40.789024+08:00",
+    "previous_turns": 1,
+    "question_categories": [],
+    "question_chars": 2,
+    "answer_chars": 13,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 5
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "f1239c31e0e3",
+    "conversation": "72af723cf42a",
+    "at": "2026-11-02T14:08:48.087840+08:00",
+    "previous_turns": 2,
+    "question_categories": [],
+    "question_chars": 4,
+    "answer_chars": 159,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "find_empty_room",
+        "scope": "public",
+        "rows": 11,
+        "columns_count": 2,
+        "provenance_fields": [
+          "range_label",
+          "source_label"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "find_empty_room": 1,
+      "unknown": 4
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "b7ee26b047e3",
+    "conversation": "72af723cf42a",
+    "at": "2026-11-02T14:09:24.145849+08:00",
+    "previous_turns": 3,
+    "question_categories": [],
+    "question_chars": 10,
+    "answer_chars": 121,
+    "mode": "auto",
+    "terminal": "EVIDENCE_INSUFFICIENT",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 2
+    },
+    "source_tools": {
+      "unknown": 2
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 6,
+    "answer_flags": [
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "1a3fbbf55d1e",
+    "conversation": "a6d51aa03612",
+    "at": "2026-11-02T14:10:16.281010+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "成绩"
+    ],
+    "question_chars": 13,
+    "answer_chars": 885,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "local_curated": 2,
+      "official_primary": 2
+    },
+    "source_tools": {
+      "unknown": 4
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": [
+      "登录"
+    ]
+  },
+  {
+    "case": "e6e945897f7e",
+    "conversation": "a6d51aa03612",
+    "at": "2026-11-02T14:10:58.256339+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "课表",
+      "教师/评课"
+    ],
+    "question_chars": 15,
+    "answer_chars": 1484,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "analyze_teacher",
+        "scope": "public",
+        "rows": 23,
+        "columns_count": 8,
+        "provenance_fields": [
+          "actions",
+          "range_label",
+          "row_questions"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 2,
+      "local_curated": 1
+    },
+    "source_tools": {
+      "analyze_teacher": 1,
+      "unknown": 3
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "非官方"
+    ]
+  },
+  {
+    "case": "adb7d63af3ba",
+    "conversation": "a6d51aa03612",
+    "at": "2026-11-02T14:11:23.121849+08:00",
+    "previous_turns": 2,
+    "question_categories": [
+      "教师/评课"
+    ],
+    "question_chars": 15,
+    "answer_chars": 736,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "analyze_teacher",
+        "scope": "public",
+        "rows": 1,
+        "columns_count": 8,
+        "provenance_fields": [
+          "range_label",
+          "row_questions"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "local_curated": 3,
+      "official_primary": 2
+    },
+    "source_tools": {
+      "analyze_teacher": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "仅供参考",
+      "非官方"
+    ]
+  },
+  {
+    "case": "855863c9c36c",
+    "conversation": "a6d51aa03612",
+    "at": "2026-11-02T14:12:38.702351+08:00",
+    "previous_turns": 3,
+    "question_categories": [
+      "活动/五育"
+    ],
+    "question_chars": 6,
+    "answer_chars": 88,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "query_activities",
+        "scope": "public",
+        "rows": 8,
+        "columns_count": 6,
+        "provenance_fields": [
+          "fetched_at",
+          "source_label"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "local_curated": 3,
+      "general": 1,
+      "official_primary": 1
+    },
+    "source_tools": {
+      "query_activities": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "aab431c099bc",
+    "conversation": "37c5bee9e0f8",
+    "at": "2026-11-03T15:22:59.398711+08:00",
+    "previous_turns": 0,
+    "question_categories": [],
+    "question_chars": 5,
+    "answer_chars": 193,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 2,
+      "general": 2,
+      "local_curated": 1
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": [
+      "非联网",
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "444146079ca1",
+    "conversation": "37c5bee9e0f8",
+    "at": "2026-11-03T15:23:13.421546+08:00",
+    "previous_turns": 1,
+    "question_categories": [],
+    "question_chars": 4,
+    "answer_chars": 213,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 3,
+      "local_curated": 1
+    },
+    "source_tools": {
+      "unknown": 4
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "ac535a30442d",
+    "conversation": "37c5bee9e0f8",
+    "at": "2026-11-03T15:24:22.073128+08:00",
+    "previous_turns": 2,
+    "question_categories": [
+      "成绩"
+    ],
+    "question_chars": 9,
+    "answer_chars": 264,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "query_grade",
+        "scope": "account",
+        "rows": 1,
+        "columns_count": 5,
+        "provenance_fields": [
+          "fetched_at",
+          "range_label",
+          "source_label",
+          "stale"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_cache": 1,
+      "official_primary": 2,
+      "local_curated": 1,
+      "general": 1
+    },
+    "source_tools": {
+      "query_grade": 1,
+      "unknown": 4
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "6cc685a82d3b",
+    "conversation": "37c5bee9e0f8",
+    "at": "2026-11-03T15:24:50.145010+08:00",
+    "previous_turns": 3,
+    "question_categories": [
+      "成绩",
+      "公共知识"
+    ],
+    "question_chars": 14,
+    "answer_chars": 1000,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 1,
+      "local_curated": 3
+    },
+    "source_tools": {
+      "unknown": 4
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": []
+  },
+  {
+    "case": "4fe46aa65e86",
+    "conversation": "37c5bee9e0f8",
+    "at": "2026-11-03T15:26:01.796591+08:00",
+    "previous_turns": 4,
+    "question_categories": [],
+    "question_chars": 14,
+    "answer_chars": 1016,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 2,
+      "local_curated": 1,
+      "general": 2
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": []
+  },
+  {
+    "case": "f84a0519e328",
+    "conversation": "37c5bee9e0f8",
+    "at": "2026-11-03T15:26:26.622873+08:00",
+    "previous_turns": 5,
+    "question_categories": [
+      "追问"
+    ],
+    "question_chars": 7,
+    "answer_chars": 403,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 2,
+      "local_curated": 2
+    },
+    "source_tools": {
+      "search_faq": 1,
+      "unknown": 4
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "f27bc6ae5bfd",
+    "conversation": "37c5bee9e0f8",
+    "at": "2026-11-03T15:27:20.806587+08:00",
+    "previous_turns": 6,
+    "question_categories": [],
+    "question_chars": 4,
+    "answer_chars": 288,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "local_curated": 1,
+      "general": 1,
+      "official_primary": 3
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": [
+      "登录"
+    ]
+  },
+  {
+    "case": "517d65d914ff",
+    "conversation": "bf6b1c9d5969",
+    "at": "2026-11-04T07:59:33.636345+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "课表"
+    ],
+    "question_chars": 22,
+    "answer_chars": 358,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "query_daily_schedule",
+        "scope": "account",
+        "rows": 2,
+        "columns_count": 4,
+        "provenance_fields": [
+          "fetched_at",
+          "range_label",
+          "source_label",
+          "stale"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_cache": 1,
+      "official_primary": 4,
+      "general": 1
+    },
+    "source_tools": {
+      "query_daily_schedule": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "缓存",
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "665255e56cf9",
+    "conversation": "c2a9eb9cd159",
+    "at": "2026-11-04T17:31:39.614080+08:00",
+    "previous_turns": 0,
+    "question_categories": [],
+    "question_chars": 7,
+    "answer_chars": 352,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 1,
+      "official_primary": 2,
+      "local_curated": 2
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": [
+      "非联网",
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "04a8146dece1",
+    "conversation": "c2a9eb9cd159",
+    "at": "2026-11-04T17:31:54.159428+08:00",
+    "previous_turns": 1,
+    "question_categories": [],
+    "question_chars": 10,
+    "answer_chars": 21,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 2,
+      "local_curated": 1,
+      "general": 1
+    },
+    "source_tools": {
+      "unknown": 4
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "fcadc8de559c",
+    "conversation": "c2a9eb9cd159",
+    "at": "2026-11-04T17:32:05.472135+08:00",
+    "previous_turns": 2,
+    "question_categories": [],
+    "question_chars": 7,
+    "answer_chars": 21,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 2,
+      "local_curated": 2,
+      "general": 1
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "d53ff8c3e633",
+    "conversation": "c2a9eb9cd159",
+    "at": "2026-11-04T17:32:17.907182+08:00",
+    "previous_turns": 3,
+    "question_categories": [],
+    "question_chars": 4,
+    "answer_chars": 577,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 2,
+      "local_curated": 1
+    },
+    "source_tools": {
+      "get_my_program": 1,
+      "unknown": 3
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "登录",
+      "个人培养方案",
+      "学时"
+    ]
+  },
+  {
+    "case": "51c7aa63f8bd",
+    "conversation": "ec0e7f81f542",
+    "at": "2026-11-05T07:59:00.537441+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "课表"
+    ],
+    "question_chars": 22,
+    "answer_chars": 469,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 4,
+      "general": 1
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": [
+      "登录"
+    ]
+  },
+  {
+    "case": "fdc805212f47",
+    "conversation": "38af9f7908db",
+    "at": "2026-11-05T21:17:38.992326+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "课表"
+    ],
+    "question_chars": 22,
+    "answer_chars": 501,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "query_daily_schedule",
+        "scope": "account",
+        "rows": 3,
+        "columns_count": 4,
+        "provenance_fields": [
+          "fetched_at",
+          "range_label",
+          "source_label",
+          "stale"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_cache": 1,
+      "official_primary": 4,
+      "general": 1
+    },
+    "source_tools": {
+      "query_daily_schedule": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "缓存"
+    ]
+  },
+  {
+    "case": "02aba45b2970",
+    "conversation": "38af9f7908db",
+    "at": "2026-11-05T21:17:54.615949+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 13,
+    "answer_chars": 21,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "00b3e3c75118",
+    "conversation": "38af9f7908db",
+    "at": "2026-11-05T21:18:05.218233+08:00",
+    "previous_turns": 2,
+    "question_categories": [],
+    "question_chars": 2,
+    "answer_chars": 21,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "dbf389729c21",
+    "conversation": "38af9f7908db",
+    "at": "2026-11-05T21:18:14.700836+08:00",
+    "previous_turns": 3,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 5,
+    "answer_chars": 21,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "377d1bba8424",
+    "conversation": "af3f1f81eb9f",
+    "at": "2026-11-06T13:43:59.832755+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 14,
+    "answer_chars": 19,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "89ad4c9aaed4",
+    "conversation": "af3f1f81eb9f",
+    "at": "2026-11-06T13:44:09.919655+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 5,
+    "answer_chars": 13,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 4,
+      "local_curated": 1
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "80ae158e9745",
+    "conversation": "af3f1f81eb9f",
+    "at": "2026-11-06T13:44:19.800225+08:00",
+    "previous_turns": 2,
+    "question_categories": [],
+    "question_chars": 7,
+    "answer_chars": 95,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 4
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "fda94834020f",
+    "conversation": "af3f1f81eb9f",
+    "at": "2026-11-06T13:44:51.554635+08:00",
+    "previous_turns": 3,
+    "question_categories": [],
+    "question_chars": 4,
+    "answer_chars": 159,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "find_empty_room",
+        "scope": "public",
+        "rows": 30,
+        "columns_count": 2,
+        "provenance_fields": [
+          "range_label",
+          "source_label"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 5
+    },
+    "source_tools": {
+      "find_empty_room": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "e1d1b4894f25",
+    "conversation": "702dcfde5546",
+    "at": "2026-11-06T23:33:56.266912+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "成绩"
+    ],
+    "question_chars": 13,
+    "answer_chars": 629,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "query_grade",
+        "scope": "account",
+        "rows": 27,
+        "columns_count": 5,
+        "provenance_fields": [
+          "fetched_at",
+          "range_label",
+          "source_label",
+          "stale"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_cache": 2,
+      "local_curated": 2,
+      "official_primary": 2
+    },
+    "source_tools": {
+      "query_grade": 1,
+      "calc_gpa": 1,
+      "unknown": 4
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "9baecf624cad",
+    "conversation": "9a539dd4bdb1",
+    "at": "2026-11-10T15:59:54.945671+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "课表"
+    ],
+    "question_chars": 22,
+    "answer_chars": 372,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "query_daily_schedule",
+        "scope": "account",
+        "rows": 2,
+        "columns_count": 4,
+        "provenance_fields": [
+          "fetched_at",
+          "range_label",
+          "source_label",
+          "stale"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_cache": 1,
+      "official_primary": 4,
+      "general": 1
+    },
+    "source_tools": {
+      "query_daily_schedule": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "缓存",
+      "登录"
+    ]
+  },
+  {
+    "case": "331e17325818",
+    "conversation": "9a539dd4bdb1",
+    "at": "2026-11-10T16:00:27.246916+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "活动/五育"
+    ],
+    "question_chars": 6,
+    "answer_chars": 99,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "query_activities",
+        "scope": "public",
+        "rows": 8,
+        "columns_count": 6,
+        "provenance_fields": [
+          "fetched_at",
+          "source_label"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "local_curated": 4,
+      "official_primary": 1
+    },
+    "source_tools": {
+      "query_activities": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "1cb9931a2b95",
+    "conversation": "9a539dd4bdb1",
+    "at": "2026-11-10T16:02:40.631002+08:00",
+    "previous_turns": 2,
+    "question_categories": [
+      "成绩"
+    ],
+    "question_chars": 13,
+    "answer_chars": 857,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "query_grade",
+        "scope": "account",
+        "rows": 27,
+        "columns_count": 5,
+        "provenance_fields": [
+          "fetched_at",
+          "range_label",
+          "source_label",
+          "stale"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_cache": 2,
+      "local_curated": 2,
+      "official_primary": 2
+    },
+    "source_tools": {
+      "query_grade": 1,
+      "calc_gpa": 1,
+      "unknown": 4
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "47ec5c7b571a",
+    "conversation": "b7c95f3540d9",
+    "at": "2026-11-10T16:09:14.572544+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 14,
+    "answer_chars": 19,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "1f888e85cc9f",
+    "conversation": "b7c95f3540d9",
+    "at": "2026-11-10T16:09:24.409670+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "空教室",
+      "追问"
+    ],
+    "question_chars": 12,
+    "answer_chars": 13,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 4
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "1a495180b65e",
+    "conversation": "b7c95f3540d9",
+    "at": "2026-11-10T16:09:32.861744+08:00",
+    "previous_turns": 2,
+    "question_categories": [],
+    "question_chars": 4,
+    "answer_chars": 159,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "find_empty_room",
+        "scope": "public",
+        "rows": 26,
+        "columns_count": 2,
+        "provenance_fields": [
+          "range_label",
+          "source_label"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "find_empty_room": 1,
+      "unknown": 4
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "b2758cf55556",
+    "conversation": "b7c95f3540d9",
+    "at": "2026-11-10T16:09:54.071686+08:00",
+    "previous_turns": 3,
+    "question_categories": [
+      "追问"
+    ],
+    "question_chars": 3,
+    "answer_chars": 159,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "find_empty_room",
+        "scope": "public",
+        "rows": 26,
+        "columns_count": 2,
+        "provenance_fields": [
+          "range_label",
+          "source_label"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 3
+    },
+    "source_tools": {
+      "find_empty_room": 1,
+      "unknown": 3
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": []
+  },
+  {
+    "case": "282912354735",
+    "conversation": "fc92283f6415",
+    "at": "2026-11-10T20:56:19.731544+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "课表"
+    ],
+    "question_chars": 22,
+    "answer_chars": 303,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "query_daily_schedule",
+        "scope": "account",
+        "rows": 2,
+        "columns_count": 4,
+        "provenance_fields": [
+          "fetched_at",
+          "range_label",
+          "source_label",
+          "stale"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_cache": 1,
+      "official_primary": 4,
+      "general": 1
+    },
+    "source_tools": {
+      "query_daily_schedule": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "缓存",
+      "登录"
+    ]
+  },
+  {
+    "case": "76db296ea72d",
+    "conversation": "fc92283f6415",
+    "at": "2026-11-10T20:58:26.390069+08:00",
+    "previous_turns": 1,
+    "question_categories": [],
+    "question_chars": 3,
+    "answer_chars": 430,
+    "mode": "auto",
+    "terminal": "web_evidence_reference",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 2
+    },
+    "source_tools": {
+      "unknown": 2
+    },
+    "claim_status": {
+      "attributed": 11
+    },
+    "limitation_count": 5,
+    "answer_flags": []
+  },
+  {
+    "case": "d153454e295b",
+    "conversation": "29349eb467fa",
+    "at": "2026-11-10T21:53:23.389221+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "问候"
+    ],
+    "question_chars": 3,
+    "answer_chars": 22,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 2,
+      "local_curated": 3
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "910a3c04e7f6",
+    "conversation": "2e24fe77cb08",
+    "at": "2026-11-10T23:51:28.109223+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "教师/评课"
+    ],
+    "question_chars": 6,
+    "answer_chars": 138,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 2,
+      "local_curated": 3
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "44463443f2dc",
+    "conversation": "2e24fe77cb08",
+    "at": "2026-11-10T23:51:49.964211+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "教师/评课"
+    ],
+    "question_chars": 5,
+    "answer_chars": 811,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "analyze_teacher",
+        "scope": "public",
+        "rows": 3,
+        "columns_count": 8,
+        "provenance_fields": [
+          "range_label",
+          "row_questions"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "general": 1,
+      "official_primary": 1,
+      "local_curated": 3
+    },
+    "source_tools": {
+      "analyze_teacher": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "登录",
+      "仅供参考",
+      "非官方"
+    ]
+  },
+  {
+    "case": "939f12f53d08",
+    "conversation": "2e24fe77cb08",
+    "at": "2026-11-10T23:52:27.260786+08:00",
+    "previous_turns": 2,
+    "question_categories": [
+      "公共知识"
+    ],
+    "question_chars": 7,
+    "answer_chars": 266,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "local_curated": 3,
+      "official_primary": 2
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": [
+      "非联网",
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "cc9ca773f86c",
+    "conversation": "d5418e51bbed",
+    "at": "2026-11-12T10:52:03.927216+08:00",
+    "previous_turns": 0,
+    "question_categories": [],
+    "question_chars": 6,
+    "answer_chars": 256,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 3,
+      "general": 1,
+      "local_curated": 1
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 2,
+    "answer_flags": []
+  },
+  {
+    "case": "6a9754c02c97",
+    "conversation": "9c9eff7bf433",
+    "at": "2026-11-13T10:13:30.490259+08:00",
+    "previous_turns": 0,
+    "question_categories": [],
+    "question_chars": 7,
+    "answer_chars": 359,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 5
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": [
+      "登录",
+      "仅供参考"
+    ]
+  },
+  {
+    "case": "0b916543f285",
+    "conversation": "24559116cd8f",
+    "at": "2026-11-13T10:16:57.160250+08:00",
+    "previous_turns": 5,
+    "question_categories": [
+      "教师/评课"
+    ],
+    "question_chars": 10,
+    "answer_chars": 1065,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "analyze_teacher",
+        "scope": "public",
+        "rows": 7,
+        "columns_count": 8,
+        "provenance_fields": [
+          "range_label",
+          "row_questions"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 4,
+      "local_curated": 1
+    },
+    "source_tools": {
+      "analyze_teacher": 1,
+      "unknown": 5
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "仅供参考",
+      "非官方"
+    ]
+  },
+  {
+    "case": "370fb22c883a",
+    "conversation": "24559116cd8f",
+    "at": "2026-11-13T10:17:53.603573+08:00",
+    "previous_turns": 6,
+    "question_categories": [],
+    "question_chars": 10,
+    "answer_chars": 488,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [
+      {
+        "tool": "analyze_teacher",
+        "scope": "public",
+        "rows": 1,
+        "columns_count": 8,
+        "provenance_fields": [
+          "range_label",
+          "row_questions"
+        ]
+      }
+    ],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 2,
+      "general": 2
+    },
+    "source_tools": {
+      "analyze_teacher": 1,
+      "unknown": 4
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "仅供参考",
+      "非官方"
+    ]
+  },
+  {
+    "case": "d152baed33b8",
+    "conversation": "24559116cd8f",
+    "at": "2026-11-13T10:18:09.883598+08:00",
+    "previous_turns": 7,
+    "question_categories": [],
+    "question_chars": 4,
+    "answer_chars": 357,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "tool_result": 1,
+      "official_primary": 2,
+      "general": 1,
+      "local_curated": 1
+    },
+    "source_tools": {
+      "get_course_reviews": 1,
+      "unknown": 4
+    },
+    "claim_status": {
+      "confirmed": 1
+    },
+    "limitation_count": 0,
+    "answer_flags": [
+      "非官方"
+    ]
+  },
+  {
+    "case": "7fa380b8d18a",
+    "conversation": "6f5f4bc54087",
+    "at": "2026-11-14T15:20:54.919965+08:00",
+    "previous_turns": 0,
+    "question_categories": [],
+    "question_chars": 3,
+    "answer_chars": 242,
+    "mode": "auto",
+    "terminal": "web_evidence_reference",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 2
+    },
+    "source_tools": {
+      "unknown": 2
+    },
+    "claim_status": {
+      "attributed": 4
+    },
+    "limitation_count": 4,
+    "answer_flags": []
+  },
+  {
+    "case": "3a6de7c7977c",
+    "conversation": "990563cadc40",
+    "at": "2026-11-14T22:23:18.505548+08:00",
+    "previous_turns": 0,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 14,
+    "answer_chars": 19,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "general": 1,
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "3a2e0928a86b",
+    "conversation": "990563cadc40",
+    "at": "2026-11-14T22:23:25.095952+08:00",
+    "previous_turns": 1,
+    "question_categories": [
+      "空教室"
+    ],
+    "question_chars": 2,
+    "answer_chars": 13,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 4,
+      "local_curated": 1
+    },
+    "source_tools": {
+      "unknown": 5
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  },
+  {
+    "case": "1e2d76281083",
+    "conversation": "990563cadc40",
+    "at": "2026-11-14T22:23:31.219430+08:00",
+    "previous_turns": 2,
+    "question_categories": [],
+    "question_chars": 4,
+    "answer_chars": 111,
+    "mode": "auto",
+    "terminal": "local_answer",
+    "truncated": false,
+    "cards": [],
+    "source_levels": {
+      "official_primary": 4
+    },
+    "source_tools": {
+      "unknown": 4
+    },
+    "claim_status": {
+      "insufficient": 1
+    },
+    "limitation_count": 1,
+    "answer_flags": []
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "codex/android-demo": {
+    "ancestor_of_HEAD": false,
+    "tip": "1f0d9d37e8280daab07a22e0442ee6d270ff23de 2026-09-04 15:34:26 +0800 fix(android): use selected continuous path icon",
+    "mobile_frontend_diff_stat": "308 files changed, 31733 insertions(+), 2511 deletions(-)"
+  },
+  "ui/dual-glass": {
+    "ancestor_of_HEAD": true,
+    "tip": "6904661599d16165ed8fe9c95cd74bc62b73fc95 2026-09-02 14:49:32 +0800 docs: sync design system and baselines to dual-theme liquid glass",
+    "mobile_frontend_diff_stat": "309 files changed, 33181 insertions(+), 2075 deletions(-)"
+  },
+  "feat/xiaowo-android": {
+    "ancestor_of_HEAD": true,
+    "tip": "4e6f204a9938fc731d4f5cd256d2a17100d4514f 2026-10-27 22:44:23 +0800 chore: 移除旧 Streamlit UI 与参赛材料目录",
+    "mobile_frontend_diff_stat": "223 files changed, 21159 insertions(+), 1886 deletions(-)"
+  },
+  "main": {
+    "ancestor_of_HEAD": true,
+    "tip": "caad793b7003e432b528706c51b1e5530e74f1ed 2026-10-23 15:01:05 +0800 chore: 忽略本地开发 venv（.venv-local/）",
+    "mobile_frontend_diff_stat": "307 files changed, 29604 insertions(+), 2732 deletions(-)"
+  },
+  "origin/main": {
+    "ancestor_of_HEAD": true,
+    "tip": "bece8791913efea41cff1764212ed4efb32d6be9 2026-10-27 22:35:55 +0800 chore: 清理仓库中的图片资源（本地保留，不入库）",
+    "mobile_frontend_diff_stat": "223 files changed, 21159 insertions(+), 1886 deletions(-)"
+  }
+}

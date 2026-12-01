@@ -1,0 +1,93 @@
+{
+  "backup": "/var/backups/xiaowa-source/qa-unified-20261117T035814Z",
+  "files": [
+    {
+      "path": "agents/qa/graph.py",
+      "sha256": "0ffd97f517ca2bb28cecae4ac115ad850b660606c67577cd7c821eeede203123",
+      "previous_sha256": "e4105791eb135744d2f1513ee7ef3b7349d7316aec4baf135b9ea3731a1013e7"
+    },
+    {
+      "path": "agents/qa/nodes.py",
+      "sha256": "ec31566788435f87ef396e6108bba4ed87707b6bf3849faec18a8bb0d54564e4",
+      "previous_sha256": "c7d88432e6b6b1fc4733378d5f06c0f8dd30c5d9fdf25b4a6afeac3afb81be1d"
+    },
+    {
+      "path": "agents/qa/state.py",
+      "sha256": "7d72552b447574230edda6c7688168c2f72b16d306409a4b7cc2aaff16b57253",
+      "previous_sha256": "16898f4f0bdcba80bc6e9a63af392e3a5bf9f2cb30ca87b7a3fe24a5de7a4616"
+    },
+    {
+      "path": "agents/qa/unified.py",
+      "sha256": "009403cb552fa49f46b4b9ee30f39c8c30d43213a336603aedff26dfcb769d7b",
+      "previous_sha256": null
+    },
+    {
+      "path": "services/session_ctx.py",
+      "sha256": "ff8ebb4dd72e14150757a3807df2c59c5bc2f08d8a1c66341078944af962f92c",
+      "previous_sha256": "6b12b33518311d17a024055a39c22f01f6e967135de6e5abd606fce52e2a8d0f"
+    },
+    {
+      "path": "tools/schedule_tools.py",
+      "sha256": "b1d0a6cbb95a828f3a27a5a3f3f733f4ee49a3d000eca640458ee3920469d3b3",
+      "previous_sha256": "54caa2ae459a19cb30c17be2f859b16c2ca430777d0e00ca3bdae4e66b59f471"
+    },
+    {
+      "path": "xiaowo_web/chat/cache_policy.py",
+      "sha256": "60a6fb0cadcc190283c412d8158cf10891d0fe969f2fbb2dbfd3c8d6f6491f66",
+      "previous_sha256": "0fb11a8c76716ca1b324630b042f4570710dd0ad7b0a51316a0f52d56f3a1413"
+    },
+    {
+      "path": "xiaowo_web/chat/diagnostics.py",
+      "sha256": "fe5d4d1b003e3837c56edfe04e29fd46c366e5a40a56ac1587d5d20e96a03a17",
+      "previous_sha256": "3953c2bbb53399946c58bf53aed335c98a02beb9f5516e5cae4d025cf30761b2"
+    },
+    {
+      "path": "xiaowo_web/chat/manager.py",
+      "sha256": "a99750942bfb1c95850ec9870fc566f1d1f74b0d5736ced10c7cfeec540bb899",
+      "previous_sha256": "050f4d5765d6f073107fbb40dab624e8ecccb925e9905a3aeebacf958abece35"
+    },
+    {
+      "path": "xiaowo_web/chat/runner.py",
+      "sha256": "96d1cebf93cb34066ae7a333cb96a321ccfe3dbc1d03328780a0fe2e3bcf248a",
+      "previous_sha256": "4c68fae7047ec90d771796c9dd0505b547bf52a97e911ac59972a5c71adcfb35"
+    },
+    {
+      "path": "xiaowo_web/evidence/pipeline.py",
+      "sha256": "8d162cc62e6d4ab6046622797df865d60d60a5101b411c1ab5d2c5b0f99f57ab",
+      "previous_sha256": "5a52ed2ea56fd31719c8c10f554b6c4495e5ce99cf68cece0863502d613d812e"
+    },
+    {
+      "path": "xiaowo_web/main.py",
+      "sha256": "9a78b29648c889d5c57e7c960e2105a70bccccee30bfe07b69ca834d1a51f177",
+      "previous_sha256": "c523c1a207ee1c42ca1f1183e78023eb22f2d4c132b1c708cbe91ebf5bd16128"
+    }
+  ],
+  "backup_sha256": "3934bc6de5d7d436df8708c87535399d1c5eaf5f24264fc2238154c73aae3236",
+  "started_utc": "20261117T035814Z",
+  "health": {
+    "live": {
+      "status": "ok",
+      "version": "0.1.0"
+    },
+    "ready": {
+      "status": "ready",
+      "checks": {
+        "database": true,
+        "review_database": true,
+        "approved_index": false,
+        "search_quality": true,
+        "web_evidence": true,
+        "evidence_extractor": true
+      },
+      "intent_embedding": {
+        "initialized": false,
+        "example_count": 0,
+        "dimensions": null,
+        "last_failure_type": null,
+        "last_failure_status": null
+      }
+    }
+  },
+  "completed_utc": "2026-11-17T03:58:20.503129+00:00",
+  "status": "deployed"
+}

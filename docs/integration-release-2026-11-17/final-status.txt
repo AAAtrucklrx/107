@@ -1,0 +1,140 @@
+ M AGENTS.md
+ M README.md
+ M agents/qa/graph.py
+ M agents/qa/nodes.py
+ M agents/qa/state.py
+ M design-qa.md
+ M docs/tool-specs.md
+ M "docs/\346\200\273\347\272\262\344\270\216\345\267\245\345\205\267\346\216\245\345\217\243\346\226\271\346\241\210.md"
+ M frontend/src/App.tsx
+ M frontend/src/appearance/wallpaper.css
+ M frontend/src/data/PersonalDataProvider.test.tsx
+ M frontend/src/data/YoungCard.tsx
+ M frontend/src/lib/api.mobile.test.ts
+ M frontend/src/lib/api.ts
+ M frontend/src/lib/mobile.ts
+ M frontend/src/lib/mobileAutofill.test.ts
+ M frontend/src/lib/mobileLifecycle.test.ts
+ M frontend/src/lib/mobileSessionV2.test.ts
+ M frontend/src/lib/schoolAutofillScript.test.ts
+ M frontend/src/mascot/PetControls.tsx
+ M frontend/src/session/SessionProvider.mobile.test.tsx
+ M frontend/src/session/SessionProvider.tsx
+ M frontend/src/styles/shell.css
+ M frontend/src/styles/tokens.css
+ M frontend/src/workspaces/AcademicWorkspace.test.tsx
+ M frontend/src/workspaces/AcademicWorkspace.tsx
+ M frontend/src/workspaces/CampusActivities.cache.test.tsx
+ M frontend/src/workspaces/CampusWorkspace.test.tsx
+ M frontend/src/workspaces/CampusWorkspace.tsx
+ M frontend/src/workspaces/PersonalPages.sync.test.tsx
+ M frontend/src/workspaces/SchoolAutofillSetting.test.tsx
+ M frontend/src/workspaces/SchoolAutofillSetting.tsx
+ M frontend/src/workspaces/academic.css
+ M frontend/src/workspaces/campus-mobile.css
+ M mobile/README.md
+ M mobile/android/app/build.gradle
+ M mobile/android/app/src/main/java/cn/xiaowo/app/SchoolAutofillState.java
+ M mobile/android/app/src/main/java/cn/xiaowo/app/SchoolBrowserSession.java
+ M mobile/android/app/src/main/java/cn/xiaowo/app/SchoolLoginActivity.java
+ M mobile/android/app/src/main/java/cn/xiaowo/app/SchoolLoginPlugin.java
+ M mobile/android/app/src/main/java/cn/xiaowo/app/SchoolProcessClient.java
+ M mobile/android/app/src/main/res/raw/school_autofill.js
+ M mobile/android/app/src/test/java/cn/xiaowo/app/SchoolAutofillStateTest.java
+ M mobile/android/credential-vault-test/src/androidTest/java/cn/xiaowo/app/SchoolRecoveryIpcDeviceTest.java
+ M mobile/android/credential-vault-test/src/androidTest/java/cn/xiaowo/app/SchoolRecoveryWebViewDeviceTest.java
+ M mobile/android/credential-vault-test/src/main/java/cn/xiaowo/app/SyntheticRecoveryService.java
+ M mobile/package-lock.json
+ M mobile/package.json
+ M mobile/src/login/controller.ts
+ M mobile/src/login/token.ts
+ M services/session_ctx.py
+ M tests/web/test_approved_retrieval.py
+ M tests/web/test_classroom_delivery_contract.py
+ M tests/web/test_legacy_runner.py
+ M tests/web/test_node_sidecar.py
+ M tests/web/test_recommendation_source_contract.py
+ M tests/web/test_run_diagnostics.py
+ M tests/web/test_young_qa_routing.py
+ M tools/schedule_tools.py
+ M xiaowo_web/chat/cache_policy.py
+ M xiaowo_web/chat/diagnostics.py
+ M xiaowo_web/chat/manager.py
+ M xiaowo_web/chat/runner.py
+ M xiaowo_web/evidence/pipeline.py
+ M xiaowo_web/main.py
+?? agents/qa/unified.py
+?? docs/design-qa-2026-09-01.md
+?? docs/integration-release-2026-11-17/README.md
+?? docs/integration-release-2026-11-17/apk-badging.txt
+?? docs/integration-release-2026-11-17/apk-manifest.txt
+?? docs/integration-release-2026-11-17/apk-signature.txt
+?? docs/integration-release-2026-11-17/branches.json
+?? docs/integration-release-2026-11-17/build-input-sha256.json
+?? docs/integration-release-2026-11-17/bundled-assets-sha256.json
+?? docs/integration-release-2026-11-17/initial-diff.patch
+?? docs/integration-release-2026-11-17/initial-status.txt
+?? docs/integration-release-2026-11-17/initial-untracked-sha256.json
+?? docs/integration-release-2026-11-17/native-test-summary.json
+?? docs/integration-release-2026-11-17/previous-apks.json
+?? docs/integration-release-2026-11-17/production-readonly-smoke.json
+?? docs/integration-release-2026-11-17/server-contract-hashes.json
+?? docs/integration-release-2026-11-17/validation.json
+?? docs/integration-release-2026-11-17/verify_apk.py
+?? docs/integration-release-2026-11-17/working-tree.patch
+?? docs/local-school-recovery-2026-11-16.md
+?? docs/qa-audit-2026-11-17/apk-summary.json
+?? docs/qa-audit-2026-11-17/diagnostics-redacted.json
+?? docs/qa-audit-2026-11-17/evidence-summary.json
+?? docs/qa-audit-2026-11-17/history-metadata-summary.json
+?? docs/qa-audit-2026-11-17/offline-probes.json
+?? docs/qa-audit-2026-11-17/offline_probes.py
+?? docs/qa-audit-2026-11-17/operations-summary.jsonl
+?? docs/qa-audit-2026-11-17/research-sources.json
+?? docs/qa-audit-2026-11-17/source-manifest.json
+?? docs/qa-audit-2026-11-17/verification.txt
+?? "docs/qa-audit-2026-11-17/\345\275\223\345\211\215\351\227\256\347\255\224\351\223\276\350\267\257\344\270\216\351\227\256\351\242\230\345\210\206\346\236\220\346\212\245\345\221\212.md"
+?? docs/qa-release-2026-11-17/README.md
+?? docs/qa-release-2026-11-17/backend-tests-initial.txt
+?? docs/qa-release-2026-11-17/backend-tests.txt
+?? docs/qa-release-2026-11-17/deploy_remote.py
+?? docs/qa-release-2026-11-17/deployment-initial.json
+?? docs/qa-release-2026-11-17/deployment-retrieval.json
+?? docs/qa-release-2026-11-17/deployment.json
+?? docs/qa-release-2026-11-17/final-verification.json
+?? docs/qa-release-2026-11-17/live-after-initial.json
+?? docs/qa-release-2026-11-17/live-after-retrieval.json
+?? docs/qa-release-2026-11-17/live-after.json
+?? docs/qa-release-2026-11-17/live-before.json
+?? docs/qa-release-2026-11-17/live-extra-initial.json
+?? docs/qa-release-2026-11-17/live-extra-retrieval.json
+?? docs/qa-release-2026-11-17/live-extra.json
+?? docs/qa-release-2026-11-17/live_check.py
+?? docs/qa-release-2026-11-17/model-selection-initial.jsonl
+?? docs/qa-release-2026-11-17/model-selection-revised.jsonl
+?? docs/qa-release-2026-11-17/model-selection.jsonl
+?? docs/qa-release-2026-11-17/model_selection_probe.py
+?? docs/qa-release-2026-11-17/retrieval-fixed-probe.json
+?? docs/qa-release-2026-11-17/search-probe.json
+?? docs/qa-release-2026-11-17/service-status.txt
+?? docs/qa-release-2026-11-17/source-manifest.json
+?? docs/school-comparison-2026-11-17/README.md
+?? docs/school-comparison-2026-11-17/device-observations.json
+?? docs/school-comparison-2026-11-17/implementation-validation.json
+?? docs/school-comparison-2026-11-17/probe-timing.mjs
+?? docs/school-comparison-2026-11-17/reference-identity.json
+?? docs/school-comparison-2026-11-17/source-hashes.json
+?? docs/school-comparison-2026-11-17/timing.json
+?? docs/school-comparison-2026-11-17/validation.json
+?? docs/school-recovery-release-2026-11-17/README.md
+?? docs/school-recovery-release-2026-11-17/apk-signature.txt
+?? docs/school-recovery-release-2026-11-17/build-inputs.json
+?? docs/school-recovery-release-2026-11-17/validation.json
+?? docs/superpowers/plans/2026-11-16-local-school-recovery.md
+?? docs/superpowers/plans/2026-11-17-integrated-apk.md
+?? docs/superpowers/plans/2026-11-17-unified-qa.md
+?? "docs/\347\225\214\351\235\242\350\260\203\346\225\264\350\256\260\345\275\225.md"
+?? frontend/src/App.recovery.test.tsx
+?? frontend/src/styles/young-overview.css
+?? tests/test_unified_qa.py
+?? tests/web/test_unified_runner.py

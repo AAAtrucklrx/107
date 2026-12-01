@@ -1,0 +1,80 @@
+{
+  "environment": "jsdom synthetic DOM; callback installation simulated; not an Android or school-login timing benchmark",
+  "results": [
+    {
+      "application": "MyUSTC",
+      "scenario": "form already present",
+      "beforeExtraMutation": {
+        "filled": false,
+        "clicks": 0
+      },
+      "afterExtraMutation": {
+        "filled": true,
+        "clicks": 1
+      }
+    },
+    {
+      "application": "MyUSTC",
+      "scenario": "form inserted later",
+      "beforeExtraMutation": {
+        "filled": true,
+        "clicks": 1
+      },
+      "afterExtraMutation": {
+        "filled": true,
+        "clicks": 1
+      }
+    },
+    {
+      "application": "MyUSTC",
+      "scenario": "disabled submit",
+      "beforeExtraMutation": {
+        "filled": false,
+        "clicks": 0
+      },
+      "afterExtraMutation": {
+        "filled": true,
+        "clicks": 0
+      }
+    },
+    {
+      "application": "Xiaowo",
+      "scenario": "form already present",
+      "beforeExtraMutation": {
+        "filled": true,
+        "clicks": 1
+      },
+      "afterExtraMutation": {
+        "filled": true,
+        "clicks": 1
+      },
+      "fillOffers": 1
+    },
+    {
+      "application": "Xiaowo",
+      "scenario": "form inserted later",
+      "beforeExtraMutation": {
+        "filled": true,
+        "clicks": 1
+      },
+      "afterExtraMutation": {
+        "filled": true,
+        "clicks": 1
+      },
+      "fillOffers": 1
+    },
+    {
+      "application": "Xiaowo",
+      "scenario": "disabled submit",
+      "beforeExtraMutation": {
+        "filled": false,
+        "clicks": 0
+      },
+      "afterExtraMutation": {
+        "filled": false,
+        "clicks": 0
+      },
+      "fillOffers": 0
+    }
+  ]
+}

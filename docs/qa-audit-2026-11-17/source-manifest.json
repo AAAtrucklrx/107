@@ -1,0 +1,1101 @@
+[
+  {
+    "path": "agents/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "deployed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "agents/qa/domain.py",
+    "match": true,
+    "mtime": "2026-11-10T14:11:30.730086+00:00",
+    "local_sha256": "8e8556c0a88270baf16d80304236f100c381f18c548ddb9521132c65243a831d",
+    "deployed_sha256": "8e8556c0a88270baf16d80304236f100c381f18c548ddb9521132c65243a831d"
+  },
+  {
+    "path": "agents/qa/graph.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.530381+00:00",
+    "local_sha256": "e4105791eb135744d2f1513ee7ef3b7349d7316aec4baf135b9ea3731a1013e7",
+    "deployed_sha256": "e4105791eb135744d2f1513ee7ef3b7349d7316aec4baf135b9ea3731a1013e7"
+  },
+  {
+    "path": "agents/qa/intents.py",
+    "match": true,
+    "mtime": "2026-11-01T15:29:14.602997+00:00",
+    "local_sha256": "41ea1539b12705726d2d0b854662242ee857c3e7de5ab64aaa353bb3d7788547",
+    "deployed_sha256": "41ea1539b12705726d2d0b854662242ee857c3e7de5ab64aaa353bb3d7788547"
+  },
+  {
+    "path": "agents/qa/nodes.py",
+    "match": true,
+    "mtime": "2026-11-10T14:11:30.730086+00:00",
+    "local_sha256": "c7d88432e6b6b1fc4733378d5f06c0f8dd30c5d9fdf25b4a6afeac3afb81be1d",
+    "deployed_sha256": "c7d88432e6b6b1fc4733378d5f06c0f8dd30c5d9fdf25b4a6afeac3afb81be1d"
+  },
+  {
+    "path": "agents/qa/recommendation.py",
+    "match": true,
+    "mtime": "2026-11-05T14:18:14.929384+00:00",
+    "local_sha256": "d07ee9e91b4daf2f6a77e7ae7923076bc18e39fafdba1f95257ad97957272d46",
+    "deployed_sha256": "d07ee9e91b4daf2f6a77e7ae7923076bc18e39fafdba1f95257ad97957272d46"
+  },
+  {
+    "path": "agents/qa/recommendation_view.py",
+    "match": true,
+    "mtime": "2026-11-01T15:29:14.603997+00:00",
+    "local_sha256": "045affaddf89c16443ae6b44711a25de54192100f8f372939306ada0c45a7616",
+    "deployed_sha256": "045affaddf89c16443ae6b44711a25de54192100f8f372939306ada0c45a7616"
+  },
+  {
+    "path": "agents/qa/rewrite.py",
+    "match": true,
+    "mtime": "2026-10-29T11:26:24.694860+00:00",
+    "local_sha256": "76b134611cbac3b3aa09949b65f41309f72b3b7208f3fbe013847a8ab19c2f28",
+    "deployed_sha256": "76b134611cbac3b3aa09949b65f41309f72b3b7208f3fbe013847a8ab19c2f28"
+  },
+  {
+    "path": "agents/qa/routing.py",
+    "match": true,
+    "mtime": "2026-11-01T14:17:51.916134+00:00",
+    "local_sha256": "e652050a19e68b0757b7762b514d742401b16ffab790abf120da035db6cafa91",
+    "deployed_sha256": "e652050a19e68b0757b7762b514d742401b16ffab790abf120da035db6cafa91"
+  },
+  {
+    "path": "agents/qa/state.py",
+    "match": true,
+    "mtime": "2026-11-10T14:11:30.731086+00:00",
+    "local_sha256": "16898f4f0bdcba80bc6e9a63af392e3a5bf9f2cb30ca87b7a3fe24a5de7a4616",
+    "deployed_sha256": "16898f4f0bdcba80bc6e9a63af392e3a5bf9f2cb30ca87b7a3fe24a5de7a4616"
+  },
+  {
+    "path": "agents/tool_registry.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.553381+00:00",
+    "local_sha256": "082115141622da031c47e9046bf203ed13707a769d21d2e32e607e3186845962",
+    "deployed_sha256": "082115141622da031c47e9046bf203ed13707a769d21d2e32e607e3186845962"
+  },
+  {
+    "path": "config/catalog_classrooms.json",
+    "match": true,
+    "mtime": "2026-11-01T14:17:51.917134+00:00",
+    "local_sha256": "8da744771be60237c265542466e05695a3342ec9f1fb91d351cd31fc98b73fed",
+    "deployed_sha256": "8da744771be60237c265542466e05695a3342ec9f1fb91d351cd31fc98b73fed"
+  },
+  {
+    "path": "database/__init__.py",
+    "match": true,
+    "mtime": "2026-07-23T18:23:27+00:00",
+    "local_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "deployed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "database/db_manager.py",
+    "match": true,
+    "mtime": "2026-09-01T05:08:30+00:00",
+    "local_sha256": "53329ab37f36976aba9c7164ddde7f8aa146732535c7d60db4428b21fe8520b2",
+    "deployed_sha256": "53329ab37f36976aba9c7164ddde7f8aa146732535c7d60db4428b21fe8520b2"
+  },
+  {
+    "path": "database/schema.sql",
+    "match": true,
+    "mtime": "2026-09-01T05:08:30+00:00",
+    "local_sha256": "e9abc65e486673d5c7eae4c10c03121ed8e48a01a0baf6bd87d318a819cc304f",
+    "deployed_sha256": "e9abc65e486673d5c7eae4c10c03121ed8e48a01a0baf6bd87d318a819cc304f"
+  },
+  {
+    "path": "database/schema_course.sql",
+    "match": true,
+    "mtime": "2026-08-15T09:40:23+00:00",
+    "local_sha256": "a18efd84e93088a0b11e5def36c6c5efb6271d63eca54e2002f7cb6e6b683064",
+    "deployed_sha256": "a18efd84e93088a0b11e5def36c6c5efb6271d63eca54e2002f7cb6e6b683064"
+  },
+  {
+    "path": "database/schema_review.sql",
+    "match": true,
+    "mtime": "2026-09-17T01:01:41+00:00",
+    "local_sha256": "81bbc6ddc40a3ffd81485ab5b73c706d61971661d768a0d5eb815795b2b5b54e",
+    "deployed_sha256": "81bbc6ddc40a3ffd81485ab5b73c706d61971661d768a0d5eb815795b2b5b54e"
+  },
+  {
+    "path": "database/schema_web.sql",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.565381+00:00",
+    "local_sha256": "e4b6cedd07560a2e636085081cb585dca4c1946eed2a4f4bc4019744da37cd3d",
+    "deployed_sha256": "e4b6cedd07560a2e636085081cb585dca4c1946eed2a4f4bc4019744da37cd3d"
+  },
+  {
+    "path": "database/seed_data.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.570381+00:00",
+    "local_sha256": "a55138fb231d5c372e1b55f38a1a9a20344419c7e69fab14fe939bfe038b023e",
+    "deployed_sha256": "a55138fb231d5c372e1b55f38a1a9a20344419c7e69fab14fe939bfe038b023e"
+  },
+  {
+    "path": "knowledge/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "deployed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "knowledge/document_loader.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "0bbcfdb5cdbbd8b0fc35ee3d04da0b496feecece1918d68d7fc7443da535c234",
+    "deployed_sha256": "0bbcfdb5cdbbd8b0fc35ee3d04da0b496feecece1918d68d7fc7443da535c234"
+  },
+  {
+    "path": "knowledge/intent_classifier.py",
+    "match": true,
+    "mtime": "2026-10-29T11:26:24.682860+00:00",
+    "local_sha256": "9f24f2890cc7ae4d99b58891b35c5d85fa8ca0a2190f8e0d94b413d39b0fcf0a",
+    "deployed_sha256": "9f24f2890cc7ae4d99b58891b35c5d85fa8ca0a2190f8e0d94b413d39b0fcf0a"
+  },
+  {
+    "path": "knowledge/reranker.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "706681f1f087de91f1ce96b9c9d2b61015874af2cb73183908af45047eb16511",
+    "deployed_sha256": "706681f1f087de91f1ce96b9c9d2b61015874af2cb73183908af45047eb16511"
+  },
+  {
+    "path": "knowledge/vector_store.py",
+    "match": true,
+    "mtime": "2026-10-29T11:26:24.683860+00:00",
+    "local_sha256": "5544218db56bab1e571f4be6c8c574e3ff5b3beae2a07879223c833cf83cc4c1",
+    "deployed_sha256": "5544218db56bab1e571f4be6c8c574e3ff5b3beae2a07879223c833cf83cc4c1"
+  },
+  {
+    "path": "services/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "f434882da95bdb43f8d108fc550f49a1770d742b88e66137dd1053f2f7ea5660",
+    "deployed_sha256": "f434882da95bdb43f8d108fc550f49a1770d742b88e66137dd1053f2f7ea5660"
+  },
+  {
+    "path": "services/activity_profile.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.596382+00:00",
+    "local_sha256": "ed4f7b00bf926c676ae18b55b3fffa4d6808e9a4b51c08ef19ececa6b1fad7c0",
+    "deployed_sha256": "ed4f7b00bf926c676ae18b55b3fffa4d6808e9a4b51c08ef19ececa6b1fad7c0"
+  },
+  {
+    "path": "services/activity_recommender.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.600382+00:00",
+    "local_sha256": "f12397760410fcfc726f7e497e466e0ac7a09dfa5b5c03417e639f1e4ce7c635",
+    "deployed_sha256": "f12397760410fcfc726f7e497e466e0ac7a09dfa5b5c03417e639f1e4ce7c635"
+  },
+  {
+    "path": "services/cas_client.py",
+    "match": true,
+    "mtime": "2026-11-05T14:18:14.931384+00:00",
+    "local_sha256": "ceb9c0c03b69f26f0770280cea55c130ad4f88547fdde8b7ca6f5a202bd99f51",
+    "deployed_sha256": "ceb9c0c03b69f26f0770280cea55c130ad4f88547fdde8b7ca6f5a202bd99f51"
+  },
+  {
+    "path": "services/catalog_session.py",
+    "match": true,
+    "mtime": "2026-10-27T15:53:30.004760+00:00",
+    "local_sha256": "b8653b26e808a38319918827f8a81d59e43ff5aa302be161d17e3531894f1e1c",
+    "deployed_sha256": "b8653b26e808a38319918827f8a81d59e43ff5aa302be161d17e3531894f1e1c"
+  },
+  {
+    "path": "services/grade_sheet.py",
+    "match": true,
+    "mtime": "2026-10-29T09:49:12.997258+00:00",
+    "local_sha256": "e355559a2182b1aec73ad77d0f911621d9381b7b9e53518030e9ed05e230b657",
+    "deployed_sha256": "e355559a2182b1aec73ad77d0f911621d9381b7b9e53518030e9ed05e230b657"
+  },
+  {
+    "path": "services/jw_reconnect.py",
+    "match": true,
+    "mtime": "2026-11-05T14:18:14.930384+00:00",
+    "local_sha256": "f788ac230ef42a976033db0413d6540f75265827abe82b5d0ccbde66e7c1712a",
+    "deployed_sha256": "f788ac230ef42a976033db0413d6540f75265827abe82b5d0ccbde66e7c1712a"
+  },
+  {
+    "path": "services/jw_session.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.612382+00:00",
+    "local_sha256": "fbcd85ae470d67020e3a7de3ab76939903d0459a4dfba58d42e783ed1dc278dc",
+    "deployed_sha256": "fbcd85ae470d67020e3a7de3ab76939903d0459a4dfba58d42e783ed1dc278dc"
+  },
+  {
+    "path": "services/morning_brief.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "2a126fcd61480ec5e7bf9a8f40b54ede30cd7cb1ebac6df49e47dcea0be1f94f",
+    "deployed_sha256": "2a126fcd61480ec5e7bf9a8f40b54ede30cd7cb1ebac6df49e47dcea0be1f94f"
+  },
+  {
+    "path": "services/personal_resource_cache.py",
+    "match": true,
+    "mtime": "2026-10-29T09:49:12.992258+00:00",
+    "local_sha256": "9c828f1056d4ecdcdc900caf036295d36402718289dcd4762c6d550f9c54c980",
+    "deployed_sha256": "9c828f1056d4ecdcdc900caf036295d36402718289dcd4762c6d550f9c54c980"
+  },
+  {
+    "path": "services/service_container.py",
+    "match": true,
+    "mtime": "2026-10-27T15:53:30.006760+00:00",
+    "local_sha256": "a1578f11cfd14208350a8428aa5b5598b4a3a55fb30659b14b91f5406834cafb",
+    "deployed_sha256": "a1578f11cfd14208350a8428aa5b5598b4a3a55fb30659b14b91f5406834cafb"
+  },
+  {
+    "path": "services/session_ctx.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "6b12b33518311d17a024055a39c22f01f6e967135de6e5abd606fce52e2a8d0f",
+    "deployed_sha256": "6b12b33518311d17a024055a39c22f01f6e967135de6e5abd606fce52e2a8d0f"
+  },
+  {
+    "path": "services/session_vault.py",
+    "match": true,
+    "mtime": "2026-11-01T16:52:14.765526+00:00",
+    "local_sha256": "1f204d27f9955dcb649c3066097f2abb3880e4f66b806022ba794895a989d04d",
+    "deployed_sha256": "1f204d27f9955dcb649c3066097f2abb3880e4f66b806022ba794895a989d04d"
+  },
+  {
+    "path": "services/young_client.py",
+    "match": true,
+    "mtime": "2026-10-28T01:12:12.246041+00:00",
+    "local_sha256": "7464a39ae2d9b1a57230b73807e1fcfda22f5c20a58f56d204796cabae11114f",
+    "deployed_sha256": "7464a39ae2d9b1a57230b73807e1fcfda22f5c20a58f56d204796cabae11114f"
+  },
+  {
+    "path": "services/young_session.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.620382+00:00",
+    "local_sha256": "d05ca4cedf4c87d526c59ace168035e83da01a23fffbaffa6b468726106c377a",
+    "deployed_sha256": "d05ca4cedf4c87d526c59ace168035e83da01a23fffbaffa6b468726106c377a"
+  },
+  {
+    "path": "tools/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "deployed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "tools/_program_resolve.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "5543fa071f185b4c3f5abb04cb6028cdf85415c6cb62bf97e662130c8f51a1ab",
+    "deployed_sha256": "5543fa071f185b4c3f5abb04cb6028cdf85415c6cb62bf97e662130c8f51a1ab"
+  },
+  {
+    "path": "tools/activity_tools.py",
+    "match": true,
+    "mtime": "2026-11-06T16:11:06.794630+00:00",
+    "local_sha256": "6793fdcfd106f3715cd633fc15e6b4fdbe072afbe374ef866139d08c35231331",
+    "deployed_sha256": "6793fdcfd106f3715cd633fc15e6b4fdbe072afbe374ef866139d08c35231331"
+  },
+  {
+    "path": "tools/advisor_tools.py",
+    "match": true,
+    "mtime": "2026-11-01T15:29:14.603997+00:00",
+    "local_sha256": "3a7e9b4a7da1fabee15d6f32b9288565db2885496c7f58a50d019aea5e8e3699",
+    "deployed_sha256": "3a7e9b4a7da1fabee15d6f32b9288565db2885496c7f58a50d019aea5e8e3699"
+  },
+  {
+    "path": "tools/api_client.py",
+    "match": true,
+    "mtime": "2026-11-01T14:17:51.915134+00:00",
+    "local_sha256": "c75020e4534008e1686611be488cf67ae829701159bda578d21bd8ac430693b9",
+    "deployed_sha256": "c75020e4534008e1686611be488cf67ae829701159bda578d21bd8ac430693b9"
+  },
+  {
+    "path": "tools/course_tools.py",
+    "match": true,
+    "mtime": "2026-11-01T14:17:51.915134+00:00",
+    "local_sha256": "df70794fbd849638b9b8df0774414dd8b900e71b809ec810a8ae7772294ebfca",
+    "deployed_sha256": "df70794fbd849638b9b8df0774414dd8b900e71b809ec810a8ae7772294ebfca"
+  },
+  {
+    "path": "tools/ecosystem/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "1f5ec912b0061385c32139b805c48b30fdd66aa13f00eb8e45b5d815ebadee72",
+    "deployed_sha256": "1f5ec912b0061385c32139b805c48b30fdd66aa13f00eb8e45b5d815ebadee72"
+  },
+  {
+    "path": "tools/faq_tools.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "f01c462cc097aeb5f1502d258beb9b18f5a57b6120fb7cd1056147bcdc1ca866",
+    "deployed_sha256": "f01c462cc097aeb5f1502d258beb9b18f5a57b6120fb7cd1056147bcdc1ca866"
+  },
+  {
+    "path": "tools/lesson_local.py",
+    "match": true,
+    "mtime": "2026-09-29T14:38:38+00:00",
+    "local_sha256": "3440355b75bbd523e5ba3c2e5071561dd13e211552c9688fae63610fd12e54e5",
+    "deployed_sha256": "3440355b75bbd523e5ba3c2e5071561dd13e211552c9688fae63610fd12e54e5"
+  },
+  {
+    "path": "tools/link_tools.py",
+    "match": true,
+    "mtime": "2026-10-27T15:42:16.068328+00:00",
+    "local_sha256": "fe9ab6ef11ff85d789db30c8f7412b2414407dbb1b9fd2cec3feabca445744a3",
+    "deployed_sha256": "fe9ab6ef11ff85d789db30c8f7412b2414407dbb1b9fd2cec3feabca445744a3"
+  },
+  {
+    "path": "tools/program_tools.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "9d10514b854a097011b1c10a6bb63d977adbf25a3614b2fdfb2205e04a888b27",
+    "deployed_sha256": "9d10514b854a097011b1c10a6bb63d977adbf25a3614b2fdfb2205e04a888b27"
+  },
+  {
+    "path": "tools/recommendation_catalog.py",
+    "match": true,
+    "mtime": "2026-11-01T15:29:14.603997+00:00",
+    "local_sha256": "0bea9034a904127b850765a4fd77a9ea91cbd13e5002188858b0dc4cd02b6a95",
+    "deployed_sha256": "0bea9034a904127b850765a4fd77a9ea91cbd13e5002188858b0dc4cd02b6a95"
+  },
+  {
+    "path": "tools/recommendation_evidence.py",
+    "match": true,
+    "mtime": "2026-11-01T15:29:14.604997+00:00",
+    "local_sha256": "14f38b850106e851ffb2c0e6ea6b8088eeeae98a9afe1ddaf5870491a5456fb3",
+    "deployed_sha256": "14f38b850106e851ffb2c0e6ea6b8088eeeae98a9afe1ddaf5870491a5456fb3"
+  },
+  {
+    "path": "tools/schedule_tools.py",
+    "match": true,
+    "mtime": "2026-10-29T09:49:13.001258+00:00",
+    "local_sha256": "54caa2ae459a19cb30c17be2f859b16c2ca430777d0e00ca3bdae4e66b59f471",
+    "deployed_sha256": "54caa2ae459a19cb30c17be2f859b16c2ca430777d0e00ca3bdae4e66b59f471"
+  },
+  {
+    "path": "tools/selection_tools.py",
+    "match": true,
+    "mtime": "2026-10-27T16:27:40.694489+00:00",
+    "local_sha256": "05f34fc13c82dde7ee89ba0632bc19f632c73986fe167995ebc278adff71c475",
+    "deployed_sha256": "05f34fc13c82dde7ee89ba0632bc19f632c73986fe167995ebc278adff71c475"
+  },
+  {
+    "path": "utils/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "deployed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "utils/course_name.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "e106b1b4b57216af90058563b4e83a38144e55c92f2d2f6f6e632ee9483c95a6",
+    "deployed_sha256": "e106b1b4b57216af90058563b4e83a38144e55c92f2d2f6f6e632ee9483c95a6"
+  },
+  {
+    "path": "utils/course_periods.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "0716102f96e344ccf312c1e190ab2090bb782de81de73116f78bf4ee7fa6caea",
+    "deployed_sha256": "0716102f96e344ccf312c1e190ab2090bb782de81de73116f78bf4ee7fa6caea"
+  },
+  {
+    "path": "utils/gpa_calculator.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "c7b6b01feae84cad07a9db1dc0cff25687868af92318aee03ab51191c9ace3fb",
+    "deployed_sha256": "c7b6b01feae84cad07a9db1dc0cff25687868af92318aee03ab51191c9ace3fb"
+  },
+  {
+    "path": "utils/llm_client.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "fef8d4934c7019aaea36af0af364caac6c2a910c2d97bb440a356227c45b897e",
+    "deployed_sha256": "fef8d4934c7019aaea36af0af364caac6c2a910c2d97bb440a356227c45b897e"
+  },
+  {
+    "path": "utils/logger.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "8f78370e827c98842e420458ad4808aa2e01c69090801ad88c176dacc7ca000c",
+    "deployed_sha256": "8f78370e827c98842e420458ad4808aa2e01c69090801ad88c176dacc7ca000c"
+  },
+  {
+    "path": "utils/schedule_normalize.py",
+    "match": true,
+    "mtime": "2026-10-29T09:49:13.003258+00:00",
+    "local_sha256": "f33060be5a94e73fdfbe18a7086c948de3d1d7490b0e1d9dddd831f8e076bdd9",
+    "deployed_sha256": "f33060be5a94e73fdfbe18a7086c948de3d1d7490b0e1d9dddd831f8e076bdd9"
+  },
+  {
+    "path": "utils/schedule_parse.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "45ae8949a7527899e32b485a09a42f73d453cbfa2fca6e384376799c8186559c",
+    "deployed_sha256": "45ae8949a7527899e32b485a09a42f73d453cbfa2fca6e384376799c8186559c"
+  },
+  {
+    "path": "utils/semester_time.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "28f25cd1e5161c675c53c3c170423af00e34cbe263f419819ddd972c58da226e",
+    "deployed_sha256": "28f25cd1e5161c675c53c3c170423af00e34cbe263f419819ddd972c58da226e"
+  },
+  {
+    "path": "utils/teacher_name.py",
+    "match": true,
+    "mtime": "2026-09-29T14:38:38+00:00",
+    "local_sha256": "7ed9b72bcc1a5f29437eca3cc7122778711f38c59e36c4099fabeb9f0e1ee90d",
+    "deployed_sha256": "7ed9b72bcc1a5f29437eca3cc7122778711f38c59e36c4099fabeb9f0e1ee90d"
+  },
+  {
+    "path": "utils/time_parser.py",
+    "match": true,
+    "mtime": "2026-11-01T14:17:51.916134+00:00",
+    "local_sha256": "9eb2b39540fb79990c1b55b601260ceae64083b70632f66c9e7a99c01b513b82",
+    "deployed_sha256": "9eb2b39540fb79990c1b55b601260ceae64083b70632f66c9e7a99c01b513b82"
+  },
+  {
+    "path": "web-sidecar/package.json",
+    "match": true,
+    "mtime": "2026-10-28T00:34:35.779596+00:00",
+    "local_sha256": "ac4151b61f6d79d1d26c4a78e11351e0dc9cfaad2dca69dc0ac40f34333f5e89",
+    "deployed_sha256": "ac4151b61f6d79d1d26c4a78e11351e0dc9cfaad2dca69dc0ac40f34333f5e89"
+  },
+  {
+    "path": "web-sidecar/server.js",
+    "match": true,
+    "mtime": "2026-10-28T00:33:12.067077+00:00",
+    "local_sha256": "b0f5933e479933afc5f7d18e821cd11bf5996c6437e991a6fff6148041ed9ab9",
+    "deployed_sha256": "b0f5933e479933afc5f7d18e821cd11bf5996c6437e991a6fff6148041ed9ab9"
+  },
+  {
+    "path": "web-sidecar/src/app.js",
+    "match": true,
+    "mtime": "2026-10-28T00:33:12.066077+00:00",
+    "local_sha256": "e0980743654eee7e1d3fbde280383bf8133f9647d626aa48faff3c41bd7c8314",
+    "deployed_sha256": "e0980743654eee7e1d3fbde280383bf8133f9647d626aa48faff3c41bd7c8314"
+  },
+  {
+    "path": "web-sidecar/src/bounded-body.js",
+    "match": true,
+    "mtime": "2026-10-28T00:31:25.125284+00:00",
+    "local_sha256": "64914641ee800c374a0d23e0b2e7d026b87bb3f8ddea1463890a1c58421addbd",
+    "deployed_sha256": "64914641ee800c374a0d23e0b2e7d026b87bb3f8ddea1463890a1c58421addbd"
+  },
+  {
+    "path": "web-sidecar/src/content-task.js",
+    "match": true,
+    "mtime": "2026-10-28T00:33:27.495790+00:00",
+    "local_sha256": "4224078d8696d9c946af209ca1995ab430c74a97953f900559545584961e9861",
+    "deployed_sha256": "4224078d8696d9c946af209ca1995ab430c74a97953f900559545584961e9861"
+  },
+  {
+    "path": "web-sidecar/src/content-worker.js",
+    "match": true,
+    "mtime": "2026-10-28T00:34:46.826412+00:00",
+    "local_sha256": "c8b59ae252e6e3bc24cb45d46f1b3ef2c206881e4e5066d7728f0ffd0b63d753",
+    "deployed_sha256": "c8b59ae252e6e3bc24cb45d46f1b3ef2c206881e4e5066d7728f0ffd0b63d753"
+  },
+  {
+    "path": "web-sidecar/src/fetch-error.js",
+    "match": true,
+    "mtime": "2026-10-28T00:31:25.124284+00:00",
+    "local_sha256": "f77efb77dcd4b586dfd6f1b65a4d0d6797e732c09c128b9ab440f0cf3369658c",
+    "deployed_sha256": "f77efb77dcd4b586dfd6f1b65a4d0d6797e732c09c128b9ab440f0cf3369658c"
+  },
+  {
+    "path": "web-sidecar/src/fetch.js",
+    "match": true,
+    "mtime": "2026-10-28T00:34:46.827412+00:00",
+    "local_sha256": "4af64b1fad4e8cfc89a9054603e790c3a6e370a48fe44615566ea06b85f1a59c",
+    "deployed_sha256": "4af64b1fad4e8cfc89a9054603e790c3a6e370a48fe44615566ea06b85f1a59c"
+  },
+  {
+    "path": "web-sidecar/src/network.js",
+    "match": true,
+    "mtime": "2026-10-28T00:34:46.824412+00:00",
+    "local_sha256": "e077d6abd6e371907e002878c22c75ca9749abad54c61d07374a081ccdaf4863",
+    "deployed_sha256": "e077d6abd6e371907e002878c22c75ca9749abad54c61d07374a081ccdaf4863"
+  },
+  {
+    "path": "web-sidecar/src/robots.js",
+    "match": true,
+    "mtime": "2026-10-28T00:31:25.126284+00:00",
+    "local_sha256": "afb702f97770c6a1d44cc94075d48e36ea02398244372e1464874d594420eecd",
+    "deployed_sha256": "afb702f97770c6a1d44cc94075d48e36ea02398244372e1464874d594420eecd"
+  },
+  {
+    "path": "web-sidecar/src/search.js",
+    "match": true,
+    "mtime": "2026-10-28T00:42:14.796267+00:00",
+    "local_sha256": "a1a0bbde07a4f31fac132d47c92ced491d783af673f30f41aab70e049816051b",
+    "deployed_sha256": "a1a0bbde07a4f31fac132d47c92ced491d783af673f30f41aab70e049816051b"
+  },
+  {
+    "path": "xiaowo_web/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "c10717e2e877f9b66abac3a0b9590f30dac078a5a9f437f8d812ee2bfaa00042",
+    "deployed_sha256": "c10717e2e877f9b66abac3a0b9590f30dac078a5a9f437f8d812ee2bfaa00042"
+  },
+  {
+    "path": "xiaowo_web/__main__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "474c316277b7ea6a97b3f4f970eafb13b39a8c5adf9e4c465cac042074708081",
+    "deployed_sha256": "474c316277b7ea6a97b3f4f970eafb13b39a8c5adf9e4c465cac042074708081"
+  },
+  {
+    "path": "xiaowo_web/academic/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "9ff0cf51017ce608448ce9452f15e8eff979fb8d6623c8e30d8a93fa59f98556",
+    "deployed_sha256": "9ff0cf51017ce608448ce9452f15e8eff979fb8d6623c8e30d8a93fa59f98556"
+  },
+  {
+    "path": "xiaowo_web/academic/service.py",
+    "match": true,
+    "mtime": "2026-10-29T09:49:13.005258+00:00",
+    "local_sha256": "5f6033c071b65a49007cb2e695631dbe3d1ff75d52fa34b796a95b65c568b08c",
+    "deployed_sha256": "5f6033c071b65a49007cb2e695631dbe3d1ff75d52fa34b796a95b65c568b08c"
+  },
+  {
+    "path": "xiaowo_web/academic/young.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.642382+00:00",
+    "local_sha256": "9b9cfdbc9a2b2f19dd4f0620a3c3ff7cfc9e47ad6950ce3ec1a35dd87cb98f09",
+    "deployed_sha256": "9b9cfdbc9a2b2f19dd4f0620a3c3ff7cfc9e47ad6950ce3ec1a35dd87cb98f09"
+  },
+  {
+    "path": "xiaowo_web/api/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "61506c920fcc7617a0ed17d6d74ce7fbb1ef777f664b5484c7d59886734bf6be",
+    "deployed_sha256": "61506c920fcc7617a0ed17d6d74ce7fbb1ef777f664b5484c7d59886734bf6be"
+  },
+  {
+    "path": "xiaowo_web/api/dependencies.py",
+    "match": true,
+    "mtime": "2026-11-05T15:29:40.806729+00:00",
+    "local_sha256": "bd25b1d4df981ca64fe1166c2a3ad6a67bafde58e1d908df8a02fa1c2d72a6d0",
+    "deployed_sha256": "bd25b1d4df981ca64fe1166c2a3ad6a67bafde58e1d908df8a02fa1c2d72a6d0"
+  },
+  {
+    "path": "xiaowo_web/api/pagination.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "2e22eec6bffbf4b1525021fe71e81fd69a39b759fd1b342079051eb40f63dfc2",
+    "deployed_sha256": "2e22eec6bffbf4b1525021fe71e81fd69a39b759fd1b342079051eb40f63dfc2"
+  },
+  {
+    "path": "xiaowo_web/api/routers/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "e09de134e19725ae472d6e764d2530ba99148e2cf6ae676013fc8f9930221ce9",
+    "deployed_sha256": "e09de134e19725ae472d6e764d2530ba99148e2cf6ae676013fc8f9930221ce9"
+  },
+  {
+    "path": "xiaowo_web/api/routers/academic.py",
+    "match": true,
+    "mtime": "2026-10-29T09:49:13.008258+00:00",
+    "local_sha256": "08a49a5a8ab82890c7128480ff6cfb65900bee69f6fe04c0ee5b0693b08da39d",
+    "deployed_sha256": "08a49a5a8ab82890c7128480ff6cfb65900bee69f6fe04c0ee5b0693b08da39d"
+  },
+  {
+    "path": "xiaowo_web/api/routers/admin.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "c0c05ecb98946cc8c567b184e3ef8b0bc426779eaeb7bcfb79ff8f7a824ae5cc",
+    "deployed_sha256": "c0c05ecb98946cc8c567b184e3ef8b0bc426779eaeb7bcfb79ff8f7a824ae5cc"
+  },
+  {
+    "path": "xiaowo_web/api/routers/auth.py",
+    "match": true,
+    "mtime": "2026-11-05T15:29:40.796729+00:00",
+    "local_sha256": "8b473aa0c22a24f83c1e092d439b1ba8ff114832ee0abd46c135016f7ad63b71",
+    "deployed_sha256": "8b473aa0c22a24f83c1e092d439b1ba8ff114832ee0abd46c135016f7ad63b71"
+  },
+  {
+    "path": "xiaowo_web/api/routers/campus.py",
+    "match": true,
+    "mtime": "2026-11-05T14:18:14.931384+00:00",
+    "local_sha256": "6d5093256fcc26634a54d69e01ada831f7e200309e31dacdcb33dc8a391ba8d7",
+    "deployed_sha256": "6d5093256fcc26634a54d69e01ada831f7e200309e31dacdcb33dc8a391ba8d7"
+  },
+  {
+    "path": "xiaowo_web/api/routers/chat.py",
+    "match": true,
+    "mtime": "2026-10-24T15:12:02+00:00",
+    "local_sha256": "d5b18edbd0c13d2fc9cbfdf803950ee0c99d31aeb765a0c6905e16cbdc3dad7b",
+    "deployed_sha256": "d5b18edbd0c13d2fc9cbfdf803950ee0c99d31aeb765a0c6905e16cbdc3dad7b"
+  },
+  {
+    "path": "xiaowo_web/api/routers/conversations.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.661383+00:00",
+    "local_sha256": "8e9bc97efd0a32b88ba8ff09826aa328b9bfd74e3e135d2909ca3ab43da0fd25",
+    "deployed_sha256": "8e9bc97efd0a32b88ba8ff09826aa328b9bfd74e3e135d2909ca3ab43da0fd25"
+  },
+  {
+    "path": "xiaowo_web/api/routers/data.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.665383+00:00",
+    "local_sha256": "c93fda30896fa66314a69fb3d4387515494c327534898ac0188bfa86e1716975",
+    "deployed_sha256": "c93fda30896fa66314a69fb3d4387515494c327534898ac0188bfa86e1716975"
+  },
+  {
+    "path": "xiaowo_web/api/routers/feedback.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "a18d29c9145750f9050e44616c412e42b8ef3b5ff17cf5b9d6a055132b6584c6",
+    "deployed_sha256": "a18d29c9145750f9050e44616c412e42b8ef3b5ff17cf5b9d6a055132b6584c6"
+  },
+  {
+    "path": "xiaowo_web/api/routers/mobile_auth.py",
+    "match": true,
+    "mtime": "2026-11-01T16:52:14.765526+00:00",
+    "local_sha256": "931a42fc2939e9542844295e62dde1b7f3e14fc42fdca33868d8102b9c68e92a",
+    "deployed_sha256": "931a42fc2939e9542844295e62dde1b7f3e14fc42fdca33868d8102b9c68e92a"
+  },
+  {
+    "path": "xiaowo_web/api/routers/review.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "d458254627665acd050040f4c7260c5055578159d35bfa84ce399abfa6411f93",
+    "deployed_sha256": "d458254627665acd050040f4c7260c5055578159d35bfa84ce399abfa6411f93"
+  },
+  {
+    "path": "xiaowo_web/api/routers/system.py",
+    "match": true,
+    "mtime": "2026-11-05T15:29:40.799729+00:00",
+    "local_sha256": "80861ec687ccc3c6e66cbe49bac4d29cfff92f7d5f7ece129db4eb1b658731af",
+    "deployed_sha256": "80861ec687ccc3c6e66cbe49bac4d29cfff92f7d5f7ece129db4eb1b658731af"
+  },
+  {
+    "path": "xiaowo_web/api/schemas.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "c8503086a8e688395ca8df9baa16b2603bcab0f7e4ae0d218157db66f239f4f9",
+    "deployed_sha256": "c8503086a8e688395ca8df9baa16b2603bcab0f7e4ae0d218157db66f239f4f9"
+  },
+  {
+    "path": "xiaowo_web/auth/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "a53a87aa683ed029f514beac226bfb33951d774cbd283c7362d95a12a80af899",
+    "deployed_sha256": "a53a87aa683ed029f514beac226bfb33951d774cbd283c7362d95a12a80af899"
+  },
+  {
+    "path": "xiaowo_web/auth/cas.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "82bc0221ab71f614f5c975acb45ad7305dc9d30e76973298118149ac35616477",
+    "deployed_sha256": "82bc0221ab71f614f5c975acb45ad7305dc9d30e76973298118149ac35616477"
+  },
+  {
+    "path": "xiaowo_web/auth/mobile.py",
+    "match": true,
+    "mtime": "2026-11-01T16:52:14.766526+00:00",
+    "local_sha256": "cfabba022a4325f97b936eb8a268092eb29b46c0e65f9e1ba6708f9d988e84a9",
+    "deployed_sha256": "cfabba022a4325f97b936eb8a268092eb29b46c0e65f9e1ba6708f9d988e84a9"
+  },
+  {
+    "path": "xiaowo_web/auth/mobile_connections.py",
+    "match": true,
+    "mtime": "2026-11-01T16:52:14.766526+00:00",
+    "local_sha256": "af0c057dc57d2fc1a1deff3a156218aa432f90d1b5ff5ce55668451b98391302",
+    "deployed_sha256": "af0c057dc57d2fc1a1deff3a156218aa432f90d1b5ff5ce55668451b98391302"
+  },
+  {
+    "path": "xiaowo_web/auth/mobile_sessions.py",
+    "match": true,
+    "mtime": "2026-11-01T16:52:14.766526+00:00",
+    "local_sha256": "c09cad98eb17fdb312ae1d8028872dfc40382f8bbaee3f80bc781a57bd2d0474",
+    "deployed_sha256": "c09cad98eb17fdb312ae1d8028872dfc40382f8bbaee3f80bc781a57bd2d0474"
+  },
+  {
+    "path": "xiaowo_web/auth/models.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "9f317a90a44504b52241018e901cea6f3c35aa80b2e3e5f3b71919478c777a8a",
+    "deployed_sha256": "9f317a90a44504b52241018e901cea6f3c35aa80b2e3e5f3b71919478c777a8a"
+  },
+  {
+    "path": "xiaowo_web/auth/service.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "e72d6598f13e83702159832fa5737340dda55b6721196723b4a9a67e0b78f06a",
+    "deployed_sha256": "e72d6598f13e83702159832fa5737340dda55b6721196723b4a9a67e0b78f06a"
+  },
+  {
+    "path": "xiaowo_web/campus/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "b281631d127a115fcc9fe781f2f357f12af3410202524df3556bbe77a263ceda",
+    "deployed_sha256": "b281631d127a115fcc9fe781f2f357f12af3410202524df3556bbe77a263ceda"
+  },
+  {
+    "path": "xiaowo_web/campus/demo.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "0a9a79ddc5ba13ebafe5f869711d864f9030222920a9bc6b5c659d8a138448ca",
+    "deployed_sha256": "0a9a79ddc5ba13ebafe5f869711d864f9030222920a9bc6b5c659d8a138448ca"
+  },
+  {
+    "path": "xiaowo_web/campus/service.py",
+    "match": true,
+    "mtime": "2026-11-06T16:11:06.797630+00:00",
+    "local_sha256": "9de0b12e06fef17030374661226886e2e9f5bdbc6fe459b24506b2163ed0b504",
+    "deployed_sha256": "9de0b12e06fef17030374661226886e2e9f5bdbc6fe459b24506b2163ed0b504"
+  },
+  {
+    "path": "xiaowo_web/campus/tool_store.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "55107684bc4519917e30298161267dee441efae520cc89242bc5fa5949c9b336",
+    "deployed_sha256": "55107684bc4519917e30298161267dee441efae520cc89242bc5fa5949c9b336"
+  },
+  {
+    "path": "xiaowo_web/chat/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "8147e3d5df0164f500ff230f4176e1fad5436deac8f42cd9a8dc923978790000",
+    "deployed_sha256": "8147e3d5df0164f500ff230f4176e1fad5436deac8f42cd9a8dc923978790000"
+  },
+  {
+    "path": "xiaowo_web/chat/cache_policy.py",
+    "match": true,
+    "mtime": "2026-10-29T11:26:24.703860+00:00",
+    "local_sha256": "0fb11a8c76716ca1b324630b042f4570710dd0ad7b0a51316a0f52d56f3a1413",
+    "deployed_sha256": "0fb11a8c76716ca1b324630b042f4570710dd0ad7b0a51316a0f52d56f3a1413"
+  },
+  {
+    "path": "xiaowo_web/chat/diagnostics.py",
+    "match": true,
+    "mtime": "2026-11-10T14:11:30.729085+00:00",
+    "local_sha256": "3953c2bbb53399946c58bf53aed335c98a02beb9f5516e5cae4d025cf30761b2",
+    "deployed_sha256": "3953c2bbb53399946c58bf53aed335c98a02beb9f5516e5cae4d025cf30761b2"
+  },
+  {
+    "path": "xiaowo_web/chat/history_context.py",
+    "match": true,
+    "mtime": "2026-10-29T11:26:24.699860+00:00",
+    "local_sha256": "e92d8ee371b9842c320033cec9050adeb45035e2a8a3c81b06c42ee83e0db00a",
+    "deployed_sha256": "e92d8ee371b9842c320033cec9050adeb45035e2a8a3c81b06c42ee83e0db00a"
+  },
+  {
+    "path": "xiaowo_web/chat/manager.py",
+    "match": true,
+    "mtime": "2026-11-10T14:48:00.167815+00:00",
+    "local_sha256": "050f4d5765d6f073107fbb40dab624e8ecccb925e9905a3aeebacf958abece35",
+    "deployed_sha256": "050f4d5765d6f073107fbb40dab624e8ecccb925e9905a3aeebacf958abece35"
+  },
+  {
+    "path": "xiaowo_web/chat/models.py",
+    "match": true,
+    "mtime": "2026-10-29T11:26:24.706860+00:00",
+    "local_sha256": "4cef99dbf80d319693dc401df11588f1a33cb4bc1b1e46183c303d43dd6a3373",
+    "deployed_sha256": "4cef99dbf80d319693dc401df11588f1a33cb4bc1b1e46183c303d43dd6a3373"
+  },
+  {
+    "path": "xiaowo_web/chat/privacy.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.692383+00:00",
+    "local_sha256": "3c8b8e41f592f520b42cb7dd10386b660977bcc3e0c8624011845cd356dbab48",
+    "deployed_sha256": "3c8b8e41f592f520b42cb7dd10386b660977bcc3e0c8624011845cd356dbab48"
+  },
+  {
+    "path": "xiaowo_web/chat/runner.py",
+    "match": true,
+    "mtime": "2026-11-10T14:48:00.163815+00:00",
+    "local_sha256": "4c68fae7047ec90d771796c9dd0505b547bf52a97e911ac59972a5c71adcfb35",
+    "deployed_sha256": "4c68fae7047ec90d771796c9dd0505b547bf52a97e911ac59972a5c71adcfb35"
+  },
+  {
+    "path": "xiaowo_web/errors.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "329b62acb8229f52bd7f86d62e2bcf33879f57edf878372518c972934028c9c2",
+    "deployed_sha256": "329b62acb8229f52bd7f86d62e2bcf33879f57edf878372518c972934028c9c2"
+  },
+  {
+    "path": "xiaowo_web/evidence/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "ca9756d557f6911cf7afb699fc3eb0a61f11bd09688063a227984471a0d23f3d",
+    "deployed_sha256": "ca9756d557f6911cf7afb699fc3eb0a61f11bd09688063a227984471a0d23f3d"
+  },
+  {
+    "path": "xiaowo_web/evidence/clients.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "9c848bfc7c9c98e2178cad53d68f692bd825c51b0d22d2b5311c12066a3999b4",
+    "deployed_sha256": "9c848bfc7c9c98e2178cad53d68f692bd825c51b0d22d2b5311c12066a3999b4"
+  },
+  {
+    "path": "xiaowo_web/evidence/compose.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "fad609427776866120a349010f918219d5428bdfd63299764f5931b8f328c587",
+    "deployed_sha256": "fad609427776866120a349010f918219d5428bdfd63299764f5931b8f328c587"
+  },
+  {
+    "path": "xiaowo_web/evidence/excerpts.py",
+    "match": true,
+    "mtime": "2026-11-10T14:48:00.152815+00:00",
+    "local_sha256": "960672e6ef97e3c923ad868dbde9bb07fc85149345d3bcb9bcb154a0fefffa18",
+    "deployed_sha256": "960672e6ef97e3c923ad868dbde9bb07fc85149345d3bcb9bcb154a0fefffa18"
+  },
+  {
+    "path": "xiaowo_web/evidence/extractor.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "18e2376c2f66e085645e0e19d17af4f5e344e442c9e40042cf9e04f6af52b9fb",
+    "deployed_sha256": "18e2376c2f66e085645e0e19d17af4f5e344e442c9e40042cf9e04f6af52b9fb"
+  },
+  {
+    "path": "xiaowo_web/evidence/gate.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.700383+00:00",
+    "local_sha256": "b04ac09cfb9134b43d97896b42b74fd80dfe922dc58a1683c845d58f340b1363",
+    "deployed_sha256": "b04ac09cfb9134b43d97896b42b74fd80dfe922dc58a1683c845d58f340b1363"
+  },
+  {
+    "path": "xiaowo_web/evidence/models.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "7741e6f2e6d903f600ab1ab3b4086e4b3004b57baeaa1040a6884407373f1e57",
+    "deployed_sha256": "7741e6f2e6d903f600ab1ab3b4086e4b3004b57baeaa1040a6884407373f1e57"
+  },
+  {
+    "path": "xiaowo_web/evidence/pipeline.py",
+    "match": true,
+    "mtime": "2026-11-10T14:48:00.155815+00:00",
+    "local_sha256": "5a52ed2ea56fd31719c8c10f554b6c4495e5ce99cf68cece0863502d613d812e",
+    "deployed_sha256": "5a52ed2ea56fd31719c8c10f554b6c4495e5ce99cf68cece0863502d613d812e"
+  },
+  {
+    "path": "xiaowo_web/evidence/privacy.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.708383+00:00",
+    "local_sha256": "4f36f5eb67de99fbe2e4ea441b756ca809c68e4c73010e7395f7e181e52b9323",
+    "deployed_sha256": "4f36f5eb67de99fbe2e4ea441b756ca809c68e4c73010e7395f7e181e52b9323"
+  },
+  {
+    "path": "xiaowo_web/evidence/rewrite.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "1b2b30d9ae2f552da69065f5d8c1a7e4774c1d01cf06d2afda75af1a0c45e38c",
+    "deployed_sha256": "1b2b30d9ae2f552da69065f5d8c1a7e4774c1d01cf06d2afda75af1a0c45e38c"
+  },
+  {
+    "path": "xiaowo_web/evidence/runner.py",
+    "match": true,
+    "mtime": "2026-11-10T14:11:30.729085+00:00",
+    "local_sha256": "45c98df6f7582b8599383a9515f668b218afb3dc15e51debc3f3fc51f7be6aa8",
+    "deployed_sha256": "45c98df6f7582b8599383a9515f668b218afb3dc15e51debc3f3fc51f7be6aa8"
+  },
+  {
+    "path": "xiaowo_web/evidence/shadow.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "da94e55329bf1d1456dd7447b74f2c0f72a2312daae290ae5312c79c8d65ce8c",
+    "deployed_sha256": "da94e55329bf1d1456dd7447b74f2c0f72a2312daae290ae5312c79c8d65ce8c"
+  },
+  {
+    "path": "xiaowo_web/evidence/sidecar_client.py",
+    "match": true,
+    "mtime": "2026-10-28T00:33:56.816263+00:00",
+    "local_sha256": "cbd77bbd9beaab671dd4b6a56f8a0b084a82daaa11547833f58592ab382aa5b9",
+    "deployed_sha256": "cbd77bbd9beaab671dd4b6a56f8a0b084a82daaa11547833f58592ab382aa5b9"
+  },
+  {
+    "path": "xiaowo_web/evidence/trust.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "7d1613b82c5549a7db4b7c5977ea06bf6c7687d694f4ee9e3e787d20c3d002f7",
+    "deployed_sha256": "7d1613b82c5549a7db4b7c5977ea06bf6c7687d694f4ee9e3e787d20c3d002f7"
+  },
+  {
+    "path": "xiaowo_web/evidence/url_security.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "ed40d3fa039ff8d77515dc673122ad07585eec7d99036ae532c5e672d5f785b8",
+    "deployed_sha256": "ed40d3fa039ff8d77515dc673122ad07585eec7d99036ae532c5e672d5f785b8"
+  },
+  {
+    "path": "xiaowo_web/evidence/wechat.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "94e938a623bd78e5f1da3473d06420b2682d4a6791bd7318704413c4a501409b",
+    "deployed_sha256": "94e938a623bd78e5f1da3473d06420b2682d4a6791bd7318704413c4a501409b"
+  },
+  {
+    "path": "xiaowo_web/feedback_triage.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "f251048ee21941a97acc8b5eccd6285eb77eab20dec2445569df91b91ade4d15",
+    "deployed_sha256": "f251048ee21941a97acc8b5eccd6285eb77eab20dec2445569df91b91ade4d15"
+  },
+  {
+    "path": "xiaowo_web/knowledge/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "3a8023ce5b62e14d2ffa673b0ab8999f6034db45f660c22db11de87095117afe",
+    "deployed_sha256": "3a8023ce5b62e14d2ffa673b0ab8999f6034db45f660c22db11de87095117afe"
+  },
+  {
+    "path": "xiaowo_web/knowledge/approved.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "0aadb42bf4d00c0ce454cf8e0fec1e0d8e237b8c3c4c52327b81298aab043bc9",
+    "deployed_sha256": "0aadb42bf4d00c0ce454cf8e0fec1e0d8e237b8c3c4c52327b81298aab043bc9"
+  },
+  {
+    "path": "xiaowo_web/knowledge/semantic_cache.py",
+    "match": true,
+    "mtime": "2026-10-27T16:20:06.554131+00:00",
+    "local_sha256": "20712afe6f87604a923177bcf9d45782466bc8902a6acb372847b70f90635df8",
+    "deployed_sha256": "20712afe6f87604a923177bcf9d45782466bc8902a6acb372847b70f90635df8"
+  },
+  {
+    "path": "xiaowo_web/main.py",
+    "match": true,
+    "mtime": "2026-11-05T15:29:40.809729+00:00",
+    "local_sha256": "c523c1a207ee1c42ca1f1183e78023eb22f2d4c132b1c708cbe91ebf5bd16128",
+    "deployed_sha256": "c523c1a207ee1c42ca1f1183e78023eb22f2d4c132b1c708cbe91ebf5bd16128"
+  },
+  {
+    "path": "xiaowo_web/privacy_patterns.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "36cfa57283d9cbf84d25ec85486cfdfc2da207684a0e6dcd96f8b2f2435b340d",
+    "deployed_sha256": "36cfa57283d9cbf84d25ec85486cfdfc2da207684a0e6dcd96f8b2f2435b340d"
+  },
+  {
+    "path": "xiaowo_web/review/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "645e2556cb9b6edbfc628576dd8e68e7121cbe23cc588222b3a55a0138bd624c",
+    "deployed_sha256": "645e2556cb9b6edbfc628576dd8e68e7121cbe23cc588222b3a55a0138bd624c"
+  },
+  {
+    "path": "xiaowo_web/review/demo.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "87af83d82ea25f308c9ebeb3455e53b529177445629b9d994693fed4b9c02b63",
+    "deployed_sha256": "87af83d82ea25f308c9ebeb3455e53b529177445629b9d994693fed4b9c02b63"
+  },
+  {
+    "path": "xiaowo_web/review/publisher.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "295e18da3edcbfb4d1e560855ff97dd3954e8f752baa3fc2e01e240d64268060",
+    "deployed_sha256": "295e18da3edcbfb4d1e560855ff97dd3954e8f752baa3fc2e01e240d64268060"
+  },
+  {
+    "path": "xiaowo_web/review/sink.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "0af05218e0a910e7f0359987e4f03e03d3dc09fd0aec6ef1ec0cbfae729dd2ab",
+    "deployed_sha256": "0af05218e0a910e7f0359987e4f03e03d3dc09fd0aec6ef1ec0cbfae729dd2ab"
+  },
+  {
+    "path": "xiaowo_web/review/store.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "8a9d22340ccee26314434538ecaf8efd45b615a5dd922a61d329b2c06c2aa866",
+    "deployed_sha256": "8a9d22340ccee26314434538ecaf8efd45b615a5dd922a61d329b2c06c2aa866"
+  },
+  {
+    "path": "xiaowo_web/review/trust_proposals.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "a0204774e63fccf64da4fd71e10cc4348ee994b7c39360d7077f79fc249dff9f",
+    "deployed_sha256": "a0204774e63fccf64da4fd71e10cc4348ee994b7c39360d7077f79fc249dff9f"
+  },
+  {
+    "path": "xiaowo_web/settings.py",
+    "match": true,
+    "mtime": "2026-11-05T15:29:40.802729+00:00",
+    "local_sha256": "88e06573a0ce188816e0f86b24a7cb8ca1a1ceb241f62f9e3bda12a63878034a",
+    "deployed_sha256": "88e06573a0ce188816e0f86b24a7cb8ca1a1ceb241f62f9e3bda12a63878034a"
+  },
+  {
+    "path": "xiaowo_web/storage/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "5e599501026dc6e6d551b52659ace58a7d3b5b75948e14e746e08e18392223a2",
+    "deployed_sha256": "5e599501026dc6e6d551b52659ace58a7d3b5b75948e14e746e08e18392223a2"
+  },
+  {
+    "path": "xiaowo_web/storage/cipher.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "1ad607a4fd9dd9fc804722fa457469c2006bf70b12dafa6c40a2a21268f88607",
+    "deployed_sha256": "1ad607a4fd9dd9fc804722fa457469c2006bf70b12dafa6c40a2a21268f88607"
+  },
+  {
+    "path": "xiaowo_web/storage/web_store.py",
+    "match": true,
+    "mtime": "2026-10-29T03:40:04.728384+00:00",
+    "local_sha256": "3a28c45aea9df71076a5472250964835e9fe2678ab3904f53ae0048157efe54b",
+    "deployed_sha256": "3a28c45aea9df71076a5472250964835e9fe2678ab3904f53ae0048157efe54b"
+  },
+  {
+    "path": "xiaowo_web/worker/__init__.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "8624485f56ce5bb178364485b24e271c0f242584b6d8c5b3ea6422c5b1b0b243",
+    "deployed_sha256": "8624485f56ce5bb178364485b24e271c0f242584b6d8c5b3ea6422c5b1b0b243"
+  },
+  {
+    "path": "xiaowo_web/worker/__main__.py",
+    "match": true,
+    "mtime": "2026-10-28T00:31:13.525551+00:00",
+    "local_sha256": "2ea092f7fdb1952b9afa50ba62aecc5be1e6d44ffe558a614d6ab4032c203d67",
+    "deployed_sha256": "2ea092f7fdb1952b9afa50ba62aecc5be1e6d44ffe558a614d6ab4032c203d67"
+  },
+  {
+    "path": "xiaowo_web/worker/ingestion.py",
+    "match": true,
+    "mtime": "2026-09-29T12:57:51+00:00",
+    "local_sha256": "0812680454343d859a612b11288e2a7aaee471c6f583694d345d10af95541ee3",
+    "deployed_sha256": "0812680454343d859a612b11288e2a7aaee471c6f583694d345d10af95541ee3"
+  },
+  {
+    "path": "xiaowo_web/worker/pre_review.py",
+    "match": true,
+    "mtime": "2026-09-29T12:57:51+00:00",
+    "local_sha256": "8f9db8675d62ef52ef637e222181f275e9d67d7176d3aabbd28ca79b49a57ccb",
+    "deployed_sha256": "8f9db8675d62ef52ef637e222181f275e9d67d7176d3aabbd28ca79b49a57ccb"
+  },
+  {
+    "path": "xiaowo_web/worker/refetch.py",
+    "match": true,
+    "mtime": "2026-09-18T08:42:14+00:00",
+    "local_sha256": "6eeec7c306e0b157b89deeb603351e09203a5e89ec78d27565545eb0b8e279b7",
+    "deployed_sha256": "6eeec7c306e0b157b89deeb603351e09203a5e89ec78d27565545eb0b8e279b7"
+  },
+  {
+    "path": "config.py",
+    "match": true,
+    "mtime": "2026-10-26T04:52:58+00:00",
+    "local_sha256": "141b90bf9e300d0c464ceeadd34c36d061d7135a1891998eff6d18c094244855",
+    "deployed_sha256": "141b90bf9e300d0c464ceeadd34c36d061d7135a1891998eff6d18c094244855"
+  },
+  {
+    "path": "requirements.txt",
+    "match": true,
+    "mtime": "2026-10-24T15:08:15+00:00",
+    "local_sha256": "19e51b0ee84015d36acc50c9a863e0bbe185a02f30cbab9baed6c6df9a3f8674",
+    "deployed_sha256": "19e51b0ee84015d36acc50c9a863e0bbe185a02f30cbab9baed6c6df9a3f8674"
+  },
+  {
+    "path": "requirements.lock.txt",
+    "match": true,
+    "mtime": "2026-08-25T02:55:04+00:00",
+    "local_sha256": "011e7fa4c92af26386d508f414974cb90ec10e11bb59e1752ed31678e32bb2fa",
+    "deployed_sha256": "011e7fa4c92af26386d508f414974cb90ec10e11bb59e1752ed31678e32bb2fa"
+  }
+]

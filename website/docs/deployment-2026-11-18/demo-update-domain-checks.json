@@ -1,0 +1,72 @@
+{
+  "checked_at": "2026-11-18T05:16:56.747039+00:00",
+  "release_id": "website-20261118T051602Z",
+  "tls_verification": "enabled; ASCII SNI and certificate names are unchanged",
+  "checks": [
+    {
+      "protocol": "http",
+      "host": "xn--fiqy8y78zk5k.com",
+      "status": 308,
+      "sha256": "28da607988b832b48dac9f539ac377f7e06baa161155b17371ff8cb1ad5be0bc",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "https",
+      "host": "xn--fiqy8y78zk5k.com",
+      "status": 200,
+      "sha256": "79a67ea9a6596464f7bec8bc8030aa2fd0286e85d9dfc8c8c9a8f5e8508f1a2c",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "http",
+      "host": "中科奶蛙.com",
+      "status": 308,
+      "sha256": "28da607988b832b48dac9f539ac377f7e06baa161155b17371ff8cb1ad5be0bc",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "https",
+      "host": "中科奶蛙.com",
+      "status": 200,
+      "sha256": "79a67ea9a6596464f7bec8bc8030aa2fd0286e85d9dfc8c8c9a8f5e8508f1a2c",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "http",
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "status": 308,
+      "sha256": "28da607988b832b48dac9f539ac377f7e06baa161155b17371ff8cb1ad5be0bc",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "https",
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "status": 200,
+      "sha256": "79a67ea9a6596464f7bec8bc8030aa2fd0286e85d9dfc8c8c9a8f5e8508f1a2c",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "http",
+      "host": "www.中科奶蛙.com",
+      "status": 308,
+      "sha256": "28da607988b832b48dac9f539ac377f7e06baa161155b17371ff8cb1ad5be0bc",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "https",
+      "host": "www.中科奶蛙.com",
+      "status": 200,
+      "sha256": "79a67ea9a6596464f7bec8bc8030aa2fd0286e85d9dfc8c8c9a8f5e8508f1a2c",
+      "passed": true,
+      "error": ""
+    }
+  ],
+  "passed": true
+}

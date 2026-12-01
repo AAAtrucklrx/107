@@ -1,0 +1,595 @@
+{
+  "release_id": "website-20261118T051602Z",
+  "checked_at": "2026-11-18T05:17:02.915811+00:00",
+  "checks": [
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/",
+      "status": 200,
+      "bytes": 837,
+      "sha256": "79a67ea9a6596464f7bec8bc8030aa2fd0286e85d9dfc8c8c9a8f5e8508f1a2c"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/privacy.html",
+      "status": 200,
+      "bytes": 10754,
+      "sha256": "e58e77f6fa2f793d52ba7ec74d83dc7438cdb76618ada7c23b3e2f7d1d6df461"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-course-detail.webp",
+      "status": 200,
+      "bytes": 29782,
+      "sha256": "4d7e44ded12542a9daa031116d011f548b47c2e9e171cf5676d9cfda36cbc00e"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-courses.webp",
+      "status": 200,
+      "bytes": 36902,
+      "sha256": "1d125ff739e1ef34c593361d86e596c9ccae1868afb8b1d191a52f9fd4b88126"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-day.webp",
+      "status": 200,
+      "bytes": 41548,
+      "sha256": "0db3f8481b3b4e0f7f4e06d3279212fe9123d1444856218220b68c5e40978564"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-grade-stats.webp",
+      "status": 200,
+      "bytes": 40518,
+      "sha256": "8a0cfd9990cf21dc16c0cb3e8752644028a430f4d2a57b89fe547a2be10b0ece"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-grades.webp",
+      "status": 200,
+      "bytes": 40236,
+      "sha256": "a00f77d481d98a6d37267fd2c6552e0e1471110c8b5679bd946b251796ff1333"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-overview.webp",
+      "status": 200,
+      "bytes": 44066,
+      "sha256": "06f65c4f09af6c02ec6dd52146d00b72a8bba3d3859a985e2c4aa78035a20e2c"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-program.webp",
+      "status": 200,
+      "bytes": 43282,
+      "sha256": "91ea05f372ca3a864ef375efb8a3c69adb287a7aff7b56acd9b66274458cc344"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/activities-categories.webp",
+      "status": 200,
+      "bytes": 36842,
+      "sha256": "e44e0afad93fa081509a9ed78815d300bc9fc71d4cd7b031474c5318200b100a"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/activities-list.webp",
+      "status": 200,
+      "bytes": 35490,
+      "sha256": "d71381efe03ae0809e7cec51f4f5f72cc8758b4cda74747432a767cd167f919d"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/activities-overview.webp",
+      "status": 200,
+      "bytes": 38078,
+      "sha256": "d62cdf4974db7e97eb574004031be4d2fb464088aca16c626f5c6b95f9178386"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/activities-progress.webp",
+      "status": 200,
+      "bytes": 36798,
+      "sha256": "ddad89130fa248f6c0df13052e023d040852d283bcf562f424577c754df9759f"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/chat-current.webp",
+      "status": 200,
+      "bytes": 49220,
+      "sha256": "1ae67a68392df9de5ac2eb13ff361b9339f94133f79a1aed043003300dbcff27"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/chat-schedule-answer.webp",
+      "status": 200,
+      "bytes": 50254,
+      "sha256": "9181ce6aef5d3ea228f8442fbc609c6cb8d0a0a21248d27dd50ae357840e6527"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/chat-sources.webp",
+      "status": 200,
+      "bytes": 52860,
+      "sha256": "017c09a8da5ec613a5d01c4b8d334fbb612a2de7482a16d1090666d86550e56b"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/chat-table.webp",
+      "status": 200,
+      "bytes": 30374,
+      "sha256": "31ab3eeb446000cd72f8d56554474385cb3f9b0ccc6014cab66ecd241a585950"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/pet-companion.webp",
+      "status": 200,
+      "bytes": 50462,
+      "sha256": "f8070b4ce651988242602a467fcd5bea81a7ef507efab768ff011b81af39f035"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/pet-menu.webp",
+      "status": 200,
+      "bytes": 46952,
+      "sha256": "bc0f59d04440871e0170de38d2247e5012966d54dbb9710faa4ef1f8ea33b69b"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/pet-settings.webp",
+      "status": 200,
+      "bytes": 45520,
+      "sha256": "ca918624070a6eeef5b2e4b6279dda48a7dc09f17ce123e6afdd76db9570fab1"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/services-home.webp",
+      "status": 200,
+      "bytes": 32596,
+      "sha256": "28df2e7e1a3f5c8d1f72bf9e7e0d7fd46a1362715a000a1c202e5b922e1b7273"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/services-personal.webp",
+      "status": 200,
+      "bytes": 31440,
+      "sha256": "42a86d7ae0bb6f60087bfb614e83061e55fefc6eef2d66106046c493434fd830"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/services-study-abroad.webp",
+      "status": 200,
+      "bytes": 29498,
+      "sha256": "02a1be50b8d26f05f9259733c2827e17e3926e9b9b8e9dea83327ed0f2da7bf2"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/services-tools.webp",
+      "status": 200,
+      "bytes": 31756,
+      "sha256": "c55a2652da23b4fe98334aaf1784b45a6e6d54eb1993e6eaa524c93cd465c4e9"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/index-Cn9MPI_R.js",
+      "status": 200,
+      "bytes": 295736,
+      "sha256": "752349cbb60d9df7f45f810d8cea03f3ce2e17dc2b68015f20f2e040ef236a1b"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/index-DaI_ZDLo.css",
+      "status": 200,
+      "bytes": 25050,
+      "sha256": "b87b7552164cbe3cc9eebc860f97b40d86547a6c3063c866400a69d62405ca4b"
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/chat-schedule-answer.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-overview.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/services-home.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/activities-overview.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-program.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/chat-sources.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/pet-companion.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-grades.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-day.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-course-detail.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-grade-stats.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-courses.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/services-study-abroad.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/services-personal.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/services-tools.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/activities-progress.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/activities-categories.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/activities-list.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/pet-settings.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/pet-menu.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/chat-table.webp",
+      "status": 410
+    },
+    {
+      "host": "xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/chat-current.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/",
+      "status": 200,
+      "bytes": 837,
+      "sha256": "79a67ea9a6596464f7bec8bc8030aa2fd0286e85d9dfc8c8c9a8f5e8508f1a2c"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/privacy.html",
+      "status": 200,
+      "bytes": 10754,
+      "sha256": "e58e77f6fa2f793d52ba7ec74d83dc7438cdb76618ada7c23b3e2f7d1d6df461"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-course-detail.webp",
+      "status": 200,
+      "bytes": 29782,
+      "sha256": "4d7e44ded12542a9daa031116d011f548b47c2e9e171cf5676d9cfda36cbc00e"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-courses.webp",
+      "status": 200,
+      "bytes": 36902,
+      "sha256": "1d125ff739e1ef34c593361d86e596c9ccae1868afb8b1d191a52f9fd4b88126"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-day.webp",
+      "status": 200,
+      "bytes": 41548,
+      "sha256": "0db3f8481b3b4e0f7f4e06d3279212fe9123d1444856218220b68c5e40978564"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-grade-stats.webp",
+      "status": 200,
+      "bytes": 40518,
+      "sha256": "8a0cfd9990cf21dc16c0cb3e8752644028a430f4d2a57b89fe547a2be10b0ece"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-grades.webp",
+      "status": 200,
+      "bytes": 40236,
+      "sha256": "a00f77d481d98a6d37267fd2c6552e0e1471110c8b5679bd946b251796ff1333"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-overview.webp",
+      "status": 200,
+      "bytes": 44066,
+      "sha256": "06f65c4f09af6c02ec6dd52146d00b72a8bba3d3859a985e2c4aa78035a20e2c"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/academic-program.webp",
+      "status": 200,
+      "bytes": 43282,
+      "sha256": "91ea05f372ca3a864ef375efb8a3c69adb287a7aff7b56acd9b66274458cc344"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/activities-categories.webp",
+      "status": 200,
+      "bytes": 36842,
+      "sha256": "e44e0afad93fa081509a9ed78815d300bc9fc71d4cd7b031474c5318200b100a"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/activities-list.webp",
+      "status": 200,
+      "bytes": 35490,
+      "sha256": "d71381efe03ae0809e7cec51f4f5f72cc8758b4cda74747432a767cd167f919d"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/activities-overview.webp",
+      "status": 200,
+      "bytes": 38078,
+      "sha256": "d62cdf4974db7e97eb574004031be4d2fb464088aca16c626f5c6b95f9178386"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/activities-progress.webp",
+      "status": 200,
+      "bytes": 36798,
+      "sha256": "ddad89130fa248f6c0df13052e023d040852d283bcf562f424577c754df9759f"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/chat-current.webp",
+      "status": 200,
+      "bytes": 49220,
+      "sha256": "1ae67a68392df9de5ac2eb13ff361b9339f94133f79a1aed043003300dbcff27"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/chat-schedule-answer.webp",
+      "status": 200,
+      "bytes": 50254,
+      "sha256": "9181ce6aef5d3ea228f8442fbc609c6cb8d0a0a21248d27dd50ae357840e6527"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/chat-sources.webp",
+      "status": 200,
+      "bytes": 52860,
+      "sha256": "017c09a8da5ec613a5d01c4b8d334fbb612a2de7482a16d1090666d86550e56b"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/chat-table.webp",
+      "status": 200,
+      "bytes": 30374,
+      "sha256": "31ab3eeb446000cd72f8d56554474385cb3f9b0ccc6014cab66ecd241a585950"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/pet-companion.webp",
+      "status": 200,
+      "bytes": 50462,
+      "sha256": "f8070b4ce651988242602a467fcd5bea81a7ef507efab768ff011b81af39f035"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/pet-menu.webp",
+      "status": 200,
+      "bytes": 46952,
+      "sha256": "bc0f59d04440871e0170de38d2247e5012966d54dbb9710faa4ef1f8ea33b69b"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/pet-settings.webp",
+      "status": 200,
+      "bytes": 45520,
+      "sha256": "ca918624070a6eeef5b2e4b6279dda48a7dc09f17ce123e6afdd76db9570fab1"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/services-home.webp",
+      "status": 200,
+      "bytes": 32596,
+      "sha256": "28df2e7e1a3f5c8d1f72bf9e7e0d7fd46a1362715a000a1c202e5b922e1b7273"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/services-personal.webp",
+      "status": 200,
+      "bytes": 31440,
+      "sha256": "42a86d7ae0bb6f60087bfb614e83061e55fefc6eef2d66106046c493434fd830"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/services-study-abroad.webp",
+      "status": 200,
+      "bytes": 29498,
+      "sha256": "02a1be50b8d26f05f9259733c2827e17e3926e9b9b8e9dea83327ed0f2da7bf2"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/demo-v2/services-tools.webp",
+      "status": 200,
+      "bytes": 31756,
+      "sha256": "c55a2652da23b4fe98334aaf1784b45a6e6d54eb1993e6eaa524c93cd465c4e9"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/index-Cn9MPI_R.js",
+      "status": 200,
+      "bytes": 295736,
+      "sha256": "752349cbb60d9df7f45f810d8cea03f3ce2e17dc2b68015f20f2e040ef236a1b"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/index-DaI_ZDLo.css",
+      "status": 200,
+      "bytes": 25050,
+      "sha256": "b87b7552164cbe3cc9eebc860f97b40d86547a6c3063c866400a69d62405ca4b"
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/chat-schedule-answer.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-overview.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/services-home.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/activities-overview.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-program.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/chat-sources.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/pet-companion.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-grades.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-day.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-course-detail.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-grade-stats.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/academic-courses.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/services-study-abroad.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/services-personal.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/services-tools.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/activities-progress.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/activities-categories.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/activities-list.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/pet-settings.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/pet-menu.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/chat-table.webp",
+      "status": 410
+    },
+    {
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "path": "/assets/phone/chat-current.webp",
+      "status": 410
+    }
+  ],
+  "health": {
+    "live": 200,
+    "ready": 200
+  },
+  "passed": true
+}

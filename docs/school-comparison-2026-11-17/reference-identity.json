@@ -1,0 +1,13 @@
+{
+  "package": "com.feixu.myustc",
+  "installed_version": "5.1.2 (32)",
+  "apk_sha256": "0748f7c8fdf65ba427db2fa561d2f03ce66a2940ab2eafbd74703be6d422faf6",
+  "source_commit": "ccc1e8a1ae7960eb8b8297827ee5bf640abb2263",
+  "dex_script_fragments_found": {
+    "obs=new MutationObserver(function(mu){": true,
+    "submitBtn.click();": true,
+    "myustc-autofill-hint": true,
+    "https://id.ustc.edu.cn/cas/login": false
+  },
+  "limit": "Same version and relevant compiled strings verified; not proof of whole binary/source equivalence."
+}

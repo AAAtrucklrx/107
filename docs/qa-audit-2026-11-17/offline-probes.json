@@ -1,0 +1,28 @@
+{
+  "retrieve_found_and_limit": {
+    "search_calls": 5,
+    "candidates": 5,
+    "all_searches_found": true,
+    "final_candidates_found": false
+  },
+  "world_duplicate": {
+    "world_generation": 2,
+    "needs_web_judge": 1,
+    "other_model": 0,
+    "web_calls": 0,
+    "final_intent": "",
+    "final_phase_timings": null,
+    "completion_reason": "world_answer"
+  },
+  "rewrite_wait": {
+    "scaled_budget_ms": 60,
+    "retrieval_started_after_ms": 60.36,
+    "reported_rewrite_ms": 0.0,
+    "fallback": true
+  },
+  "cancellation": {
+    "awaiting_task_cancelled": true,
+    "background_work_completed": true,
+    "real_writes": false
+  }
+}

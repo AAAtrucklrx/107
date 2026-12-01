@@ -1,0 +1,51 @@
+{
+  "hits": [
+    {
+      "host": "lib.ustc.edu.cn",
+      "title": "日常开放时间",
+      "snippet_chars": 0
+    },
+    {
+      "host": "lib.ustc.edu.cn",
+      "title": "图书馆2026年暑期开放安排",
+      "snippet_chars": 0
+    },
+    {
+      "host": "lib.ustc.edu.cn",
+      "title": "读者指南",
+      "snippet_chars": 0
+    },
+    {
+      "host": "lib.ustc.edu.cn",
+      "title": "开放时间",
+      "snippet_chars": 0
+    },
+    {
+      "host": "lib.ustc.edu.cn",
+      "title": "“一所学校的好坏，",
+      "snippet_chars": 0
+    },
+    {
+      "host": "lib.ustc.edu.cn",
+      "title": "科研学习中如何用好图书馆",
+      "snippet_chars": 0
+    },
+    {
+      "host": "baike.baidu.com",
+      "title": "中国科学技术大学图书馆 - 业务地点 / 业务内容 | 周一至周四 | 周五 | 周六 | 周日",
+      "snippet_chars": 0
+    },
+    {
+      "host": "ahadl.org.cn",
+      "title": "中国科学技术大学",
+      "snippet_chars": 0
+    }
+  ],
+  "partial": true,
+  "accepted_sources": 0,
+  "official": 0,
+  "dropped": {
+    "third_party": 0,
+    "blocked": 0
+  }
+}

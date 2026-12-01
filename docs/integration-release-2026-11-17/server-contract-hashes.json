@@ -1,0 +1,32 @@
+{
+  "xiaowo_web/api/routers/mobile_auth.py": {
+    "local_sha256": "931a42fc2939e9542844295e62dde1b7f3e14fc42fdca33868d8102b9c68e92a",
+    "server_sha256": "931a42fc2939e9542844295e62dde1b7f3e14fc42fdca33868d8102b9c68e92a",
+    "matches": true
+  },
+  "xiaowo_web/api/routers/academic.py": {
+    "local_sha256": "08a49a5a8ab82890c7128480ff6cfb65900bee69f6fe04c0ee5b0693b08da39d",
+    "server_sha256": "08a49a5a8ab82890c7128480ff6cfb65900bee69f6fe04c0ee5b0693b08da39d",
+    "matches": true
+  },
+  "xiaowo_web/api/routers/campus.py": {
+    "local_sha256": "6d5093256fcc26634a54d69e01ada831f7e200309e31dacdcb33dc8a391ba8d7",
+    "server_sha256": "6d5093256fcc26634a54d69e01ada831f7e200309e31dacdcb33dc8a391ba8d7",
+    "matches": true
+  },
+  "services/jw_reconnect.py": {
+    "local_sha256": "f788ac230ef42a976033db0413d6540f75265827abe82b5d0ccbde66e7c1712a",
+    "server_sha256": "f788ac230ef42a976033db0413d6540f75265827abe82b5d0ccbde66e7c1712a",
+    "matches": true
+  },
+  "services/session_ctx.py": {
+    "local_sha256": "ff8ebb4dd72e14150757a3807df2c59c5bc2f08d8a1c66341078944af962f92c",
+    "server_sha256": "ff8ebb4dd72e14150757a3807df2c59c5bc2f08d8a1c66341078944af962f92c",
+    "matches": true
+  },
+  "xiaowo_web/main.py": {
+    "local_sha256": "9a78b29648c889d5c57e7c960e2105a70bccccee30bfe07b69ca834d1a51f177",
+    "server_sha256": "9a78b29648c889d5c57e7c960e2105a70bccccee30bfe07b69ca834d1a51f177",
+    "matches": true
+  }
+}

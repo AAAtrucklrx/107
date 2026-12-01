@@ -1,0 +1,16 @@
+{
+  "release_id": "website-20261118T051602Z",
+  "deployed_at": "2026-11-18T05:16:33.248137+00:00",
+  "archive_sha256": "4f1f937275accfed11e3cc7b04f743a7152c2d775a8898e3b1e6c5c98219c5f9",
+  "nginx_before_sha256": "7b75634f37a4b9fb58af52f58c9ad8499ba7bbdecaa7cec25d51329d7db4023c",
+  "nginx_after_sha256": "7b75634f37a4b9fb58af52f58c9ad8499ba7bbdecaa7cec25d51329d7db4023c",
+  "files_verified": 92,
+  "release": "/var/www/xiaowa-website/releases/website-20261118T051602Z",
+  "backup": "/var/backups/xiaowa-website/website-20261118T051602Z",
+  "rollback": "sudo -n python3 /var/backups/xiaowa-website/website-20261118T051602Z/rollback.py",
+  "api_proxy_unchanged": true,
+  "backend_restart": false,
+  "local_https_health": "passed",
+  "homepage_ready_attempts": 1,
+  "https_apk_sha256": "0cf477ab2861e332a26f34e84c998cd16cecd4d8642f9b7c414475c3efb4ab34"
+}

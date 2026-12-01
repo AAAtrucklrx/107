@@ -1,0 +1,29 @@
+{
+  "device": "Huawei PLA-AL10",
+  "android": "12",
+  "webview": "com.huawei.webview 114.0.5.302",
+  "myustc": {
+    "installed_package": "com.feixu.myustc",
+    "version": "5.1.2 (32)",
+    "launch": "COLD",
+    "launch_total_ms": 278,
+    "action": "Opened undergraduate academic-system entrance; did not clear credentials or cookies",
+    "at_2_seconds": "loading view",
+    "at_8_seconds": "academic system home visible",
+    "manual_password_entered": false,
+    "cookie_vs_password_path": "not observable; no network interception/private credential reads"
+  },
+  "xiaowo": {
+    "installed_package": "cn.xiaowo.app",
+    "version": "1.3.14 (23)",
+    "launch": "COLD",
+    "launch_total_ms": 240,
+    "at_12_seconds": "existing-account chat home with recent chat visible",
+    "school_activity_present": false,
+    "native_recovery_logs_in_window": 0,
+    "foreground_return": "Home then HOT launch, total 85ms",
+    "school_connection_verified_by_this_observation": false
+  },
+  "screenshots": "Inspected locally in temporary directory; omitted from deliverable because they contain personal information",
+  "real_failure_scenarios": "not induced on the real account"
+}

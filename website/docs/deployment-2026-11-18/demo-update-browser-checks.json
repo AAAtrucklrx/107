@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-11-18",
+  "release_id": "website-20261118T051602Z",
+  "raw_app_images": 22,
+  "image_review": "All 22 new JPEG files visually reviewed; fictional identities and data, no reused personal screenshot pixels.",
+  "capture": "391 x 844 px App UI via CUA; independently invented local fixtures; no system notification bar.",
+  "encoding": "WebP quality 92 without resize or content edits; 874474 total bytes.",
+  "mobile_hero": {
+    "verified_widths": [
+      320,
+      390,
+      431,
+      699
+    ],
+    "dock_height_css_px": 56,
+    "gap_after_full_image_css_px": 12,
+    "control_height_css_px": 44,
+    "horizontal_overflow": false
+  },
+  "desktop": {
+    "verified_width": 1440,
+    "horizontal_overflow": false,
+    "existing_hero_layout_preserved": true
+  },
+  "public_browser": {
+    "width": 390,
+    "height": 844,
+    "image_dock_gap": 12,
+    "old_phone_references": 0,
+    "gallery_modal": "passed",
+    "horizontal_gallery_next": "passed"
+  },
+  "public_hero_proof": "../../../../调研/小蛙官网虚构演示_20261118/官网手机首屏_已上线.jpg",
+  "public_gallery_proof": "../../../../调研/小蛙官网虚构演示_20261118/官网演示图放大_已上线.jpg",
+  "notes": [
+    "Responsive browser verification, not physical-device testing.",
+    "The 700px local check rounded from a fractional width above the media query; the 699px mobile boundary was checked separately."
+  ]
+}

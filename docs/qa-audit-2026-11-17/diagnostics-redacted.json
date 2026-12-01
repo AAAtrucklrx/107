@@ -1,0 +1,650 @@
+[
+  {
+    "schema_version": 1,
+    "intent": "unknown",
+    "terminal_reason": "local_answer",
+    "cache_kind": null,
+    "candidate_count": null,
+    "candidates_found": null,
+    "generation_degraded": null,
+    "rewrite_used": false,
+    "rewrite_ms": null,
+    "rewrite_fallback": null,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {},
+    "total_ms": 19.81,
+    "answer_chars": 28,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 0,
+    "truncated": false,
+    "logged_at": "2026-11-10T21:19:51.685170+08:00",
+    "case": "3864475f16c8"
+  },
+  {
+    "schema_version": 1,
+    "intent": "选课推荐",
+    "terminal_reason": "local_answer",
+    "cache_kind": null,
+    "candidate_count": 0,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": false,
+    "rewrite_ms": 0.0,
+    "rewrite_fallback": true,
+    "tools": [
+      {
+        "tool": "recommend_courses",
+        "outcome": "legacy",
+        "scope": "account"
+      }
+    ],
+    "tool_timings_ms": [
+      {
+        "tool": "recommend_courses",
+        "elapsed_ms": 1679.56
+      }
+    ],
+    "phase_timings_ms": {
+      "classify_retrieve": 5076.02,
+      "local_qa": 8770.0
+    },
+    "total_ms": 9070.69,
+    "answer_chars": 148,
+    "card_count": 1,
+    "row_count": 5,
+    "source_count": 1,
+    "truncated": false,
+    "logged_at": "2026-11-10T21:20:01.079306+08:00",
+    "case": "975c035ae6f0"
+  },
+  {
+    "schema_version": 1,
+    "intent": "闲聊",
+    "terminal_reason": "local_answer",
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": false,
+    "rewrite_ms": 0.0,
+    "rewrite_fallback": true,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {
+      "classify_retrieve": 364.64,
+      "local_qa": 1522.0
+    },
+    "total_ms": 26122.28,
+    "answer_chars": 22,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 5,
+    "truncated": false,
+    "logged_at": "2026-11-10T21:53:23.395209+08:00",
+    "case": "d153454e295b"
+  },
+  {
+    "schema_version": 1,
+    "intent": "unknown",
+    "terminal_reason": "local_answer",
+    "completion_reason": "conversation_complete",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": null,
+    "candidates_found": null,
+    "generation_degraded": null,
+    "rewrite_used": false,
+    "rewrite_ms": null,
+    "rewrite_fallback": null,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {},
+    "total_ms": 18.05,
+    "answer_chars": 28,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 0,
+    "truncated": false,
+    "logged_at": "2026-11-10T22:11:41.451435+08:00",
+    "case": "a57ca281ce62"
+  },
+  {
+    "schema_version": 1,
+    "intent": "unknown",
+    "terminal_reason": "local_answer",
+    "completion_reason": "conversation_complete",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": null,
+    "candidates_found": null,
+    "generation_degraded": null,
+    "rewrite_used": false,
+    "rewrite_ms": null,
+    "rewrite_fallback": null,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {},
+    "total_ms": 17.22,
+    "answer_chars": 28,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 0,
+    "truncated": false,
+    "logged_at": "2026-11-10T22:11:41.559046+08:00",
+    "case": "29496c532d52"
+  },
+  {
+    "schema_version": 1,
+    "intent": "闲聊",
+    "terminal_reason": "local_answer",
+    "completion_reason": "conversation_complete",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": 0,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": false,
+    "rewrite_ms": 0.0,
+    "rewrite_fallback": true,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {
+      "local_qa": 139.0
+    },
+    "total_ms": 435.0,
+    "answer_chars": 60,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 0,
+    "truncated": false,
+    "logged_at": "2026-11-10T22:11:42.084929+08:00",
+    "case": "cbfd551ba2a6"
+  },
+  {
+    "schema_version": 1,
+    "intent": "unknown",
+    "terminal_reason": "local_answer",
+    "completion_reason": "conversation_complete",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": null,
+    "candidates_found": null,
+    "generation_degraded": null,
+    "rewrite_used": false,
+    "rewrite_ms": null,
+    "rewrite_fallback": null,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {},
+    "total_ms": 15.26,
+    "answer_chars": 28,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 0,
+    "truncated": false,
+    "logged_at": "2026-11-10T22:48:44.242384+08:00",
+    "case": "f3863c3517f2"
+  },
+  {
+    "schema_version": 1,
+    "intent": "知识问答",
+    "terminal_reason": "local_answer",
+    "completion_reason": "local_mode",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": true,
+    "generation_degraded": false,
+    "rewrite_used": false,
+    "rewrite_ms": 0.0,
+    "rewrite_fallback": true,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {
+      "classify_retrieve": 5824.46,
+      "local_qa": 7640.0
+    },
+    "total_ms": 8679.77,
+    "answer_chars": 148,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 5,
+    "truncated": false,
+    "logged_at": "2026-11-10T22:48:53.023872+08:00",
+    "case": "af5c2057cc13"
+  },
+  {
+    "schema_version": 1,
+    "intent": "unknown",
+    "terminal_reason": "web_evidence_confirmed",
+    "completion_reason": "web_result",
+    "web_attempted": true,
+    "cache_kind": null,
+    "candidate_count": null,
+    "candidates_found": null,
+    "generation_degraded": null,
+    "rewrite_used": false,
+    "rewrite_ms": null,
+    "rewrite_fallback": null,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {
+      "public_evidence": 9404.0
+    },
+    "total_ms": 9648.58,
+    "answer_chars": 139,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 3,
+    "truncated": false,
+    "logged_at": "2026-11-10T22:49:02.734745+08:00",
+    "case": "f7cb29a98787"
+  },
+  {
+    "schema_version": 1,
+    "intent": "教师点评",
+    "terminal_reason": "local_answer",
+    "completion_reason": "clarification_needed",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": false,
+    "rewrite_ms": 0.0,
+    "rewrite_fallback": true,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {
+      "classify_retrieve": 356.25,
+      "local_qa": 2114.0
+    },
+    "total_ms": 2151.78,
+    "answer_chars": 138,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 5,
+    "truncated": false,
+    "logged_at": "2026-11-10T23:51:28.114506+08:00",
+    "case": "910a3c04e7f6"
+  },
+  {
+    "schema_version": 1,
+    "intent": "教师点评",
+    "terminal_reason": "local_answer",
+    "completion_reason": "local_answer_sufficient",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": true,
+    "rewrite_ms": 907.0,
+    "rewrite_fallback": false,
+    "tools": [
+      {
+        "tool": "analyze_teacher",
+        "outcome": "legacy",
+        "scope": "public"
+      }
+    ],
+    "tool_timings_ms": [
+      {
+        "tool": "analyze_teacher",
+        "elapsed_ms": 17.36
+      }
+    ],
+    "phase_timings_ms": {
+      "classify_retrieve": 1370.92,
+      "local_qa": 7978.0
+    },
+    "total_ms": 8025.41,
+    "answer_chars": 811,
+    "card_count": 1,
+    "row_count": 3,
+    "source_count": 6,
+    "truncated": false,
+    "logged_at": "2026-11-10T23:51:49.971059+08:00",
+    "case": "44463443f2dc"
+  },
+  {
+    "schema_version": 1,
+    "intent": "知识问答",
+    "terminal_reason": "local_answer",
+    "completion_reason": "web_insufficient_local_fallback",
+    "web_attempted": true,
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": true,
+    "rewrite_ms": 633.8,
+    "rewrite_fallback": false,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {
+      "classify_retrieve": 918.78,
+      "local_qa": 2909.0,
+      "public_evidence": 9216.0
+    },
+    "total_ms": 12295.63,
+    "answer_chars": 266,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 5,
+    "truncated": false,
+    "logged_at": "2026-11-10T23:52:27.266887+08:00",
+    "case": "939f12f53d08"
+  },
+  {
+    "schema_version": 1,
+    "intent": "知识问答",
+    "terminal_reason": "local_answer",
+    "completion_reason": "web_insufficient_local_fallback",
+    "web_attempted": true,
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": false,
+    "rewrite_ms": 0.0,
+    "rewrite_fallback": true,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {
+      "classify_retrieve": 423.77,
+      "local_qa": 3513.0,
+      "public_evidence": 7759.0
+    },
+    "total_ms": 11312.65,
+    "answer_chars": 256,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 5,
+    "truncated": false,
+    "logged_at": "2026-11-12T10:52:03.933986+08:00",
+    "case": "cc9ca773f86c"
+  },
+  {
+    "schema_version": 1,
+    "intent": "查考试",
+    "terminal_reason": "local_answer",
+    "completion_reason": "tool_terminal",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": false,
+    "rewrite_ms": 0.0,
+    "rewrite_fallback": true,
+    "tools": [
+      {
+        "tool": "query_exam",
+        "outcome": "legacy",
+        "scope": "account"
+      }
+    ],
+    "tool_timings_ms": [
+      {
+        "tool": "query_exam",
+        "elapsed_ms": 697.49
+      }
+    ],
+    "phase_timings_ms": {
+      "classify_retrieve": 466.13,
+      "local_qa": 5042.0
+    },
+    "total_ms": 5086.85,
+    "answer_chars": 359,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 5,
+    "truncated": false,
+    "logged_at": "2026-11-13T10:13:30.496792+08:00",
+    "case": "6a9754c02c97"
+  },
+  {
+    "schema_version": 1,
+    "intent": "教师点评",
+    "terminal_reason": "local_answer",
+    "completion_reason": "local_answer_sufficient",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": true,
+    "rewrite_ms": 784.8,
+    "rewrite_fallback": false,
+    "tools": [
+      {
+        "tool": "analyze_teacher",
+        "outcome": "legacy",
+        "scope": "public"
+      }
+    ],
+    "tool_timings_ms": [
+      {
+        "tool": "analyze_teacher",
+        "elapsed_ms": 18.44
+      }
+    ],
+    "phase_timings_ms": {
+      "classify_retrieve": 1106.97,
+      "local_qa": 8874.0
+    },
+    "total_ms": 8923.95,
+    "answer_chars": 1065,
+    "card_count": 1,
+    "row_count": 7,
+    "source_count": 6,
+    "truncated": false,
+    "logged_at": "2026-11-13T10:16:57.167046+08:00",
+    "case": "0b916543f285"
+  },
+  {
+    "schema_version": 1,
+    "intent": "教师点评",
+    "terminal_reason": "local_answer",
+    "completion_reason": "local_answer_sufficient",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": true,
+    "rewrite_ms": 493.4,
+    "rewrite_fallback": false,
+    "tools": [
+      {
+        "tool": "analyze_teacher",
+        "outcome": "legacy",
+        "scope": "public"
+      }
+    ],
+    "tool_timings_ms": [
+      {
+        "tool": "analyze_teacher",
+        "elapsed_ms": 20.16
+      }
+    ],
+    "phase_timings_ms": {
+      "classify_retrieve": 1218.55,
+      "local_qa": 6316.0
+    },
+    "total_ms": 6364.96,
+    "answer_chars": 488,
+    "card_count": 1,
+    "row_count": 1,
+    "source_count": 5,
+    "truncated": false,
+    "logged_at": "2026-11-13T10:17:53.610845+08:00",
+    "case": "370fb22c883a"
+  },
+  {
+    "schema_version": 1,
+    "intent": "教师点评",
+    "terminal_reason": "local_answer",
+    "completion_reason": "local_answer_sufficient",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": true,
+    "rewrite_ms": 615.6,
+    "rewrite_fallback": false,
+    "tools": [
+      {
+        "tool": "get_course_reviews",
+        "outcome": "legacy",
+        "scope": "public"
+      }
+    ],
+    "tool_timings_ms": [
+      {
+        "tool": "get_course_reviews",
+        "elapsed_ms": 11.78
+      }
+    ],
+    "phase_timings_ms": {
+      "classify_retrieve": 926.61,
+      "local_qa": 5650.0
+    },
+    "total_ms": 5694.25,
+    "answer_chars": 357,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 5,
+    "truncated": false,
+    "logged_at": "2026-11-13T10:18:09.888823+08:00",
+    "case": "d152baed33b8"
+  },
+  {
+    "schema_version": 1,
+    "intent": "闲聊",
+    "terminal_reason": "web_evidence_reference",
+    "completion_reason": "web_result",
+    "web_attempted": true,
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": false,
+    "rewrite_ms": null,
+    "rewrite_fallback": null,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {
+      "classify_retrieve": 402.4,
+      "local_qa": 1352.0,
+      "public_evidence": 8209.0
+    },
+    "total_ms": 10689.32,
+    "answer_chars": 242,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 2,
+    "truncated": false,
+    "logged_at": "2026-11-14T15:20:54.927821+08:00",
+    "case": "7fa380b8d18a"
+  },
+  {
+    "schema_version": 1,
+    "intent": "查空教室",
+    "terminal_reason": "local_answer",
+    "completion_reason": "clarification_needed",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": false,
+    "rewrite_ms": 0.0,
+    "rewrite_fallback": true,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {
+      "classify_retrieve": 368.14,
+      "local_qa": 375.0
+    },
+    "total_ms": 409.7,
+    "answer_chars": 19,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 5,
+    "truncated": false,
+    "logged_at": "2026-11-14T22:23:18.511036+08:00",
+    "case": "3a6de7c7977c"
+  },
+  {
+    "schema_version": 1,
+    "intent": "查空教室",
+    "terminal_reason": "local_answer",
+    "completion_reason": "clarification_needed",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": true,
+    "rewrite_ms": 717.7,
+    "rewrite_fallback": false,
+    "tools": [],
+    "tool_timings_ms": [],
+    "phase_timings_ms": {
+      "classify_retrieve": 1014.04,
+      "local_qa": 1017.0
+    },
+    "total_ms": 1053.88,
+    "answer_chars": 13,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 5,
+    "truncated": false,
+    "logged_at": "2026-11-14T22:23:25.101727+08:00",
+    "case": "3a2e0928a86b"
+  },
+  {
+    "schema_version": 1,
+    "intent": "查空教室",
+    "terminal_reason": "local_answer",
+    "completion_reason": "tool_terminal",
+    "web_attempted": false,
+    "cache_kind": null,
+    "candidate_count": 12,
+    "candidates_found": false,
+    "generation_degraded": false,
+    "rewrite_used": false,
+    "rewrite_ms": 0.0,
+    "rewrite_fallback": true,
+    "tools": [
+      {
+        "tool": "find_empty_room",
+        "outcome": "unavailable",
+        "scope": "public"
+      }
+    ],
+    "tool_timings_ms": [
+      {
+        "tool": "find_empty_room",
+        "elapsed_ms": 328.32
+      }
+    ],
+    "phase_timings_ms": {
+      "classify_retrieve": 378.37,
+      "local_qa": 721.0
+    },
+    "total_ms": 762.65,
+    "answer_chars": 111,
+    "card_count": 0,
+    "row_count": 0,
+    "source_count": 4,
+    "truncated": false,
+    "logged_at": "2026-11-14T22:23:31.225076+08:00",
+    "case": "1e2d76281083"
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "checked_at": "2026-11-18T04:44:03.637929+00:00",
+  "tls_verification": "enabled; ASCII SNI and certificate names are unchanged",
+  "checks": [
+    {
+      "protocol": "http",
+      "host": "xn--fiqy8y78zk5k.com",
+      "status": 308,
+      "sha256": "28da607988b832b48dac9f539ac377f7e06baa161155b17371ff8cb1ad5be0bc",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "https",
+      "host": "xn--fiqy8y78zk5k.com",
+      "status": 200,
+      "sha256": "5d4253c6eea549036e14f1395b93147e723e012b659bbe1e4d199bcbfed2e584",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "http",
+      "host": "中科奶蛙.com",
+      "status": 308,
+      "sha256": "28da607988b832b48dac9f539ac377f7e06baa161155b17371ff8cb1ad5be0bc",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "https",
+      "host": "中科奶蛙.com",
+      "status": 200,
+      "sha256": "5d4253c6eea549036e14f1395b93147e723e012b659bbe1e4d199bcbfed2e584",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "http",
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "status": 308,
+      "sha256": "28da607988b832b48dac9f539ac377f7e06baa161155b17371ff8cb1ad5be0bc",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "https",
+      "host": "www.xn--fiqy8y78zk5k.com",
+      "status": 200,
+      "sha256": "5d4253c6eea549036e14f1395b93147e723e012b659bbe1e4d199bcbfed2e584",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "http",
+      "host": "www.中科奶蛙.com",
+      "status": 308,
+      "sha256": "28da607988b832b48dac9f539ac377f7e06baa161155b17371ff8cb1ad5be0bc",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "protocol": "https",
+      "host": "www.中科奶蛙.com",
+      "status": 200,
+      "sha256": "5d4253c6eea549036e14f1395b93147e723e012b659bbe1e4d199bcbfed2e584",
+      "passed": true,
+      "error": ""
+    }
+  ],
+  "passed": true
+}

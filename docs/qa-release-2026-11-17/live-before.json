@@ -1,0 +1,201 @@
+{
+  "phase": "before",
+  "cases": [
+    {
+      "case": "hungry",
+      "run_id": "7kLf18mhriZZoYaeltaPEatY",
+      "question": "我饿了",
+      "terminal": "answer.completed",
+      "seconds": 11.57,
+      "answer": "据来源[1]：“我饿了”的英语翻译是“I am hungry.”\n\n据来源[2]：“我饿了”的例句为“I am hungry. Let's go to the canteen.”\n\n据来源[2]：“我饿了”的例句为“I must get my dinner now, for I am hungry.”\n\n据来源[2]：“我饿了”的例句为“I will eat the bread if I am hungry.”\n\n据来源[1]：“我饿了”是个多义词，可指小沈阳演唱歌曲或休闲安卓游戏。",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "闲聊",
+        "terminal_reason": "web_evidence_reference",
+        "completion_reason": "web_result",
+        "web_attempted": true,
+        "cache_kind": null,
+        "candidate_count": 12,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [],
+        "tool_timings_ms": [],
+        "phase_timings_ms": {
+          "classify_retrieve": 362.73,
+          "local_qa": 1153.0,
+          "public_evidence": 9263.0
+        },
+        "total_ms": 11489.04,
+        "answer_chars": 244,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 3,
+        "truncated": false
+      },
+      "sources": [
+        {
+          "source_id": "s-683123b59b06",
+          "title": "【我饿了】英语怎么说\\_在线翻译\\_有道词典",
+          "display_url": "http://dict.youdao.com/w/eng/%E6%88%91%E9%A5%BF%E4%BA%86/",
+          "institution": "youdao.com",
+          "domain": "dict.youdao.com",
+          "published_at": null,
+          "fetched_at": "2026-11-17T03:55:51.029885+00:00",
+          "level": "general",
+          "validity": "active",
+          "citation": 1,
+          "tags": [],
+          "excerpt": "【我饿了】英语怎么说\\_在线翻译\\_有道词典     \n\n[词典](<http://dict.youdao.com/?keyfrom=dict2.top>)[翻译](<http://fanyi.youdao.com/?keyfrom=dict2.top>)[有道精品课](<https://ke.youdao.com/?keyfrom=dict2.top>)[云笔记](<http://note.youdao.com/?keyfrom=dict2.top>)[惠惠](<http://www.huihui.cn/?keyfrom=dict2.top>)[更多产品](<http://www.youdao.com/about/productlist.html?keyfrom=dict2.top>)\n\n[登录](<http://account.youdao.com/login?service=dict&back_url=http%3A%2F%2Fdict.youdao.com%2Fsearch%3Fq%3D%25E6%2588%2591%25E9%25A5%25BF%25E4%25BA%2586%26tab%3Dchn%23keyfrom%3D%24%7Bkeyfrom%7D>)\n\n[有道 - 网易旗下搜索](<http://dict.youdao.com/>)\n\n中英▼ \n\n   \n\n### 目录\n\n-   [释义](<http://dict.youdao.com/w/eng/%E6%88%91%E9%A5%BF%E4%BA%86/#>)\n-   [例句](<http://dict.youdao.com/w/eng/%E6%88%91%E9%A5%BF%E4%BA%86/#examples>)\n-   [百科](<http://dict.youdao.com/w/eng/%E6%88",
+          "excerpt_truncated": true,
+          "excerpt_kind": "web_page"
+        },
+        {
+          "source_id": "s-36aa35842c03",
+          "title": "我饿了\\_有道手机词典",
+          "display_url": "http://dict.youdao.com/m/%E6%88%91%E9%A5%BF%E4%BA%86/",
+          "institution": "youdao.com",
+          "domain": "dict.youdao.com",
+          "published_at": null,
+          "fetched_at": "2026-11-17T03:55:50.940079+00:00",
+          "level": "general",
+          "validity": "active",
+          "citation": 2,
+          "tags": [],
+          "excerpt": "我饿了\\_有道手机词典\n\n有道有道词典\n\n基本翻译 [重新输入](<http://dict.youdao.com/m/%E6%88%91%E9%A5%BF%E4%BA%86/#hanhan>)\n\n**我饿了**\n\nI am hungry .  \n\n网络释义\n\n-   1\\. 我饿了: I Am Hungry | I&#39;m hungry\n-   2\\. 只因为我饿了: Only &#39;cause I&#39;m hungry\n-   3\\. 第1课我饿了: Lesson 1 Im Hungry\n\n[更多释义](<http://dict.youdao.com/m/%E6%88%91%E9%A5%BF%E4%BA%86/online.html>)\n\n例句\n\n-   1.我现在得吃晚饭了，因为我饿了。  \n    I must get my dinner now, for I am hungry.  \n    dict.yoduao.com\n-   2.我饿了。我们去食堂吃饭吧。  \n    I am hungry. Let's go to the canteen.  \n    dict.yoduao.com\n-   3.如果我饿了，我就吃面包。  \n    I will eat the bread if I am hungry.  \n    dict.yoduao.com\n\n  \n\n[我饿了](<http://dict.youdao.com/w/%E6%88%91%E9%A5%BF%E4%BA%86/>)  \n[词典帮助](<http://dict.youdao.com/mhelp?s=0>)  \n[词典首页](<http://dict.youdao.com/m>)  \n[有道首页](<http://m.youdao.com/>)  \n[反馈意见](<http://m.",
+          "excerpt_truncated": true,
+          "excerpt_kind": "web_page"
+        },
+        {
+          "source_id": "s-f295d95d8d77",
+          "title": "我饿了\\_网络释义\\_有道手机词典",
+          "display_url": "http://dict.youdao.com/m/%E6%88%91%E9%A5%BF%E4%BA%86/online.html",
+          "institution": "youdao.com",
+          "domain": "dict.youdao.com",
+          "published_at": null,
+          "fetched_at": "2026-11-17T03:55:50.984295+00:00",
+          "level": "general",
+          "validity": "active",
+          "citation": 3,
+          "tags": [],
+          "excerpt": "我饿了\\_网络释义\\_有道手机词典\n\n有道有道词典\n\n网络释义\n\n-   1\\. [我饿了](<http://dict.youdao.com/m/%E6%88%91%E9%A5%BF%E4%BA%86/>):  [I Am Hungry](<http://dict.youdao.com/m/I_Am_Hungry/>)  \n    **我饿了** （ **I am hungry** ）是一款休闲益智小游戏，从游戏名字幽默简单，到游戏内容的可爱唯美，这些都指引你去点击这个游戏。  \n    dict.youdao.com\n-   2\\. [我饿了](<http://dict.youdao.com/m/%E6%88%91%E9%A5%BF%E4%BA%86/>):  [I&#39;m hungry](<http://dict.youdao.com/m/I'm_hungry/>)  \n    当用户打开其智能机应用程序时，两个按钮就会呈现在他们的面前：**我饿了**(**I'm hungry**)和我很无聊(I'm bored)，点击任意按钮后，该程序就会根据用户所在地提供一份标有详细时间的每日交易列表。  \n    dict.youdao.com\n-   3\\. [只因为我饿了](<http://dict.youdao.com/m/%E5%8F%AA%E5%9B%A0%E4%B8%BA%E6%88%91%E9%A5%BF%E4%BA%86/>):  [Only &#39;cause I&#39;m hungry](<http://dict.youdao.com/m/Only_'cause_I'm_hungry/>)  \n      \n    dict.youdao.com\n-   4\\. [第1课我饿了](<http://dict.youdao.com/m/%E7%AC%AC1",
+          "excerpt_truncated": true,
+          "excerpt_kind": "web_page"
+        }
+      ],
+      "limitations": [
+        "部分来源未标注发布时间，年份一致性未核对。",
+        "部分内容仅有单一来源，已明确归因供参考，尚未交叉确认。",
+        "本答同时包含本地知识库已确认内容与联网检索内容；其中本地部分以本校官方文件与综合教务系统为准。"
+      ],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在检索本地资料"
+        },
+        {
+          "stage": "action",
+          "message": "已理解问题：意图「闲聊」"
+        },
+        {
+          "stage": "action",
+          "message": "信息已齐，开始整理回答"
+        },
+        {
+          "stage": "web_search",
+          "message": "正在联网搜索"
+        },
+        {
+          "stage": "web_fetch",
+          "message": "正在抓取公开页面"
+        },
+        {
+          "stage": "evidence_check",
+          "message": "正在核验证据"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 0
+    },
+    {
+      "case": "knowledge",
+      "run_id": "5Oeon0i_WQ3SRkgo3zc9z6Js",
+      "question": "月亮为什么有阴晴圆缺",
+      "terminal": "answer.completed",
+      "seconds": 5.09,
+      "answer": "月亮有阴晴圆缺，是因为我们看到的月亮被太阳照亮的部分随日地月相对位置变化而改变。\n\n- **月亮本身不发光**：它反射太阳光，任何时候都只有一半被太阳照亮。\n- **公转带来视角变化**：月亮绕地球转，我们看到的亮面比例不断变化，形成新月、上弦、满月、下弦等月相。\n- **周期约一个月**：月相变化一个完整周期大约是一个月（朔望月），所以“阴晴圆缺”循环出现。\n- **不是地球影子造成的**：月相和月食是两回事，月食才是地球影子遮住月亮。\n\n（以上为通用信息，非联网核实，仅供参考）",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "world_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": null,
+        "candidates_found": null,
+        "generation_degraded": null,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [],
+        "tool_timings_ms": [],
+        "phase_timings_ms": {},
+        "total_ms": 5050.15,
+        "answer_chars": 243,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 0,
+        "truncated": false
+      },
+      "sources": [],
+      "limitations": [],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在检索本地资料"
+        },
+        {
+          "stage": "action",
+          "message": "已理解问题：意图「世界知识」"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 0
+    }
+  ],
+  "live": {
+    "status": "ok",
+    "version": "0.1.0"
+  },
+  "ready": {
+    "status": "ready",
+    "checks": {
+      "database": true,
+      "review_database": true,
+      "approved_index": false,
+      "search_quality": true,
+      "web_evidence": true,
+      "evidence_extractor": true
+    },
+    "intent_embedding": {
+      "initialized": true,
+      "example_count": 125,
+      "dimensions": 1024,
+      "last_failure_type": null,
+      "last_failure_status": null
+    }
+  },
+  "ready_after": 200,
+  "logout_status": 200,
+  "revoked_status": 401
+}

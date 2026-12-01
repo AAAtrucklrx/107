@@ -1,0 +1,28 @@
+{
+  "version": "1.3.14",
+  "version_code": 23,
+  "package": "cn.xiaowo.app",
+  "apk": "mobile/artifacts/xiaowa-1.3.14-release.apk",
+  "bytes": 48187097,
+  "sha256": "fe18540f5fce04c19629ff7ad7d53166d4441a0593e09c49c9785794cdd9ab71",
+  "certificate_sha256": "d69536a1eb923ef1bdec984c3c7db74ea9688113c169998f78e2df44b5b12a1d",
+  "same_certificate_as_1_3_13": true,
+  "debuggable": false,
+  "mobile_build": {
+    "mode": "release",
+    "apiBase": "https://xn--fiqy8y78zk5k.com/api/v1"
+  },
+  "bundled_frontend_files_verified": 537,
+  "frontend_tests": 628,
+  "frontend_test_files": 54,
+  "android_jvm_tests": 58,
+  "build_config_tests": 3,
+  "runtime_assets_verified": 543,
+  "release_build": true,
+  "signature_verified": true,
+  "zip_alignment_verified": true,
+  "device_installation": false,
+  "device_tests_run": false,
+  "real_school_account_tests": false,
+  "backend_deployed_this_task": false
+}

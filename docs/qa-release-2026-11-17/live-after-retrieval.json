@@ -1,0 +1,635 @@
+{
+  "phase": "after",
+  "cases": [
+    {
+      "case": "hungry",
+      "run_id": "1pOcbsDACNcTkwbZmQHSNAt0",
+      "question": "我饿了",
+      "terminal": "answer.completed",
+      "seconds": 1.73,
+      "answer": "饿了就去吃点东西吧，别硬扛着。食堂这会儿应该还有窗口开着，或者去便利店买点垫一垫也行。",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [],
+        "tool_timings_ms": [],
+        "phase_timings_ms": {
+          "local_qa": 1438.0
+        },
+        "tool_rounds": 0,
+        "total_ms": 1670.93,
+        "answer_chars": 43,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 0,
+        "truncated": false
+      },
+      "sources": [],
+      "limitations": [],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    },
+    {
+      "case": "knowledge",
+      "run_id": "yEoaZiIAk7t7s4R8eh2hTjvE",
+      "question": "月亮为什么有阴晴圆缺",
+      "terminal": "answer.completed",
+      "seconds": 2.5,
+      "answer": "月亮有阴晴圆缺，是因为它本身不发光，我们看到的是它被太阳照亮的部分；而月亮绕地球公转时，它、地球、太阳三者的相对位置不断变化，所以我们从地球上看过去，亮面被照到的比例就不同，形成月相变化。\n\n具体来说：\n\n- **新月（朔）**：月亮在地球和太阳之间，亮面背对我们，几乎看不见。\n- **上弦月**：月亮转过约四分之一圈，我们看到右半边亮。\n- **满月（望）**：地球在太阳和月亮之间，亮面正对我们，看到整个圆盘。\n- **下弦月**：再转四分之一圈，看到左半边亮。\n\n一个完整的月相周期约 **29.5 天**（朔望月），比月亮绕地球公转一周的恒星月（约 27.3 天）稍长，因为地球同时也在绕太阳运动，月亮需要多走一点才能回到相同的日地月相对位置。\n\n另外，月相变化和月食不是一回事：月食是地球影子遮住月亮，只在满月时可能发生；而阴晴圆缺是每个月都会有的正常现象。\n\n（通用知识，非联网核实）",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [],
+        "tool_timings_ms": [],
+        "phase_timings_ms": {
+          "local_qa": 2211.0
+        },
+        "tool_rounds": 0,
+        "total_ms": 2465.36,
+        "answer_chars": 399,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 0,
+        "truncated": false
+      },
+      "sources": [],
+      "limitations": [],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    },
+    {
+      "case": "greeting",
+      "run_id": "ABceDUL8PzvqA1fb9BJPd-YZ",
+      "question": "你好",
+      "terminal": "answer.completed",
+      "seconds": 1.25,
+      "answer": "你好！有什么可以帮你的吗？",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [],
+        "tool_timings_ms": [],
+        "phase_timings_ms": {
+          "local_qa": 763.0
+        },
+        "tool_rounds": 0,
+        "total_ms": 1117.18,
+        "answer_chars": 13,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 0,
+        "truncated": false
+      },
+      "sources": [],
+      "limitations": [],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    },
+    {
+      "case": "clarify",
+      "run_id": "kd78O2BywQ23TFpEC0piONLF",
+      "question": "帮我比较两门课",
+      "terminal": "answer.completed",
+      "seconds": 0.69,
+      "answer": "你想比较哪两门课？告诉我课程名（或课程代码）就行。",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [],
+        "tool_timings_ms": [],
+        "phase_timings_ms": {
+          "local_qa": 475.0
+        },
+        "tool_rounds": 0,
+        "total_ms": 494.04,
+        "answer_chars": 25,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 0,
+        "truncated": false
+      },
+      "sources": [],
+      "limitations": [],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    },
+    {
+      "case": "faq",
+      "run_id": "3fcDTcR2HXpNNbHxKnnNhWkc",
+      "question": "学生证丢了怎么补办",
+      "terminal": "answer.completed",
+      "seconds": 0.59,
+      "answer": "学生证丢了，按下面几步补办：\n\n1. **先挂失**：发现遗失后，先通过科大APP挂失[1]。挂失后原学生证不能恢复使用[1]。\n2. **下载并填写申请表**：在教务处网站下载《学生证补办申请表》，填写个人信息和补办原因[1][1]。\n3. **签字盖章**：请班主任签字，再由院系审核盖章[2]。\n4. **提交材料**：带上申请表和1寸照片，到学生工作处补办（东区老图书馆419）[2]。另有资料写的是教务处学籍科（东区老图书馆1楼），工作日即办即取[1]；两处说法略有出入，建议出发前先打电话确认具体窗口。\n5. **火车优惠卡**：补办学生证时需同时申请火车优惠卡[1]。\n\n另外两点：\n- 如果只是消磁，不用补办，直接去校园卡中心重新激活即可[1]。\n- 补办期间需要用学生证，可以向教务处申请临时学生证明[1]。\n\n以上信息来自教务处和学生工作部处的官方说明，具体以现场要求为准。",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "cache_hit",
+        "completion_reason": null,
+        "web_attempted": null,
+        "cache_kind": "local",
+        "candidate_count": null,
+        "candidates_found": null,
+        "generation_degraded": null,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [],
+        "tool_timings_ms": [],
+        "phase_timings_ms": {},
+        "tool_rounds": null,
+        "total_ms": 193.29,
+        "answer_chars": 397,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 3,
+        "truncated": false
+      },
+      "sources": [
+        {
+          "citation": "缓存",
+          "source_id": "semantic-cache",
+          "title": "语义缓存回答",
+          "source": "本地语义缓存"
+        },
+        {
+          "source_id": "local-b142b5f26ae0ab31",
+          "title": "本地知识片段",
+          "display_url": "https://jwc.ustc.edu.cn/",
+          "institution": "ustc.edu.cn",
+          "domain": "jwc.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "general",
+          "validity": "active",
+          "tags": [],
+          "relevance_score": 0.668,
+          "excerpt": "1. 挂失：发现遗失后先通过科大APP挂失\n2. 补办流程：\n- 在教务处网站下载《学生证补办申请表》\n- 填写个人信息和补办原因",
+          "excerpt_truncated": false,
+          "excerpt_kind": "local_chunk",
+          "citation": 1
+        },
+        {
+          "source_id": "local-784f1d83c5eb7d79",
+          "title": "学生优惠火车票与资质核验",
+          "display_url": "http://stuhome.ustc.edu.cn/2025/0915/c2311a700860/page.htm",
+          "institution": "中国科学技术大学学生服务",
+          "domain": "stuhome.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "official_primary",
+          "validity": "active",
+          "tags": [],
+          "relevance_score": 0.5663,
+          "excerpt": "2. **学生证补办**\n   - 填写《学生证补办申请表》，班主任签字、院系审核盖章，凭申请表及 1 寸照片到学生工作处补办（东区老图书馆 419）。",
+          "excerpt_truncated": false,
+          "excerpt_kind": "local_chunk",
+          "citation": 2
+        }
+      ],
+      "limitations": [
+        "本条回答来自语义缓存；下列来源是该答案最初生成时的引用。"
+      ],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "缓存命中",
+          "message": "⚡ 语义缓存命中（相似度 1.0）"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 0
+    },
+    {
+      "case": "course",
+      "run_id": "t11iNzMnivsN_Iug1zaL_aY3",
+      "question": "查询线性代数的学生评课",
+      "terminal": "answer.completed",
+      "seconds": 2.81,
+      "answer": "“线性代数”（课程号 00151410，数学科学学院，4 学分）在评课社区目前只有 2 条评论，样本很少，只能作为参考：\n\n**整体**：加权均分 3.5/5，共 2 条评论；两个班级页面的分数区间为 2.0~5.0，差异主要来自任课老师。\n\n**分老师看**\n- **郭文彬**：均分 5.0（1 条）。难度中等、作业中等、给分一般、收获一般。评论说“老师非常好，我给满分”，但提到助教对作业的管理不太好。\n- **陈效群**：均分 2.0（1 条）。难度中等、作业中等、给分“杀手”、收获“没有”。评论只有一句“坑……”。\n\n**需要注意**：这两条评论都来自 2010 春季学期，距今很久，而且每条只有 1 人评价，代表性很有限。以上是学生社区观点，不是官方结论。\n\n如果你想看更细的评论，或者对比其他线性代数班次（比如不同课程号），可以告诉我。",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [
+          {
+            "tool": "analyze_teacher",
+            "outcome": "ok",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "analyze_teacher",
+            "elapsed_ms": 25.09
+          }
+        ],
+        "phase_timings_ms": {
+          "local_qa": 2741.0
+        },
+        "tool_rounds": 1,
+        "total_ms": 2763.95,
+        "answer_chars": 376,
+        "card_count": 1,
+        "row_count": 2,
+        "source_count": 1,
+        "truncated": false
+      },
+      "sources": [
+        {
+          "source_id": "tool-2c1a7c1900bdf6eb",
+          "title": "教师评价",
+          "display_url": null,
+          "institution": "小蛙助手校园数据工具",
+          "domain": null,
+          "published_at": null,
+          "fetched_at": null,
+          "level": "tool_result",
+          "validity": "active",
+          "tool": "analyze_teacher",
+          "scope": "public",
+          "tags": [],
+          "citation": 1
+        }
+      ],
+      "limitations": [],
+      "tables": [
+        {
+          "title": "评课对比",
+          "columns": [
+            "班级/教师",
+            "院系",
+            "评分",
+            "样本",
+            "难度",
+            "作业",
+            "给分",
+            "收获"
+          ],
+          "rows": [
+            [
+              "郭文彬",
+              "数学科学学院",
+              "5.0",
+              "1",
+              "中等",
+              "中等",
+              "一般",
+              "一般"
+            ],
+            [
+              "陈效群",
+              "数学科学学院",
+              "2.0",
+              "1",
+              "中等",
+              "中等",
+              "杀手",
+              "没有"
+            ]
+          ],
+          "source_tool": "analyze_teacher",
+          "range_label": "课程：线性代数",
+          "row_questions": [
+            "线性代数 郭文彬 老师怎么样？",
+            "线性代数 陈效群 老师怎么样？"
+          ],
+          "actions": [
+            {
+              "label": "线性代数 的评论原文",
+              "question": "线性代数的评论"
+            }
+          ],
+          "tool": "analyze_teacher",
+          "scope": "public"
+        }
+      ],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "action",
+          "message": "正在查询：analyze_teacher"
+        },
+        {
+          "stage": "action",
+          "message": "✅ analyze_teacher 已获取结果"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    },
+    {
+      "case": "web",
+      "run_id": "X-fRVWJ5ZE4W9jbaYjO9eKbs",
+      "question": "请联网查询中国科学技术大学最近的公开校园新闻，附来源",
+      "terminal": "answer.completed",
+      "seconds": 9.93,
+      "answer": "我联网查了科大新闻网，但这次检索结果比较有限：多数页面只抓到了导航栏，没有正文和发布日期，所以能确认的只有标题层面的信息。\n\n**能确认标题的公开新闻（均来自 news.ustc.edu.cn）**\n\n1. **化学与材料科学学院举办“科教融合、所系结合”工作推进会暨学术交流会** — 中国科大新闻网[2][2]\n   http://news.ustc.edu.cn/info/1055/96934.htm\n2. **学校组织在京部委青年校友与借调教师开展联谊交流活动** — 中国科大新闻网[1]\n   http://news.ustc.edu.cn/info/1055/96920.htm\n\n**未能核实的**\n\n- 一条微信公众号文章称“曾参与 Grok 大模型研发的 AI 专家吴衎将入职母校中国科大”，但该来源账号未核实、且只拿到标题和链接，**不能当作已确认的新闻**，建议以学校官方发布为准[3][3]。\n- 上述两条官网新闻的**具体发布日期、正文内容**这次没有抓到，所以无法告诉你“最近”到底有多近，也无法概述细节。\n\n**建议**：直接看新闻博览栏目 http://news.ustc.edu.cn/xwbl.htm 或科研进展 http://news.ustc.edu.cn/kyjz.htm，那里按时间倒序排列，最可靠。需要的话我可以再针对某个方向（科研进展、人才培养、某学院）单独搜一次。",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": true,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          },
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_web",
+            "elapsed_ms": 5232.95
+          },
+          {
+            "tool": "search_web",
+            "elapsed_ms": 5699.34
+          }
+        ],
+        "phase_timings_ms": {
+          "local_qa": 9812.0
+        },
+        "tool_rounds": 1,
+        "total_ms": 9851.22,
+        "answer_chars": 609,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 5,
+        "truncated": false
+      },
+      "sources": [
+        {
+          "source_id": "web-85ea13cfbbef9675",
+          "title": "学校组织在京部委青年校友与借调教师开展联谊交流活动-中国科大新闻网",
+          "display_url": "http://news.ustc.edu.cn/info/1055/96920.htm",
+          "institution": "科大域名来源（未审核栏目）",
+          "domain": "news.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": "2026-11-17T04:05:52.381965+00:00",
+          "level": "general",
+          "validity": "active",
+          "citation": 1,
+          "tags": [
+            "ustc_domain"
+          ],
+          "excerpt_kind": "web_page",
+          "excerpt": "学校组织在京部委青年校友与借调教师开展联谊交流活动-中国科大新闻网         \n\n[ENGLISH](<http://en.ustc.edu.cn/>)\n\n[中国科学技术大学主站](<https://www.ustc.edu.cn/>)\n\n \n\n \n\n-   [新闻博览](<http://news.ustc.edu.cn/xwbl.htm>)\n-   [党建文化](<http://news.ustc.edu.cn/djwh.htm>)\n-   [人才培养](<http://news.ustc.edu.cn/rcpy.htm>)\n-   [科研进展](<http://news.ustc.edu.cn/kyjz.htm>)\n-   [媒体关注](<http://news.ustc.edu.cn/mtgz.htm>)\n-   [影像科大](<http://news.ustc.edu.cn/yxkd1/kdsp.htm>)\n    -   [科大视频](<http://news.ustc.edu.cn/yxkd1/kdsp.htm>)\n    -   [图说科大](<http://news.ustc.edu.cn/yxkd1/tskd.htm>)\n-   [中国科大报](<http://news.ustc.edu.cn/zgkdb/zgkdb1.htm>)\n    -   [中国科大报](<http://news.ustc.edu.cn/zgkdb/zgkdb1.htm>)\n-   [专题新闻](<http://news.ustc.edu.cn/ztxw.htm>)\n-   \n\n[新闻博览](<http://news.ustc.edu.cn/info/1055/96920.htm>)\n\n-   [首页](<http://news.ustc.edu.cn/index.htm>)",
+          "excerpt_truncated": true,
+          "citation_marker": "【W1】"
+        },
+        {
+          "source_id": "web-cceb89a768aee825",
+          "title": "化学与材料科学学院举办“科教融合、所系结合”工作推进会暨学术交流会-中国科大新闻网",
+          "display_url": "http://news.ustc.edu.cn/info/1055/96934.htm",
+          "institution": "科大域名来源（未审核栏目）",
+          "domain": "news.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": "2026-11-17T04:05:52.358964+00:00",
+          "level": "general",
+          "validity": "active",
+          "citation": 2,
+          "tags": [
+            "ustc_domain"
+          ],
+          "excerpt_kind": "web_page",
+          "excerpt": "化学与材料科学学院举办“科教融合、所系结合”工作推进会暨学术交流会-中国科大新闻网         \n\n[ENGLISH](<http://en.ustc.edu.cn/>)\n\n[中国科学技术大学主站](<https://www.ustc.edu.cn/>)\n\n \n\n \n\n-   [新闻博览](<http://news.ustc.edu.cn/xwbl.htm>)\n-   [党建文化](<http://news.ustc.edu.cn/djwh.htm>)\n-   [人才培养](<http://news.ustc.edu.cn/rcpy.htm>)\n-   [科研进展](<http://news.ustc.edu.cn/kyjz.htm>)\n-   [媒体关注](<http://news.ustc.edu.cn/mtgz.htm>)\n-   [影像科大](<http://news.ustc.edu.cn/yxkd1/kdsp.htm>)\n    -   [科大视频](<http://news.ustc.edu.cn/yxkd1/kdsp.htm>)\n    -   [图说科大](<http://news.ustc.edu.cn/yxkd1/tskd.htm>)\n-   [中国科大报](<http://news.ustc.edu.cn/zgkdb/zgkdb1.htm>)\n    -   [中国科大报](<http://news.ustc.edu.cn/zgkdb/zgkdb1.htm>)\n-   [专题新闻](<http://news.ustc.edu.cn/ztxw.htm>)\n-   \n\n[新闻博览](<http://news.ustc.edu.cn/info/1055/96934.htm>)\n\n-   [首页](<http://news.ustc.edu.cn/ind",
+          "excerpt_truncated": true,
+          "citation_marker": "【W3】"
+        },
+        {
+          "source_id": "web-97cc533219c7d953",
+          "title": "曾参与Grok大模型研发！AI专家吴衎，将入职母校中国科大",
+          "display_url": "https://mp.weixin.qq.com/s?__biz=MjM5OTQ2NDE3Ng==&chksm=be143015b77489aab695f2175160be6cdbaf10001d49cc65eb5a4f3adf85445afa943104d330&idx=3&mid=2649716008&sn=e66ac39f5f9ae5185b720772c49ad8a1",
+          "institution": "微信公众号（账号未核实）",
+          "domain": "mp.weixin.qq.com",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "unverified",
+          "validity": "unverified",
+          "citation": 3,
+          "tags": [
+            "ai_generated",
+            "wechat_unverified"
+          ],
+          "excerpt_kind": "link_only",
+          "citation_marker": "【W4】"
+        },
+        {
+          "source_id": "web-cceb89a768aee825",
+          "title": "化学与材料科学学院举办“科教融合、所系结合”工作推进会暨学术交流会-中国科大新闻网",
+          "display_url": "http://news.ustc.edu.cn/info/1055/96934.htm",
+          "institution": "科大域名来源（未审核栏目）",
+          "domain": "news.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": "2026-11-17T04:05:52.847793+00:00",
+          "level": "general",
+          "validity": "active",
+          "citation": 4,
+          "tags": [
+            "ustc_domain"
+          ],
+          "excerpt_kind": "web_page",
+          "excerpt": "化学与材料科学学院举办“科教融合、所系结合”工作推进会暨学术交流会-中国科大新闻网         \n\n[ENGLISH](<http://en.ustc.edu.cn/>)\n\n[中国科学技术大学主站](<https://www.ustc.edu.cn/>)\n\n \n\n \n\n-   [新闻博览](<http://news.ustc.edu.cn/xwbl.htm>)\n-   [党建文化](<http://news.ustc.edu.cn/djwh.htm>)\n-   [人才培养](<http://news.ustc.edu.cn/rcpy.htm>)\n-   [科研进展](<http://news.ustc.edu.cn/kyjz.htm>)\n-   [媒体关注](<http://news.ustc.edu.cn/mtgz.htm>)\n-   [影像科大](<http://news.ustc.edu.cn/yxkd1/kdsp.htm>)\n    -   [科大视频](<http://news.ustc.edu.cn/yxkd1/kdsp.htm>)\n    -   [图说科大](<http://news.ustc.edu.cn/yxkd1/tskd.htm>)\n-   [中国科大报](<http://news.ustc.edu.cn/zgkdb/zgkdb1.htm>)\n    -   [中国科大报](<http://news.ustc.edu.cn/zgkdb/zgkdb1.htm>)\n-   [专题新闻](<http://news.ustc.edu.cn/ztxw.htm>)\n-   \n\n[新闻博览](<http://news.ustc.edu.cn/info/1055/96934.htm>)\n\n-   [首页](<http://news.ustc.edu.cn/ind",
+          "excerpt_truncated": true,
+          "citation_marker": "【W6】"
+        },
+        {
+          "source_id": "web-97cc533219c7d953",
+          "title": "曾参与Grok大模型研发！AI专家吴衎，将入职母校中国科大",
+          "display_url": "https://mp.weixin.qq.com/s?__biz=MjM5OTQ2NDE3Ng==&chksm=be143015b77489aab695f2175160be6cdbaf10001d49cc65eb5a4f3adf85445afa943104d330&idx=3&mid=2649716008&sn=e66ac39f5f9ae5185b720772c49ad8a1",
+          "institution": "微信公众号（账号未核实）",
+          "domain": "mp.weixin.qq.com",
+          "published_at": null,
+          "fetched_at": null,
+          "level": "unverified",
+          "validity": "unverified",
+          "citation": 5,
+          "tags": [
+            "ai_generated",
+            "wechat_unverified"
+          ],
+          "excerpt_kind": "link_only",
+          "citation_marker": "【W8】"
+        }
+      ],
+      "limitations": [
+        "引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。",
+        "部分结果仅标题和链接，未取得正文，不能据此推断开放时间、政策条款或新闻细节。",
+        "搜索结果不完整。"
+      ],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "web_search",
+          "message": "正在联网搜索"
+        },
+        {
+          "stage": "action",
+          "message": "正在查询：search_web、search_web"
+        },
+        {
+          "stage": "action",
+          "message": "✅ search_web 已获取结果"
+        },
+        {
+          "stage": "action",
+          "message": "✅ search_web 已获取结果"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    }
+  ],
+  "live": {
+    "status": "ok",
+    "version": "0.1.0"
+  },
+  "ready": {
+    "status": "ready",
+    "checks": {
+      "database": true,
+      "review_database": true,
+      "approved_index": false,
+      "search_quality": true,
+      "web_evidence": true,
+      "evidence_extractor": true
+    },
+    "intent_embedding": {
+      "initialized": false,
+      "example_count": 0,
+      "dimensions": null,
+      "last_failure_type": null,
+      "last_failure_status": null
+    }
+  },
+  "cancel": {
+    "run_id": "U8bHHu7q-lRWiiGB3naWZN6s",
+    "events": [
+      "run.created",
+      "stage.changed",
+      "answer.segment",
+      "run.cancelled"
+    ]
+  },
+  "ready_after": 200,
+  "logout_status": 200,
+  "revoked_status": 401
+}

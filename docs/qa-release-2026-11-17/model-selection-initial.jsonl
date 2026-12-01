@@ -1,0 +1,176 @@
+{"case": "search_faq/positive", "selected": ["search_faq"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1310, "answer_chars": 0, "error": null}
+{"case": "search_faq/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1483, "answer_chars": 42, "error": null}
+{"case": "search_faq/missing", "selected": ["search_faq", "get_faq_categories"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 1366, "answer_chars": 40, "error": null}
+{"case": "search_faq/followup", "selected": ["search_faq", "get_faq_categories"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 796, "answer_chars": 0, "error": null}
+{"case": "search_faq/confusable", "selected": ["search_faq", "get_faq_categories"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 1288, "answer_chars": 0, "error": null}
+{"case": "get_faq_categories/positive", "selected": ["get_faq_categories"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1097, "answer_chars": 0, "error": null}
+{"case": "get_faq_categories/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1113, "answer_chars": 39, "error": null}
+{"case": "get_faq_categories/missing", "selected": ["get_faq_categories"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 1189, "answer_chars": 32, "error": null}
+{"case": "get_faq_categories/followup", "selected": ["get_faq_categories"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 970, "answer_chars": 0, "error": null}
+{"case": "get_faq_categories/confusable", "selected": ["get_faq_categories"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 977, "answer_chars": 0, "error": null}
+{"case": "query_schedule/positive", "selected": ["query_schedule"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 928, "answer_chars": 0, "error": null}
+{"case": "query_schedule/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1246, "answer_chars": 50, "error": null}
+{"case": "query_schedule/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1387, "answer_chars": 147, "error": null}
+{"case": "query_schedule/followup", "selected": ["query_schedule"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 782, "answer_chars": 0, "error": null}
+{"case": "query_schedule/confusable", "selected": ["query_schedule"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1319, "answer_chars": 0, "error": null}
+{"case": "query_daily_schedule/positive", "selected": ["query_daily_schedule"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1188, "answer_chars": 0, "error": null}
+{"case": "query_daily_schedule/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1245, "answer_chars": 41, "error": null}
+{"case": "query_daily_schedule/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1502, "answer_chars": 160, "error": null}
+{"case": "query_daily_schedule/followup", "selected": ["query_daily_schedule"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 980, "answer_chars": 0, "error": null}
+{"case": "query_daily_schedule/confusable", "selected": ["query_daily_schedule"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1337, "answer_chars": 0, "error": null}
+{"case": "find_empty_room/positive", "selected": ["find_empty_room"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1030, "answer_chars": 0, "error": null}
+{"case": "find_empty_room/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 860, "answer_chars": 48, "error": null}
+{"case": "find_empty_room/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 3273, "answer_chars": 284, "error": null}
+{"case": "find_empty_room/followup", "selected": ["find_empty_room"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1138, "answer_chars": 0, "error": null}
+{"case": "find_empty_room/confusable", "selected": ["find_empty_room"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1155, "answer_chars": 0, "error": null}
+{"case": "query_grade/positive", "selected": ["query_grade"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 979, "answer_chars": 0, "error": null}
+{"case": "query_grade/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1261, "answer_chars": 43, "error": null}
+{"case": "query_grade/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2237, "answer_chars": 281, "error": null}
+{"case": "query_grade/followup", "selected": ["query_grade"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 912, "answer_chars": 0, "error": null}
+{"case": "query_grade/confusable", "selected": ["query_grade"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1265, "answer_chars": 0, "error": null}
+{"case": "calc_gpa/positive", "selected": ["calc_gpa"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1511, "answer_chars": 0, "error": null}
+{"case": "calc_gpa/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1258, "answer_chars": 48, "error": null}
+{"case": "calc_gpa/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2304, "answer_chars": 281, "error": null}
+{"case": "calc_gpa/followup", "selected": ["calc_gpa"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1225, "answer_chars": 0, "error": null}
+{"case": "calc_gpa/confusable", "selected": ["calc_gpa"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1233, "answer_chars": 0, "error": null}
+{"case": "query_exam/positive", "selected": ["query_exam"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1083, "answer_chars": 0, "error": null}
+{"case": "query_exam/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1188, "answer_chars": 36, "error": null}
+{"case": "query_exam/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2478, "answer_chars": 213, "error": null}
+{"case": "query_exam/followup", "selected": ["query_exam"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1399, "answer_chars": 0, "error": null}
+{"case": "query_exam/confusable", "selected": ["query_exam"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1190, "answer_chars": 0, "error": null}
+{"case": "search_all_lessons/positive", "selected": ["search_all_lessons"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 859, "answer_chars": 0, "error": null}
+{"case": "search_all_lessons/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1049, "answer_chars": 75, "error": null}
+{"case": "search_all_lessons/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2138, "answer_chars": 249, "error": null}
+{"case": "search_all_lessons/followup", "selected": ["search_all_lessons"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1144, "answer_chars": 0, "error": null}
+{"case": "search_all_lessons/confusable", "selected": ["search_all_lessons"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1084, "answer_chars": 0, "error": null}
+{"case": "search_courses/positive", "selected": ["search_courses"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1162, "answer_chars": 0, "error": null}
+{"case": "search_courses/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1108, "answer_chars": 52, "error": null}
+{"case": "search_courses/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2190, "answer_chars": 253, "error": null}
+{"case": "search_courses/followup", "selected": ["search_courses"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1341, "answer_chars": 0, "error": null}
+{"case": "search_courses/confusable", "selected": ["search_courses"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1054, "answer_chars": 0, "error": null}
+{"case": "get_semester_list/positive", "selected": ["get_semester_list"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1017, "answer_chars": 0, "error": null}
+{"case": "get_semester_list/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1430, "answer_chars": 41, "error": null}
+{"case": "get_semester_list/missing", "selected": ["get_semester_list"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 967, "answer_chars": 34, "error": null}
+{"case": "get_semester_list/followup", "selected": ["get_semester_list"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 618, "answer_chars": 0, "error": null}
+{"case": "get_semester_list/confusable", "selected": ["get_semester_list"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 924, "answer_chars": 0, "error": null}
+{"case": "query_course_selection/positive", "selected": ["query_course_selection"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1216, "answer_chars": 0, "error": null}
+{"case": "query_course_selection/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 943, "answer_chars": 42, "error": null}
+{"case": "query_course_selection/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1704, "answer_chars": 210, "error": null}
+{"case": "query_course_selection/followup", "selected": ["query_course_selection"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1641, "answer_chars": 0, "error": null}
+{"case": "query_course_selection/confusable", "selected": ["query_course_selection"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 983, "answer_chars": 0, "error": null}
+{"case": "query_program/positive", "selected": ["get_my_program"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1263, "answer_chars": 15, "error": null}
+{"case": "query_program/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1064, "answer_chars": 67, "error": null}
+{"case": "query_program/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1717, "answer_chars": 232, "error": null}
+{"case": "query_program/followup", "selected": ["get_my_program"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1684, "answer_chars": 0, "error": null}
+{"case": "query_program/confusable", "selected": ["get_my_program"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 868, "answer_chars": 17, "error": null}
+{"case": "collect_preferences/positive", "selected": ["collect_preferences"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1080, "answer_chars": 0, "error": null}
+{"case": "collect_preferences/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1339, "answer_chars": 54, "error": null}
+{"case": "collect_preferences/missing", "selected": ["collect_preferences"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 794, "answer_chars": 24, "error": null}
+{"case": "collect_preferences/followup", "selected": ["collect_preferences"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1086, "answer_chars": 0, "error": null}
+{"case": "collect_preferences/confusable", "selected": ["collect_preferences"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1076, "answer_chars": 0, "error": null}
+{"case": "recommend_courses/positive", "selected": ["get_my_program", "query_course_selection"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 1080, "answer_chars": 27, "error": null}
+{"case": "recommend_courses/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1584, "answer_chars": 25, "error": null}
+{"case": "recommend_courses/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2573, "answer_chars": 370, "error": null}
+{"case": "recommend_courses/followup", "selected": ["recommend_courses"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1315, "answer_chars": 0, "error": null}
+{"case": "recommend_courses/confusable", "selected": ["recommend_courses", "search_courses"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 1675, "answer_chars": 30, "error": null}
+{"case": "compare_courses/positive", "selected": ["compare_courses"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1412, "answer_chars": 0, "error": null}
+{"case": "compare_courses/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1487, "answer_chars": 70, "error": null}
+{"case": "compare_courses/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2335, "answer_chars": 359, "error": null}
+{"case": "compare_courses/followup", "selected": ["compare_courses"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 885, "answer_chars": 0, "error": null}
+{"case": "compare_courses/confusable", "selected": ["compare_courses"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 918, "answer_chars": 0, "error": null}
+{"case": "analyze_teacher/positive", "selected": ["analyze_teacher"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 761, "answer_chars": 0, "error": null}
+{"case": "analyze_teacher/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1227, "answer_chars": 34, "error": null}
+{"case": "analyze_teacher/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1949, "answer_chars": 249, "error": null}
+{"case": "analyze_teacher/followup", "selected": ["analyze_teacher"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1468, "answer_chars": 0, "error": null}
+{"case": "analyze_teacher/confusable", "selected": ["analyze_teacher"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1111, "answer_chars": 0, "error": null}
+{"case": "get_course_reviews/positive", "selected": ["get_course_reviews"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1452, "answer_chars": 0, "error": null}
+{"case": "get_course_reviews/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1226, "answer_chars": 35, "error": null}
+{"case": "get_course_reviews/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2338, "answer_chars": 300, "error": null}
+{"case": "get_course_reviews/followup", "selected": ["get_course_reviews"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1159, "answer_chars": 0, "error": null}
+{"case": "get_course_reviews/confusable", "selected": ["get_course_reviews"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1053, "answer_chars": 0, "error": null}
+{"case": "get_my_program/positive", "selected": ["get_my_program"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1127, "answer_chars": 12, "error": null}
+{"case": "get_my_program/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1443, "answer_chars": 66, "error": null}
+{"case": "get_my_program/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2133, "answer_chars": 213, "error": null}
+{"case": "get_my_program/followup", "selected": ["get_my_program"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 978, "answer_chars": 0, "error": null}
+{"case": "get_my_program/confusable", "selected": ["get_my_program"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 784, "answer_chars": 0, "error": null}
+{"case": "get_program_progress/positive", "selected": ["get_program_progress"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1050, "answer_chars": 14, "error": null}
+{"case": "get_program_progress/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1399, "answer_chars": 67, "error": null}
+{"case": "get_program_progress/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2136, "answer_chars": 288, "error": null}
+{"case": "get_program_progress/followup", "selected": ["get_program_progress"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1829, "answer_chars": 0, "error": null}
+{"case": "get_program_progress/confusable", "selected": ["get_program_progress"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1445, "answer_chars": 14, "error": null}
+{"case": "plan_semester/positive", "selected": ["get_my_program", "plan_semester"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 1365, "answer_chars": 17, "error": null}
+{"case": "plan_semester/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 813, "answer_chars": 48, "error": null}
+{"case": "plan_semester/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2158, "answer_chars": 298, "error": null}
+{"case": "plan_semester/followup", "selected": ["get_my_program", "plan_semester"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 1405, "answer_chars": 0, "error": null}
+{"case": "plan_semester/confusable", "selected": ["plan_semester"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1237, "answer_chars": 24, "error": null}
+{"case": "compare_programs/positive", "selected": ["compare_programs"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1140, "answer_chars": 0, "error": null}
+{"case": "compare_programs/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1321, "answer_chars": 74, "error": null}
+{"case": "compare_programs/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2610, "answer_chars": 347, "error": null}
+{"case": "compare_programs/followup", "selected": ["compare_programs"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1238, "answer_chars": 0, "error": null}
+{"case": "compare_programs/confusable", "selected": ["compare_programs"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1442, "answer_chars": 0, "error": null}
+{"case": "add_event/positive", "selected": ["add_event"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1246, "answer_chars": 0, "error": null}
+{"case": "add_event/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1246, "answer_chars": 55, "error": null}
+{"case": "add_event/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1663, "answer_chars": 231, "error": null}
+{"case": "add_event/followup", "selected": ["add_event"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1035, "answer_chars": 0, "error": null}
+{"case": "add_event/confusable", "selected": ["add_event"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1422, "answer_chars": 0, "error": null}
+{"case": "get_day_view/positive", "selected": ["get_day_view", "query_daily_schedule"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 1345, "answer_chars": 0, "error": null}
+{"case": "get_day_view/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1318, "answer_chars": 51, "error": null}
+{"case": "get_day_view/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2652, "answer_chars": 405, "error": null}
+{"case": "get_day_view/followup", "selected": ["get_day_view", "query_daily_schedule", "get_my_young_pending"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 1583, "answer_chars": 0, "error": null}
+{"case": "get_day_view/confusable", "selected": ["get_day_view", "query_daily_schedule"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 1313, "answer_chars": 0, "error": null}
+{"case": "get_week_view/positive", "selected": ["get_week_view"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 931, "answer_chars": 0, "error": null}
+{"case": "get_week_view/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1107, "answer_chars": 55, "error": null}
+{"case": "get_week_view/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1707, "answer_chars": 228, "error": null}
+{"case": "get_week_view/followup", "selected": ["get_week_view"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1144, "answer_chars": 0, "error": null}
+{"case": "get_week_view/confusable", "selected": ["get_week_view"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 904, "answer_chars": 0, "error": null}
+{"case": "check_conflict/positive", "selected": ["check_conflict"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1357, "answer_chars": 0, "error": null}
+{"case": "check_conflict/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1201, "answer_chars": 58, "error": null}
+{"case": "check_conflict/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2254, "answer_chars": 291, "error": null}
+{"case": "check_conflict/followup", "selected": ["check_conflict"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1732, "answer_chars": 0, "error": null}
+{"case": "check_conflict/confusable", "selected": ["check_conflict"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1570, "answer_chars": 0, "error": null}
+{"case": "import_schedule/positive", "selected": ["import_schedule"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 870, "answer_chars": 0, "error": null}
+{"case": "import_schedule/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1361, "answer_chars": 65, "error": null}
+{"case": "import_schedule/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1791, "answer_chars": 274, "error": null}
+{"case": "import_schedule/followup", "selected": ["import_schedule"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1294, "answer_chars": 0, "error": null}
+{"case": "import_schedule/confusable", "selected": ["import_schedule"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1106, "answer_chars": 16, "error": null}
+{"case": "check_course_conflict/positive", "selected": ["check_course_conflict"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 936, "answer_chars": 0, "error": null}
+{"case": "check_course_conflict/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 907, "answer_chars": 53, "error": null}
+{"case": "check_course_conflict/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2362, "answer_chars": 309, "error": null}
+{"case": "check_course_conflict/followup", "selected": ["check_course_conflict"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2050, "answer_chars": 0, "error": null}
+{"case": "check_course_conflict/confusable", "selected": ["check_course_conflict"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 982, "answer_chars": 0, "error": null}
+{"case": "evaluate_selection_pressure/positive", "selected": ["query_course_selection", "evaluate_selection_pressure"], "pass": false, "parameter_keys_valid": true, "elapsed_ms": 1221, "answer_chars": 20, "error": null}
+{"case": "evaluate_selection_pressure/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1298, "answer_chars": 64, "error": null}
+{"case": "evaluate_selection_pressure/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2448, "answer_chars": 255, "error": null}
+{"case": "evaluate_selection_pressure/followup", "selected": ["evaluate_selection_pressure"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1220, "answer_chars": 0, "error": null}
+{"case": "evaluate_selection_pressure/confusable", "selected": ["evaluate_selection_pressure"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1173, "answer_chars": 0, "error": null}
+{"case": "render_link/positive", "selected": ["render_link"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1184, "answer_chars": 0, "error": null}
+{"case": "render_link/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1279, "answer_chars": 35, "error": null}
+{"case": "render_link/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2097, "answer_chars": 224, "error": null}
+{"case": "render_link/followup", "selected": ["render_link"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 829, "answer_chars": 0, "error": null}
+{"case": "render_link/confusable", "selected": ["render_link"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1214, "answer_chars": 0, "error": null}
+{"case": "query_activities/positive", "selected": ["query_activities", "query_activities"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1235, "answer_chars": 0, "error": null}
+{"case": "query_activities/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 794, "answer_chars": 37, "error": null}
+{"case": "query_activities/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1889, "answer_chars": 248, "error": null}
+{"case": "query_activities/followup", "selected": ["query_activities", "query_activities"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1444, "answer_chars": 0, "error": null}
+{"case": "query_activities/confusable", "selected": ["query_activities"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1451, "answer_chars": 0, "error": null}
+{"case": "get_my_young_overview/positive", "selected": ["get_my_young_overview"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 929, "answer_chars": 0, "error": null}
+{"case": "get_my_young_overview/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1041, "answer_chars": 53, "error": null}
+{"case": "get_my_young_overview/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1388, "answer_chars": 78, "error": null}
+{"case": "get_my_young_overview/followup", "selected": ["get_my_young_overview"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 754, "answer_chars": 0, "error": null}
+{"case": "get_my_young_overview/confusable", "selected": ["get_my_young_overview"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 640, "answer_chars": 0, "error": null}
+{"case": "get_my_young_pending/positive", "selected": ["get_my_young_pending"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1022, "answer_chars": 0, "error": null}
+{"case": "get_my_young_pending/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1371, "answer_chars": 36, "error": null}
+{"case": "get_my_young_pending/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1769, "answer_chars": 135, "error": null}
+{"case": "get_my_young_pending/followup", "selected": ["get_my_young_pending"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 835, "answer_chars": 0, "error": null}
+{"case": "get_my_young_pending/confusable", "selected": ["get_my_young_pending"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 971, "answer_chars": 0, "error": null}
+{"case": "search_web/positive", "selected": ["search_web", "search_web"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 938, "answer_chars": 7, "error": null}
+{"case": "search_web/no_call", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1171, "answer_chars": 59, "error": null}
+{"case": "search_web/missing", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2356, "answer_chars": 277, "error": null}
+{"case": "search_web/followup", "selected": ["search_web", "search_web"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1194, "answer_chars": 0, "error": null}
+{"case": "search_web/confusable", "selected": ["search_web", "search_web"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1461, "answer_chars": 23, "error": null}
+{"case": "extra/我饿了", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1043, "answer_chars": 20, "error": null}
+{"case": "extra/你好", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 720, "answer_chars": 13, "error": null}
+{"case": "extra/谢谢你", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1008, "answer_chars": 12, "error": null}
+{"case": "extra/月亮为什么有阴晴圆缺", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 2635, "answer_chars": 372, "error": null}
+{"case": "extra/帮我比较两门课", "selected": [], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 953, "answer_chars": 26, "error": null}
+{"case": "extra/跨工具", "selected": ["query_grade", "query_schedule"], "pass": true, "parameter_keys_valid": true, "elapsed_ms": 1035, "answer_chars": 15, "error": null}

@@ -1,0 +1,377 @@
+{
+  "release_id": "website-20261118T042900Z",
+  "created_at": "2026-11-18T04:24:30.300522+00:00",
+  "site": "https://xn--fiqy8y78zk5k.com/",
+  "archive_sha256": "6c5d0bdb36b50def6210528d4d57781d50275a8abb32921179c5dd694ca3fc4d",
+  "nginx_sha256": "df04742ac6ecc6d61aeb536acce980e1e20fd6c70fa9e4862b5caccaa240410f",
+  "files": {
+    "assets/NAIWA-LICENCE.txt": {
+      "bytes": 4563,
+      "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5"
+    },
+    "assets/campus-1600.webp": {
+      "bytes": 272432,
+      "sha256": "836ece9e687482dc5f6e84ad955648f32e5a843d6ffd3e32762678bb92446d3c"
+    },
+    "assets/campus-640.webp": {
+      "bytes": 77876,
+      "sha256": "81a9a30e9e2889c2c1f7dd7c6acc9edc4d5b21e67f58482a6fa60e4530b7e49b"
+    },
+    "assets/campus-960.webp": {
+      "bytes": 145966,
+      "sha256": "9362dd0763b647080b6f593d78b841d9735d7bf42902d0f4f2f1b34e0f9f460d"
+    },
+    "assets/fonts/LICENSE.txt": {
+      "bytes": 1589,
+      "sha256": "b61feec4d92d6e51c724a4f32745d015468d5a9cc25841b11af8f2f8d3df172b"
+    },
+    "assets/fonts/cs.00e5e326abdd742f.32.woff2": {
+      "bytes": 91908,
+      "sha256": "cd1d17b9216e9a14874585b16e408def4d6970f856ebefd739f04afe7e828f6a"
+    },
+    "assets/fonts/cs.07049c65c3675ff8.36.woff2": {
+      "bytes": 97480,
+      "sha256": "be64aa1e3c38788997f435e29e406e8de217ca669efb647b06464d89daa9288a"
+    },
+    "assets/fonts/cs.095a221022c600d3.15.woff2": {
+      "bytes": 82052,
+      "sha256": "cf5cc5a8cbda4aa834b5790949091c8c06a83dd402c402946b56f394b9d13dd2"
+    },
+    "assets/fonts/cs.0a2bcde63f0ee024.2.woff2": {
+      "bytes": 66584,
+      "sha256": "806b32a0da52c3bed04fc0726f05c6a7f6568ae9abbecf22c999befe48a13de0"
+    },
+    "assets/fonts/cs.0c0c93c6a76b948c.8.woff2": {
+      "bytes": 78600,
+      "sha256": "d2eb0f47c3a3529156a0d39fe536568fa2e673a919acc6426c1df88ba5940822"
+    },
+    "assets/fonts/cs.110c877f86ac5d85.26.woff2": {
+      "bytes": 88588,
+      "sha256": "2fc75fe18a3a94d6fb1aa9022963ffc1c66b8cc09bf51c08c6e06fb60206c602"
+    },
+    "assets/fonts/cs.141da5f0dc12316c.12.woff2": {
+      "bytes": 81508,
+      "sha256": "fbb26c77c3d18e4fa09c750469c51e2a20a990f1bdda81df976633f36d317d05"
+    },
+    "assets/fonts/cs.1dbe1c54c0ad524b.6.woff2": {
+      "bytes": 75640,
+      "sha256": "b9bc03a3620cb7deded278dc83d65d1e8c225cff3f635839309a7502998c1960"
+    },
+    "assets/fonts/cs.2063412ee3302e36.41.woff2": {
+      "bytes": 108820,
+      "sha256": "a61256e6abe68ae1a20facd8d233e0208553cf11127d164036982e9b1233927c"
+    },
+    "assets/fonts/cs.22023aabe95a5c44.48.woff2": {
+      "bytes": 109788,
+      "sha256": "8b267e6dac400c645bb7f7f3521a6c41dd21ec4b21a465677f40f7eda8a4e8b3"
+    },
+    "assets/fonts/cs.2f934f6a30be65c8.0.woff2": {
+      "bytes": 49492,
+      "sha256": "45ee54838fe3d13900cc9dcef719828252c06fab3df4942a72384d2b0f1e2366"
+    },
+    "assets/fonts/cs.310709743b8ca816.28.woff2": {
+      "bytes": 86772,
+      "sha256": "215db6bc08e9471ee32120efd45fdca10b6933ed03d59427fa7df488528cf2f8"
+    },
+    "assets/fonts/cs.3436af72e50c93db.38.woff2": {
+      "bytes": 101384,
+      "sha256": "d9c35e46c53d3ae602b30b49730ff657cf5df92ed9743bc5855458660f001f7d"
+    },
+    "assets/fonts/cs.420808337216d98a.5.woff2": {
+      "bytes": 72420,
+      "sha256": "f7a727ffb9d7179f4356026665a673a4be12802eaee39700e90ca85a980df214"
+    },
+    "assets/fonts/cs.4c4e12ac93f9ad70.19.woff2": {
+      "bytes": 89484,
+      "sha256": "1b83c050ab32f1588992021c29738d9aeef64462c40e0d66289b04d7798b9d53"
+    },
+    "assets/fonts/cs.4d27a9d86130a78f.29.woff2": {
+      "bytes": 90632,
+      "sha256": "775aa4768b44b74abd18b51ae86de14f117aae1ce45245dd54830ea7026b7a0b"
+    },
+    "assets/fonts/cs.4f183c581c5241b8.35.woff2": {
+      "bytes": 98408,
+      "sha256": "f56e4017af2b5c4cc7658230eee6ba59b0f0f0aaad8166c37567ce51af78857d"
+    },
+    "assets/fonts/cs.52d1f6ea493e9986.25.woff2": {
+      "bytes": 86548,
+      "sha256": "c77ed0ed926ae4071cdf6d340b86fb543a0708b1b849aaa9783653893d5e4ef4"
+    },
+    "assets/fonts/cs.5a57e2c0f0e251c3.46.woff2": {
+      "bytes": 104812,
+      "sha256": "40da8a0ffb4eb78cd3a025158d00320c63c61e6c5000590614a16fdd56673f0a"
+    },
+    "assets/fonts/cs.5b904a0fa6f4effd.18.woff2": {
+      "bytes": 86796,
+      "sha256": "747d648c866b506a602e85512cea67547c42dbf57176fb57109ad5968d0a7d44"
+    },
+    "assets/fonts/cs.63f8a16ecec3548a.37.woff2": {
+      "bytes": 99808,
+      "sha256": "7b48d7128771b4f5fc34d00c4ec5a9e381ed3f978413691e81086e79dc6cd0cc"
+    },
+    "assets/fonts/cs.64e92d707619091c.14.woff2": {
+      "bytes": 82648,
+      "sha256": "a019b3c0e37fb7def05627cd7dd1f678ce9c1fe76e5f9988bafec40218c21945"
+    },
+    "assets/fonts/cs.674a7eef87c03f30.45.woff2": {
+      "bytes": 103164,
+      "sha256": "28c2267a530a50ff0113e8da4e27d25c989b741026127d5236cfc5d19c14a92d"
+    },
+    "assets/fonts/cs.676016cc32fdd564.20.woff2": {
+      "bytes": 84032,
+      "sha256": "09099063f02958da886bb57b8305f8b79dec87072df9fd2a56fd45f805108a4a"
+    },
+    "assets/fonts/cs.6ac14e3b704c950f.10.woff2": {
+      "bytes": 79172,
+      "sha256": "dcbbbd996c1dc5ed9479192a99923be2c90cba0ec9c3d8582b20bd13be025683"
+    },
+    "assets/fonts/cs.6ca1c59e5f9c131e.33.woff2": {
+      "bytes": 96708,
+      "sha256": "c27611e954e63ca6a4fce8fa8bd56b1f7e987b334d306f4c26be152885e5ef04"
+    },
+    "assets/fonts/cs.6f2593f221c73e6a.9.woff2": {
+      "bytes": 78492,
+      "sha256": "4e2b2232cae04efccde39d21d3ab3ff10740ff606671eb204c53f934958d5e9e"
+    },
+    "assets/fonts/cs.6ffdd5493465a1ff.16.woff2": {
+      "bytes": 81904,
+      "sha256": "a17186270946256c3abd6f2056073f64529300f6aa907bfa07c857daafe7db94"
+    },
+    "assets/fonts/cs.77ad5100083db1de.4.woff2": {
+      "bytes": 70168,
+      "sha256": "3a8cadb981dad83d7f8ec18230b766d8dd792cad5373bec4a6259582f2513aad"
+    },
+    "assets/fonts/cs.79f31a96df0d4ce6.42.woff2": {
+      "bytes": 105492,
+      "sha256": "9f70fa502b883c1be2e746132d4d62742fa3ceb826ea42edc5de08b32387dc4d"
+    },
+    "assets/fonts/cs.7b4b64f28d8f845a.21.woff2": {
+      "bytes": 84820,
+      "sha256": "7ea73d275b6d023ee81eb7c76586d7fe30e8f96f536d149d377c8ed05ced5575"
+    },
+    "assets/fonts/cs.879a7489d2d98db2.39.woff2": {
+      "bytes": 105912,
+      "sha256": "b4910033a3ca660ac778e5946204b70746fcd4b40ad510bbe574412138ceb871"
+    },
+    "assets/fonts/cs.9429c3c224ecc664.31.woff2": {
+      "bytes": 94408,
+      "sha256": "ab56f9114e47ae3d990cba6c2fcd021b729b2dfdad331ee178c7ddd5a45b6d8a"
+    },
+    "assets/fonts/cs.a71630d21ac638b5.23.woff2": {
+      "bytes": 84248,
+      "sha256": "29e0f32b2ececbd30f42c5dc44004c00524da45bc41fee8ed0395fe9cb119e99"
+    },
+    "assets/fonts/cs.af8da91ea228d8ab.11.woff2": {
+      "bytes": 81800,
+      "sha256": "d5115e6984ecd68cb5acc92874f03829f82b89bbdc284d69e41d09ef2010a051"
+    },
+    "assets/fonts/cs.b4dc7107cc4fed1a.47.woff2": {
+      "bytes": 99908,
+      "sha256": "f86088bf2741b7ea409e4c9f5b4ec49d184725849b59db9a1d4d56e4009a2136"
+    },
+    "assets/fonts/cs.b5194d6a46db5ca6.43.woff2": {
+      "bytes": 106360,
+      "sha256": "3117d045d95dd2488fbab8e952204e2f8f520daf1893f2a5b1ab1c13d1a08d55"
+    },
+    "assets/fonts/cs.b9dd9990c4e70f2d.3.woff2": {
+      "bytes": 68484,
+      "sha256": "541c5556c97e12328e11b6b190d78846794622f68299e8fad4269a0eeb198683"
+    },
+    "assets/fonts/cs.bce8f5e6414f421c.22.woff2": {
+      "bytes": 86940,
+      "sha256": "6d8209907c95fa55df5d9fccf0a01cc3748dc96f906c5fe00ae28eb9d72fad3e"
+    },
+    "assets/fonts/cs.bed5a9f90c41657c.30.woff2": {
+      "bytes": 88984,
+      "sha256": "df669c3f29874f14bfe54626fcf70fa9265cf0cb5cbd85d69fbfcc848c33b09e"
+    },
+    "assets/fonts/cs.c41a65c89ff7abe2.13.woff2": {
+      "bytes": 81836,
+      "sha256": "21fa66033d45a47096de31b90b8b047723de4656a8145a3ef68899116ae0018b"
+    },
+    "assets/fonts/cs.cccfe8627a70856c.34.woff2": {
+      "bytes": 96524,
+      "sha256": "727ed2624870046fb6537e385176dee14623964e1423d08c544cd443507fee54"
+    },
+    "assets/fonts/cs.cf03b249f24d5a05.44.woff2": {
+      "bytes": 103340,
+      "sha256": "30053b744f43a3f2128c8694a4f5235d49afcfb211ab2d27bd1e48bbf833b743"
+    },
+    "assets/fonts/cs.cfab7f2372445257.24.woff2": {
+      "bytes": 90664,
+      "sha256": "bc712b91f0b08f4a0673d9d008dc561fa6105487a70ef66002cbeb7b41b3e4ee"
+    },
+    "assets/fonts/cs.cff9af74f3741baf.1.woff2": {
+      "bytes": 60116,
+      "sha256": "4e921528f6371de95ef6ef750a9483ddc9e80abfaf191375523ea55b7837cb64"
+    },
+    "assets/fonts/cs.e7c824f4f29bda10.40.woff2": {
+      "bytes": 102044,
+      "sha256": "5e3daff3770d62ecf706596ffe0831f9203cfbfb9abc52a06502eae7c8694985"
+    },
+    "assets/fonts/cs.e84f7cf1ae448570.17.woff2": {
+      "bytes": 82480,
+      "sha256": "55ea4ecf420d3a555ee19b0db0488b1f05ac2f3e27ff24890df5fac8ebee6f3c"
+    },
+    "assets/fonts/cs.e851aa7736638ddf.49.woff2": {
+      "bytes": 71464,
+      "sha256": "7d7e4386689a64ad79e046334d01fd13912cd7f65e3bbbd10afe2889b113b298"
+    },
+    "assets/fonts/cs.ed58b14505caca5a.7.woff2": {
+      "bytes": 78220,
+      "sha256": "15564220f66ec8aafd902a168e6618d683570ebfcebb4823b2f8750adffbfc8e"
+    },
+    "assets/fonts/cs.ffafe949cb5fc0d4.27.woff2": {
+      "bytes": 86896,
+      "sha256": "fbb92ce30cc4cd7dd057d4d81ace3ca8ccd41c213d04953e418318ff973d5034"
+    },
+    "assets/fonts/lt.0ac29c0be305bc1f.2.woff2": {
+      "bytes": 28024,
+      "sha256": "28d3db070308f007fb9827dd0cc58a62d2a491b4d7445fbbbe63fd357a17cf41"
+    },
+    "assets/fonts/lt.1c8ba56c4cd96839.5.woff2": {
+      "bytes": 8504,
+      "sha256": "be32e6e5088433e2c634a19f63fd33884c334a0fab1f7e6a17055ef8c45f63d7"
+    },
+    "assets/fonts/lt.246f7ce5260e8e3e.3.woff2": {
+      "bytes": 23340,
+      "sha256": "60bc4df555679a228994a1cc4acff73873008404fe96811d1a179254b7fbbad0"
+    },
+    "assets/fonts/lt.a6a7c6e600ff19f0.0.woff2": {
+      "bytes": 30724,
+      "sha256": "cb68601d57ecb23a61bc2f18bdf5c36e630723baeb02876535baec612fa2bb4c"
+    },
+    "assets/fonts/lt.c77fd348439af20e.1.woff2": {
+      "bytes": 23592,
+      "sha256": "acd38a7c8046e01d7d083e3fd351f5b308bf170d0d4b44450a604ce16adbfd3f"
+    },
+    "assets/fonts/lt.e4bf938f700cee4e.4.woff2": {
+      "bytes": 24832,
+      "sha256": "abd4138be0138f1240da694fd34de4a972beaa32a7060aaf245bda5c4f8a478e"
+    },
+    "assets/fonts/misans.css": {
+      "bytes": 79903,
+      "sha256": "9fef55bad1243f43b5a12c9d7d904e8ede494982f085e14ace96fd3368fa5870"
+    },
+    "assets/index-B5NuhbFy.js": {
+      "bytes": 294682,
+      "sha256": "df6eefe922439756d1ac80bb4966b28203f67a280165e5cedc50e9ee5fbe90c5"
+    },
+    "assets/index-GnavwZhA.css": {
+      "bytes": 24810,
+      "sha256": "9f89d3146a5e051c9cbc11dc0f77f8d2973359b3aa18577c82843b5714386040"
+    },
+    "assets/naiwa-idle.png": {
+      "bytes": 49837,
+      "sha256": "2e73e47325e7596cff8b59a5b690a40a559e4fe5810c2cd545affe5772c116e8"
+    },
+    "assets/phone/academic-course-detail.webp": {
+      "bytes": 53680,
+      "sha256": "cda337ab423af25a8e4f894ea341dfd6c7aea355e21dda91e0ad32dae2122546"
+    },
+    "assets/phone/academic-courses.webp": {
+      "bytes": 80892,
+      "sha256": "8275100817201d6a217ffd8484cffda8d43de82d59250429a9dd105e54f548a8"
+    },
+    "assets/phone/academic-day.webp": {
+      "bytes": 74012,
+      "sha256": "f983b4424b4448ded9a52921e66023f1cd7e0e5e4316622dda0ecad6c6848aa9"
+    },
+    "assets/phone/academic-grade-stats.webp": {
+      "bytes": 78560,
+      "sha256": "641af64bd545cd7696834206c55fff7f891cf5e5125a2a41f078874028886644"
+    },
+    "assets/phone/academic-grades.webp": {
+      "bytes": 69900,
+      "sha256": "334c660ad08323bdc2af56b35238630c54fd03a3b336f17aaeaa0a6d194173a7"
+    },
+    "assets/phone/academic-overview.webp": {
+      "bytes": 95146,
+      "sha256": "1d3cff605182297b555d6d6e9f2679e17f916e008957baed764b2f6add5f5707"
+    },
+    "assets/phone/academic-program.webp": {
+      "bytes": 84856,
+      "sha256": "3d8677bf00ed4e484d92e65f554e57be36f895c9d642583193575002c27b43d4"
+    },
+    "assets/phone/activities-categories.webp": {
+      "bytes": 57494,
+      "sha256": "5dbf94c1d50545a7805979263af22d868713bd413f48fea71e9328d06767ed1f"
+    },
+    "assets/phone/activities-list.webp": {
+      "bytes": 89864,
+      "sha256": "a8d5e88b120c6a41672e536941f06b419f59c425081e31c3082c6673dc4e6db4"
+    },
+    "assets/phone/activities-overview.webp": {
+      "bytes": 65930,
+      "sha256": "b207587d85f387b2dd44f5956f9e22761798901310167b8144575abd7a16af56"
+    },
+    "assets/phone/activities-progress.webp": {
+      "bytes": 87582,
+      "sha256": "6155034672f74c269495c5ad8ecb6ff37da08e78ea1ceb6071478082e425cf7b"
+    },
+    "assets/phone/chat-current.webp": {
+      "bytes": 109418,
+      "sha256": "6953d89aaf4ff7c352e467fe0be845acd7d4b99a38df8861b21f1bb9acb0e7fa"
+    },
+    "assets/phone/chat-schedule-answer.webp": {
+      "bytes": 103650,
+      "sha256": "2d12d9801b9da54906685799598594113a685ae3c5d21e02eb089e8bec7d9894"
+    },
+    "assets/phone/chat-sources.webp": {
+      "bytes": 86652,
+      "sha256": "5a2a73557afc8760759e139279104a1c782ce4d440601bf8dcb767b0b785da11"
+    },
+    "assets/phone/chat-table.webp": {
+      "bytes": 73160,
+      "sha256": "5068bcb953bc695ec1ba1f79cc8895ed6d15c8283432d094d53b8ab30749673f"
+    },
+    "assets/phone/pet-companion.webp": {
+      "bytes": 118430,
+      "sha256": "4ca4ff645ea222f2247a18ddb41362cdddae392279b28dd7d383dd6a4ec3027b"
+    },
+    "assets/phone/pet-menu.webp": {
+      "bytes": 93862,
+      "sha256": "ba2d72c6b381787e29cad7bcb9edaf15db18ca615a453c869155b634d29b6889"
+    },
+    "assets/phone/pet-settings.webp": {
+      "bytes": 86270,
+      "sha256": "60d5053538b0b6f8f0517edfc12cd10686d30e8517313bb73ecf9d7db1341d94"
+    },
+    "assets/phone/services-home.webp": {
+      "bytes": 60932,
+      "sha256": "af597de6d3757ec78769145d87f0146f80df9cd68cbccbeeb7f7c0c1482e89e6"
+    },
+    "assets/phone/services-personal.webp": {
+      "bytes": 69252,
+      "sha256": "ebba911ddf7b6c22e0a01e90a70eb7f3bdd8078734281ae056f50e0fad48c9cd"
+    },
+    "assets/phone/services-study-abroad.webp": {
+      "bytes": 63874,
+      "sha256": "a8a741b5975e59f8e61d4d81d7a7d102ad70f7ace53e1b653c38bc76f09c59d8"
+    },
+    "assets/phone/services-tools.webp": {
+      "bytes": 80788,
+      "sha256": "8700356e8210462fea94b6ee3b3de1c279569d088337d2cfe529af8da9f4fae8"
+    },
+    "index.html": {
+      "bytes": 837,
+      "sha256": "5d4253c6eea549036e14f1395b93147e723e012b659bbe1e4d199bcbfed2e584"
+    },
+    "privacy.html": {
+      "bytes": 10694,
+      "sha256": "be907db8dfb52181b2456064256928ab2eb9e20bf67f1628374020239b71fd39"
+    },
+    "robots.txt": {
+      "bytes": 89,
+      "sha256": "ed54eb552cd73e67d8ad61fe2fea6381518e087a1db755efb535a8b46481f20f"
+    },
+    "sitemap.xml": {
+      "bytes": 223,
+      "sha256": "99afb7e88577733512599dd321cfbae46203d2660ee6e89166716d5821058b06"
+    },
+    "downloads/xiaowa-1.3.15-release.apk": {
+      "bytes": 48191193,
+      "sha256": "0cf477ab2861e332a26f34e84c998cd16cecd4d8642f9b7c414475c3efb4ab34"
+    }
+  }
+}

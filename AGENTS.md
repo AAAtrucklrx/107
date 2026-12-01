@@ -1,32 +1,28 @@
 # AGENTS.md — 小蜗（Xiaowo）仓库给 AI 代理的工作说明
 
-> **本文最后核对：2026-11-16（实测）**。面向在**本仓库**内工作的 AI 代理（如 DeepSeek Harness 中的 agent），动手前必读。
+> **本文最后核对：2026-11-17（后端实测；移动端1.3.15整合打包核验）**。面向在**本仓库**内工作的 AI 代理（如 DeepSeek Harness 中的 agent），动手前必读。
 > 文档地图见 `docs/文档索引与时效.md`。**`docs/部署规格与记录_2026-09-01.md` 只有顶部时效注记 + §21 起是当下事实，§1–§20 是 2026-09 旧服务器历史**；`docs/VM接手文档.md` / `docs/会话交接摘要.md` / `docs/接手日志.md` 同样以 2026-09 为基准，其中服务器、沙箱、端口、命令章节已不适用，只在查历史时读。
 > **服务器/环境/命令事实以本文为准，优先于上述任何 md；代码与运行时行为优先于本文。**
 
 ## 项目一句话
 
-小蜗 = 科大校园智能助手（107 杯比赛项目）：**Android APK 为交付主线，React/Vite 提供共用界面，FastAPI `/api/v1` + SSE 提供后端**，LangGraph 统一 QA（意图分类 → think ≤4 轮 → act 工具 **（单轮 ≤3 并行）** → compose），SQLite 双库 + ChromaDB 混合检索 + **结构化数据卡**（成绩/课表/考试/选课/活动/空教室/培养方案三件/日周视图/课程搜索、推荐、评课、对比等 15 类工具结果直接表格渲染，不经 LLM 重述）+ **语义答案缓存**（发布 hash 失效）+ **世界知识通道**（非校内常识 LLM 直接答+「非联网核实」免责）+ **今日弹窗**（课程+活动，登录即弹）+ **33 个注册工具**（2026-11-16 实测 `agents/tool_registry._build_tool_registry()` 长度；`tools/ecosystem/` 框架保留，但 `eco:echo` 因缺 `echo.py` 被拒载，生态工具当前 0 个）。校内服务（教务/CAS/青春科大 young/**DeepSeek 官网 LLM**）。**Streamlit 回退已移除**（2026-10-27 提交）：本地残留 `ui/__pycache__` 已在本轮清理，服务器无对应监听；`app_test.py` 仍在仓库但线上不跑。
+小蜗 = 科大校园智能助手（107 杯比赛项目）：**Android APK 为交付主线，React/Vite 提供共用界面，FastAPI `/api/v1` + SSE 提供后端**，LangGraph 统一 QA（同一主模型直接理解 → 最多两轮工具 **（单轮 ≤3 并行）** → 最终回答），SQLite 双库 + ChromaDB 混合检索 + **结构化数据卡**（成绩/课表/考试/选课/活动/空教室/培养方案三件/日周视图/课程搜索、推荐、评课、对比等 15 类工具结果直接表格渲染，不经 LLM 重述）+ **语义答案缓存**（发布 hash 失效）+ **世界知识通道**（非校内常识 LLM 直接答+「非联网核实」免责）+ **今日弹窗**（课程+活动，登录即弹）+ **33 个注册工具**（2026-11-16 实测 `agents/tool_registry._build_tool_registry()` 长度；`tools/ecosystem/` 框架保留，但 `eco:echo` 因缺 `echo.py` 被拒载，生态工具当前 0 个）。校内服务（教务/CAS/青春科大 young/**DeepSeek 官网 LLM**）。**Streamlit 回退已移除**（2026-10-27 提交）：本地残留 `ui/__pycache__` 已在本轮清理，服务器无对应监听；`app_test.py` 仍在仓库但线上不跑。
 
-## ⚠️ 当前状态（2026-11-16 实核）——动手前必看
+## ⚠️ 当前状态（2026-11-17 后端实核）——动手前必看
 
-- **开发入口**：`README.md` → `docs/开发指南.md` → `docs/文档索引与时效.md`。生产为 API-only；Electron、旧 Streamlit 与比赛资料不属于当前开发主线。
+- **开发入口**：`README.md` → `docs/开发指南.md` → `docs/文档索引与时效.md`。App后端为API服务；2026-11-18新增独立静态官网，见下文。Electron、旧 Streamlit 与比赛资料不属于当前开发主线。
 - **Git 整理**：2026-11-16 从原 `feat/xiaowo-android` 创建 `chore/project-baseline-20261116`，整理前为 161 个已跟踪修改 + 577 个未跟踪文件。当前提交与状态必须现场执行 `git status`、`git log` 查询，不沿用固定 HEAD 或脏文件计数。
-- **测试**：整理前后端 1974 passed，前端 53 files / 602 passed；本轮新增素材恢复测试，当前结果以整理记录及实际命令为准。测试数量会随新增用例变化，不能要求与历史数字永远相同。
+- **测试**：2026-11-17 统一问答后端全量 **2024 passed**。前端此前为53 files / 602 passed，本轮未改前端/APK；这些历史数字不能当作对后续改动的验收。详见 `docs/qa-release-2026-11-17/README.md`。
 - **素材外置（用户 2026-11-16 确认）**：运行图片、动画、音频、字体不入 Git；必须取得外置归档并运行 `scripts/restore_runtime_assets.py`。资源清单在 `docs/assets/`，交接和 CI 要包含恢复步骤，不能声称裸 clone 即可构建完整界面。
-- **联网形态（2026-10-28 用户决定，至今有效）**：已关闭 `XIAOWO_WEB_SEARCH_ENABLED`、`XIAOWO_INGESTION_WORKER_ENABLED`、`XIAOWO_WECHAT_ENABLED`、`XIAOWO_SHADOW_COMPARE`，Crawl4AI 容器已停。现形态 = **DeepSeek 原生搜索 + 回环 Node 侧车**（`xiaowo-web-sidecar`，127.0.0.1:11300）；强制 web 模式明确返回「未启用」；**不自动退回百度 / Crawl4AI**。
+- **联网形态（2026-11-17 进程实测）**：`XIAOWO_WEB_SEARCH_ENABLED=true`、`XIAOWO_WEB_SIDECAR_ENABLED=true`；ingestion worker / WeChat / shadow=false。使用 **DeepSeek 原生搜索 + 回环 Node 侧车**（127.0.0.1:11300）；公开搜索作为主模型可选工具，强制 web 模式要求联网核实。不自动退回百度 / Crawl4AI。此前“联网关闭”记录已过期。
 - **已确认的推荐边界**（用户定案，不得重新引入）：推荐只处理课程选择；课程范围是硬条件；兴趣/工作量/教师/目标学期默认软排序，只有“只要/必须”升级为硬过滤；复合“推荐且不冲突”只推荐并说明未查课表；独立 `check_course_conflict` 保留；`force_calls`/`pending_force_calls` 已永久移除。
 - **已确认的身份边界**：登录后的专业/年级只取当前用户 CAS/成绩档案，取不到不猜且不继承匿名选择；个人方案失败时可按已验证身份显示通用方案，但必须标注“专业通用参考，不是个人培养方案”。
 - **自动入库策略（2026-09-29 用户决定放宽，激进档；勿擅自改回）**：`_AUTO_APPROVE_CATEGORIES`
   = policy / stable_general / announcement(TTL 7) / dynamic_service(TTL 30)；后两类允许 `volatile`，
   policy/stable_general 仍要 `stable`；**来源等级不再卡**（含未知）；红线仍是 sensitivity=clean、
   on_topic、unique。存量回填用 `deploy/server/review_backfill.py`（`--apply`，可 `--revoke-batch` 回滚）。
-- **意图与查询改写（2026-09-29）**：意图 **18 类**（新增 世界知识/课程对比/关于小蜗，知识问答示例 8→18）；
-  **域外判据**（最高分 <0.35 且无校园词 → 世界知识，走世界知识通道）；工具桶合并上限 2→3；
-  省略句/指代由 `agents/qa/rewrite.py` **LLM 改写**（thinking 关闭、触发式、守护线程并行、3s 预算、失败回退原问句，
-  `XIAOWO_REWRITE_ENABLED=0` 可关）；遥测落 `web_chat_runs`（intent/intent_score/intent_top3/question/rewritten_query/rewrite_ms/rewrite_fallback，question 与 rewritten_query 经 FieldCipher 加密）。
-  实测：真实 119 条问题低置信度 **20.2% → 0.8%**；改写热态 0.55s。
-- **移动端交付（2026-11-16 实测）**：当前 **1.3.13 / code22**，`mobile/artifacts/xiaowa-1.3.13-release.apk` 48,183,001 字节，SHA-256 `71bbde3d95a639f99b7f5a8a560d3073bbf28c94d4a87bcc097f85d3e9492e7a`（与随附 `.sha256` 一致）。`mobile/artifacts/` 已被 `.gitignore` 忽略，**APK 不入库**；构建/交付细节以 `mobile/README.md` 为准，本文不复述。
+- **统一问答（2026-11-17）**：原问题及有界历史直接进入 `agents/qa/unified.py` 原生 tool_calls 循环；当前身份允许的完整工具集可见，最多两轮、每轮最多三个独立工具；最终回答后结束。生产不再调用独立分类/改写/关键词直达和外层质量判定。旧节点保留供离线兼容测试。知识索引延迟到检索工具调用才初始化；取消会阻止后续工具及日程写入。身份、推荐、缓存/历史/日志保留期限和既有超时不变，答案缓存策略版本为3。详见 `docs/qa-release-2026-11-17/README.md`。
+- **移动端构建（2026-11-17 实测）**：最新签名包 **1.3.15 / code24**，`mobile/artifacts/xiaowa-1.3.15-release.apk` 48,191,193 字节，SHA-256 `0cf477ab2861e332a26f34e84c998cd16cecd4d8642f9b7c414475c3efb4ab34`。整合最新前端和学校恢复；前端645项、后端2024项、Android JVM58项、构建配置3项通过。同1.3.14证书，本轮未安装或做真实学校验收；此前只读手机记录为1.3.14，不作为本版验收。`mobile/artifacts/` 被忽略，APK不入库；见 `docs/integration-release-2026-11-17/README.md`。
 - 规则：动手前 `git status` + `git diff`，只改任务声明的文件；改完跑全量验证并报告；**不自提交**（经批准后按铁律 3 提交）。
 
 ## 部署现状（生产/比赛服务器 150.158.32.37 · 2026-11-16 实测）
@@ -48,7 +44,9 @@
   curl -s -m 5 http://127.0.0.1:8000/api/v1/health/ready            # 在服务器上执行
   curl -s -m 10 -o /dev/null -w '%{http_code}\n' https://xn--fiqy8y78zk5k.com/api/v1/health/live
   ```
-- 公网 API **`https://xn--fiqy8y78zk5k.com/api/v1`**（= 中科奶蛙.com），APK 内置该地址。最近部署 **2026-11-10 22:48 CST**，uptime 3 周（2026-11-16 实测）。
+- 公网 API **`https://xn--fiqy8y78zk5k.com/api/v1`**（= 中科奶蛙.com），APK 内置该地址。最近后端部署 **2026-11-17 12:10 CST**，统一问答的12个文件；Node侧车与nginx未重启。发布清单、备份与回滚见 `docs/qa-release-2026-11-17/README.md`。
+- **官网（2026-11-18 12:24:56 CST 首次发布）**：`https://xn--fiqy8y78zk5k.com/`（中科奶蛙.com），源码`website/`；nginx静态目录`/var/www/xiaowa-website/current`指向独立发布目录。首次发布记录为`website-20261118T042900Z`，提供1.3.15公开下载及`/privacy.html`；运营署名“小蛙助手项目组”、邮箱`211277318@qq.com`均经用户确认。该次只reload nginx，API代理块逐字保留，后端与侧车进程未重启。该次公网文件哈希、健康检查和一次匿名SSE问答通过；备份与回滚见`website/docs/deployment-2026-11-18/README.md`。域名根路径此前410的记录不再代表现状；勿用旧配置覆盖官网。
+- **官网素材最新授权（2026-11-18）**：用户撤回个人数据截图展示，要求改用非个人数据。22个视图已由隔离App预览和独立虚构fixture重建，使用`/assets/demo-v2/`并标明演示数据；`website-20261118T051602Z`于13:16:33 CST上线，92文件、54,554,290字节。旧`/assets/phone/`整体撤回，根域及www的原22张图共44次410；新22张图在两域哈希均通过。身份、学业、兴趣、聊天、历史标题及奶蛙/弹窗背后的内容均适用。保留五类纵向排列、同类横滑和放大结构，手机下载栏已移至群像下方；采集未读取手机或真实API，App业务行为未改，API未重启。原始JPEG与capture-manifest在`../调研/小蛙官网虚构演示_20261118/`，撤回派生图转存`../调研/小蛙官网个人素材撤回_20261118/`；历史证据和私人原图不改写或重新发布。恢复须用`demo-server.mjs`、CUA界面截图和`prepare-demo-screenshots.py --source`，不运行旧截图恢复流程。回滚必须保留phone的410规则，不能恢复撤回前配置。详见`website/docs/deployment-2026-11-18/demo-update.md`及`website/docs/assets.md`。
 - 备份：`/var/backups/xiaowa-source/` 与 `/var/backups/xiaowa-encrypted/releases/*.tar.gcm`（最近 `ui-source-20261110T144759Z.tar.gcm`）。
 - **部署流程（T2，需用户当轮同意）**：备份被改文件 → 覆盖 → `systemctl restart xiaowo-web` → 两个 health 返回 200 → 一次真实问答抽查 → 回报文件清单 / 备份路径 / 传输前后 SHA-256 / 回滚步骤。
 - 仓库 `deploy/server/` 里仍有旧服务器的 nohup 脚本（`start_all.sh`/`status.sh`/`ops_web.py`/`net_guard.py` 等）和 Streamlit 参考：**线上不部署、不运行**，属历史遗留。

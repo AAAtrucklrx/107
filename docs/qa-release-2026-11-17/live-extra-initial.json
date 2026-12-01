@@ -1,0 +1,297 @@
+{
+  "phase": "extra",
+  "cases": [
+    {
+      "case": "web_source",
+      "run_id": "fz3JLv9HEooph4FMUJy1XMXQ",
+      "question": "请联网查中国科学技术大学图书馆官网与开放服务，以官方信息为准",
+      "terminal": "answer.completed",
+      "seconds": 6.85,
+      "answer": "联网搜索这次没有返回可用结果：第一次查询结果为空，第二次查询提示公开搜索暂不可用或超时，因此我无法给出经过核实的图书馆官网地址、开放时间或借阅规则。\n\n建议你直接访问中国科学技术大学图书馆官网（lib.ustc.edu.cn）查看“开放时间”“借阅规则”“校外访问”等栏目，以官网页面为准。如果你愿意，也可以告诉我具体想了解哪一项（比如某分馆开放时间、借书册数期限、数据库校外访问方式），等搜索恢复后我再帮你核实。",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": true,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [
+          {
+            "tool": "search_web",
+            "outcome": "empty",
+            "scope": "public"
+          },
+          {
+            "tool": "search_web",
+            "outcome": "unavailable",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_web",
+            "elapsed_ms": 3592.77
+          },
+          {
+            "tool": "search_web",
+            "elapsed_ms": 6.67
+          }
+        ],
+        "phase_timings_ms": {
+          "local_qa": 6596.0
+        },
+        "tool_rounds": 1,
+        "total_ms": 6831.44,
+        "answer_chars": 207,
+        "card_count": 0,
+        "row_count": 0,
+        "source_count": 0,
+        "truncated": false
+      },
+      "sources": [],
+      "limitations": [
+        "来源为搜索摘要，未核验网页全文。",
+        "搜索结果不完整。"
+      ],
+      "tables": [],
+      "stages": [
+        {
+          "stage": "web_search",
+          "message": "正在联网搜索"
+        },
+        {
+          "stage": "action",
+          "message": "正在查询：search_web、search_web"
+        },
+        {
+          "stage": "action",
+          "message": "✅ search_web 已获取结果"
+        },
+        {
+          "stage": "action",
+          "message": "✅ search_web 已获取结果"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    },
+    {
+      "case": "card",
+      "run_id": "tNJHS9HyLRjbEpC0fAVOH16k",
+      "question": "推荐几门轻松的艺术类课程",
+      "terminal": "answer.completed",
+      "seconds": 5.63,
+      "answer": "根据学生评课的历史数据，我挑出几门作业负担较轻、给分较好的艺术类课程（**这些是历史评价，不代表本学期一定开课，也不代表学分认定**）：\n\n| 课程 | 教师 | 历史评分 | 评价条数 | 特点 |\n|---|---|---|---|---|\n| 速写技法 | 郭浩 | 10.0 | 19 | 作业负担维度满分，不点名 |\n| 歌唱艺术 | 叶晓雯 | 8.6 | 41 | 从不点名，作业少 |\n| 西方油画艺术赏析 | 郭浩 | 9.8 | 39 | 作业少、给分好，考勤评价不一致 |\n| 交响乐赏析 | 汪源 | 9.7 | 88 | 不点名、无小测，但有大作业或小论文，评论提到需要一定基础 |\n| 气象与摄影 | 傅云飞 | 9.8 | 19 | 基本不点名，只有一次大作业 |\n\n几点提醒：\n- **最省心的两门**：速写技法和歌唱艺术，作业负担维度都是满分，而且明确不点名。\n- **交响乐赏析**评价条数最多（88 条），口碑稳定，但评论里提到“需要基础特别好”，也有小论文或大作业，不算完全零负担。\n- **西方油画艺术赏析**的考勤说法前后不一致，有人说不点名，也有人提到点名，建议选课前再确认。\n- 这些课是否属于通识艺术学分，评课数据无法确认，需要看本学期开课通知和培养方案。\n\n需要我帮你查某门课的具体评论，或者对比其中两门吗？",
+      "diagnostics": {
+        "schema_version": 1,
+        "intent": "unknown",
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "web_attempted": false,
+        "cache_kind": null,
+        "candidate_count": 0,
+        "candidates_found": false,
+        "generation_degraded": false,
+        "rewrite_used": false,
+        "rewrite_ms": null,
+        "rewrite_fallback": null,
+        "tools": [
+          {
+            "tool": "recommend_courses",
+            "outcome": "ok",
+            "scope": "account"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "recommend_courses",
+            "elapsed_ms": 1923.1
+          }
+        ],
+        "phase_timings_ms": {
+          "local_qa": 5563.0
+        },
+        "tool_rounds": 1,
+        "total_ms": 5589.86,
+        "answer_chars": 580,
+        "card_count": 1,
+        "row_count": 5,
+        "source_count": 1,
+        "truncated": false
+      },
+      "sources": [
+        {
+          "source_id": "tool-90152f0c1d49916d",
+          "title": "课程推荐",
+          "display_url": null,
+          "institution": "小蛙助手校园数据工具",
+          "domain": null,
+          "published_at": null,
+          "fetched_at": null,
+          "level": "tool_result",
+          "validity": "active",
+          "tool": "recommend_courses",
+          "scope": "account",
+          "tags": [
+            "personal"
+          ],
+          "citation": 1
+        }
+      ],
+      "limitations": [
+        "历史评课不能确认本学期开课、选课资格或个人毕业学分认定。",
+        "部分页面缺少硬条件的可核验证据或不符合条件，未放宽这些条件。"
+      ],
+      "tables": [
+        {
+          "title": "发现适合你的课",
+          "columns": [
+            "课程",
+            "教师",
+            "适合原因",
+            "作业负担",
+            "考核与考勤",
+            "评分·样本",
+            "难度与给分",
+            "其他班级",
+            "开课状态",
+            "证据摘录",
+            "评课来源"
+          ],
+          "rows": [
+            [
+              "交响乐赏析",
+              "汪源",
+              "该教师页历史作业负担维度 9.9/10（88 条；高分分别表示作业较少、较易或给分较好）。；课程名或开课单位的领域线索：艺术；不等同官方通识学分认定。",
+              "作业较少 · 88 条评价",
+              "历史评论提及课程论文；历史评论提及项目作业；历史评论提及不点名",
+              "9.7分·88条",
+              "难度较低 · 88 条评价；给分较好 · 87 条评价；历史评论提及需要相关基础",
+              "本次没有其他符合条件的班级",
+              "历史评课；本学期开课及学分认定需核验",
+              "2025春 · 汪源：“对音乐感兴趣, 但是对交响乐实在没有啥了解. 发现老师不点名以及上课的教室不太适合自习后就没去过教室了(((”\n2025春 · 汪源：“所以汪老师不点名也不会有小测”\n2023秋 · 汪源：“我还以为这种莫得专业性的大作业顶多撑死了4.0”\n2017春 · 汪源：“小论文还没写”\n2023春 · 汪源：“应该是需要基础特别好”",
+              "https://icourse.club/course/294"
+            ],
+            [
+              "西方油画艺术赏析",
+              "郭浩",
+              "该教师页历史作业负担维度 9.9/10（39 条；高分分别表示作业较少、较易或给分较好）。；课程名或开课单位的领域线索：艺术；不等同官方通识学分认定。",
+              "作业较少 · 39 条评价",
+              "历史评论提及课程论文；历史评论提及项目作业；考勤历史评价不一致",
+              "9.8分·39条",
+              "难度较低 · 39 条评价；给分较好 · 39 条评价；先修要求暂无明确证据",
+              "本次没有其他符合条件的班级",
+              "历史评课；本学期开课及学分认定需核验",
+              "2019春 · 郭浩：“没有点名”\n2021秋 · 郭浩：“平时是不点名的”\n2024春 · 郭浩：“关于大作业”\n2021秋 · 郭浩：“关于期末论文”",
+              "https://icourse.club/course/6040"
+            ],
+            [
+              "速写技法",
+              "郭浩",
+              "该教师页历史作业负担维度 10.0/10（19 条；高分分别表示作业较少、较易或给分较好）。；课程名或开课单位的领域线索：艺术；不等同官方通识学分认定。",
+              "作业较少 · 19 条评价",
+              "考核暂无明确证据；历史评论提及不点名",
+              "10.0分·19条",
+              "难度较低 · 19 条评价；给分较好 · 19 条评价；先修要求暂无明确证据",
+              "本次没有其他符合条件的班级",
+              "历史评课；本学期开课及学分认定需核验",
+              "2026春 · 郭浩：“不点名”\n2024秋 · 郭浩：“平时不点名”",
+              "https://icourse.club/course/24252"
+            ],
+            [
+              "歌唱艺术",
+              "叶晓雯",
+              "该教师页历史作业负担维度 10.0/10（41 条；高分分别表示作业较少、较易或给分较好）。；课程名或开课单位的领域线索：艺术；不等同官方通识学分认定。",
+              "作业较少 · 41 条评价",
+              "考核暂无明确证据；历史评论提及不点名",
+              "8.6分·41条",
+              "难度较低 · 41 条评价；给分较好 · 39 条评价；先修要求暂无明确证据",
+              "本次没有其他符合条件的班级",
+              "历史评课；本学期开课及学分认定需核验",
+              "2024春 · 叶晓雯：“上课也不点名”\n2018秋 · 叶晓雯：“叶老师的课堂从不点名”",
+              "https://icourse.club/course/3920"
+            ],
+            [
+              "气象与摄影",
+              "傅云飞",
+              "该教师页历史作业负担维度 10.0/10（19 条；高分分别表示作业较少、较易或给分较好）。；课程名或开课单位的领域线索：艺术；不等同官方通识学分认定。",
+              "作业较少 · 19 条评价",
+              "历史评论提及考试；历史评论提及项目作业；历史评论提及不点名",
+              "9.8分·19条",
+              "难度较低 · 19 条评价；给分较好 · 19 条评价；先修要求暂无明确证据",
+              "本次没有其他符合条件的班级",
+              "历史评课；本学期开课及学分认定需核验",
+              "2024春 · 傅云飞：“老师刚开始是完全不点名的”\n2024春 · 傅云飞：“只有最后一次的大作业”\n2024春 · 傅云飞：“最好还是认真对待大作业”",
+              "https://icourse.club/course/24213"
+            ]
+          ],
+          "source_tool": "recommend_courses",
+          "source_label": "评课社区历史评价",
+          "range_label": "全校公开评课范围",
+          "row_questions": [
+            "交响乐赏析 汪源 老师怎么样？",
+            "西方油画艺术赏析 郭浩 老师怎么样？",
+            "速写技法 郭浩 老师怎么样？",
+            "歌唱艺术 叶晓雯 老师怎么样？",
+            "气象与摄影 傅云飞 老师怎么样？"
+          ],
+          "tool": "recommend_courses",
+          "scope": "account"
+        }
+      ],
+      "stages": [
+        {
+          "stage": "local_retrieval",
+          "message": "正在理解问题"
+        },
+        {
+          "stage": "action",
+          "message": "正在查询：recommend_courses"
+        },
+        {
+          "stage": "action",
+          "message": "✅ recommend_courses 已获取结果"
+        },
+        {
+          "stage": "answering",
+          "message": "正在生成回答"
+        }
+      ],
+      "delta_count": 1
+    }
+  ],
+  "live": {
+    "status": "ok",
+    "version": "0.1.0"
+  },
+  "ready": {
+    "status": "ready",
+    "checks": {
+      "database": true,
+      "review_database": true,
+      "approved_index": false,
+      "search_quality": true,
+      "web_evidence": true,
+      "evidence_extractor": true
+    },
+    "intent_embedding": {
+      "initialized": false,
+      "example_count": 0,
+      "dimensions": null,
+      "last_failure_type": null,
+      "last_failure_status": null
+    }
+  },
+  "ready_after": 200,
+  "logout_status": 200,
+  "revoked_status": 401
+}

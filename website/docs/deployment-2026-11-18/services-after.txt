@@ -1,0 +1,15 @@
+MainPID=158404
+ExecMainStartTimestamp=Mon 2026-10-26 23:50:07 CST
+Id=nginx.service
+ActiveState=active
+
+MainPID=3087564
+ExecMainStartTimestamp=Tue 2026-11-17 12:10:06 CST
+Id=xiaowo-web.service
+ActiveState=active
+
+MainPID=651135
+ExecMainStartTimestamp=Wed 2026-10-28 08:47:04 CST
+Id=xiaowo-web-sidecar.service
+ActiveState=active
+/var/www/xiaowa-website/releases/website-20261118T042900Z

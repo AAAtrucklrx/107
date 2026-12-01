@@ -1,0 +1,9 @@
+{
+  "changed_at": "2026-11-18T05:02:49.860460+00:00",
+  "old_phone_namespace_status": 410,
+  "before_sha256": "2b636d10a9ebd43eb0f376fb8024f9243d814128c63d109290d8450c3bf02153",
+  "after_sha256": "7b75634f37a4b9fb58af52f58c9ad8499ba7bbdecaa7cec25d51329d7db4023c",
+  "backup": "/var/backups/xiaowa-website/withdraw-personal-20261118T050249Z",
+  "api_health": "passed",
+  "purpose": "Withdraw all personal phone screenshots from public access at user request"
+}
