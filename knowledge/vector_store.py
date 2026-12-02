@@ -9,7 +9,9 @@ import math
 import os
 import re
 import threading
-from typing import Any
+from collections import OrderedDict
+from time import monotonic
+from typing import Any, NamedTuple
 
 import chromadb
 from chromadb.config import Settings as ChromaSettings
@@ -34,7 +36,8 @@ def _recovery_terms(query: str) -> set[str]:
     # Keep absent terms in the denominator so familiar campus words do not
     # certify an otherwise unrelated question.
     parts = re.split(
-        r"中国科学技术大学|到?科大|怎样|如何|怎么|什么|哪儿|能不能|能不报|能去|"
+        r"中国科学技术大学|到?科大|请问|有?哪(?:些|几[个家])|有啥|在哪[里儿]?|哪[里儿]|"
+        r"是?什么|有?多少个|怎么样?|怎样|如何|能不能|能不报|能去|"
         r"得带|携带证件|流程|看|咋|啥|啊|呀|吗|(?:的|那次)|[^\w]+",
         query.casefold(),
     )
@@ -74,6 +77,51 @@ def shared_embedder() -> tuple[Any, str]:
     shim = FAQVectorStore.__new__(FAQVectorStore)  # 跳过 __init__（不建 collection）
     model = shim._init_embedding()
     return model, shim._embed_method
+
+
+class _QueryEmbedding(NamedTuple):
+    expires: float
+    vector: list[float]
+    model: Any
+    encode: Any
+
+
+_QUERY_CACHE_SIZE = 64
+_QUERY_CACHE_TTL = 30
+_QueryKey = tuple[int, str, int, str]
+_QUERY_CACHE: OrderedDict[_QueryKey, _QueryEmbedding] = OrderedDict()
+_QUERY_PENDING: set[_QueryKey] = set()
+_QUERY_CONDITION = threading.Condition()
+
+
+def encode_query_cached(query: str, *, embedder: tuple[Any, str] | None = None) -> list[float]:
+    """Reuse a query vector briefly; callers receive their own list."""
+    model, mode = shared_embedder() if embedder is None else embedder
+    encode = model.encode
+    # Bound methods are recreated on access. Keep the model and encoder alive
+    # in the entry so their identities cannot be recycled under a cached key.
+    implementation = getattr(encode, "__func__", encode)
+    key = (id(model), mode, id(implementation), query)
+    with _QUERY_CONDITION:
+        _QUERY_CONDITION.wait_for(lambda: key not in _QUERY_PENDING)
+        cached = _QUERY_CACHE.get(key)
+        if cached is not None and cached.expires > monotonic():
+            _QUERY_CACHE.move_to_end(key)
+            return cached.vector.copy()
+        _QUERY_PENDING.add(key)
+    try:
+        # Other queries can encode concurrently, including slow provider I/O.
+        vector = _validated_vectors(encode([query]), 1)[0].tolist()
+        with _QUERY_CONDITION:
+            _QUERY_CACHE[key] = _QueryEmbedding(monotonic() + _QUERY_CACHE_TTL, vector, model, encode)
+            _QUERY_CACHE.move_to_end(key)
+            if len(_QUERY_CACHE) > _QUERY_CACHE_SIZE:
+                _QUERY_CACHE.popitem(last=False)
+        return vector.copy()
+    finally:
+        with _QUERY_CONDITION:
+            _QUERY_PENDING.remove(key)
+            _QUERY_CONDITION.notify_all()
 
 
 _PREWARMED: set[str] = set()
@@ -209,8 +257,8 @@ class FAQVectorStore:
         """现有集合的 embedding 维度（无数据返回 None）。"""
         try:
             got = self.collection.get(limit=1, include=["embeddings"])
-            embs = got.get("embeddings") or []
-            if embs and embs[0] is not None:
+            embs = got.get("embeddings")
+            if embs is not None and len(embs) and embs[0] is not None:
                 return len(embs[0])
         except Exception:
             pass
@@ -276,6 +324,7 @@ class FAQVectorStore:
                     "subcategory": meta.get("subcategory", ""),
                     "is_official": meta.get("is_official", True),
                     "title": meta.get("title", ""),
+                    "last_updated": meta.get("last_updated", ""),
                 })
             return {"found": bool(positive), "results": results,
                     "top_score": results[0]["score"] if results else 0.0,
@@ -293,8 +342,8 @@ class FAQVectorStore:
         pool = min(max(top_k * 5, top_k + 5), count)
 
         # 1) 向量候选
-        query_embedding = self.embedding_model.encode([query]).tolist()
-        qdim = len(query_embedding[0])
+        vector = encode_query_cached(query, embedder=(self.embedding_model, self._embed_method))
+        qdim = len(vector)
         cdim = self._collection_dim()
         if cdim is not None and cdim != qdim:
             # 维度不匹配（如 API embedding 建的 4096D 集合遇本地 768D 降级）：
@@ -307,7 +356,7 @@ class FAQVectorStore:
                 query, top_k, reason=f"向量检索不可用（维度不匹配 {cdim}D/{qdim}D），已降级为关键词检索")
         try:
             raw = self.collection.query(
-                query_embeddings=query_embedding,
+                query_embeddings=[vector],
                 n_results=pool,
             )
         except Exception as e:
@@ -369,6 +418,7 @@ class FAQVectorStore:
             recovered = _lexical_recovery_ids(query, scored, vec_scores, bm25, self._bm25_ids)[:top_k]
             if recovered:
                 ranked_ids = recovered
+                top_score = max(vec_scores[doc_id] for doc_id in recovered)
 
         results = []
         if ranked_ids:
@@ -387,6 +437,7 @@ class FAQVectorStore:
                     "subcategory": meta.get("subcategory", ""),
                     "is_official": meta.get("is_official", True),
                     "title": meta.get("title", ""),
+                    "last_updated": meta.get("last_updated", ""),
                     **({"lexical_recovery_rank": position} if recovered else {}),
                 })
 
@@ -486,6 +537,7 @@ class _BuiltinBM25:
             freq = {}
             for term in doc:
                 freq[term] = freq.get(term, 0) + 1
+            for term in freq:
                 df[term] = df.get(term, 0) + 1
             self.doc_freqs.append(freq)
             self.doc_len.append(len(doc))

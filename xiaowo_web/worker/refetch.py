@@ -47,6 +47,8 @@ class RefetchWorker:
             final = await asyncio.to_thread(self.url_guard.validate, page.final_url)
             if not page.robots_allowed or not page.peer_ip_verified:
                 raise SidecarContractError("refetch response lacks safety proof")
+            if page.truncated:
+                return self.store.fail_refetch_job(job, "REFETCH_TRUNCATED", now=now)
             content_hash = hashlib.sha256(page.markdown.encode("utf-8")).hexdigest()
             if content_hash == job.original_snapshot_hash:
                 # 内容没变：但若快照文件丢了就顺手补写回去（2026-09-17）。

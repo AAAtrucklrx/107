@@ -1,7 +1,10 @@
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from dataclasses import replace
 from datetime import timedelta
+from pathlib import Path
+import shutil
 from types import SimpleNamespace
 
 import chromadb
@@ -139,6 +142,124 @@ def test_both_readers_follow_the_same_release(campus, monkeypatch):
     assert search("2026 本科学习指南 学分") == []
 
 
+def test_concurrent_readers_reuse_and_retire_only_the_release_copy(campus, monkeypatch):
+    database, _ = campus
+    releases = [database.parent / "campus_kb_releases" / name for name in ("one", "two")]
+    for release in releases:
+        make_vectors(release / "chroma_campus", active=release == releases[0])
+        shutil.copyfile(database, release / database.name)
+    current = database.parent / "campus_kb_current"
+    current.symlink_to(releases[0])
+    embedder = SimpleNamespace(encode=lambda _: np.array([[1., 0.]]))
+    monkeypatch.setattr("knowledge.vector_store.shared_embedder", lambda: (embedder, "api"))
+    copies = []
+    persistent_client = chromadb.PersistentClient
+
+    def open_client(*, path, settings):
+        copies.append(Path(path))
+        return persistent_client(path=path, settings=settings)
+
+    monkeypatch.setattr(chromadb, "PersistentClient", open_client)
+    query = "2026 本科学习指南 学分"
+
+    def read(_):
+        return retrieval.CampusKBRetriever().search_chunks(query)[0]["retrieval_mode"]
+
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        assert list(workers.map(read, range(8))) == ["campus_vector"] * 8
+    assert len(copies) == 1 and copies[0].is_dir()
+
+    standalone = retrieval.CampusKBRetriever(chroma_path=releases[1] / "chroma_campus")
+    assert standalone.search_chunks(query)[0]["retrieval_mode"] == "campus_sqlite"
+    assert len(copies) == 2 and not copies[1].exists()
+    assert read(0) == "campus_vector" and len(copies) == 2
+
+    replacement = current.with_name("next")
+    replacement.symlink_to(releases[1])
+    replacement.replace(current)
+    assert read(0) == "campus_sqlite"
+    assert len(copies) == 3 and not copies[0].exists() and copies[2].is_dir()
+    current.unlink()
+    assert read(0) == "campus_sqlite"
+    assert not any(path.exists() for path in copies)
+
+
+def test_vector_hits_also_recall_exact_policies_notices_and_lab_acronyms(campus, monkeypatch):
+    database, _ = campus
+    with closing(open_db(database)) as conn, conn:
+        conn.execute("""
+            INSERT INTO research_labs (name, research_areas, lab_url, source_id, source_url,
+                                       source_tier, fetched_at, content_hash)
+            VALUES ('ABC 实验室', '芯片', 'https://ustc.edu.cn/abc', 'faculty',
+                    'https://ustc.edu.cn/labs', 1, '', 'abc')
+        """)
+    unrelated = retrieval._candidate("other", "活动", "参与活动", .51, "https://ustc.edu.cn/other",
+                                     "", "", 1, "campus_vector")
+    monkeypatch.setattr(retrieval.CampusKBRetriever, "_vectors", lambda *_, **kw: [unrelated])
+    for query, title in (("2026 本科学习指南", "本科学习指南（2026）"), ("培养方案", "本科学习指南（2026）"),
+                         ("项目申报", "公开科研项目申报通知"), ("ABC实验室", "ABC 实验室")):
+        result = retrieval.CampusKBRetriever().search_chunks(query)
+        assert result[0]["title"] == title
+        assert result[0]["retrieval_mode"] == "campus_sqlite"
+        assert unrelated in result
+
+
+@pytest.mark.parametrize(("title", "version"), [("本科学习指南（2025）", None), ("本科学习指南", "2025年版")])
+def test_explicit_edition_recovers_older_policy_ahead_of_newer_vector(campus, monkeypatch, title, version):
+    database, chroma = campus
+    make_vectors(chroma)
+    embedder = SimpleNamespace(encode=lambda _: np.array([[1., 0.]]))
+    monkeypatch.setattr("knowledge.vector_store.shared_embedder", lambda: (embedder, "api"))
+    with closing(open_db(database)) as conn, conn:
+        conn.execute("""
+            INSERT INTO policy_docs (title, version_label, content_text, source_id, source_url, source_tier,
+                                     published_at, fetched_at, content_hash)
+            VALUES (?, ?, '本版规定的最低学分。', 'teach-pdf',
+                    'https://www.teach.ustc.edu.cn/2025.pdf', 1, '2025-08-01', '', 'old-guide')
+        """, (title, version))
+    search = retrieval.CampusKBRetriever().search_chunks
+    for query in ("2025版本科学习指南 学分", "本科学习指南 2025 年修订版 学分"):
+        top, = search(query, limit=1)
+        assert (top["title"], top["retrieval_mode"]) == (title, "campus_sqlite")
+        assert top["source_url"].endswith("/2025.pdf")
+    for query in ("本科学习指南 学分", "2025级 本科学习指南 学分"):
+        top, = search(query, limit=1)
+        assert (top["title"], top["retrieval_mode"]) == ("本科学习指南（2026）", "campus_vector")
+
+
+def test_fixed_immutable_directory_reuses_copy_and_checks_signature(campus, monkeypatch):
+    database, _ = campus
+    path, updated = database.parent / "fixed", database.parent / "updated"
+    make_vectors(path)
+    make_vectors(updated, active=False)
+    embedder = SimpleNamespace(encode=lambda _: np.array([[1., 0.]]))
+    monkeypatch.setattr("knowledge.vector_store.shared_embedder", lambda: (embedder, "api"))
+    copies = []
+    persistent_client = chromadb.PersistentClient
+
+    def open_client(*, path, settings):
+        copies.append(Path(path))
+        return persistent_client(path=path, settings=settings)
+
+    monkeypatch.setattr(chromadb, "PersistentClient", open_client)
+    first = retrieval.CampusKBRetriever(database, path, immutable=True)
+    alias = database.parent / "alias"
+    alias.symlink_to(path)
+    second = retrieval.CampusKBRetriever(database, alias, immutable=True)
+    query = "2026 本科学习指南 学分"
+    assert first.search_chunks(query)[0]["retrieval_mode"] == "campus_vector"
+    assert retrieval.CampusKBRetriever().search_chunks(query)[0]["retrieval_mode"] == "campus_sqlite"
+    assert second.search_chunks(query)[0]["retrieval_mode"] == "campus_vector"
+    assert len(copies) == 1 and copies[0].is_dir()
+
+    path.rename(database.parent / "previous")
+    updated.rename(path)
+    assert second.search_chunks(query)[0]["retrieval_mode"] == "campus_sqlite"
+    assert len(copies) == 2 and not copies[0].exists() and copies[1].is_dir()
+    del first, second
+    assert not copies[1].exists()
+
+
 def test_runner_and_default_graph_fuse_and_rank_versions(campus, monkeypatch):
     from agents.qa import graph
     from xiaowo_web.chat.runner import LegacyQaRunner
@@ -272,6 +393,33 @@ def test_faculty_resolves_honorific_research_terms_and_partial_unit(campus):
     assert search("网安院")["org_units"][0]["canonical_name"] == "网络空间安全学院"
     assert search("量子计算，火星天气", org_unit="少院")["scholars"][0]["name_zh"] == "张三"
     assert not search("量子天气 火星天气")["scholars"]
+
+
+def test_exact_faculty_name_keeps_homonyms_and_only_their_units_and_labs(campus):
+    db, _ = campus
+    with closing(open_db(db)) as conn, conn:
+        conn.executemany("""
+            INSERT INTO scholars (name_zh, org_unit_id, source_id, source_url, source_tier, fetched_at, content_hash)
+            SELECT ?, id, 'faculty', ?, 1, '', ? FROM org_units WHERE canonical_name=?
+        """, [
+            ("张三", "https://faculty.ustc.edu.cn/other-zhang", "other", "少年班学院"),
+            ("张三丰", "https://faculty.ustc.edu.cn/sanfeng", "sanfeng", "合肥微尺度物质科学国家研究中心"),
+        ])
+        conn.executemany("""
+            INSERT INTO research_labs (name, scholar_id, summary, lab_url, source_id, source_url,
+                                       source_tier, fetched_at, content_hash)
+            SELECT ?, id, ?, ?, 'faculty', source_url, 1, '', ? FROM scholars WHERE content_hash=?
+        """, [
+            ("光学小组", "", "https://ustc.edu.cn/optics", "lab-zhang", "teacher"),
+            ("材料小组", "与张三合作", "https://ustc.edu.cn/materials", "lab-sanfeng", "sanfeng"),
+        ])
+    search = campus_kb_tools.query_faculty_and_org
+    exact = search("张三老师")
+    assert [row["name_zh"] for row in exact["scholars"]] == ["张三", "张三"]
+    assert [row["canonical_name"] for row in exact["org_units"]] == ["少年班学院"]
+    assert [row["name"] for row in exact["labs"]] == ["光学小组"]
+    assert {row["name_zh"] for row in search("张三 张三丰")["scholars"]} == {"张三", "张三丰"}
+    assert {row["name_zh"] for row in search("三丰")["scholars"]} == {"张三丰"}
 
 
 def test_faculty_or_search_ranks_by_coverage_then_exactness(campus):

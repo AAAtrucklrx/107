@@ -1,5 +1,13 @@
 """Public, read-only tools backed by the official campus knowledge base."""
+from itertools import zip_longest
+
 from campus_kb.retrieval import CampusKBRetriever, OFFICIAL_SOURCE
+
+
+def faculty_items(payload: dict) -> list[dict]:
+    # Keep the top scholar, unit and lab visible even when the preview is short.
+    ranked = zip_longest(payload.get("scholars") or (), payload.get("org_units") or (), payload.get("labs") or ())
+    return [row for group in ranked for row in group if row is not None]
 
 
 def search_campus_notices(query: str = "", category: str = "", days: int = 30, limit: int = 8) -> dict:

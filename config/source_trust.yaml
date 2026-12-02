@@ -311,3 +311,38 @@ rules:
     institution: 中国科学技术大学保卫与校园管理处
     effective_from: "2026-11-30"
     rationale: 校园安全及管理公开信息
+  - scheme: https
+    host: ysjt.ustc.edu.cn
+    path_prefix: /
+    level: official_primary
+    institution: 中国科学技术大学饮食服务集团
+    effective_from: "2026-12-01"
+    rationale: 食堂营业与校园餐饮服务通知
+  - scheme: http
+    host: ysjt.ustc.edu.cn
+    path_prefix: /
+    level: official_primary
+    institution: 中国科学技术大学饮食服务集团
+    effective_from: "2026-12-01"
+    rationale: 食堂营业与校园餐饮服务通知
+  - scheme: https
+    host: cs.ustc.edu.cn
+    path_prefix: /
+    level: official_primary
+    institution: 中国科学技术大学计算机科学与技术学院
+    effective_from: "2026-12-01"
+    rationale: 学院公开教学、科研与招生公告
+  - scheme: http
+    host: cs.ustc.edu.cn
+    path_prefix: /
+    level: official_primary
+    institution: 中国科学技术大学计算机科学与技术学院
+    effective_from: "2026-12-01"
+    rationale: 学院公开教学、科研与招生公告
+  - scheme: http
+    host: kyb.ustc.edu.cn
+    path_prefix: /
+    level: official_primary
+    institution: 中国科学技术大学科研部
+    effective_from: "2026-12-01"
+    rationale: 科研项目申报、科研通知与公示

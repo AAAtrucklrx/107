@@ -1374,49 +1374,59 @@ class ReviewStore:
                 conn.rollback()
                 raise ValueError("at least one current chunk must be approved")
             approved_text = "\n\n".join(row["content_text"] for row in approved_rows)
-            self._insert_version(
-                conn,
-                item_id,
-                int(item["current_version"]),
-                "approved",
-                approved_text,
-                actor_key,
-                now,
-            )
             conn.execute(
                 "UPDATE review_chunks SET expires_at = ? WHERE chunk_id IN ({})".format(
                     ",".join("?" for _ in approved_rows),
                 ),
                 (expires_at, *(row["chunk_id"] for row in approved_rows)),
             )
-            conn.execute(
-                """
-                UPDATE review_items
-                SET status = 'approved', category = ?, ttl_days = ?, updated_at = ?
-                WHERE item_id = ?
-                """,
-                (category, ttl_days, now, item_id),
-            )
-            self._queue_publish_locked(
-                conn,
-                namespace=namespace,
-                reason=f"item_approved:{item_id}:v{item['current_version']}",
-                now=now,
-                target_item_ids=(item_id,),
-            )
-            self._audit(
-                conn,
-                namespace=namespace,
-                actor_key=actor_key,
-                action="item_approved",
-                object_type="review_item",
-                object_id=item_id,
-                before_hash=None,
-                after_hash=_digest(approved_text),
-                request_id=request_id,
-                now=now,
+            self._finish_approval_locked(
+                conn, namespace, item_id, int(item["current_version"]), approved_text,
+                category, ttl_days, actor_key, request_id, now,
             )
             conn.commit()
+
+    def _finish_approval_locked(
+        self, conn: sqlite3.Connection, namespace: str, item_id: str, version: int,
+        approved_text: str, category: str, ttl_days: int, actor_key: str,
+        request_id: str, now: float,
+    ) -> None:
+        self._insert_version(
+            conn,
+            item_id,
+            version,
+            "approved",
+            approved_text,
+            actor_key,
+            now,
+        )
+        conn.execute(
+            """
+            UPDATE review_items
+            SET status = 'approved', category = ?, ttl_days = ?, updated_at = ?
+            WHERE item_id = ?
+            """,
+            (category, ttl_days, now, item_id),
+        )
+        self._queue_publish_locked(
+            conn,
+            namespace=namespace,
+            reason=f"item_approved:{item_id}:v{version}",
+            now=now,
+            target_item_ids=(item_id,),
+        )
+        self._audit(
+            conn,
+            namespace=namespace,
+            actor_key=actor_key,
+            action="item_approved",
+            object_type="review_item",
+            object_id=item_id,
+            before_hash=None,
+            after_hash=_digest(approved_text),
+            request_id=request_id,
+            now=now,
+        )
 
     def reject_item(self, namespace: str, item_id: str, actor_key: str, request_id: str) -> None:
         self._transition(
@@ -1615,6 +1625,7 @@ class ReviewStore:
         worker_id: str,
         *,
         lease_seconds: int = 120,
+        generation_id: str | None = None,
         now: float | None = None,
     ) -> PublishJob | None:
         timestamp = time.time() if now is None else now
@@ -1626,13 +1637,15 @@ class ReviewStore:
                 SET status = 'retry', lease_owner = NULL, lease_expires_at = NULL,
                     available_at = ?, updated_at = ?
                 WHERE status = 'leased' AND lease_expires_at <= ?
+                  AND (? IS NULL OR generation_id = ?)
                 """,
-                (timestamp, timestamp, timestamp),
+                (timestamp, timestamp, timestamp, generation_id, generation_id),
             )
             row = conn.execute(
                 """
                 SELECT pj.* FROM publish_jobs pj
                 WHERE pj.status IN ('queued', 'retry') AND pj.available_at <= ?
+                  AND (? IS NULL OR pj.generation_id = ?)
                   AND NOT EXISTS (
                     SELECT 1 FROM publish_jobs active
                     WHERE active.namespace = pj.namespace AND active.status = 'leased'
@@ -1640,7 +1653,7 @@ class ReviewStore:
                 ORDER BY pj.created_at ASC, pj.job_id ASC
                 LIMIT 1
                 """,
-                (timestamp,),
+                (timestamp, generation_id, generation_id),
             ).fetchone()
             if row is None:
                 conn.commit()

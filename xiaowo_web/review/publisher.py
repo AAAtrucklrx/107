@@ -271,9 +271,9 @@ class ChromaGenerationWriter:
         if documents:
             embedding_model = self._injected_embedding_model
             if embedding_model is None:
-                from knowledge.vector_store import FAQVectorStore
+                from knowledge.vector_store import shared_embedder
 
-                embedding_model = FAQVectorStore().embedding_model
+                embedding_model, _ = shared_embedder()
             contents = [str(item["content"]) for item in documents]
             embeddings = self._embeddings_for(embedding_model, documents)
             metadatas = []
@@ -322,10 +322,13 @@ class PublicationWorker:
         self.bm25_writer = bm25_writer or Bm25GenerationWriter(settings.published_bm25_dir)
         self.worker_id = worker_id or f"publisher-{secrets.token_urlsafe(8)}"
 
-    def run_once(self, *, now: float | None = None) -> str | None:
-        self.store.cleanup_retained_state(now=now)
-        self.store.expire_due_chunks(now=now)
-        job = self.store.claim_publish_job(self.worker_id, now=now)
+    def run_once(
+        self, *, now: float | None = None, generation_id: str | None = None,
+    ) -> str | None:
+        if generation_id is None:
+            self.store.cleanup_retained_state(now=now)
+            self.store.expire_due_chunks(now=now)
+        job = self.store.claim_publish_job(self.worker_id, now=now, generation_id=generation_id)
         if job is None:
             return None
         try:

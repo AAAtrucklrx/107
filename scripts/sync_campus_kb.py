@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from campus_kb.collectors import collect_notices
+from campus_kb.collectors import LINKED_LAB_HOSTS, SCHOOL_DIRECTORIES, collect_notices, collect_school_faculty
 from campus_kb.reconciler import MARKDOWN_DIR, REPORT_PATH, Reconciler, counts, date_in, write_report
 from campus_kb.store import DB_PATH, Notice, open_db, save_notice, utc_now, write_transaction
 
@@ -66,8 +66,12 @@ def main():
     parser.add_argument("--collect-pdfs", action="store_true", help="采集官方政策 PDF")
     parser.add_argument("--pdf-limit", type=int, default=6, help="单个 PDF 信源上限，默认 6")
     parser.add_argument("--collect-faculty", action="store_true", help="采集官网师资及院系")
+    parser.add_argument("--collect-school-faculty", action="store_true", help="采集各学院师资及其链接的白名单实验室")
+    parser.add_argument("--collect-linked-labs", action="store_true", help="复查已收录学者主页上的实验室子站链接")
+    parser.add_argument("--lab-host", action="append", default=[], metavar="HOST",
+                        help="额外允许的公开科大实验室精确域名，可重复")
     parser.add_argument("--collect-labs", action="store_true", help="采集官方实验室和科研团队主页")
-    parser.add_argument("--faculty-limit", type=int, default=60, help="师资详情上限，默认 60")
+    parser.add_argument("--faculty-limit", type=int, default=60, help="校级师资、每个学院及现行主页复查各自的条目上限，默认 60")
     parser.add_argument("--refresh-existing", action="store_true", help="允许重新抓取已入库的有效师资主页")
     parser.add_argument("--faculty-resume-since", type=datetime.fromisoformat, metavar="TIMESTAMP",
                         help="恢复刷新时跳过从指定 ISO 时间（含时区）至今已核验的师资主页")
@@ -83,11 +87,24 @@ def main():
     importing_wechat = bool(args.import_wechat_urls or args.import_wechat_dir)
     if (args.init_only or args.diff_only) and sum((
         args.init_only, args.diff_only, args.collect_notices, args.collect_pdfs,
-        args.collect_faculty, args.collect_labs, args.build_vectors, args.all, importing_wechat,
+        args.collect_faculty, args.collect_school_faculty, args.collect_linked_labs, args.collect_labs,
+        args.build_vectors, args.all, importing_wechat,
     )) > 1:
         parser.error("--init-only 和 --diff-only 必须单独使用")
     if args.notice_source and not (args.collect_notices or args.all):
         parser.error("--notice-source 需要 --collect-notices 或 --all")
+    if args.lab_host:
+        from campus_kb.guards import CollectionError, check_url
+
+        if not (args.collect_school_faculty or args.collect_linked_labs or args.all):
+            parser.error("--lab-host 需要学院师资或关联实验室采集选项")
+        for host in args.lab_host:
+            if not re.fullmatch(r"(?:[a-z0-9][a-z0-9-]*\.)+ustc\.edu\.cn", host):
+                parser.error("--lab-host 需要 ustc.edu.cn 下的精确小写主机名")
+            try:
+                check_url(f"https://{host}/", {host})
+            except CollectionError as exc:
+                parser.error(str(exc))
     if args.refresh_existing and not (args.collect_faculty or args.all):
         parser.error("--refresh-existing 需要 --collect-faculty 或 --all")
     if args.faculty_resume_since and (not args.refresh_existing or args.faculty_resume_since.tzinfo is None):
@@ -99,7 +116,8 @@ def main():
     if args.import_wechat_dir and not args.import_wechat_dir.is_dir():
         parser.error("--import-wechat-dir 需要现有目录")
 
-    phase2 = args.collect_pdfs or args.collect_faculty or args.collect_labs or args.build_vectors or args.all
+    phase2 = any((args.collect_pdfs, args.collect_faculty, args.collect_school_faculty, args.collect_linked_labs,
+                  args.collect_labs, args.build_vectors, args.all))
     with closing(open_db(DB_PATH)) as connection:
         if not (phase2 or args.collect_notices or args.diff_only or importing_wechat):
             print(f"数据库 {DB_PATH}")
@@ -124,6 +142,13 @@ def main():
                                                       .isoformat(timespec="seconds")
                                                       if args.faculty_resume_since else None),
                                         on_progress=lambda message: print(message, flush=True)))
+        if args.collect_school_faculty or args.collect_linked_labs or args.all:
+            runs.extend(collect_school_faculty(
+                connection, args.faculty_limit,
+                directories=SCHOOL_DIRECTORIES if args.collect_school_faculty or args.all else (),
+                lab_hosts=LINKED_LAB_HOSTS.union(args.lab_host),
+                scan_existing=args.collect_linked_labs or args.all, on_source=print_source,
+            ))
         if args.collect_labs or args.all:
             from campus_kb.entities import collect_labs
 

@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 MAX_CHUNK_LEN = 600
+MAX_CONTEXT_FIELD_LEN = 80  # 长标题或关键词列表仅在检索前缀中缩短
 LONG_PARA_THRESHOLD = 200  # 超过此长度的段落触发句子级切分
 SENTENCE_GROUP_LEN = 70  # 句子/列表行合并上限；当前语料量下需 ≤70 才能保证总块数 >200
 
@@ -43,7 +44,7 @@ def load_faq_documents(data_dir: Path) -> list[dict]:
         category = category_dir.name
 
         for md_file in sorted(category_dir.glob("*.md")):
-            content = md_file.read_text(encoding="utf-8")
+            content = md_file.read_text(encoding="utf-8-sig")
             parsed = _parse_faq_doc(content, category)
             if not parsed:
                 continue
@@ -65,46 +66,36 @@ def load_faq_documents(data_dir: Path) -> list[dict]:
 
 def _parse_faq_doc(content: str, category: str) -> dict | None:
     """解析 Markdown 格式的 FAQ 文档，提取元数据并将正文/注意事项分块"""
-    if not content.strip():
+    content = content.removeprefix("\ufeff").strip()
+    if not content:
         return None
 
-    lines = content.strip().split("\n")
+    lines = content.splitlines()
 
     # 提取标题（第一行 # 开头）
     title = ""
     if lines[0].startswith("# "):
         title = lines[0][2:].strip()
 
-    # 提取子分类（## 分类）
-    subcategory = ""
-    for line in lines:
-        if "## 分类" in line:
-            subcategory = line.split("## 分类")[-1].strip()
-            break
+    def metadata_line(section: str) -> str:
+        return _extract_section(lines, section).partition("\n")[0]
 
-    # 提取关键词
-    keywords = ""
-    for line in lines:
-        if "## 关键词" in line:
-            keywords = line.split("## 关键词")[-1].strip()
-            break
+    subcategory = metadata_line("分类")
+    keywords = metadata_line("关键词")
+    source = metadata_line("相关链接").strip("- ").strip()
+    table_date = re.search(r"\|\s*最后更新\s*\|\s*([^|\n]+?)\s*\|", content)
+    last_updated = table_date[1].strip() if table_date else metadata_line("最后更新")
 
-    # 提取来源
-    source = ""
-    for i, line in enumerate(lines):
-        if "## 相关链接" in line:
-            if i + 1 < len(lines):
-                source_line = lines[i + 1]
-                source = source_line.strip("- ").strip()
-            break
+    topic = " · ".join(value[:MAX_CONTEXT_FIELD_LEN] for value in (category, title) if value)
+    heading = f"【{topic}】"
+    extra = f" 关键词：{keywords[:MAX_CONTEXT_FIELD_LEN]}" if keywords else ""
+    prefix = f"{heading}{extra}\n"
 
-    # 提取最后更新时间（文档格式：`| 最后更新 | 2025-07-01 |`，取表格第二列日期）
-    last_updated = ""
-    for line in lines:
-        m = re.search(r"\|\s*最后更新\s*\|\s*([^|]+?)\s*\|", line)
-        if m:
-            last_updated = m.group(1).strip()
-            break
+    def section_chunks(section: str) -> list[str]:
+        # 先为前缀预留长度，让超长正文的尾部进入下一块。
+        chunks = _split_into_chunks(_extract_section(lines, section), MAX_CHUNK_LEN - len(prefix))
+        return [chunk if (title and chunk.startswith(title)) or chunk.startswith(heading)
+                else prefix + chunk for chunk in chunks]
 
     return {
         "metadata": {
@@ -116,22 +107,24 @@ def _parse_faq_doc(content: str, category: str) -> dict | None:
             "is_official": _is_official(content),
             "last_updated": last_updated,
         },
-        "body_chunks": _split_into_chunks(_extract_section(lines, "正文")),
-        "note_chunks": _split_into_chunks(_extract_section(lines, "注意事项")),
+        "body_chunks": section_chunks("正文"),
+        "note_chunks": section_chunks("注意事项"),
     }
 
 
 def _extract_section(lines: list[str], section: str) -> str:
-    """提取 `## <section>` 小节内容（到下一个 `## ` 标题为止）"""
+    """提取标题同行或下方的小节内容，到下一个二级标题为止。"""
     inside = False
     section_lines = []
     for line in lines:
         if line.startswith("## "):
-            if line == f"## {section}":
-                inside = True
-                continue
             if inside:
                 break
+            heading = re.fullmatch(rf"##\s+{section}(?:[\s:：]+(.*))?", line.strip())
+            if heading:
+                inside = True
+                if heading[1]:
+                    section_lines.append(heading[1])
         elif inside:
             section_lines.append(line)
     return "\n".join(section_lines).strip()

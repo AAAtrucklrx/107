@@ -1,30 +1,49 @@
 """Read-only access to the official campus data and QA candidate fusion."""
 from collections import Counter
-from contextlib import closing, nullcontext
+from contextlib import ExitStack, closing, contextmanager, nullcontext
 from datetime import date, datetime, timedelta
+import errno
 import fcntl
+from heapq import nlargest
 import json
 from pathlib import Path
 import re
 import shutil
 import sqlite3
 from tempfile import TemporaryDirectory
+from threading import Lock
 import unicodedata
 from urllib.parse import unquote, urlsplit
+from weakref import WeakValueDictionary, finalize
 from zoneinfo import ZoneInfo
 
 from campus_kb.entities import PLATFORM_TOPIC_ALIASES, teacher_name_key
+from campus_kb.guards import redact_policy
 from campus_kb.reconciler import body_hash, edition_year, policy_topic, title_key
 from campus_kb.store import ROOT
 
 COLLECTION = "campus_official_chunks"
 OFFICIAL_SOURCE = "campus_kb_official"
 _MAX_DOCUMENT_CHUNKS = 3
+_EXPLICIT_EDITION = re.compile(r"(?<!\d)(20\d{2})\s*(?:学年度|学年|年度|年)?\s*(?:修订|修正)?版")
+_SQLITE_IO_ERRORS = {sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED, sqlite3.SQLITE_IOERR,
+                     sqlite3.SQLITE_CORRUPT, sqlite3.SQLITE_NOTADB, sqlite3.SQLITE_CANTOPEN,
+                     sqlite3.SQLITE_READONLY, sqlite3.SQLITE_FULL, sqlite3.SQLITE_PERM}
 _NOTICE_CATEGORIES = {
     "教务": "教务通知", "科研": "科研通知", "图书馆": "图书馆通知",
     "公示": "答辩公示", "答辩": "答辩公示", "通知公告": "公告",
 }
 _NOTICE_ALIASES = {"大研": "大学生研究计划", "毕业照": "图像采集", "毕业拍照": "图像采集"}
+_NOTICE_LABEL = re.compile(r"公告|通知|通告|公示|通报")
+_SERVICE_TOPICS = (
+    ("食堂", "餐厅", "餐饮", "就餐", "供餐"),
+    ("校车", "班车", "交通车", "接驳车", "摆渡车"),
+    ("校医院", "医务室", "门诊", "就诊", "挂号"),
+    ("报修", "保修", "报障", "维修服务", "维修电话", "维修工单"),
+)
+_SERVICE_DISRUPTION = re.compile(r"停电|停水|停运|封闭|停诊|停业")
+_CAMPUS_LOCATION = re.compile(r"(?:[东西南北中]|高新|太湖路)(?:校区|园区|区)|国金院")
+_SERVICE_QUERY_FILLER = re.compile(r"在哪[里儿]?|怎么样|哪几[家个]|什么时候")
 _NOTICE_CONTEXT = re.compile(
     r"(?:20\d{2}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}\s*日|\d{1,2}[:：]\d{2}|"
     r"截止|地点|教学楼|校区|学院.{0,8}(?:确定|安排)"
@@ -60,11 +79,91 @@ def _today():
     return datetime.now(ZoneInfo("Asia/Shanghai")).date()
 
 
+def is_sqlite_io_error(error: sqlite3.Error) -> bool:
+    # Extended SQLite codes retain the primary error in the low byte.
+    return getattr(error, "sqlite_errorcode", 0) & 0xff in _SQLITE_IO_ERRORS
+
+
 def _read_db(path, *, immutable=False):
     uri = path.as_uri() + ("?mode=ro&immutable=1" if immutable else "?mode=ro")
     connection = sqlite3.connect(uri, uri=True, timeout=1)
     connection.row_factory = sqlite3.Row
     return closing(connection)
+
+
+def current_release() -> Path | None:
+    current = ROOT / "data/campus_kb_current"
+    try:
+        target = current.readlink()
+    except OSError as error:
+        if error.errno in (errno.ENOENT, errno.EINVAL):
+            return None
+        raise
+    return (current.parent / target).resolve()
+
+
+@contextmanager
+def _collection_copy(chroma):
+    # PersistentClient can write during a query, even on an immutable release.
+    import chromadb
+    from chromadb.config import Settings
+
+    with TemporaryDirectory(prefix="xiaowo-campus-") as copy:
+        lock_path = chroma / ".sync.lock"
+        with (lock_path.open("rb") if lock_path.is_file() else nullcontext()) as lock:
+            if lock:
+                fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            shutil.copytree(chroma, copy, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".sync.lock"))
+        with chromadb.PersistentClient(path=copy, settings=Settings(anonymized_telemetry=False)) as client:
+            yield client.get_collection(COLLECTION, embedding_function=None)
+
+
+class _VectorSnapshot:
+    def __init__(self, path):
+        self.path = path
+        self.lock = Lock()
+        self.cleanup = None
+        self.signature = None
+        self.collection = None
+
+    @contextmanager
+    def open(self):
+        with self.lock:
+            directory, index = self.path.stat(), (self.path / "chroma.sqlite3").stat()
+            signature = (directory.st_dev, directory.st_ino, directory.st_mtime_ns,
+                         index.st_ino, index.st_size, index.st_mtime_ns)
+            if signature != self.signature:
+                if self.cleanup is not None:
+                    self.cleanup()
+                self.signature = None
+                resources = ExitStack()
+                self.collection = resources.enter_context(_collection_copy(self.path))
+                # Register last so process shutdown also closes Chroma before removing the directory.
+                self.cleanup = finalize(self, resources.close)
+                self.signature = signature
+            yield self.collection
+
+
+_snapshot_lock = Lock()
+_snapshots = WeakValueDictionary()
+_active_snapshot = None
+
+
+def _snapshot_for(path):
+    # Callers hold _snapshot_lock. Fixed-path retrievers and in-flight requests own their snapshots.
+    path = path.resolve()
+    snapshot = _snapshots.get(path)
+    if snapshot is None:
+        snapshot = _snapshots[path] = _VectorSnapshot(path)
+    return snapshot
+
+
+def _active_vectors():
+    global _active_snapshot
+    with _snapshot_lock:
+        release = current_release()
+        _active_snapshot = _snapshot_for(release / "chroma_campus") if release else None
+        return release, _active_snapshot
 
 
 def _tier(row):
@@ -149,6 +248,24 @@ def _candidate(identifier, title, content, score, url, department, published_at,
     }
 
 
+def _policy_chunks(row, tokens, minimum):
+    from campus_kb.vector_index import chunks
+
+    title = title_key(row["title"] + (row["version_label"] or ""))
+    title_hits = sum(term in title for term in tokens)
+    for offset, body in enumerate(chunks(row["content_text"])):
+        content = title_key(body)
+        body_hits = sum(term in content and term not in title for term in tokens)
+        if title_hits + body_hits >= minimum:
+            score = 0.45 + (0.35 * title_hits + 0.20 * body_hits) / len(tokens)
+            candidate = _candidate(f"policy:{row['id']}:{offset}", row["title"], body, score,
+                                   row["source_url"], row["department"], row["published_at"], row["source_tier"],
+                                   "campus_sqlite")
+            if row["version_label"]:
+                candidate["version_label"] = row["version_label"]
+            yield candidate
+
+
 def _notice_terms(query):
     query = unicodedata.normalize("NFKC", query).casefold()
     for alias, label in _NOTICE_ALIASES.items():
@@ -166,6 +283,16 @@ def _notice_terms(query):
             else:
                 terms.append(term)
     return list(dict.fromkeys(terms))[:32]
+
+
+def _keyword_service_query(query):
+    # Hash-based keyword vectors cannot connect e.g. 保修 with the campus service 报修.
+    topics = [topic for topic, *aliases in _SERVICE_TOPICS
+              if topic not in query and any(alias in query for alias in aliases)]
+    if not topics:
+        return query
+    words = _SERVICE_QUERY_FILLER.sub(" ", _QUERY_FILLER.sub(" ", query)).split()
+    return " ".join([*words, *topics])
 
 
 def _notice_query(conn, terms, category, start, limit):
@@ -237,130 +364,138 @@ def _notice_summary(row, terms):
 class CampusKBRetriever:
     """Search the current campus release or the standalone Phase 1–2 files."""
 
-    def __init__(self, db_path: Path | None = None, chroma_path: Path | None = None):
+    MIN_VECTOR_SIMILARITY = 0.45
+
+    def __init__(self, db_path: Path | None = None, chroma_path: Path | None = None, *, immutable=False):
         self._db_path = Path(db_path).absolute() if db_path is not None else None
         self._chroma_path = Path(chroma_path).absolute() if chroma_path is not None else None
+        self._immutable = immutable
+        self._fixed_snapshot = None
 
-    def _paths(self):
-        current = ROOT / "data/campus_kb_current"
-        # Resolve the release once, so a concurrent activation cannot mix two versions.
-        try:
-            target = current.readlink()
-        except OSError:
-            target = None
-        if target is None:
+    def _paths(self, release):
+        if release is None:
             db, chroma = ROOT / "data/campus_kb.db", ROOT / "knowledge/chroma_campus"
         else:
-            release = (current.parent / target).resolve()
             db, chroma = release / "campus_kb.db", release / "chroma_campus"
-        return self._db_path or db, self._chroma_path or chroma, target is not None
+        return self._db_path or db, self._chroma_path or chroma
 
     def _database(self):
-        db, _, released = self._paths()
-        return _read_db(db, immutable=released and self._db_path is None)
+        release = current_release()
+        db, _ = self._paths(release)
+        return _read_db(db, immutable=self._immutable or (release is not None and self._db_path is None))
 
     def search_chunks(self, query: str, limit: int = 5) -> list[dict]:
-        """Search active vectors, or fall back to SQLite policies and notices."""
+        """Rank active vectors together with matching SQLite documents."""
         query = query.strip()
         limit = min(limit, 50)
         if not query or limit < 1:
             return []
+        matches = []
         try:
-            db, chroma, released = self._paths()
+            # Pin both indexes to the same release through embedding and lexical retrieval.
+            release, snapshot = _active_vectors() if self._chroma_path is None else (current_release(), None)
+            db, chroma = self._paths(release)
             if not db.is_file():
                 return []
-            matches = self._vectors(query, chroma, limit, immutable=released and self._chroma_path is None)
-            if not matches:
-                with _read_db(db, immutable=released and self._db_path is None) as conn:
-                    matches = self._lexical(query, conn, limit)
+            matches = self._vectors(query, chroma, limit, immutable=self._immutable or snapshot is not None,
+                                    snapshot=snapshot)
+            covered = {row["source_url"] for row in matches}
+            with _read_db(db, immutable=self._immutable or (release is not None and self._db_path is None)) as conn:
+                matches.extend(self._lexical(query, conn, min(limit, 5) if covered else limit, covered))
+        except OSError:
             return _rank_candidates(matches, query)[:limit]
-        except (OSError, RuntimeError, sqlite3.Error):
-            return []
+        except sqlite3.DatabaseError as error:
+            # A busy or damaged optional index still leaves usable vector hits.
+            if not is_sqlite_io_error(error):
+                raise
+        return _rank_candidates(matches, query)[:limit]
 
-    @staticmethod
-    def _vectors(query, chroma, limit, *, immutable):
+    def _vectors(self, query, chroma, limit, *, immutable, snapshot=None):
+        from chromadb.errors import InternalError, NotFoundError, VersionMismatchError
+        from knowledge.vector_store import EmbeddingAPIError, encode_query_cached, shared_embedder
+
         try:
             collection_db = chroma / "chroma.sqlite3"
             if not collection_db.is_file():
-                return None
-            from knowledge.vector_store import THRESHOLD_MAP, shared_embedder
-
+                return []
             with _read_db(collection_db, immutable=immutable) as conn:
                 stored = conn.execute("SELECT dimension FROM collections WHERE name=?",
                                       (COLLECTION,)).fetchone()
             if not stored or not stored["dimension"]:
-                return None
+                return []
             embedder, mode = shared_embedder()
-            vector = embedder.encode([query]).tolist()[0]
+            vector_query = _keyword_service_query(query) if mode == "fallback" else query
+            vector = encode_query_cached(vector_query, embedder=(embedder, mode))
             if len(vector) != stored["dimension"]:
-                return None
+                return []
 
-            # PersistentClient can write even for queries. Open only a disposable copy.
-            import chromadb
-            from chromadb.config import Settings
-
-            lock_path = chroma / ".sync.lock"
-            with TemporaryDirectory(prefix="xiaowo-campus-") as copy:
-                # Phase 2 takes the same lock while writing. Releases are immutable.
-                with (lock_path.open("rb") if lock_path.is_file() else nullcontext()) as lock:
-                    if lock:
-                        fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
-                    shutil.copytree(chroma, copy, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".sync.lock"))
-                with chromadb.PersistentClient(path=copy, settings=Settings(anonymized_telemetry=False)) as client:
-                    collection = client.get_collection(COLLECTION, embedding_function=None)
-                    pool = min(limit * 8, collection.count())
-                    if not pool:
-                        return []
-                    raw = collection.query(query_embeddings=[vector], n_results=pool,
-                                           where={"$or": [{"is_active": True}, {"is_active": 1}]},
-                                           include=["documents", "metadatas", "distances"])
-            threshold = THRESHOLD_MAP.get(mode, 0.42)
-            candidates = [
-                _candidate(identifier, meta["doc_title"], body, 1 - distance, meta["source_url"],
-                           meta.get("department"), meta.get("published_at"), meta["source_tier"], "campus_vector")
-                for identifier, body, meta, distance in zip(
-                    raw["ids"][0], raw["documents"][0], raw["metadatas"][0], raw["distances"][0])
-                if 1 - distance >= threshold
-            ]
-            if mode != "api":
-                return candidates
-            grams = _query_grams(query)
-            # Borderline API hits need lexical support. Keyword embeddings have
-            # a different score distribution and already measure lexical overlap.
-            return [row for row in candidates if len(grams) < 2 or row["score"] >= threshold + .06
-                    or _body_relevance(row, grams) >= .075]
-        except Exception:
-            # An optional index or embedding provider must not interrupt the FAQ tool.
-            return None
+            if immutable and snapshot is None:
+                with _snapshot_lock:
+                    self._fixed_snapshot = snapshot = _snapshot_for(chroma)
+            source = snapshot.open() if snapshot is not None else _collection_copy(chroma)
+            with source as collection:
+                pool = min(limit * 8, collection.count())
+                if not pool:
+                    return []
+                raw = collection.query(query_embeddings=[vector], n_results=pool,
+                                       where={"$or": [{"is_active": True}, {"is_active": 1}]},
+                                       include=["documents", "metadatas", "distances"])
+        except (OSError, InternalError, NotFoundError, VersionMismatchError, EmbeddingAPIError):
+            return []
+        except sqlite3.DatabaseError as error:
+            if not is_sqlite_io_error(error):
+                raise
+            return []
+        threshold = self.MIN_VECTOR_SIMILARITY
+        candidates = [
+            _candidate(identifier, meta["doc_title"], body, 1 - distance, meta["source_url"],
+                       meta.get("department"), meta.get("published_at"), meta["source_tier"], "campus_vector")
+            for identifier, body, meta, distance in zip(
+                raw["ids"][0], raw["documents"][0], raw["metadatas"][0], raw["distances"][0])
+            if 1 - distance >= threshold
+        ]
+        if mode != "api":
+            return candidates
+        grams = _query_grams(query)
+        # Borderline API hits need lexical support. Keyword embeddings already measure lexical overlap.
+        return [row for row in candidates if len(grams) < 2 or row["score"] >= threshold + .06
+                or _body_relevance(row, grams) >= .075]
 
     @staticmethod
-    def _lexical(query, conn, limit):
-        from campus_kb.vector_index import chunks
-
-        tokens = list(dict.fromkeys(term.casefold() for term in re.findall(r"[^\W_]+", query)))[:32]
+    def _lexical(query, conn, limit, covered=()):
+        normalized = unicodedata.normalize("NFKC", query).casefold()
+        normalized = _EXPLICIT_EDITION.sub(r" \1 ", normalized)
+        tokens = list(dict.fromkeys(re.findall(r"[a-z0-9]+|[^\W_a-z0-9]+", normalized)))[:32]
         if not tokens:
             return []
         matches = []
         minimum = min(2, len(tokens))
-        docs = conn.execute("""
+        sql = """
             SELECT p.*, COALESCE(o.canonical_name, s.department) AS department
             FROM policy_docs p JOIN source_registry s ON s.id=p.source_id
             LEFT JOIN org_units o ON o.id=p.issuing_unit_id AND o.is_active=1
             WHERE p.is_active=1 AND p.content_text IS NOT NULL
-        """)
-        for row in docs:
-            title = title_key(row["title"] + (row["version_label"] or ""))
-            for offset, body in enumerate(chunks(row["content_text"])):
-                content = title_key(body)
-                title_hits = sum(term in title for term in tokens)
-                body_hits = sum(term in content and term not in title for term in tokens)
-                if title_hits + body_hits >= minimum:
-                    score = 0.45 + (0.35 * title_hits + 0.20 * body_hits) / len(tokens)
-                    matches.append(_candidate(
-                        f"policy:{row['id']}:{offset}", row["title"], body, score,
-                        row["source_url"], row["department"], row["published_at"], row["source_tier"], "campus_sqlite",
-                    ))
+        """
+        params = []
+        if covered:
+            # Keep passage splitting bounded to a few additional documents. Prefer exact
+            # titles/editions while allowing a rare term that appears only in the body.
+            heading = "lower(p.title || coalesce(p.version_label, ''))"
+            sql += f"""
+                AND p.source_url NOT IN ({','.join('?' for _ in covered)})
+                AND EXISTS (SELECT 1 FROM json_each(?) WHERE instr({heading}, value)
+                                                        OR instr(lower(p.content_text), value))
+                ORDER BY (SELECT count(*) FROM json_each(?) WHERE instr({heading}, value)) DESC,
+                         p.published_at DESC, p.id LIMIT ?
+            """
+            terms = json.dumps(tokens, ensure_ascii=False)
+            params = [*covered, terms, terms, limit * 2]
+        for row in conn.execute(sql, params):
+            passages = _policy_chunks(row, tokens, minimum)
+            matches.extend(nlargest(_MAX_DOCUMENT_CHUNKS, passages, key=lambda p: p["score"]) if covered else passages)
         for row in _notice_query(conn, tokens, "", None, limit * 4):
+            if row["source_url"] in covered:
+                continue
             body = row["content_text"] or row["summary"] or row["title"]
             title = title_key(row["title"])
             text = title_key(body)
@@ -372,6 +507,16 @@ class CampusKBRetriever:
                     f"notice:{row['id']}", row["title"], body[:700], score, row["source_url"],
                     row["department"], row["published_at"], row["source_tier"], "campus_sqlite",
                 ))
+        acronyms = {term: re.compile(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])")
+                    for term in tokens if term.isascii() and len(term) >= 2 and not term.isdigit()}
+        if acronyms:
+            for lab in _matching_labs(conn, query, acronyms, (), limit):
+                url = lab["lab_url"] or lab["source_url"]
+                if url in covered:
+                    continue
+                body = redact_policy(" ".join(filter(None, (lab["name"], lab["research_areas"], lab["summary"]))))
+                matches.append(_candidate(f"lab:{url}", lab["name"], body[:700], 0.75, url,
+                                          lab["org_unit"], "", lab["source_tier"], "campus_sqlite"))
         return matches
 
     def search_notices(self, query: str = "", category: str = "", days: int = 30, limit: int = 8) -> list[dict]:
@@ -466,7 +611,6 @@ class CampusKBRetriever:
                     if term.isascii() else re.compile(re.escape(term))
                     for term in terms
                 }
-                topic_platforms = _matching_platform_topics(units, patterns) if not selected and patterns else []
                 where = " AND ".join(filters)
                 available = [dict(row) for row in conn.execute(f"""
                     {_SCHOLAR_FIELDS}
@@ -474,11 +618,15 @@ class CampusKBRetriever:
                     ORDER BY s.source_tier, s.published_at DESC, s.id
                 """, params)]
                 scholars = []
+                exact_ids = set()
                 if name:
                     ranked = [(_faculty_score(row, name, patterns), row) for row in available]
                     ranked.sort(key=lambda match: match[0], reverse=True)
-                    scholars = [row for score, row in ranked if any(score)][:limit]
-                labs = _matching_labs(conn, query, patterns, selected_ids, limit)
+                    exact_people = [row for score, row in ranked if score[0]][:limit]
+                    exact_ids = {row["id"] for row in exact_people}
+                    scholars = exact_people or [row for score, row in ranked if any(score)][:limit]
+                topic_platforms = _matching_platform_topics(units, patterns) if patterns and not selected and not exact_ids else []
+                labs = _matching_labs(conn, query, patterns, selected_ids, limit, exact_ids=exact_ids)
                 known_ids = {row["id"] for row in scholars}
                 for lab in labs:
                     scholar_id = lab["scholar_id"]
@@ -530,7 +678,7 @@ def _matching_platform_topics(units, patterns):
     return [unit for _, unit in matches]
 
 
-def _matching_labs(conn, query, patterns, selected_ids, limit):
+def _matching_labs(conn, query, patterns, selected_ids, limit, *, exact_ids=()):
     # The read-only service can still be pointed at a release created before lab ingestion.
     if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_labs'").fetchone():
         return []
@@ -555,6 +703,12 @@ def _matching_labs(conn, query, patterns, selected_ids, limit):
         area_hits = sum(bool(pattern.search(areas)) for pattern in patterns.values())
         body_hits = sum(bool(pattern.search(summary)) for pattern in patterns.values())
         leader_hit = bool(row["leader_name"] and title_key(row["leader_name"]) in patterns)
+        if exact_ids:
+            # A lab can be linked by scholar ID even when its page omits the leader label.
+            if row["scholar_id"] is not None:
+                leader_hit = row["scholar_id"] in exact_ids
+            if not leader_hit:
+                continue
         if not any((named, title_hits, area_hits, body_hits, leader_hit)) and (patterns or not selected_ids):
             continue
         item = dict(row)
@@ -607,7 +761,7 @@ def _faculty_score(row, name, patterns):
     exact_areas = {area.strip() for area in _RESEARCH_SEPARATOR.split(areas)}
     matched = sum(bool(pattern.search(areas)) for pattern in patterns.values())
     exact = sum(term in exact_areas for term in patterns)
-    return name in names or any(value in patterns for value in names), matched, exact, any(name in value for value in names)
+    return name in names, any(value in patterns for value in names), matched, exact, any(name in value for value in names)
 
 
 def _url_key(row):
@@ -623,7 +777,7 @@ def _url_key(row):
 
 def _title_identity(row):
     title = row.get("title") or ""
-    year = edition_year(title)
+    year = edition_year(title) or edition_year(row.get("version_label"))
     return (policy_topic(title), year) if year else (title_key(title), None)
 
 
@@ -666,9 +820,39 @@ def _document_key(row):
     return (url, title[1]) if url else title if title[0] else (identifier,)
 
 
+def _notice_matches_service(row, terms):
+    title = row.get("title") or ""
+    is_notice = (str(row.get("id") or "").startswith("notice:")
+                 or row.get("category") == "announcement" or _NOTICE_LABEL.search(title))
+    if not is_notice:
+        return True
+    text = title + "\n" + (row.get("content") or "")
+    return any(term in text for term in terms)
+
+
+def _service_notice_terms(query):
+    if _NOTICE_LABEL.search(query):
+        return set()
+    terms = set()
+    for aliases in _SERVICE_TOPICS:
+        if any(alias in query for alias in aliases):
+            terms.update(aliases)
+    if terms:
+        # Other specific subjects (e.g. 九价疫苗) can support a notice even if it
+        # doesn't name the service. Ignore campus names and question words.
+        detail = _CAMPUS_LOCATION.sub(" ", _QUERY_FILLER.sub(" ", query))
+        detail = _SERVICE_QUERY_FILLER.sub(" ", detail)
+        terms.update(gram for gram in _query_grams(detail) if len(gram) >= 3)
+        terms.update(_SERVICE_DISRUPTION.findall(query))
+    return terms
+
+
 def _rank_candidates(candidates, query=""):
     today = _today()
     grams = _query_grams(query)
+    if service_terms := _service_notice_terms(query):
+        candidates = [row for row in candidates if _notice_matches_service(row, service_terms)]
+    requested_editions = {int(year) for year in _EXPLICIT_EDITION.findall(unicodedata.normalize("NFKC", query))}
     scores = {}
     for row in candidates:
         lexical = _body_relevance(row, grams)
@@ -691,8 +875,8 @@ def _rank_candidates(candidates, query=""):
         topic, year = _title_identity(row)
         score = scores[id(row)]
         if year and len(editions.get(topic, ())) > 1:
-            return (-weights[topic], -year, -score, _tier(row), -_published(row).toordinal())
-        return (-score, 0, -score, _tier(row), -_published(row).toordinal())
+            return (-weights[topic], -(year in requested_editions), -year, -score, _tier(row), -_published(row).toordinal())
+        return (-score, 0, 0, -score, _tier(row), -_published(row).toordinal())
 
     counts = Counter()
     results = []

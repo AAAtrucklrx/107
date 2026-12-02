@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+from dataclasses import replace
 import sqlite3
 
 import pytest
@@ -409,3 +410,26 @@ def test_source_trust_proposal_exports_diff_without_mutating_config(tmp_path) ->
         )
         assert empty.status_code == 409
         assert empty.json()["error"]["code"] == "SOURCE_PROPOSAL_EMPTY"
+
+@pytest.mark.parametrize("same_hash", [False, True])
+def test_partial_refetch_cannot_replace_or_restore_snapshot(tmp_path, same_hash):
+    settings = make_settings(tmp_path)
+    store = ReviewStore(settings)
+    store.initialize()
+    original = "原始公开通知，完整快照。"
+    item = _draft(store, "partial", original)
+    with sqlite3.connect(settings.review_db_path) as db:
+        db.execute("UPDATE web_snapshots SET content_path = ''")
+    store.queue_refetch("demo", item, "tester", "partial")
+
+    class PartialCrawler(_Crawler):
+        async def crawl(self, url):
+            return replace(await super().crawl(url), truncated=True)
+
+    worker = RefetchWorker(store, PartialCrawler(original if same_hash else original[:5]),
+                           url_guard=_AllowPublicGuard())
+    assert asyncio.run(worker.run_once()) == "retry"
+    assert not store.get_item("demo", item)["snapshot_available"]
+    with sqlite3.connect(settings.review_db_path) as db:
+        assert db.execute("SELECT count(*) FROM ingestion_jobs WHERE status='queued'").fetchone()[0] == 0
+        assert db.execute("SELECT last_error_code FROM refetch_jobs").fetchone()[0] == "REFETCH_TRUNCATED"
