@@ -7,23 +7,28 @@ import hashlib
 import re
 import time
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import Protocol
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
+
+import httpx
+from protego import Protego
 
 from xiaowo_web.chat.models import AnswerBundle
 from xiaowo_web.evidence.clients import Crawl4AiClient, SearxngClient, SidecarContractError
-from xiaowo_web.evidence.excerpts import public_excerpt
+from xiaowo_web.evidence.excerpts import elided_table_snippet, public_document_title, public_excerpt, public_pdf_excerpt, web_excerpt_rank
 from xiaowo_web.evidence.gate import assess_claim, can_attribute_single_source, claim_requires_confirmation
 from xiaowo_web.evidence.models import (
     CrawledPage,
     EvidenceSource,
     ExtractedClaim,
+    SearchBatch,
     SearchHit,
     TrustDecision,
     ValidatedUrl,
 )
-from xiaowo_web.evidence.privacy import QuerySafetyError, sanitize_public_query
+from xiaowo_web.evidence.privacy import QuerySafetyError, contains_personal_identity, sanitize_public_query
 from xiaowo_web.evidence.compose import compose_and_verify, judge_relevance
 from xiaowo_web.evidence.rewrite import (
     WECHAT_TRIGGER_RE,
@@ -90,7 +95,7 @@ _AUTHORITATIVE_HOSTS = (
 _BLOCKED_DOMAIN_RE = re.compile(
     r"(?:2265\.com|docin\.com|doc88\.com|book118\.com|renrendoc|onlinedown|"
     r"downcc|cr173|ddooo|pc6\.com|xiazai|caipiao|liuhecai|11xuan5|shuangseqiu|"
-    r"casino|bet365|porn|ero)", re.IGNORECASE,
+    r"casino|bet365|porn|(?:^|[.-])ero(?:[.-]|$))", re.IGNORECASE,
 )
 _BLOCKED_TITLE_RE = re.compile(
     r"(?:十一选五|双色球|大乐透|彩票|开奖|走势图|棋牌|真人视讯|老虎机|"
@@ -157,6 +162,12 @@ def _smart_source_tier(host: str, title: str) -> str:
     用文章标题去猜账号（那是制造假权威）。官方公众号的认定留在**能拿到账号名**的
     自家公众号渠道（`evidence/wechat.py::is_official_account`，来源是 `og:article:author`）。
     """
+    tier = _source_tier(host, title)
+    # Smart historically blocks this substring even in names like "heroku".
+    return "blocked" if tier != "official" and "ero" in (host or "").lower() else tier
+
+
+def _source_tier(host: str, title: str) -> str:
     host = (host or "").lower()
     if host == "ustc.edu.cn" or host.endswith(".ustc.edu.cn"):
         return "official"
@@ -170,6 +181,40 @@ def _smart_source_tier(host: str, title: str) -> str:
     return "third_party"
 
 
+_RETRIEVAL_LEVELS = {
+    "official": "official_primary", "authoritative": "reliable_independent",
+    "third_party": "third_party", "wechat_unverified": "unverified",
+}
+_RETRIEVAL_RANK = {level: rank for rank, level in enumerate(_RETRIEVAL_LEVELS.values())}
+
+
+def _retrieval_attribution(host: str, title: str, trust: TrustDecision | None = None) -> dict:
+    tier = _source_tier(host, title)
+    if tier == "blocked":
+        return {}
+    institution = trust.institution if trust else registered_domain(host)
+    if tier == "official" and not trust:
+        institution = "中国科学技术大学"
+    elif tier == "wechat_unverified":
+        institution = "微信公众号（账号未核实）"
+    return {
+        "level": _RETRIEVAL_LEVELS[tier], "institution": institution,
+        "validity": "unverified" if tier == "wechat_unverified" else "active",
+        "tags": ["web", tier],
+    }
+
+
+def _rank_retrieval_sources(sources: list[dict]) -> list[dict]:
+    """One citation per URL, including hits that converge after an HTTPS upgrade."""
+    by_url = {}
+    for source in sources:
+        url = source["display_url"]
+        previous = by_url.get(url)
+        if previous is None or web_excerpt_rank(source) < web_excerpt_rank(previous):
+            by_url[url] = source
+    return sorted(by_url.values(), key=lambda source: _RETRIEVAL_RANK[source["level"]])
+
+
 # 摘要兜底的最小长度（2026-09-17 复核：60 → 200）。
 # 实测偏短的返回基本都是**导航/列表页**——例如 66/77 字的「公告 公告 公告 图书馆2023寒假
 # 开放安排…」、28 字的「AIP ebook 正式 AMS…电子书」，换检索模式也救不了，不该进审核库。
@@ -177,7 +222,7 @@ def _smart_source_tier(host: str, title: str) -> str:
 _SNIPPET_MIN_CHARS = 200
 
 # Node fetch intentionally handles HTML/plain text only. Skip explicit file
-# links before spending its three-page budget; Content-Type remains authoritative
+# links before spending its HTML budget; Content-Type remains authoritative
 # for extensionless URLs and is checked by the sidecar/client.
 _NODE_BINARY_SUFFIXES = (
     ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx",
@@ -186,6 +231,100 @@ _NODE_BINARY_SUFFIXES = (
     ".mp3", ".mp4", ".avi", ".mov", ".wav", ".exe", ".apk", ".bin",
 )
 _NODE_CONTENT_LIMITATION = "已跳过 PDF、文档或其他附件链接；当前网页抓取仅支持 HTML 和纯文本。"
+_FETCH_ATTEMPT_LIMIT = 8
+_HTML_PAGE_LIMIT = 4
+_PDF_MAX_BYTES = 10_000_000
+_PDF_FETCH_LIMIT = 3
+_PDF_PAGE_LIMIT = 80
+_PDF_TEXT_LIMIT = 1_000_000
+_WEB_EXCERPT_CHARS = 10_000
+_CRAWLER_AGENT = "XiaowaAssistant/1.0"
+# PyMuPDF calls must run serially, including across concurrent retrievals.
+_PDF_PARSER = ThreadPoolExecutor(max_workers=1, thread_name_prefix="evidence-pdf")
+
+
+async def _bounded_identity_body(response: httpx.Response, limit: int) -> bytearray | None:
+    if response.headers.get("content-encoding", "identity").casefold() != "identity":
+        return None
+    size = response.headers.get("content-length")
+    if size is not None and not 0 <= int(size) <= limit:
+        return None
+    data = bytearray()
+    async for chunk in response.aiter_bytes():
+        if len(data) + len(chunk) > limit:
+            return None
+        data.extend(chunk)
+    return data
+
+
+def _bottom_page_number(page) -> int | None:
+    # A lone centered number below all running text can be a printed footer.
+    rect = page.rect
+    blocks = [b for b in page.get_text("blocks") if b[6] == 0 and b[4].strip()]
+    candidates = [b for b in blocks if b[1] >= rect.y0 + .85 * rect.height
+                  and abs((b[0] + b[2]) / 2 - (rect.x0 + rect.x1) / 2) <= .06 * rect.width
+                  and re.fullmatch(r"[1-9][0-9]{0,3}", b[4].strip())]
+    if len(candidates) != 1:
+        return None
+    footer = candidates[0]
+    if any(b is not footer and b[3] > footer[1] - 2 for b in blocks):
+        return None
+    return int(footer[4].strip())
+
+
+def _verified_printed_page(document, requested_page: int | None) -> int | None:
+    if type(requested_page) is not int or not 1 <= requested_page <= document.page_count:
+        return None
+    index = requested_page - 1
+    number = _bottom_page_number(document[index])
+    if number is not None:
+        # Corroborate using sequential numbering at an adjacent physical page's
+        # footer. A number in a bottom table cell alone is not page metadata.
+        for adjacent in (index - 1, index + 1):
+            if (0 <= adjacent < document.page_count
+                    and _bottom_page_number(document[adjacent]) == number + adjacent - index):
+                return number
+    return None
+
+
+def _pdf_excerpt(data: bytearray, query: str | None = None, requested_page: int | None = None) -> dict:
+    import pymupdf
+
+    try:
+        with pymupdf.open(stream=data, filetype="pdf") as document:
+            # The downloaded document must fit the complete privacy-scan budget.
+            if document.needs_pass or document.page_count > _PDF_PAGE_LIMIT:
+                return {}
+            pages = []
+            chars = 0
+            for index in range(document.page_count):
+                # Reading order keeps cells on the same visual row. Never publish
+                # a prefix if the extracted text exceeds our full privacy-scan budget.
+                page = document[index].get_text(sort=True).strip()
+                chars += len(page) + 1
+                if chars > _PDF_TEXT_LIMIT:
+                    return {}
+                pages.append(page)
+            printed_page = _verified_printed_page(document, requested_page)
+    except (RuntimeError, ValueError, pymupdf.mupdf.FzErrorBase) as exc:
+        log.debug("PDF text extraction failed (%s)", type(exc).__name__)
+        return {}
+    return public_pdf_excerpt(pages, max_chars=_WEB_EXCERPT_CHARS, query=query,
+                              requested_page=requested_page, printed_page=printed_page)
+
+
+async def _download_pdf_excerpt(origin: httpx.URL, get, query: str | None = None,
+                                requested_page: int | None = None) -> dict:
+    async with get(origin, "application/pdf") as response:
+        media_type = response.headers.get("content-type", "").partition(";")[0].strip().casefold()
+        if response.status_code != 200 or media_type != "application/pdf":
+            return {}
+        data = await _bounded_identity_body(response, _PDF_MAX_BYTES)
+    if not data or not data.startswith(b"%PDF-"):
+        return {}
+    args = (data, query) if requested_page is None else (data, query, requested_page)
+    return await asyncio.get_running_loop().run_in_executor(_PDF_PARSER, _pdf_excerpt, *args)
+
 
 # 过于宽泛的 2 字片段：几乎任何校园标题都会命中，留着就会把无关文章判成"相关"
 # （2026-09-17 收紧公众号相关性过滤时加的，见 _wechat_core_words）
@@ -212,6 +351,32 @@ _UNVERIFIED_ANSWER = (
 )
 
 
+def requested_campus_url(value: str | None, *, guard: UrlGuard | None = None) -> str | None:
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        parts = (guard or UrlGuard()).normalize(value)
+    except UrlSafetyError:
+        return None
+    if (not (parts.hostname == "ustc.edu.cn" or parts.hostname.endswith(".ustc.edu.cn"))
+            or parts.port is not None):
+        return None
+    decoded = unquote(value)
+    private_fields = {"email", "phone", "mobile", "username", "realname", "student", "namezh",
+                      "studentid", "uid", "userid", "idcard", "account", "auth", "codeverifier"}
+    if any(name.casefold().replace("-", "").replace("_", "") in private_fields
+           for name, _ in parse_qsl(parts.query, keep_blank_values=True)):
+        return None
+    # An explicit link is external input, even on a university host. Never
+    # fetch account routes, credential-bearing links, or personal identifiers.
+    if (contains_personal_identity(decoded) or not public_excerpt(decoded)
+            or re.search(r"(?:^|[./?&=_-])(?:login|logout|sso|cas|oauth2?|authserver|authorize|"
+                         r"account|private|personal|userinfo|session|jwt|access_token)(?:$|[./?&=_-])",
+                         decoded, re.I)):
+        return None
+    return parts.geturl()
+
+
 class EvidencePipeline:
     def __init__(
         self,
@@ -234,56 +399,203 @@ class EvidencePipeline:
         self.rewriter = rewriter or QueryRewriter()
         self.wechat = wechat
 
-    async def retrieve(self, query: str) -> dict:
-        """One bounded public search for the main model; no rewrite or composition."""
+    async def retrieve(self, query: str, *, requested_url: str | None = None, requested_page: int | None = None) -> dict:
+        """A literal user-supplied campus URL can also compete for the same fetch budget."""
+        target = requested_campus_url(requested_url, guard=self.url_guard)
+        if isinstance(requested_url, str) and requested_url:
+            # Strip even rejected URLs. Never send their path or parameters to search.
+            query = query.replace(requested_url, " ")
+            query = re.sub(r"https?://[^\s<>]+", " ", query, flags=re.I).strip()
         try:
-            sanitized = sanitize_public_query(query)
-            batch = await asyncio.wait_for(self.search.search(sanitized.text, limit=8),
-                                           timeout=self._search_timeout())
+            sanitized = sanitize_public_query(query or ("公开文档" if target else ""))
         except QuerySafetyError:
             return {"outcome": "unsupported", "sources": [], "message": "私人内容不能用于公开搜索。", "retryable": False}
-        except Exception:
-            return {"outcome": "unavailable", "sources": [], "message": "公开搜索暂不可用或超时。", "retryable": False}
-        refs = [{"url": hit.url, "title": hit.title, "content": hit.snippet,
-                 "date": hit.published_at} for hit in batch.hits]
-        sources, official, dropped = self._smart_sources(refs)
-        sources = list({source["display_url"]: source for source in sources}.values())
-        # Native search commonly returns links without snippets. Reuse the
-        # existing guarded fetcher, once per URL and at most three pages; this
-        # is retrieval within the tool, never another model/decision loop.
-        missing = [s for s in sources if not s.get("excerpt")]
-        for source in missing:
-            source["excerpt_kind"] = "link_only"
-
-        async def fetch(source):
-            try:
-                validated = await asyncio.to_thread(self.url_guard.validate, source["display_url"])
-                if unquote(validated.path).casefold().endswith(_NODE_BINARY_SUFFIXES):
-                    return
-                page = await self._crawl_one(None, validated, self.trust_store.classify(validated))
-                if page.page.markdown.strip():
-                    source.update(self._public_source(page, source["citation"]))
-            except Exception:
-                return  # Keep the real link, explicitly without body evidence.
-
-        if missing:
-            try:
-                await asyncio.wait_for(asyncio.gather(*(fetch(s) for s in missing[:3])),
-                                       timeout=self._fetch_timeout())
-            except TimeoutError:
-                pass
+        unavailable = {"outcome": "unavailable", "sources": [], "message": "公开搜索暂不可用或超时。", "retryable": False}
+        search_failed = False
+        try:
+            batch = SearchBatch([])
+            if query:
+                batch = await asyncio.wait_for(self.search.search(sanitized.text, limit=10),
+                                               timeout=self._search_timeout())
+        except (TimeoutError, httpx.HTTPError, SidecarContractError, ValueError):
+            if not target:
+                return unavailable
+            batch = SearchBatch([], partial=True)
+            search_failed = True
+        sources = _rank_retrieval_sources(self._retrieval_sources(batch.hits[:10]))
+        target_only = False
+        if target:
+            existing = next((s for s in sources if s["display_url"] == target), None)
+            if existing:
+                sources.remove(existing)
+            else:
+                basename = unquote(urlsplit(target).path.rsplit("/", 1)[-1])
+                candidates = self._retrieval_sources([SearchHit(basename, target)])
+                existing = next(iter(candidates), None)
+                target_only = existing is not None
+            if existing is None:
+                target = None
+            else:
+                sources.insert(0, existing)
+        sources = sources[:10]
+        elided_tables = {s["display_url"] for s in sources if s.pop("_elided_table", False)}
+        pages, pdfs = [], []
         for source in sources:
+            if "wechat_unverified" in source["tags"]:
+                continue
+            path = unquote(urlsplit(source["display_url"]).path).casefold()
+            if path.endswith(".pdf") and source["level"] == "official_primary":
+                pdfs.append(source)
+            elif not path.endswith(_NODE_BINARY_SUFFIXES):
+                pages.append(source)
+
+        public_sources = {s["display_url"]: None if s["level"] == "third_party" else s for s in sources}
+        timeout = self._fetch_timeout()
+        attempts = 0
+        truncated_urls = set()
+        fetched_urls = set()
+
+        waiting_for_target = bool(target)
+
+        def reserve_fetch(url: str) -> bool:
+            nonlocal attempts, waiting_for_target
+            # Leave one slot for the requested document while its robots/DNS
+            # check overlaps quick failures on the other candidates.
+            if url == target:
+                waiting_for_target = False
+            if attempts >= _FETCH_ATTEMPT_LIMIT - int(waiting_for_target):
+                return False
+            attempts += 1
+            return True
+
+        async def validate(source):
+            url = source["display_url"]
+            try:
+                async with asyncio.timeout(timeout / 2):
+                    validated = await asyncio.to_thread(self.url_guard.validate, url)
+            except TimeoutError:
+                return None
+            except UrlSafetyError as exc:
+                if exc.code != "URL_DNS_FAILED":
+                    public_sources[url] = None
+                return None
+            public_sources[url] = source
+            return validated
+
+        # All third-party search links require their own DNS validation even
+        # when four earlier candidates have already supplied usable pages.
+        page_urls = {source["display_url"] for source in pages}
+        checks = {s["display_url"]: asyncio.create_task(validate(s)) for s in sources
+                  if s["level"] == "third_party" or s["display_url"] in page_urls}
+        remaining = iter(pages)
+
+        async def fetch_until_success():
+            for source in remaining:
+                url = source["display_url"]
+                validated = await checks[url]
+                if not validated:
+                    continue
+                trust = self.trust_store.classify(validated)
+                if url == target and (not validated.ustc_domain or trust.level != "official_primary"):
+                    continue
+                if not reserve_fetch(url):
+                    return
+                try:
+                    # Let an explicitly requested page or the leading page with
+                    # search evidence finish. Other slots roll over for backfill.
+                    priority_page = url == target or (source is pages[0] and source.get("excerpt"))
+                    attempt_timeout = timeout if priority_page or len(pages) <= _HTML_PAGE_LIMIT else timeout / 2
+                    page = await self._crawl_one(None, validated, trust, crawl_timeout=attempt_timeout)
+                    if url == target and (not requested_campus_url(page.url.normalized_url, guard=self.url_guard)
+                                          or page.trust.level != "official_primary" or page.url.host != validated.host):
+                        continue
+                    media_type = page.page.content_type.partition(";")[0].strip().lower()
+                    if media_type not in {"text/html", "text/plain"}:
+                        continue
+                    attribution = _retrieval_attribution(page.url.host, page.page.title, page.trust)
+                    if not attribution:
+                        public_sources[url] = None
+                        continue
+                    if "wechat_unverified" in attribution["tags"]:
+                        continue
+                    body = await asyncio.to_thread(self._public_source, page, page.citation, sanitized.text)
+                except (TimeoutError, httpx.HTTPError, SidecarContractError, KeyError, ValueError) as exc:
+                    log.debug("Public source fetch failed (%s)", type(exc).__name__)
+                    continue
+                if body.get("excerpt"):
+                    source.update(body)
+                    source.update(attribution)
+                    final_url = body["display_url"]
+                    if page.page.truncated:
+                        truncated_urls.add(final_url)
+                    if final_url not in fetched_urls:
+                        fetched_urls.add(final_url)
+                        return
+
+        workers = [asyncio.create_task(fetch_until_success()) for _ in range(min(len(pages), _HTML_PAGE_LIMIT))]
+        if pdfs:
+            workers.append(asyncio.create_task(self._fetch_pdf_excerpts(
+                pdfs, sanitized.text, reserve_fetch, requested_url=target, requested_page=requested_page)))
+        tasks = [*checks.values(), *workers]
+        try:
+            async with asyncio.timeout(timeout):
+                await asyncio.gather(*tasks)
+        except TimeoutError:
+            log.debug("Public source excerpt fetch timed out")
+        finally:
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+        # Only independent search results can serve as a title/snippet fallback.
+        # An address supplied by the user provides no evidence on its own.
+        sources = _rank_retrieval_sources([s for url, s in public_sources.items() if s is not None
+                    and (not target_only or url != target or s["excerpt_kind"] == "web_page")])
+        if not sources and search_failed:
+            return unavailable
+        for citation, source in enumerate(sources, 1):
+            source["citation"] = citation
             source["source_id"] = "web-" + hashlib.sha256(source["display_url"].encode()).hexdigest()[:16]
         limitations = ["引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。"]
+        if any(s["display_url"] in truncated_urls for s in sources):
+            limitations.append("部分大型网页体积较大，已截取可用正文进行分析。")
         links_only = any(s["excerpt_kind"] == "link_only" for s in sources)
+        if any(s["display_url"] in elided_tables and s["excerpt_kind"] == "link_only" for s in sources):
+            limitations.append("部分表格搜索摘要省略了行或列，仅保留文档链接。无法据此判定人员角色、项目状态或字段对应关系。")
         if links_only:
             limitations.append("部分结果仅标题和链接，未取得正文，不能据此推断开放时间、政策条款或新闻细节。")
-        if batch.partial:
+        if search_failed:
+            limitations.append("公开搜索暂不可用，已取得用户指定校内文档的公开正文。")
+        elif batch.partial:
             limitations.append("搜索结果不完整。")
-        if sources and not any(s["level"] == "official_primary" for s in sources):
+        if sources and all(s["level"] != "official_primary" for s in sources) and campus_search_keywords(sanitized.text):
             limitations.append("本次未取得本校官方来源。")
         return {"outcome": ("partial" if batch.partial or links_only else "ok") if sources else "empty",
                 "sources": sources, "limitations": limitations, "scope": "public", "retryable": False}
+
+    def _retrieval_sources(self, hits: list[SearchHit]) -> list[dict]:
+        sources = []
+        for hit in hits[:10]:
+            try:
+                parts = self.url_guard.normalize(hit.url)
+            except UrlSafetyError:
+                continue
+            host = parts.hostname
+            title = hit.title.strip() or host
+            attribution = _retrieval_attribution(host, title)
+            if not attribution:
+                continue
+            excerpt = public_excerpt(hit.snippet, max_chars=4000)
+            elided = elided_table_snippet(hit.snippet)
+            if elided:
+                excerpt = {}
+            sources.append({
+                "_elided_table": elided,
+                "title": public_document_title(title, unquote(parts.path).rsplit("/", 1)[-1], host),
+                "display_url": parts.geturl(), "domain": host,
+                "published_at": hit.published_at, "fetched_at": None,
+                **attribution, **excerpt, "excerpt_kind": "search_snippet" if excerpt else "link_only",
+            })
+        return sources
 
     async def answer(
         self,
@@ -482,7 +794,14 @@ class EvidencePipeline:
                 limitations_acc.append("本轮未抓到可用页面。")
                 continue
 
-            sources_accext = [self._public_source(record, index + 1) for index, record in enumerate(pages)]
+            # The legacy claim-confirmation flow only assesses complete pages.
+            # retrieve() separately exposes safe partial text for the main model.
+            if any(record.page.truncated for record in pages):
+                limitations_acc.append("部分大型网页未取得全文，未用于确定性核验。")
+                pages = [record for record in pages if not record.page.truncated]
+                if not pages:
+                    continue
+            sources_accext = [self._public_source(record, index + 1, sanitized.text) for index, record in enumerate(pages)]
             # Node rounds share transport/content limitations, but an earlier
             # failed assessment is not a limitation on a later confirmed answer.
             assessment_limitations = (list(limitations_acc) if self.settings.web_sidecar_enabled
@@ -556,11 +875,11 @@ class EvidencePipeline:
         if not confirmed_lines:
             if self.settings.web_sidecar_enabled and conflict_lines:
                 return AnswerBundle(markdown="不同来源存在分歧，暂不能确定统一结论。\n\n" + "\n".join(conflict_lines),
-                    claims=claims, sources=[self._public_source(record, index + 1) for index, record in enumerate(pages)],
+                    claims=claims, sources=[self._public_source(record, index + 1, question) for index, record in enumerate(pages)],
                     limitations=limitations, terminal_reason="web_evidence_conflict"), claims
             limitations.append("已找到来源但声明存在分歧，继续核验。")
             return None, claims
-        sources = [self._public_source(record, index + 1) for index, record in enumerate(pages)]
+        sources = [self._public_source(record, index + 1, question) for index, record in enumerate(pages)]
         sections: list[str] = [s for s in confirmed_lines if s]
         if conflict_lines:
             sections.append("信息存在分歧\n\n" + "\n".join(conflict_lines))
@@ -620,7 +939,7 @@ class EvidencePipeline:
             return confirmed, [], notes
         # 2026-09-05 体验放宽：公众号已查看但未达门槛 → 保留微信来源，继续通用互联网搜索
         kept_sources = [
-            self._public_source(record, index + 1) for index, record in enumerate(pages)
+            self._public_source(record, index + 1, question) for index, record in enumerate(pages)
         ]
         notes.append("已查看公众号内容，但尚无声明达到确定性证据门槛；继续检索互联网公开页面。")
         return None, kept_sources, notes
@@ -719,13 +1038,88 @@ class EvidencePipeline:
         return (self.settings.web_sidecar_fetch_timeout_seconds if self.settings.web_sidecar_enabled
                 else max(0.1, self.settings.evidence_timeout_seconds - self.settings.search_timeout_seconds))
 
+    async def _fetch_pdf_excerpts(self, sources: list[dict], query: str, reserve_fetch: Callable[[str], bool],
+                                  *, requested_url: str | None = None, requested_page: int | None = None) -> None:
+        downloads = 0
+        for source in sources:
+            try:
+                validated = await asyncio.to_thread(self.url_guard.validate, source["display_url"])
+                trust = self.trust_store.classify(validated)
+                if (not validated.ustc_domain or trust.level != "official_primary"
+                        or not unquote(validated.path).casefold().endswith(".pdf")):
+                    continue
+                origin = httpx.URL(validated.normalized_url)
+                headers = {"Host": origin.netloc.decode("ascii"), "User-Agent": _CRAWLER_AGENT,
+                           "Accept-Encoding": "identity"}
+                async with httpx.AsyncClient(headers=headers, timeout=self._fetch_timeout(),
+                                             follow_redirects=False, trust_env=False) as client:
+                    # Both requests connect to the approved IP with the origin's Host and TLS name.
+                    def get(url, accept):
+                        client.cookies.clear()
+                        return client.stream("GET", url.copy_with(host=validated.approved_ips[0]),
+                                             headers={"Accept": accept}, extensions={"sni_hostname": validated.host})
+
+                    if not await self._robots_allow_pdf(origin, get):
+                        continue
+                    if not reserve_fetch(source["display_url"]):
+                        return
+                    downloads += 1
+                    page_number = requested_page if source["display_url"] == requested_url else None
+                    excerpt = await _download_pdf_excerpt(origin, get, query, page_number)
+                    if excerpt:
+                        source.update(excerpt, excerpt_kind="web_page", display_url=validated.normalized_url,
+                                      institution=trust.institution)
+            except UrlSafetyError as exc:
+                # A known blocked address cannot supply evidence. Keep the
+                # existing official link-only attachment display contract.
+                if exc.code != "URL_DNS_FAILED":
+                    source.pop("excerpt", None)
+                    source.pop("excerpt_truncated", None)
+                    source["excerpt_kind"] = "link_only"
+            except (TimeoutError, httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
+                log.debug("PDF attachment unavailable (%s)", type(exc).__name__)
+            if downloads == _PDF_FETCH_LIMIT:
+                break
+
+    async def _robots_allow_pdf(self, origin: httpx.URL, get) -> bool:
+        url = origin.copy_with(path="/robots.txt", query=None)
+        for hop in range(4):
+            async with get(url, "text/plain") as response:
+                if response.status_code in {301, 302, 303, 307, 308}:
+                    location = response.headers.get("location")
+                    if not location or hop == 3:
+                        return False
+                    dest = url.join(location)
+                    if dest.scheme != origin.scheme or dest.netloc != origin.netloc or dest.userinfo:
+                        return False
+                    validated = await asyncio.to_thread(self.url_guard.validate, str(dest))
+                    url = httpx.URL(validated.normalized_url)
+                    continue
+                if response.status_code in {404, 410}:
+                    return True
+                media_type = response.headers.get("content-type", "").partition(";")[0].strip().casefold()
+                if response.status_code != 200 or media_type not in {"", "text/plain"}:
+                    return False
+                data = await _bounded_identity_body(response, 65_536)
+                if data is None:
+                    return False
+                rules = data.decode("utf-8-sig")
+                if "\0" in rules or re.search(r"<(?:!doctype\s+html|html|head|body)\b", rules, re.I):
+                    return False
+                return Protego.parse(rules).can_fetch(str(origin), _CRAWLER_AGENT)
+        return False
+
     async def _crawl_one(
         self,
         _hit: SearchHit,
         validated: ValidatedUrl,
         _trust: TrustDecision,
+        *, crawl_timeout: float | None = None,
     ) -> _PageRecord:
-        page = await self.crawler.crawl(validated.normalized_url)
+        # A completed download still needs final DNS validation and extraction.
+        # Both remain within the caller's shared wall-clock deadline.
+        async with asyncio.timeout(crawl_timeout):
+            page = await self.crawler.crawl(validated.normalized_url)
         final = await asyncio.to_thread(self.url_guard.validate, page.final_url)
         trust = self.trust_store.classify(final)
         source_id = "s-" + hashlib.sha256(final.normalized_url.encode("utf-8")).hexdigest()[:12]
@@ -915,7 +1309,7 @@ class EvidencePipeline:
         candidates: list[dict] = []
         for record in pages:
             spans = sorted(set(ingestion_spans.get(record.source_id) or []))
-            if not spans or record.trust.level == "unverified":
+            if record.page.truncated or not spans or record.trust.level == "unverified":
                 continue
             candidates.append({
                 "source_id": record.source_id,
@@ -1412,6 +1806,10 @@ class EvidencePipeline:
                 except Exception as exc:  # noqa: BLE001
                     log.info(f"进料重定向目标不安全，整条跳过 {url[:80]}: {exc}")
                     continue
+                # A byte-limited Node response can support a reading excerpt,
+                # but can never supply a replacement knowledge snapshot.
+                if getattr(crawled, "truncated", False):
+                    continue
                 trust = self.trust_store.classify(final)
                 final_url = final.normalized_url
                 page = crawled
@@ -1516,10 +1914,14 @@ class EvidencePipeline:
         return sources, official_n, dropped
 
     @staticmethod
-    def _public_source(record: _PageRecord, citation: int) -> dict:
+    def _public_source(record: _PageRecord, citation: int, query: str | None = None) -> dict:
+        excerpt = public_excerpt(record.page.markdown, max_chars=_WEB_EXCERPT_CHARS,
+                                 skip_nav_prefix=True, query=query)
+        if excerpt and record.page.truncated:
+            excerpt["excerpt_truncated"] = True
         return {
             "source_id": record.source_id,
-            "title": record.page.title or record.url.host,
+            "title": public_excerpt(record.page.title, max_chars=240).get("excerpt", record.url.host),
             "display_url": record.url.normalized_url,
             "institution": record.trust.institution,
             "domain": record.url.host,
@@ -1529,7 +1931,7 @@ class EvidencePipeline:
             "validity": "active",
             "citation": citation,
             "tags": list(record.trust.tags),
-            **public_excerpt(record.page.markdown),
+            **excerpt,
             "excerpt_kind": "web_page",
         }
 

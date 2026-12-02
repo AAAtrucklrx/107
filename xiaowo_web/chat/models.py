@@ -9,6 +9,12 @@ from typing import Any
 from xiaowo_web.auth.models import Principal
 
 
+@dataclass(slots=True)
+class StreamProgress:
+    text: str = ""
+    resolve_citations: Callable[[str], tuple[str, list[dict]]] | None = None
+
+
 @dataclass(frozen=True, slots=True)
 class QaRunRequest:
     run_id: str
@@ -17,7 +23,7 @@ class QaRunRequest:
     effective_mode: str
     principal: Principal
     conversation_id: str | None
-    chat_history: list[dict[str, str]] = field(default_factory=list)
+    chat_history: list[dict[str, Any]] = field(default_factory=list)
     emit_stage: Callable[[str, str], None] | None = None
     # 阶段2：结构化卡片事件（工具完成即推，先于正文）
     emit_table: Callable[[dict], None] | None = None
@@ -26,6 +32,8 @@ class QaRunRequest:
     # True only when this turn's bounded history reference uses an account
     # table. Evidence routing must not send such follow-up references to search.
     history_context_private: bool = False
+    emit_reset: Callable[[], None] | None = None
+    progress: StreamProgress = field(default_factory=StreamProgress, compare=False, repr=False)
 
 
 @dataclass(slots=True)

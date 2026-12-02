@@ -7,6 +7,7 @@ import time
 
 import httpx
 from typing import Any
+from urllib.parse import urlsplit
 
 from langchain_openai import ChatOpenAI
 from config import LLM_CONFIG
@@ -88,12 +89,18 @@ def create_llm(temperature: float = None, model: str | None = None) -> ChatOpenA
     if llm_circuit_open():
         raise LLMUnavailableError("LLM 平台近期不可用（熔断窗内快速失败）")
     temp = temperature if temperature is not None else LLM_CONFIG["temperature"]
+    # LangChain translates max_tokens to max_completion_tokens. DeepSeek's
+    # native endpoint expects max_tokens and can ignore the translated field.
+    deepseek = urlsplit(LLM_CONFIG["base_url"]).hostname == "api.deepseek.com"
+    extra_body = {"thinking": {"type": "disabled"}}
+    if deepseek:
+        extra_body["max_tokens"] = LLM_CONFIG["max_tokens"]
     llm = ChatOpenAI(
         base_url=LLM_CONFIG["base_url"],
         api_key=LLM_CONFIG["api_key"],
         model=model or LLM_CONFIG["model"],
         temperature=temp,
-        max_tokens=LLM_CONFIG["max_tokens"],
+        max_tokens=None if deepseek else LLM_CONFIG["max_tokens"],
         # connect 单独 5s：防火墙丢包型故障快速失败；读超时保持全局配置
         timeout=httpx.Timeout(LLM_CONFIG["timeout"], connect=5.0),
         # 平台不可用时快速失败（默认 1 次重试＝最多 2 次尝试），
@@ -101,5 +108,5 @@ def create_llm(temperature: float = None, model: str | None = None) -> ChatOpenA
         max_retries=int(LLM_CONFIG.get("max_retries", 1)),
     )
     # P1② 官网 V4 flash 推理仅 1-2 句：关闭思考省 0.5-1s/次（实例赋值，init 参数在部分版本不落地）
-    llm.model_kwargs = {"extra_body": {"thinking": {"type": "disabled"}}}
+    llm.model_kwargs = {"extra_body": extra_body}
     return llm

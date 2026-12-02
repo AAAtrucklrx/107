@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import ipaddress
 import json
 from datetime import UTC, datetime
 from urllib.parse import urlsplit
@@ -14,20 +15,27 @@ from xiaowo_web.evidence.clients import SidecarContractError
 from xiaowo_web.evidence.models import CrawledPage, SearchBatch, SearchHit
 
 
-MAX_BYTES = 2_000_000
-MAX_RESPONSE_BYTES = 4 * MAX_BYTES
+MAX_BYTES = 5_000_000
+MAX_RESPONSE_BYTES = 12_000_000
 
 
-def _origin(url: str) -> tuple[str, str, int]:
+def _origin(url: str, *, for_fetch: bool = False) -> tuple[str, str, int]:
     try:
         parsed = urlsplit(url)
         if parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username or parsed.password:
             raise ValueError
-        port = parsed.port or (443 if parsed.scheme == "https" else 80)
-        if port not in {80, 443}:
+        default_port = 443 if parsed.scheme == "https" else 80
+        port = default_port if parsed.port is None else parsed.port
+        if port not in {80, 443} or (for_fetch and port != default_port):
             raise ValueError
-        return parsed.scheme, parsed.hostname.casefold(), port
-    except (ValueError, TypeError) as exc:
+        host = parsed.hostname
+        # Node serializes international names as ASCII and IPv6 in compressed form.
+        if ":" in host:
+            host = str(ipaddress.IPv6Address(host))
+        elif not host.isascii():
+            host = httpx.URL(url).raw_host.decode("ascii")
+        return parsed.scheme, host.lower(), port
+    except (ValueError, TypeError, httpx.InvalidURL) as exc:
         raise SidecarContractError("Node returned an invalid public URL") from exc
 
 
@@ -134,16 +142,21 @@ class NodeFetchClient(_NodeClient):
         content_type = data.get("contentType")
         status = data.get("status")
         size = data.get("bytes")
-        if (data.get("url") != url or not isinstance(data.get("finalUrl"), str)
-                or _origin(data["finalUrl"]) != _origin(url)):
+        if data.get("url") != url or not isinstance(data.get("finalUrl"), str):
             raise SidecarContractError("Node fetch response URL is invalid")
+        src = _origin(url, for_fetch=True)
+        dst = _origin(data["finalUrl"], for_fetch=True)
+        host = src[1]
+        https_upgrade = src == ("http", host, 80) and dst == ("https", host, 443)
+        if dst != src and not https_upgrade:
+            raise SidecarContractError("Node fetch response changed origin")
         if (type(status) is not int or not 200 <= status < 300
                 or not isinstance(markdown, str) or not markdown.strip()
                 or not isinstance(content_type, str) or content_type.split(";", 1)[0].strip().casefold() not in {"text/html", "text/plain"}
                 or type(size) is not int or not 0 <= size <= MAX_BYTES
                 or len(markdown.encode("utf-8")) > MAX_BYTES):
             raise SidecarContractError("Node fetch returned an unusable page")
-        if (data.get("untrusted") is not True or data.get("truncated") is not False
+        if (data.get("untrusted") is not True or type(data.get("truncated")) is not bool
                 or data.get("robots_allowed") is not True or data.get("peer_ip_verified") is not True):
             raise SidecarContractError("Node fetch lacks complete public-page safety proof")
         title = data.get("title", "")
@@ -153,5 +166,5 @@ class NodeFetchClient(_NodeClient):
             requested_url=url, final_url=data["finalUrl"], title=title[:2000], markdown=markdown,
             status_code=status, content_type=content_type, fetched_at=datetime.now(UTC).isoformat(),
             published_at=None, content_hash=hashlib.sha256(markdown.encode("utf-8")).hexdigest(),
-            robots_allowed=True, peer_ip_verified=True,
+            robots_allowed=True, peer_ip_verified=True, truncated=data["truncated"],
         )

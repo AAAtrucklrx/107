@@ -72,8 +72,7 @@ export interface StructuredBlock {
   source_label?: string;
   fetched_at?: string | null;
   stale?: boolean;
-  /** 逐行对应的追问问句（与 rows 一一对应）：点击该行会把这句话填进输入框。
-   *  2026-09-22：课程类卡片用（「量子物理有哪些老师？」），让同学不用自己想"该怎么问"。 */
+  /** 与 rows 逐行对应，点击该行会把追问填进输入框。 */
   row_questions?: (string | null)[];
   /** 卡片级快捷追问按钮（如「<课程> 的评论原文」）。 */
   actions?: { label: string; question: string }[];
@@ -92,7 +91,7 @@ export interface Source {
   citation: number | string;
   tags?: string[];
   excerpt?: string;
-  excerpt_kind?: "local_chunk" | "web_page" | "search_snippet";
+  excerpt_kind?: "local_chunk" | "web_page" | "search_snippet" | "link_only";
   excerpt_truncated?: boolean;
 }
 
@@ -131,6 +130,8 @@ export interface ChatMessage {
   id: string;
   role: "user" | "assistant";
   content: string;
+  publicQuestionEligible?: boolean;
+  publicContinuation?: string;
   createdAt: string;
   runId?: string;
   answerId?: string;
@@ -183,6 +184,7 @@ export interface ChatRunCreated {
   requested_mode: RetrievalMode;
   effective_mode: RetrievalMode;
   events_url: string;
+  public_question_eligible?: boolean;
 }
 
 export interface DataSource {

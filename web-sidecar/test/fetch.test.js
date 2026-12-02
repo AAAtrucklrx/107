@@ -27,6 +27,47 @@ test('HTML becomes bounded GFM with inactive and hidden content removed', async 
   assert.equal(result.untrusted,true); assert.equal(result.robots_allowed,true); assert.equal(result.peer_ip_verified,true);
 });
 
+test('article text precedes site navigation and similarly named article sections survive', async () => {
+  const article = '课程介绍与本学期报名要求。'.repeat(12);
+  const html = `<header>站点标识</header><nav>${'全站导航'.repeat(300)}</nav>
+    <div class="layout site-nav">栏目菜单</div><ol id="breadcrumbs"><li>首页路径</li></ol>
+    <main><h1>选课通知</h1><section class="navigation-guide">${article}</section></main>
+    <aside>边栏推荐</aside><div class="site-footer">网站备案</div><footer>联系方式</footer>`;
+  const {fetchPage} = fixture(url => url.pathname === '/robots.txt' ? response('',404)
+    : response(html,200,{'content-type':'text/html'}));
+  const {markdown} = await fetchPage({url:'https://example.com/article'});
+  assert.equal(markdown, `# 选课通知\n\n${article}`);
+});
+
+test('short articles keep their text without restoring minor navigation', async () => {
+  const html = '<nav>首页</nav><p>本周三下午开始办理补选手续。</p>';
+  const {fetchPage} = fixture(url => url.pathname === '/robots.txt' ? response('',404)
+    : response(html,200,{'content-type':'text/html'}));
+  const {markdown} = await fetchPage({url:'https://example.com/notice'});
+  assert.equal(markdown, '本周三下午开始办理补选手续。');
+});
+
+test('a substantial article inside a header is recovered with the same safety rules', async () => {
+  const article = '报名材料须包含已签字的申请表。'.repeat(10);
+  const html = `<header><h1>办事指南</h1><p>${article}</p>
+    <a href="/forms">表格</a><a href="javascript:bad_link()">帮助</a>
+    <span hidden>bad_hidden</span><script>bad_script()</script></header>
+    <pre>更新${' '.repeat(150)}完毕</pre>`;
+  const {fetchPage} = fixture(url => url.pathname === '/robots.txt' ? response('',404)
+    : response(html,200,{'content-type':'text/html'}));
+  const {markdown} = await fetchPage({url:'https://example.com/guide'});
+  assert.ok(markdown.includes(article));
+  assert.ok(markdown.includes('[表格](<https://example.com/forms>)'));
+  assert.doesNotMatch(markdown, /bad_|javascript:/);
+});
+
+test('a notice entirely inside a nav still has a body', async () => {
+  const {fetchPage} = fixture(url => url.pathname === '/robots.txt' ? response('',404)
+    : response('<nav>考试时间调整至周三。</nav>',200,{'content-type':'text/html'}));
+  const {markdown} = await fetchPage({url:'https://example.com/notice'});
+  assert.equal(markdown, '考试时间调整至周三。');
+});
+
 test('redirect destination path must pass robots before being requested', async () => {
   const {fetchPage, seen} = fixture(url => url.pathname === '/robots.txt' ? response('User-agent: *\nDisallow: /private') : response('',302,{location:'/private'}));
   await assert.rejects(fetchPage({url:'https://example.com/start'}), {code:'ROBOTS_DISALLOWED'});
@@ -109,4 +150,26 @@ test('response retains input URL separately from canonical final URL', async () 
   const item=fixture(url=>url.pathname==='/robots.txt'?response('',404):response('Page'));
   const result=await item.fetchPage({url:'https://example.com'});
   assert.equal(result.url,'https://example.com');assert.equal(result.finalUrl,'https://example.com/');
+});
+
+test('large text retains a bounded, verified five-megabyte prefix', async () => {
+  const {fetchPage} = fixture(url => url.pathname === '/robots.txt' ? response('', 404)
+    : response('a'.repeat(4_999_999) + '中文'));
+  const page = await fetchPage({url:'https://example.com/large'});
+  assert.equal(page.bytes, 5_000_000);
+  assert.equal(page.truncated, true);
+  assert.equal(Buffer.byteLength(page.markdown), 4_999_999);
+  assert.ok(page.peer_ip_verified && page.robots_allowed && page.untrusted);
+  await assert.rejects(fetchPage({url:page.url, maxBytes:5_000_001}), {code:'WEB_INVALID_ARGUMENT'});
+});
+
+test('large HTML tables retain their last row within the conversion budget', async () => {
+  const html = '<table><tr><th>项目</th><th>指导教师</th></tr>' +
+    '<tr><td>项目说明</td><td>公开记录</td></tr>'.repeat(4200) +
+    '<tr><td>末行记录</td><td>教师甲</td></tr></table>';
+  const {fetchPage} = fixture(url => url.pathname === '/robots.txt' ? response('', 404)
+    : response(html, 200, {'content-type':'text/html'}));
+  const page = await fetchPage({url:'https://example.com/table'});
+  assert.match(page.markdown, /末行记录.*教师甲/);
+  assert.equal(page.truncated, false);
 });

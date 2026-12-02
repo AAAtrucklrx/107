@@ -53,14 +53,28 @@ def test_url_guard_normalizes_tracking_and_ustc_tag() -> None:
     assert result.approved_ips == ("8.8.8.8",)
 
 
-def test_unknown_ustc_subdomain_is_not_promoted_to_official() -> None:
+def test_validated_ustc_subdomain_gets_official_fallback() -> None:
     guard = UrlGuard(_public_resolver)
     trust = SourceTrustStore()
-    official = trust.classify(guard.validate("https://www.teach.ustc.edu.cn/notice/1"))
     unknown = trust.classify(guard.validate("https://unknown.ustc.edu.cn/notice/1"))
-    assert official.level == "official_primary"
-    assert unknown.level == "general"
+    assert unknown.level == "official_primary"
+    assert unknown.institution == "中国科学技术大学（校内域名）"
     assert unknown.tags == ("ustc_domain",)
+    assert unknown.rule_id is None
+
+
+@pytest.mark.parametrize("scheme", ["http", "https"])
+@pytest.mark.parametrize(("subdomain", "institution"), [
+    ("ysjt", "中国科学技术大学饮食服务集团"),
+    ("cs", "中国科学技术大学计算机科学与技术学院"),
+    ("kyb", "中国科学技术大学科研部"),
+])
+def test_named_campus_sites_prefer_their_institution_rule(scheme, subdomain, institution):
+    url = UrlGuard(_public_resolver).validate(f"{scheme}://{subdomain}.ustc.edu.cn/notice/1")
+    decision = SourceTrustStore().classify(url)
+    assert decision.level == "official_primary"
+    assert decision.institution == institution
+    assert decision.rule_id is not None
 
 
 def test_query_sanitizer_rejects_personal_and_credentials() -> None:

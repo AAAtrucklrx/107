@@ -55,6 +55,54 @@ def test_anonymous_session_csrf_and_personal_boundaries(tmp_path) -> None:
         assert history.json()["error"]["code"] == "AUTH_REQUIRED"
 
 
+def test_anonymous_web_recheck_accepts_one_public_question_only(tmp_path) -> None:
+    import sqlite3
+
+    requests = []
+    class RecordingRunner(ImmediateRunner):
+        async def run(self, request):
+            requests.append(request)
+            return await super().run(request)
+
+    settings = make_settings(tmp_path, mode="demo", extra={"XIAOWO_WEB_SEARCH_ENABLED": "true"})
+    app = create_app(settings, runner=RecordingRunner())
+    with TestClient(app) as client:
+        csrf, _ = bootstrap(client)
+        def ask(question, mode="web", **context):
+            response = client.post("/api/v1/chat/runs", headers=mutation_headers(csrf),
+                                   json={"question": question, "mode": mode, **context})
+            assert response.status_code == 200, response.text
+            payload = response.json()
+            client.get("/api/v1" + payload["events_url"])
+            return payload
+
+        topic = "中科大中区有哪些食堂"
+        assert ask(topic)["public_question_eligible"] is True
+        follow = ask("错误。", previous_public_question=topic)
+        assert follow["conversation_id"] is None and "public_question_eligible" not in follow
+        assert requests[-1].chat_history == [{"role": "user", "content": topic}]
+        assert requests[-1].effective_mode == "web"
+        for unsafe in ("我的考试安排", "周末可联系 13800000000", "邮箱是 abc@example.org",
+                       "我叫测试同学，想了解图书馆", "图书馆 password=private", "再查一次"):
+            ask("错误", previous_public_question=unsafe)
+            assert not requests[-1].chat_history
+        assert "public_question_eligible" not in ask("周末可联系 13800000000")
+        for q, mode in (("巴黎天气", "web"), ("错误", "auto"), ("错误", "local")):
+            ask(q, mode, previous_public_question=topic)
+            assert not requests[-1].chat_history
+        for context in ({"previous_public_question": "长" * 301},
+                        {"chat_history": [{"role": "assistant", "content": "上轮工具内容"}]}):
+            response = client.post("/api/v1/chat/runs", headers=mutation_headers(csrf),
+                                   json={"question": "错误", "mode": "web", **context})
+            assert response.status_code == 422
+        with sqlite3.connect(settings.app_db_path) as db:
+            assert db.execute("SELECT COUNT(*) FROM web_messages").fetchone()[0] == 0
+            assert db.execute("SELECT COUNT(*) FROM web_conversations").fetchone()[0] == 0
+        csrf = client.post("/api/v1/auth/demo", headers=mutation_headers(csrf)).json()["csrf_token"]
+        assert "public_question_eligible" not in ask("错误", previous_public_question=topic)
+        assert not requests[-1].chat_history
+
+
 def test_demo_login_sse_history_and_cross_session_isolation(tmp_path) -> None:
     settings = make_settings(tmp_path, mode="demo", admin_ids="PB25111691")
     app = create_app(settings, runner=ImmediateRunner())

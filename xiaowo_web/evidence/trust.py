@@ -68,8 +68,8 @@ class SourceTrustStore:
             )
         if url.ustc_domain:
             return TrustDecision(
-                level="general",
-                institution="科大域名来源（未审核栏目）",
+                level="official_primary",
+                institution="中国科学技术大学（校内域名）",
                 tags=("ustc_domain",),
             )
         return TrustDecision(level="general", institution=registered_domain(url.host))

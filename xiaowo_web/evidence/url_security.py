@@ -6,7 +6,7 @@ import ipaddress
 import re
 import socket
 from collections.abc import Callable, Iterable
-from urllib.parse import parse_qsl, quote, unquote, urlencode, urlsplit, urlunsplit
+from urllib.parse import SplitResult, parse_qsl, quote, unquote, urlencode, urlsplit
 
 from xiaowo_web.evidence.models import ValidatedUrl
 from xiaowo_web.privacy_patterns import STUDENT_ID_PATTERN
@@ -40,18 +40,19 @@ class UrlGuard:
     def __init__(self, resolver: Resolver | None = None) -> None:
         self._resolver = resolver or _system_resolver
 
-    def validate(self, value: str) -> ValidatedUrl:
+    def normalize(self, value: str) -> SplitResult:
+        """Canonical search-result link. Fetching also requires DNS validation."""
         if not value or len(value) > 4096 or any(char in value for char in "\r\n\t"):
             raise UrlSafetyError("URL_INVALID", "URL 格式无效。")
         try:
             parts = urlsplit(value)
-            port = parts.port or (443 if parts.scheme.casefold() == "https" else 80)
+            port = parts.port if parts.port is not None else (443 if parts.scheme == "https" else 80)
         except ValueError as exc:
             raise UrlSafetyError("URL_INVALID", "URL 端口或主机格式无效。") from exc
         scheme = parts.scheme.casefold()
         if scheme not in {"http", "https"} or not parts.hostname:
             raise UrlSafetyError("URL_SCHEME_BLOCKED", "只允许公开 HTTP/HTTPS URL。")
-        if parts.username or parts.password:
+        if parts.username is not None or parts.password is not None:
             raise UrlSafetyError("URL_CREDENTIAL_BLOCKED", "URL 不得包含用户信息。")
 
         host = self._normalize_host(parts.hostname)
@@ -59,14 +60,19 @@ class UrlGuard:
         query = self._sanitize_query(parts.query)
         path = quote(unquote(parts.path or "/"), safe="/%:@-._~!$&'()*+,;=")
         netloc = self._netloc(host, port, scheme)
-        normalized = urlunsplit((scheme, netloc, path, query, ""))
+        return SplitResult(scheme, netloc, path, query, "")
+
+    def validate(self, value: str) -> ValidatedUrl:
+        parts = self.normalize(value)
+        host = parts.hostname
+        port = parts.port or (443 if parts.scheme == "https" else 80)
         approved_ips = self._resolve_public(host, port)
         return ValidatedUrl(
-            normalized_url=normalized,
-            scheme=scheme,
+            normalized_url=parts.geturl(),
+            scheme=parts.scheme,
             host=host,
             port=port,
-            path=path,
+            path=parts.path,
             approved_ips=approved_ips,
             ustc_domain=host == "ustc.edu.cn" or host.endswith(".ustc.edu.cn"),
         )
@@ -94,6 +100,8 @@ class UrlGuard:
             raise UrlSafetyError("URL_HOST_BLOCKED", "主机名无法规范化。") from exc
         if len(ascii_host) > 253 or any(not _HOST_LABEL.fullmatch(label) for label in ascii_host.split(".")):
             raise UrlSafetyError("URL_HOST_BLOCKED", "主机名格式无效。")
+        if "." not in ascii_host or ascii_host.endswith((".localhost", ".local", ".internal", ".lan", ".home")):
+            raise UrlSafetyError("URL_HOST_BLOCKED", "不允许内网主机名。")
         return ascii_host
 
     @staticmethod

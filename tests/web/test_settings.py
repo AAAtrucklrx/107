@@ -120,3 +120,19 @@ def test_mobile_token_accepts_up_to_thirty_days(seconds: int) -> None:
 def test_mobile_token_rejects_lifetimes_outside_explicit_bounds(seconds: int) -> None:
     with pytest.raises(SettingsError):
         _mobile_settings(XIAOWO_MOBILE_TOKEN_SECONDS=str(seconds))
+
+
+def test_long_generation_budgets_and_explicit_overrides() -> None:
+    defaults = WebSettings.from_env(_base())
+    assert (defaults.generation_timeout_seconds, defaults.run_timeout_seconds) == (120, 150)
+    custom = WebSettings.from_env(_base(
+        XIAOWO_GENERATION_TIMEOUT_SECONDS="18.5", XIAOWO_RUN_TIMEOUT_SECONDS="20",
+    ))
+    assert (custom.generation_timeout_seconds, custom.run_timeout_seconds) == (18.5, 20)
+
+
+@pytest.mark.parametrize("name", ["XIAOWO_GENERATION_TIMEOUT_SECONDS", "XIAOWO_RUN_TIMEOUT_SECONDS"])
+@pytest.mark.parametrize("value", ["0", "-1", "inf", "nan"])
+def test_generation_budgets_require_a_finite_deadline(name, value):
+    with pytest.raises(SettingsError, match=name):
+        WebSettings.from_env(_base(**{name: value}))

@@ -1,8 +1,7 @@
 """语义缓存：公共知识问答的「问题→答案」加速层（v1）。
 
 - 命中：query embedding 与缓存条目余弦相似度 ≥ 阈值（默认 0.92，宁缺勿滥）且未过期
-- 失效：知识发布激活时按 chunk content_hash 对比定向清理——答案引用的 chunk
-  hash 不在新发布集合中（依据已变化）则该条目失效；未受影响的缓存保留
+- 失效：校园 KB、FAQ 向量库或 production 审核代次变更后，旧答案不再命中
 - 存储：独立 SQLite（与 review.db 同目录），条目量小（数百级），逐条余弦足矣
 - 来源：**连同原始 sources 一起存**（2026-09-17 修 P1-3），命中时还原 —— 否则缓存回答
   只剩一条「语义缓存回答」占位来源，用户无从核对、反馈分诊也拿不到 URL
@@ -11,7 +10,13 @@
 
 from __future__ import annotations
 
+from array import array
+from collections import OrderedDict
+from contextlib import closing, contextmanager
 import json
+import logging
+import math
+import os
 import sqlite3
 import threading
 import time
@@ -23,6 +28,7 @@ DEFAULT_TTL_SECONDS = 86400.0  # 24h：校园知识时效性强，宁可短
 # 联网条目单独一套短 TTL（2026-09-18）：联网内容没有 chunk hash 可做定向失效，
 # 来源里还常有未核实公众号/自媒体，不能用本地那套 24h 来管。
 DEFAULT_WEB_TTL_SECONDS = 1800.0  # 30 分钟
+_MAX_DECODED_VECTORS = 512
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS semantic_cache(
@@ -30,12 +36,15 @@ CREATE TABLE IF NOT EXISTS semantic_cache(
     namespace TEXT NOT NULL,
     question TEXT NOT NULL,
     answer TEXT NOT NULL,
+    structured TEXT NOT NULL DEFAULT '[]',
     embedding TEXT NOT NULL,
     source_hashes TEXT NOT NULL,
     sources TEXT NOT NULL DEFAULT '[]',
     kind TEXT NOT NULL DEFAULT 'local',
+    claim_status TEXT NOT NULL DEFAULT 'confirmed',
     limitations TEXT NOT NULL DEFAULT '[]',
     policy_version INTEGER NOT NULL DEFAULT 0,
+    kb_release_id TEXT NOT NULL DEFAULT '',
     created_at REAL NOT NULL,
     hit_count INTEGER NOT NULL DEFAULT 0
 );
@@ -44,12 +53,11 @@ CREATE TABLE IF NOT EXISTS semantic_cache_structured(
     cache_id INTEGER NOT NULL,
     structured TEXT NOT NULL
 );
-CREATE INDEX IF NOT EXISTS idx_semantic_cache_ns
-    ON semantic_cache(namespace, created_at);
 """
 
-def _ensure_columns(conn: "sqlite3.Connection") -> None:
-    """轻量迁移：旧库语义缓存表补 structured / sources 列（SQLite ALTER 幂等容错）。"""
+
+def _ensure_columns(conn: sqlite3.Connection) -> None:
+    """Add missing columns while the initializer holds the database write lock."""
     cols = [row[1] for row in conn.execute("PRAGMA table_info(semantic_cache)").fetchall()]
     if "structured" not in cols:
         conn.execute("ALTER TABLE semantic_cache ADD COLUMN structured TEXT NOT NULL DEFAULT '[]'")
@@ -67,7 +75,61 @@ def _ensure_columns(conn: "sqlite3.Connection") -> None:
     if "policy_version" not in cols:
         # 0 means unknown legacy provenance, not a safely shareable answer.
         conn.execute("ALTER TABLE semantic_cache ADD COLUMN policy_version INTEGER NOT NULL DEFAULT 0")
-    conn.commit()
+    if "kb_release_id" not in cols:
+        conn.execute("ALTER TABLE semantic_cache ADD COLUMN kb_release_id TEXT NOT NULL DEFAULT ''")
+    if "claim_status" not in cols:
+        conn.execute("ALTER TABLE semantic_cache ADD COLUMN claim_status TEXT NOT NULL DEFAULT 'confirmed'")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_semantic_cache_release "
+                 "ON semantic_cache(namespace, kb_release_id, created_at, kind)")
+
+
+def _active_production_generation(review_db: Path) -> str | None:
+    if not os.path.isfile(review_db):
+        return None
+    # Read committed activations, including ones still in the review DB's WAL.
+    uri = review_db.absolute().as_uri() + "?mode=ro"
+    with closing(sqlite3.connect(uri, uri=True, timeout=1)) as conn:
+        try:
+            row = conn.execute(
+                "SELECT generation_id FROM active_index_state WHERE namespace = 'production'"
+            ).fetchone()
+        except sqlite3.OperationalError as exc:
+            if str(exc) == "no such table: active_index_state":
+                return None
+            raise
+    return row[0] if row else None
+
+
+def current_kb_release_id() -> str:
+    from campus_kb.retrieval import current_release
+    from config import CHROMA_PERSIST_DIR
+    from xiaowo_web.settings import PROJECT_ROOT
+
+    release = current_release()
+    campus_id = release.name if release is not None else ""
+    try:
+        stat = (Path(CHROMA_PERSIST_DIR) / "chroma.sqlite3").stat()
+        faq = (stat.st_dev, stat.st_ino, stat.st_mtime_ns, stat.st_size)
+    except (FileNotFoundError, NotADirectoryError, PermissionError):
+        faq = None
+    review_db = Path(os.environ.get("XIAOWO_REVIEW_DB_PATH", PROJECT_ROOT / "data" / "review.db"))
+    generation = _active_production_generation(review_db)
+    if faq is None and generation is None:
+        return campus_id
+    # A campus release basename cannot contain '/'. Keep it available for source-level checks.
+    return campus_id + "/" + json.dumps([faq, generation], separators=(",", ":"))
+
+
+@contextmanager
+def optional_cache_io():
+    try:
+        yield
+    except (OSError, sqlite3.DatabaseError) as exc:
+        from campus_kb.retrieval import is_sqlite_io_error
+
+        if isinstance(exc, sqlite3.DatabaseError) and not is_sqlite_io_error(exc):
+            raise
+        logging.getLogger(__name__).warning("语义缓存暂不可用：%s", type(exc).__name__)
 
 
 class SemanticCache:
@@ -87,48 +149,54 @@ class SemanticCache:
         self.web_ttl = web_ttl_seconds
         self._lock = threading.RLock()
         self._ready = False
+        self._decoded_vectors: OrderedDict[tuple[int, float], tuple[array, float]] = OrderedDict()
 
     # ── 基础 ──
 
-    def _connect(self) -> sqlite3.Connection:
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        conn = sqlite3.connect(self.db_path, timeout=10)
-        conn.row_factory = sqlite3.Row
-        conn.executescript(_SCHEMA)
-        import sqlite3 as _sqlite3
-        try:
-            _ensure_columns(conn)
-        except Exception:  # noqa: BLE001 — 迁移失败不阻塞（lookup 侧容错）
-            pass
-        return conn
-
-    def _ensure(self) -> None:
+    @contextmanager
+    def _connect(self):
         if not self._ready:
-            with self._lock:
-                if not self._ready:
-                    conn = self._connect()
-                    conn.close()
-                    self._ready = True
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        with closing(sqlite3.connect(self.db_path, timeout=10)) as conn, conn:
+            conn.row_factory = sqlite3.Row
+            if not self._ready:
+                # Multiple app instances can open the same legacy database.
+                conn.executescript("BEGIN IMMEDIATE;\n" + _SCHEMA)
+                _ensure_columns(conn)
+                conn.commit()
+                self._ready = True
+            yield conn
 
-    def _embed(self, text: str) -> list[float]:
+    def _embed(self, text: str) -> list[float] | None:
         if self._embedder is not None:
             return self._embedder(text)
-        from knowledge.vector_store import shared_embedder
+        from knowledge.vector_store import EmbeddingAPIError, encode_query_cached
 
-        model, _method = shared_embedder()
-        return model.encode([text])[0].tolist()
-
-    @staticmethod
-    def _cosine(a: list[float], b: list[float]) -> float:
         try:
-            import math
+            return encode_query_cached(text)
+        except EmbeddingAPIError:
+            return None  # Provider unavailable; continue without shared answer caching.
 
-            dot = sum(x * y for x, y in zip(a, b, strict=False))
-            na = math.sqrt(sum(x * x for x in a)) or 1e-9
-            nb = math.sqrt(sum(y * y for y in b)) or 1e-9
-            return dot / (na * nb)
-        except Exception:
-            return 0.0
+    def _decoded_vector(
+        self, conn: sqlite3.Connection, row: sqlite3.Row, *, retain: bool,
+    ) -> tuple[array, float] | None:
+        key = (row["id"], row["created_at"])
+        if key in self._decoded_vectors:
+            self._decoded_vectors.move_to_end(key)
+            return self._decoded_vectors[key]
+        encoded = conn.execute("SELECT embedding FROM semantic_cache WHERE id = ? AND created_at = ?", key).fetchone()
+        if encoded is None:
+            return None
+        try:
+            vector = array("d", json.loads(encoded["embedding"]))
+        except (ValueError, TypeError, OverflowError):
+            return None  # Ignore a malformed embedding in the optional cache database.
+        decoded = vector, math.hypot(*vector)
+        if retain:
+            self._decoded_vectors[key] = decoded
+            if len(self._decoded_vectors) > _MAX_DECODED_VECTORS:
+                self._decoded_vectors.popitem(last=False)
+        return decoded
 
     # ── 查询 / 写入 ──
 
@@ -136,56 +204,65 @@ class SemanticCache:
         """语义命中则返回 {answer, score, created_at, cache_id}；否则 None。"""
         if not (question or "").strip():
             return None
-        self._ensure()
         timestamp = time.time() if now is None else now
-        try:
-            query_vec = self._embed(question)
-        except Exception:
-            return None  # embedding 不可用时缓存整体旁路，不影响问答主链路
+        query_vec = self._embed(question)
+        if query_vec is None or not (query_norm := math.hypot(*query_vec)):
+            return None
+        release_id = current_kb_release_id()
         with self._lock, self._connect() as conn:
-            # 先按**最长**的 TTL 粗筛，再逐条按自己的 kind 判有效期
-            window = max(self.ttl, self.web_ttl)
             rows = conn.execute(
-                "SELECT id, question, answer, structured, sources, kind, limitations, embedding, created_at, policy_version "
-                "FROM semantic_cache WHERE namespace = ? AND created_at > ? ORDER BY created_at DESC",
-                (namespace, timestamp - window),
-            ).fetchall()
-        best: dict[str, Any] | None = None
-        best_score = 0.0
-        for row in rows:
-            kind = str(row["kind"] or "local")
-            effective_ttl = self.web_ttl if kind == "web" else self.ttl
-            if row["created_at"] <= timestamp - effective_ttl:
-                continue  # 按类型过期（web 30 分钟 / local 24 小时）
+                "SELECT id, created_at FROM semantic_cache WHERE namespace = ? AND kb_release_id = ? "
+                "AND created_at > ? "
+                "AND created_at > CASE kind WHEN 'web' THEN ? ELSE ? END ORDER BY created_at DESC",
+                (namespace, release_id, timestamp - max(self.web_ttl, self.ttl),
+                 timestamp - self.web_ttl, timestamp - self.ttl),
+            )
+            best, best_score = None, 0.0
+            for index, row in enumerate(rows):
+                # A large cold scan must not evict the newest vectors as it reaches older rows.
+                decoded = self._decoded_vector(conn, row, retain=index < _MAX_DECODED_VECTORS)
+                if decoded is None:
+                    continue
+                vec, norm = decoded
+                if not norm or len(query_vec) != len(vec):
+                    continue
+                score = math.sumprod(query_vec, vec) / (query_norm * norm)
+                if score >= self.threshold and score > best_score:
+                    best, best_score = row, score
+            if best is None:
+                return None
+            best = conn.execute(
+                "SELECT id, created_at, question, answer, structured, sources, kind, claim_status, "
+                "limitations, policy_version FROM semantic_cache WHERE id = ? AND created_at = ?",
+                (best["id"], best["created_at"]),
+            ).fetchone()
+            if best is None:
+                return None
             try:
-                vec = json.loads(row["embedding"])
-            except (ValueError, TypeError):
-                continue
-            score = self._cosine(query_vec, vec)
-            if score >= self.threshold and score > best_score:
-                best_score = score
-                best = {
-                    # Runner policy rechecks the original question too: a
-                    # semantically similar live/personal query is not reusable.
-                    "question": row["question"],
-                    "policy_version": row["policy_version"],
-                    "answer": row["answer"],
-                    "structured": json.loads(row["structured"] or "[]") or [],
-                    "sources": json.loads(row["sources"] or "[]") or [],
-                    "kind": kind,
-                    "limitations": json.loads(row["limitations"] or "[]") or [],
-                    "score": round(score, 4),
-                    "created_at": row["created_at"],
-                    "cache_id": row["id"],
-                }
-        if best is not None:
-            with self._lock, self._connect() as conn:
-                conn.execute(
-                    "UPDATE semantic_cache SET hit_count = hit_count + 1 WHERE id = ?",
-                    (best["cache_id"],),
-                )
-                conn.commit()
-        return best
+                metadata = {key: json.loads(best[key]) for key in ("structured", "sources", "limitations")}
+            except (TypeError, ValueError, RecursionError):
+                return None
+            if not all(isinstance(value, list) for value in metadata.values()):
+                return None
+            if current_kb_release_id() != release_id:
+                return None
+            updated = conn.execute(
+                "UPDATE semantic_cache SET hit_count = hit_count + 1 WHERE id = ? AND created_at = ?",
+                (best["id"], best["created_at"]),
+            )
+            if not updated.rowcount:
+                return None
+            return {
+                **metadata,
+                "question": best["question"],
+                "policy_version": best["policy_version"],
+                "answer": best["answer"],
+                "kind": best["kind"],
+                "claim_status": best["claim_status"],
+                "score": round(best_score, 4),
+                "created_at": best["created_at"],
+                "cache_id": best["id"],
+            }
 
     def store(
         self,
@@ -197,22 +274,36 @@ class SemanticCache:
         structured: list[dict] | None = None,
         sources: list[dict] | None = None,
         kind: str = "local",
+        claim_status: str = "confirmed",
         limitations: list[str] | None = None,
         policy_version: int = 0,
+        kb_release_id: str | None = None,
         now: float | None = None,
     ) -> bool:
         if not (question or "").strip() or not (answer or "").strip():
             return False
-        self._ensure()
+        from xiaowo_web.chat import cache_policy
+
+        if limitations is None:
+            limitations = []
+        release_id = current_kb_release_id()
+        if kb_release_id is not None and kb_release_id != release_id:
+            return False
+        if policy_version == cache_policy.CACHE_POLICY_VERSION and not cache_policy.limitations_allow_cache(limitations):
+            return False
+        # Campus source records can carry just the producing campus release.
+        campus_id = release_id.partition("/")[0]
+        if any(s.get("kb_release_id", release_id) not in (release_id, campus_id) for s in sources or []):
+            return False
         timestamp = time.time() if now is None else now
-        try:
-            vec = self._embed(question)
-        except Exception:
+        vec = self._embed(question)
+        if vec is None:
             return False
         with self._lock, self._connect() as conn:
             conn.execute(
                 "INSERT INTO semantic_cache(namespace, question, answer, structured, embedding, "
-                "source_hashes, sources, kind, limitations, created_at, policy_version) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                "source_hashes, sources, kind, claim_status, limitations, created_at, policy_version, kb_release_id) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (
                     namespace,
                     question.strip(),
@@ -222,12 +313,13 @@ class SemanticCache:
                     json.dumps(sorted(set(source_hashes or []))),
                     json.dumps(list(sources or []), ensure_ascii=False),
                     "web" if str(kind) == "web" else "local",
-                    json.dumps(list(limitations or []), ensure_ascii=False),
+                    claim_status,
+                    json.dumps(limitations, ensure_ascii=False),
                     timestamp,
                     policy_version if type(policy_version) is int else 0,
+                    release_id,
                 ),
             )
-            conn.commit()
         return True
 
     # ── 失效 / 管理 ──
@@ -237,11 +329,10 @@ class SemanticCache:
         new_set = {h for h in (new_hashes or []) if h}
         if not new_set:
             return 0
-        self._ensure()
         removed = 0
         with self._lock, self._connect() as conn:
             rows = conn.execute(
-                "SELECT id, source_hashes FROM semantic_cache"
+                "SELECT id, created_at, source_hashes FROM semantic_cache"
                 + (" WHERE namespace = ?" if namespace else ""),
                 (namespace,) if namespace else (),
             ).fetchall()
@@ -252,22 +343,20 @@ class SemanticCache:
                     continue
                 if hashes and not hashes.issubset(new_set):
                     conn.execute("DELETE FROM semantic_cache WHERE id = ?", (row["id"],))
+                    self._decoded_vectors.pop((row["id"], row["created_at"]), None)
                     removed += 1
-            conn.commit()
         return removed
 
     def clear(self, namespace: str | None = None) -> int:
-        self._ensure()
         with self._lock, self._connect() as conn:
             if namespace:
                 cur = conn.execute("DELETE FROM semantic_cache WHERE namespace = ?", (namespace,))
             else:
                 cur = conn.execute("DELETE FROM semantic_cache")
-            conn.commit()
+            self._decoded_vectors.clear()
             return cur.rowcount
 
     def stats(self, namespace: str | None = None) -> dict[str, Any]:
-        self._ensure()
         with self._lock, self._connect() as conn:
             if namespace:
                 row = conn.execute(

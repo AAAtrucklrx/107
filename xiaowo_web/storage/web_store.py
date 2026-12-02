@@ -315,6 +315,21 @@ class WebStore:
             row = conn.execute(sql, params).fetchone()
         return self._run_from_row(row) if row is not None else None
 
+    def previous_guest_answer(self, run_id: str, session_key: str) -> tuple[str, dict] | None:
+        """Read just the final event of an unexpired run owned by this guest."""
+        with self._connect() as conn:
+            row = conn.execute(
+                """SELECT r.question, e.payload_json FROM web_chat_runs r
+                   JOIN web_chat_events e ON e.run_id = r.run_id
+                   WHERE r.run_id = ? AND r.owner_key = ? AND r.history_owner IS NULL
+                     AND r.status = 'completed' AND r.expires_at > ? AND e.event_type = 'answer.completed'
+                   LIMIT 1""",
+                (run_id, session_key, time.time()),
+            ).fetchone()
+        if row and row["question"]:
+            return self._open_text(row["question"]), self._open_json(row["payload_json"])
+        return None
+
     @staticmethod
     def _run_from_row(row: sqlite3.Row) -> RunRecord:
         return RunRecord(

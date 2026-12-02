@@ -2,6 +2,7 @@ import { parentPort, workerData } from 'node:worker_threads';
 import TurndownService from 'turndown';
 import { gfm } from '@joplin/turndown-plugin-gfm';
 import robotsParser from 'robots-parser';
+import { boundUtf8 } from './bounded-body.js';
 
 // The conversion rules follow DeepSeek Harness tool-web (MIT), fixed revision
 // 22ddee3792402c3e70ec5f86a63c3e3e895a2f60. See THIRD_PARTY_NOTICES.md.
@@ -29,11 +30,26 @@ function tableCell(content, index) {
 turndown.addRule('boundedTableCell', {
   filter:['th','td'], replacement:(content,node) => tableCell(content,Array.prototype.indexOf.call(node.parentNode.childNodes,node)),
 });
+// The DOM implementation rebuilds table.rows on access. Looking it up once
+// per row makes conversion quadratic on long official rosters.
+const firstRows = new WeakMap();
+function firstRow(table) {
+  if (!firstRows.has(table)) firstRows.set(table, table.rows?.[0]);
+  return firstRows.get(table);
+}
+turndown.addRule('headedTable', {
+  filter(node) {
+    if (node.nodeName !== 'TABLE' || node.querySelector('caption')) return false;
+    const cells = firstRow(node)?.cells;
+    return cells?.length > 0 && Array.from(cells).every(cell => cell.nodeName === 'TH');
+  },
+  replacement:content => `\n\n${content.trim()}\n\n`,
+});
 turndown.addRule('boundedTableRow', {
   filter:'tr', replacement(content,node) {
     const section = node.parentElement;
     const table = section?.parentElement;
-    const heading = (section?.nodeName === 'THEAD' || table?.rows?.[0] === node) && Array.from(node.cells ?? []).every(cell=>cell.nodeName==='TH');
+    const heading = (section?.nodeName === 'THEAD' || (table && firstRow(table) === node)) && Array.from(node.cells ?? []).every(cell=>cell.nodeName==='TH');
     const border = heading ? Array.from(node.cells,(cell,index) => {
       const alignment = (cell.getAttribute('align') || cell.style?.textAlign || '').toLowerCase();
       return tableCell(({left:':---',right:'---:',center:':---:'})[alignment] ?? '---',index);
@@ -51,6 +67,18 @@ turndown.addRule('safeLinks', {
   },
 });
 turndown.addRule('imageAltOnly', {filter:'img',replacement:(_content,node)=>node.getAttribute('alt') ?? ''});
+
+const pageNoiseNames = new Set([
+  'nav', 'navbar', 'navigation', 'site-nav', 'site-navigation', 'main-nav', 'main-navigation',
+  'breadcrumb', 'breadcrumbs', 'footer', 'site-footer', 'page-footer',
+]);
+
+function isPageNoise(node) {
+  if (['NAV','HEADER','FOOTER','ASIDE'].includes(node.nodeName)) return true;
+  if (!['DIV','UL','OL','SECTION'].includes(node.nodeName)) return false;
+  const names = `${node.getAttribute('id') ?? ''} ${node.getAttribute('class') ?? ''}`;
+  return names.toLowerCase().split(/\s+/u).some(name => pageNoiseNames.has(name));
+}
 
 // A conservative lexical bound rejects malformed deep markup before Domino sees it.
 // Hard wall time and memory limits are additionally enforced by the parent worker owner.
@@ -95,8 +123,26 @@ function markdown(task) {
   if(!safeDepth(task.html))throw new Error('conversion refused');
   const rawTitle=/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i.exec(task.html)?.[1] ?? '';
   const title=turndown.turndown(rawTitle.slice(0,2000)).replace(/\s+/g,' ').trim().slice(0,240);
-  const result=turndown.turndown(task.html);
-  return {title,markdown:result.slice(0,task.maxChars),truncated:result.length>task.maxChars};
+  let stripPageNoise = true;
+  let removedPageNoise = false;
+  turndown.addRule('pageNoise', {
+    filter:node => stripPageNoise && isPageNoise(node),
+    replacement() {
+      removedPageNoise = true;
+      return '';
+    },
+  });
+  let result = turndown.turndown(task.html);
+  if (removedPageNoise) {
+    const length = result.replace(/\s+/gu,'').length;
+    if (length < 120) {
+      // Some sites put the article inside a layout element. Reuse all the safety rules.
+      stripPageNoise = false;
+      const original = turndown.turndown(task.html);
+      if (original.replace(/\s+/gu,'').length > 2 * length) result = original;
+    }
+  }
+  return {title, ...boundUtf8(result, task.maxBytes ?? task.maxChars)};
 }
 
 function normalizePath(value) {

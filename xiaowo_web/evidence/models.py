@@ -60,6 +60,7 @@ class CrawledPage:
     content_hash: str
     robots_allowed: bool
     peer_ip_verified: bool
+    truncated: bool = False
 
 
 @dataclass(frozen=True, slots=True)

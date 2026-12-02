@@ -158,7 +158,7 @@ export async function streamRunEvents(
   },
 ): Promise<void> {
   const schoolConnectionOnly = isNativeMobile() && !!mobileTokens.record && !path.startsWith("/auth/");
-  const lifetime = requestLifetime(options.signal, 45000);
+  const lifetime = requestLifetime(options.signal, 65000);
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
   try {
   const response = await send(path, {

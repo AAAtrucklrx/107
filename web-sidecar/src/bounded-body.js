@@ -18,8 +18,15 @@ export async function readBounded(response, maxBytes, signal) {
   } finally { await reader.cancel().catch(() => {}); }
 }
 
-export function decodeBody(bytes, contentType, {fatal=false} = {}) {
+export function decodeBody(bytes, contentType, {fatal=false, truncated=false} = {}) {
   const charset = /;\s*charset\s*=\s*["']?([^;"'\s]+)/i.exec(contentType)?.[1] ?? 'utf-8';
-  try { return new TextDecoder(charset, {fatal}).decode(bytes); }
+  try { return new TextDecoder(charset, {fatal}).decode(bytes, {stream:truncated}); }
   catch { throw new FetchError('WEB_UNSUPPORTED_CONTENT_TYPE'); }
+}
+
+export function boundUtf8(text, maxBytes) {
+  if (Buffer.byteLength(text) <= maxBytes) return {markdown:text, truncated:false};
+  const bytes = Buffer.from(text).subarray(0, maxBytes);
+  // Streaming decoding drops a partial final code point.
+  return {markdown:new TextDecoder('utf-8', {ignoreBOM:true}).decode(bytes, {stream:true}), truncated:true};
 }

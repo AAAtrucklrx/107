@@ -5,11 +5,16 @@ contextual follow-ups must reach the current request's normal tool/auth path.
 """
 from __future__ import annotations
 
+import json
 import re
+from typing import Literal
 
-CACHE_POLICY_VERSION = 3
+from pydantic import BaseModel, Field, ValidationError
+
+CACHE_POLICY_VERSION = 4
+CAMPUS_SOURCE_TOOLS = frozenset({"search_campus_notices", "query_faculty_and_org"})
 SAFE_CACHE_TOOLS = frozenset({
-    "search_faq", "get_faq_categories", "search_campus_notices", "query_faculty_and_org",
+    "search_faq", "get_faq_categories", *CAMPUS_SOURCE_TOOLS,
 })
 PERSONAL_TOOLS = frozenset({
     "query_schedule", "query_daily_schedule", "query_grade", "calc_gpa", "query_exam",
@@ -65,7 +70,20 @@ def request_allows_cache(request) -> bool:
         return False
     question = str(getattr(request, "question", "") or "").strip()
     return (bool(question) and not getattr(request, "chat_history", None)
+            and not getattr(request, "history_context_private", False)
             and not _NON_SHAREABLE_QUERY.search(question) and not _contains_personal_identity(question))
+
+
+def _has_public_scope(value) -> bool:
+    """Inspect row-level provenance before a tool result is flattened into a card."""
+    if isinstance(value, dict):
+        tags = value.get("tags", [])
+        if value.get("scope", "public") != "public" or not isinstance(tags, list) or "personal" in tags:
+            return False
+        value = value.values()
+    elif not isinstance(value, list):
+        return True
+    return all(_has_public_scope(item) for item in value)
 
 
 def tools_allow_cache(tool_results) -> bool:
@@ -75,7 +93,9 @@ def tools_allow_cache(tool_results) -> bool:
                 or entry["tool"] not in SAFE_CACHE_TOOLS or entry.get("status") != "done"):
             return False
         result = entry.get("result")
-        if not isinstance(result, dict) or result.get("scope") == "account" or result.get("outcome") in {"partial", "auth_required", "unavailable", "unsupported"} or result.get("error") or result.get("success") is False or result.get("found") is False:
+        if (not isinstance(result, dict) or not _has_public_scope(result)
+                or result.get("outcome") not in (None, "ok", "empty", "legacy")
+                or result.get("error") or result.get("success") is False or result.get("found") is False):
             return False
     return True
 
@@ -87,24 +107,75 @@ def sources_allow_cache(sources) -> bool:
     for source in sources:
         if not isinstance(source, dict) or not isinstance(source.get("level"), str) or not source["level"]:
             return False
-        tags = source.get("tags") or []
-        if not isinstance(tags, list) or "personal" in tags:
+        if not _has_public_scope(source):
             return False
         tool = source.get("tool")
         if tool is not None and (not isinstance(tool, str) or tool not in SAFE_CACHE_TOOLS):
             return False
+        if "tools" in source:
+            merged = source["tools"]
+            if (not isinstance(merged, list) or tool not in merged or not source.get("display_url")
+                    or source["level"] not in {"tool_result", "tool_cache"}
+                    or any(not isinstance(name, str) or name not in CAMPUS_SOURCE_TOOLS for name in merged)):
+                return False
         if source.get("level") in {"tool_result", "tool_cache"} and tool not in SAFE_CACHE_TOOLS:
+            return False
+        if any(_contains_personal_identity(str(source.get(key) or ""))
+               for key in ("title", "display_url", "institution", "excerpt")):
             return False
     return True
 
 
+def limitations_allow_cache(limitations) -> bool:
+    return isinstance(limitations, list) and all(
+        isinstance(note, str) and not _contains_personal_identity(note) for note in limitations
+    )
+
+
+class _CardAction(BaseModel, strict=True, extra="forbid"):
+    label: str
+    question: str
+
+
+class _PublicTable(BaseModel, strict=True, extra="forbid"):
+    """The public table fields the client can render or use for follow-up questions."""
+    title: str
+    columns: list[str] = Field(min_length=1)
+    rows: list[list[str]] = Field(min_length=1)
+    source_tool: str | None = None
+    tool: str | None = None
+    scope: Literal["public"] = "public"
+    tags: list[str] = Field(default_factory=list)
+    source_label: str | None = None
+    range_label: str | None = None
+    fetched_at: str | None = None
+    stale: bool | None = None
+    row_questions: list[str | None] | None = None
+    actions: list[_CardAction] | None = None
+
+
 def answer_allows_cache(answer, sources, structured=None) -> bool:
-    # Structured cards may carry personal rows even when source metadata is old.
-    # Reuse the existing deterministic identity/credential rules for the entire
-    # answer. This is conservative screening, not complete PII recognition.
-    return (isinstance(answer, str) and bool(answer.strip()) and not structured
-            and not _contains_personal_identity(answer)
-            and not _FAILURE_ANSWER.search(answer[:300]) and sources_allow_cache(sources))
+    if (not isinstance(answer, str) or not answer.strip() or _contains_personal_identity(answer)
+            or _FAILURE_ANSWER.search(answer[:300]) or not sources_allow_cache(sources)):
+        return False
+    if structured is None or structured == []:
+        return True
+    source_tools = {tool for source in sources for tool in source.get("tools", [source.get("tool")])}
+    if not isinstance(structured, list) or not source_tools.issubset(SAFE_CACHE_TOOLS):
+        return False
+    for card in structured:
+        try:
+            table = _PublicTable.model_validate(card)
+        except ValidationError:
+            return False
+        tool = table.source_tool or table.tool
+        if table.row_questions is not None and len(table.row_questions) != len(table.rows):
+            return False
+        if (tool not in source_tools or (table.tool and table.tool != tool)
+                or "personal" in table.tags or any(len(row) != len(table.columns) for row in table.rows)):
+            return False
+    # Titles, cells, follow-up questions and actions are all restored on a hit.
+    return not _contains_personal_identity(json.dumps(structured, ensure_ascii=False))
 
 
 def cached_answer_is_safe(cached) -> bool:
@@ -114,6 +185,9 @@ def cached_answer_is_safe(cached) -> bool:
     # sources alone cannot establish that provenance; keep but never reuse them.
     version = cached.get("policy_version")
     if type(version) is not int or version != CACHE_POLICY_VERSION:
+        return False
+    if (cached.get("claim_status", "confirmed") not in ("generated", "confirmed")
+            or not limitations_allow_cache(cached.get("limitations", []))):
         return False
     original_question = cached.get("question")
     if original_question and (_NON_SHAREABLE_QUERY.search(str(original_question))

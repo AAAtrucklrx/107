@@ -38,6 +38,14 @@ export function parsePublicUrl(value) {
   return url;
 }
 
+export function parseRedirectUrl(location, current) {
+  const next = new URL(location, current);
+  const sameHostUpgrade = current.protocol === 'http:' && next.protocol === 'https:'
+    && next.hostname === current.hostname && !next.port;
+  if (next.origin !== current.origin && !sameHostUpgrade) throw new FetchError('WEB_REDIRECT_BLOCKED');
+  return parsePublicUrl(next.href);
+}
+
 export async function resolvePublic(url, {lookup = dnsLookup, signal} = {}) {
   parsePublicUrl(url.href);
   throwIfAborted(signal);

@@ -28,7 +28,7 @@ test('sends a forced-search prompt and native server tool to the fixed official 
   assert.equal(request.headers.accept, 'application/json');
   assert.match(request.headers['user-agent'], /^Xiaowa/);
   assert.deepEqual(request.body, {
-    model: 'deepseek-v4-flash', max_tokens: 4096,
+    model: 'deepseek-v4-flash', max_tokens: 8192,
     messages: [{ role: 'user', content: [{ type: 'text', text: 'Perform a web search for the query: 科大选课退课规则' }] }],
     tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 3 }],
     thinking: { type: 'disabled' },
@@ -64,6 +64,34 @@ test('deduplicates structured sources before applying maxResults, preserving pag
   assert.equal(output.truncated, true);
 });
 
+test('uses a bounded, trimmed source snippet when citations are empty', async () => {
+  const text = '摘'.repeat(4000);
+  const run = search({ fetchImpl: fixtureFetch(envelope([
+    resultBlock([
+      { ...source('https://example.com/a'), snippet: '  办理时间  ' },
+      { ...source('https://example.com/b'), snippet: `  ${text}额外内容` },
+      { ...source('https://example.com/c'), snippet: '   ' },
+    ]),
+    { type: 'text', text: 'Model summary', citations: [] },
+  ])) });
+  const { results } = await run({ query: '退课' });
+  assert.deepEqual(results.map(item => item.snippet), ['办理时间', text, '']);
+});
+
+test('deduplicates position fragments and joins the first matching citation before using a source snippet', async () => {
+  const url = 'https://example.com/notice?id=1';
+  const run = search({ fetchImpl: fixtureFetch(envelope([
+    resultBlock([{ ...source(url + '#1'), snippet: '来源摘要' }, source(url + '#1#1#1'), source(url)]),
+    { type: 'text', text: 'Model summary', citations: [
+      { url: url + '#2', cited_text: '原文引用' },
+      { url, cited_text: '后续引用' },
+    ] },
+  ])) });
+  const { results, truncated } = await run({ query: '退课', maxResults: 1 });
+  assert.deepEqual(results, [{ title: '教务通知', url, snippet: '原文引用' }]);
+  assert.equal(truncated, false);
+});
+
 test('requires structured source blocks rather than treating plausible prose links as search success', async () => {
   const run = search({ fetchImpl: fixtureFetch(envelope([{ type: 'text', text: 'See https://teach.ustc.edu.cn/' }])) });
   await assert.rejects(run({ query: '退课' }), { code: 'WEB_PROVIDER_ERROR', statusCode: 502 });
@@ -75,6 +103,8 @@ test('rejects malformed tool results, error blocks and unsafe source URL protoco
     envelope([resultBlock({ type: 'web_search_tool_result_error', error_code: 'unavailable' })]),
     envelope([resultBlock([source('javascript:alert(1)')])]),
     envelope([resultBlock([source('https://user:password@example.com/')])]),
+    envelope([resultBlock([source('https://example.com/#1\n')])]),
+    envelope([resultBlock([{ ...source('https://example.com/'), snippet: {} }])]),
     envelope([resultBlock([{ type: 'web_search_result', url: 10 }])]),
   ]) {
     await assert.rejects(search({ fetchImpl: fixtureFetch(payload) })({ query: '退课' }), { code: 'WEB_PROVIDER_ERROR', statusCode: 502 });

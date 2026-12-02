@@ -60,7 +60,8 @@ def test_node_endpoint_rejects_unapproved_targets(tmp_path, url):
         make_settings(tmp_path, extra={"XIAOWO_WEB_SIDECAR_ENABLED": "true", "XIAOWO_WEB_SIDECAR_URL": url})
 
 
-def test_node_search_and_fetch_map_only_proved_public_results():
+@pytest.mark.parametrize("truncated", [False, True])
+def test_node_search_and_fetch_map_only_proved_public_results(truncated):
     async def run():
         seen = []
         async def handler(request):
@@ -73,8 +74,8 @@ def test_node_search_and_fetch_map_only_proved_public_results():
                 return httpx.Response(200, json={"provider": "deepseek", "truncated": False, "tookMs": 15,
                     "results": [{"title": "公告", "url": URL, "snippet": TEXT, "publishedAt": "2026-10-28"}]})
             assert request.url.path == "/v1/fetch"
-            assert json.loads(request.content) == {"url": URL, "maxBytes": 2000000, "timeoutMs": 20000}
-            return httpx.Response(200, json=_fetch())
+            assert json.loads(request.content) == {"url": URL, "maxBytes": 5000000, "timeoutMs": 20000}
+            return httpx.Response(200, json={**_fetch(), "truncated": truncated})
         async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
             search = _module().NodeSearchClient(BASE, client=client)
             fetch = _module().NodeFetchClient(BASE, client=client)
@@ -82,6 +83,7 @@ def test_node_search_and_fetch_map_only_proved_public_results():
             batch = await search.search("科大退课流程", limit=5)
             page = await fetch.crawl(URL)
             assert batch.hits[0].engine == "deepseek" and batch.hits[0].snippet == TEXT
+            assert page.truncated is truncated
             assert page.markdown == TEXT and page.title == "教务处公告"
             assert page.content_hash == hashlib.sha256(TEXT.encode()).hexdigest()
             assert page.robots_allowed and page.peer_ip_verified
@@ -89,10 +91,41 @@ def test_node_search_and_fetch_map_only_proved_public_results():
     asyncio.run(run())
 
 
+@pytest.mark.parametrize(("requested", "final", "allowed"), [
+    ("http://cs.ustc.edu.cn/a", "https://cs.ustc.edu.cn/b", True),
+    ("http://cs.ustc.edu.cn:80/a", "https://cs.ustc.edu.cn:443/b", True),
+    ("http://例子.example/a", "https://xn--fsqu00a.example/b", True),
+    ("http://[2606:4700:4700:0:0:0:0:1111]/a", "https://[2606:4700:4700::1111]/b", True),
+    ("http://cs.ustc.edu.cn/a", "https://other.ustc.edu.cn/b", False),
+    ("https://cs.ustc.edu.cn/a", "http://cs.ustc.edu.cn/b", False),
+    ("http://cs.ustc.edu.cn:443/a", "https://cs.ustc.edu.cn/b", False),
+    ("http://cs.ustc.edu.cn/a", "https://cs.ustc.edu.cn:80/b", False),
+    ("http://cs.ustc.edu.cn:0/a", "https://cs.ustc.edu.cn/b", False),
+    ("http://cs.ustc.edu.cn:443/a", "http://cs.ustc.edu.cn:443/b", False),
+    ("https://cs.ustc.edu.cn:80/a", "https://cs.ustc.edu.cn:80/b", False),
+])
+def test_node_fetch_validates_https_upgrade(requested, final, allowed):
+    def handler(request):
+        payload = _health() if request.url.path == "/health" else {**_fetch(), "url": requested, "finalUrl": final}
+        return httpx.Response(200, json=payload)
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            fetch = _module().NodeFetchClient(BASE, client=client)
+            if allowed:
+                page = await fetch.crawl(requested)
+                assert (page.requested_url, page.final_url) == (requested, final)
+            else:
+                with pytest.raises(SidecarContractError):
+                    await fetch.crawl(requested)
+
+    asyncio.run(run())
+
+
 @pytest.mark.parametrize("change", [
-    {"untrusted": False}, {"truncated": True}, {"robots_allowed": False},
+    {"untrusted": False}, {"truncated": 1}, {"truncated": None}, {"truncated": "true"}, {"robots_allowed": False},
     {"peer_ip_verified": False}, {"contentType": "application/pdf"},
-    {"bytes": 2000001}, {"status": 429}, {"finalUrl": "http://127.0.0.1/private"},
+    {"bytes": 5000001}, {"status": 429}, {"finalUrl": "http://127.0.0.1/private"},
 ])
 def test_node_fetch_rejects_unproved_or_incomplete_pages(change):
     async def run():

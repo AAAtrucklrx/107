@@ -1,12 +1,15 @@
-import ReactMarkdown, { type Components } from "react-markdown";
+import * as Tooltip from "@radix-ui/react-tooltip";
+import type { Element, ElementContent, Root } from "hast";
+import ReactMarkdown, { type Components, type ExtraProps } from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
-import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import type { Claim, Source } from "../types";
-import { realSources } from "./SourceList";
+import { realSources, SourcePreview } from "./SourceList";
 import { AnswerEvidence } from "./AnswerEvidence";
-import { MarkdownResultTable } from "./MarkdownResultTable";
+import { CopyButton } from "./CopyButton";
+import { MarkdownResultTable, TableCitationContext } from "./MarkdownResultTable";
 
 interface RenderedAnswerProps {
   content: string;
@@ -17,18 +20,53 @@ interface RenderedAnswerProps {
   children?: ReactNode;
 }
 
-// Keep component identity stable while streamed Markdown adds more table rows.
-const answerComponents: Components = { table: MarkdownResultTable };
+function MarkdownPre({ node, children, ...props }: ComponentProps<"pre"> & ExtraProps) {
+  const pre = useRef<HTMLPreElement>(null);
+  const code = node?.children.length === 1 && node.children[0];
+  if (!code || code.type !== "element" || code.tagName !== "code") return <pre {...props}>{children}</pre>;
+  const classes = code.properties.className;
+  const languageClass = Array.isArray(classes) && classes.find((name): name is string => typeof name === "string" && name.startsWith("language-"));
+  const language = languageClass ? languageClass.slice("language-".length) : "纯文本";
+  return <div className="answer-code">
+    <div className="answer-code__header">
+      <span className="answer-code__language">{language}</span>
+      <CopyButton text={() => pre.current?.textContent ?? ""} label="复制代码" caption="复制" />
+    </div>
+    <pre {...props} ref={pre} tabIndex={0} aria-label="代码内容，可横向滚动">{children}</pre>
+  </div>;
+}
 
-/** 把正文中的引用标记 [n] 渲染为药丸角标；fenced/inline 代码内不替换。 */
-function withCitePills(content: string, citations: Map<number, Source>): string {
-  return content
-    .split(/(```[\s\S]*?```|`[^`\n]*`)/g)
-    .map((part, index) => {
-      if (index % 2 === 1) return part;
-      return part.replace(/\[(\d{1,2})\](?!\()/g, (match, num: string) => citations.has(Number(num)) ? `<sup class="cite">${num}</sup>` : match);
-    })
-    .join("");
+// Keep component identity stable while streamed Markdown adds code and table rows.
+const answerComponents: Components = { pre: MarkdownPre, table: MarkdownResultTable };
+
+const literalTags = new Set(["a", "pre", "code", "sup", "kbd", "samp", "script", "style", "textarea"]);
+
+/** Mark parsed prose only. Markdown links, HTML attributes and unfinished code fences stay literal. */
+function rehypeCitations(citations: Map<number, Source>) {
+  function walk(element: Element) {
+    if (literalTags.has(element.tagName)) return;
+    element.children = element.children.flatMap((child): ElementContent[] => {
+      if (child.type === "element") walk(child);
+      if (child.type !== "text") return [child];
+      const parts: ElementContent[] = [];
+      let offset = 0;
+      for (const match of child.value.matchAll(/\[(\d+)\]/g)) {
+        if (!citations.has(Number(match[1]))) continue;
+        if (match.index > offset) parts.push({ type: "text", value: child.value.slice(offset, match.index) });
+        parts.push({ type: "element", tagName: "sup", properties: { className: ["cite"] }, children: [{ type: "text", value: match[1] }] });
+        offset = match.index + match[0].length;
+      }
+      if (!parts.length) return [child];
+      if (offset < child.value.length) parts.push({ type: "text", value: child.value.slice(offset) });
+      return parts;
+    });
+  }
+  return (tree: Root) => {
+    if (!citations.size) return;
+    for (const child of tree.children) {
+      if (child.type === "element") walk(child);
+    }
+  };
 }
 
 /** GitHub Alerts 语法的语义类型；颜色映射见 index.css（遵循「一色一义」）。 */
@@ -122,23 +160,38 @@ export function RenderedAnswer({ content, sources, claims = [], limitations = []
   }, [open, focusRequest, sourceElementId]);
   const components = useMemo<Components>(() => ({
     ...answerComponents,
-    sup: ({ children: marker, className }) => {
+    sup: function Citation({ children: marker, className }) {
+      const followCitation = useContext(TableCitationContext);
       const citation = Number(String(marker));
       const source = className === "cite" ? citations.get(citation) : undefined;
-      return <sup className={className}>{source ? <button type="button" className="citation-link" aria-label={`查看来源 ${citation}`} onClick={() => showSource(source.source_id)}>{marker}</button> : marker}</sup>;
+      if (!source) return <sup className={className}>{marker}</sup>;
+      return <sup className={className}><Tooltip.Root>
+        <Tooltip.Trigger asChild>
+          <button type="button" className="citation-link" aria-label={`查看来源 ${citation}`} onClick={() => followCitation(() => showSource(source.source_id))}>
+            <span className="citation-link__number">{marker}</span>
+          </button>
+        </Tooltip.Trigger>
+        <Tooltip.Portal>
+          <Tooltip.Content className="citation-preview" side="top" sideOffset={6} collisionPadding={12}>
+            <SourcePreview source={source} />
+          </Tooltip.Content>
+        </Tooltip.Portal>
+      </Tooltip.Root></sup>;
     },
   }), [citations, showSource]);
   return (
     <>
       {content && (
         <div className="markdown-body">
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm, remarkCallouts as unknown as typeof remarkGfm]}
-            rehypePlugins={[rehypeRaw, [rehypeSanitize, answerSchema]]}
-            components={components}
-          >
-            {withCitePills(content, citations)}
-          </ReactMarkdown>
+          <Tooltip.Provider delayDuration={300}>
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm, remarkCallouts as unknown as typeof remarkGfm]}
+              rehypePlugins={[rehypeRaw, [rehypeCitations, citations], [rehypeSanitize, answerSchema]]}
+              components={components}
+            >
+              {content}
+            </ReactMarkdown>
+          </Tooltip.Provider>
         </div>
       )}
       {children}

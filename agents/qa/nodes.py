@@ -17,6 +17,8 @@ from pathlib import Path
 from langchain_core.prompts import ChatPromptTemplate
 
 from agents.tool_registry import _build_tool_registry
+from services.session_ctx import QaCancelled
+from tools.campus_kb_tools import faculty_items
 from agents.qa.intents import intent_hint
 from agents.qa.state import QaState
 from agents.qa.domain import (young_tasks, is_pure_greeting, requests_academic_misconduct,
@@ -364,6 +366,22 @@ _TOOL_CATALOG: dict[str, str] = {}
 for _entry in _TOOL_ENTRIES:
     _name = _entry.split("(")[0].strip()
     _TOOL_CATALOG[_name] = _entry
+
+
+def _tool_action_name(name: str) -> str:
+    """Use the Chinese catalog label without exposing tool identifiers or arguments."""
+    labels = {"search_faq": "校园知识库", "query_faculty_and_org": "官方师资与实验室",
+              "search_campus_notices": "校内官方通知", "search_web": "公开网页"}
+    if name in labels:
+        return labels[name]
+    if name in _TOOL_CATALOG:
+        description = _TOOL_CATALOG[name].partition("(")[2].removesuffix(")")
+        return re.split("[,，]", description, maxsplit=1)[0]
+    if name.startswith("eco:"):
+        from tools.ecosystem import ecosystem_specs
+        return next(spec["display_name"] for spec in ecosystem_specs() if spec["name"] == name)
+    return "扩展工具"
+
 
 def _tool_list_full() -> str:
     return ", ".join(_TOOL_ENTRIES) + _ecosystem_tool_fragment()
@@ -1775,7 +1793,7 @@ def think(state: QaState) -> dict:
         log.info(f"think[{rounds + 1}] → {update.get('decision')}")
         plans = [c.get("tool", "") for c in (update.get("tool_calls") or [])]
         if update.get("decision") == "call_tool" and plans:
-            _emit_action(state, "已确定并行查询：" + " + ".join(plans))
+            _emit_action(state, "已确定并行查询：" + "、".join(_tool_action_name(name) for name in plans))
         elif update.get("decision") == "retrieve":
             _emit_action(state, "正在补充检索校内资料")
         elif update.get("decision") == "compose":
@@ -1783,6 +1801,8 @@ def think(state: QaState) -> dict:
         if update["decision"] == "clarify":
             update["clarification_needed"] = True
         return update
+    except QaCancelled:
+        raise
     except Exception as e:
         log.warning(f"think LLM 决策失败，降级为确定性规则: {type(e).__name__}")
         from utils.llm_client import mark_llm_down_if_unreachable
@@ -1837,12 +1857,8 @@ def _emit_action(state: QaState, message: str, payload: dict | None = None) -> N
     消息须匿名：不携带学号/姓名/成绩等个人数据与内部规则。
     payload：可选结构化数据（emit_table 通道，工具完成即推卡片）。"""
     sink = state.get("action_sink") if isinstance(state, dict) else None
-    if sink is None:
-        return
-    try:
+    if sink is not None:
         sink(message, payload)
-    except Exception:  # noqa: BLE001
-        pass
 
 
 def _parse_json_loose(text: str) -> dict | None:
@@ -2352,7 +2368,7 @@ def _extract_event_title(query: str) -> str:
 
 def act(state: QaState) -> dict:
     """按 think 决策执行：retrieve 重检索知识库 / call_tool 调用工具，rounds+1"""
-    from agents.qa.unified import check_cancelled, QaCancelled
+    from agents.qa.unified import check_cancelled
     check_cancelled(state)
     decision = state.get("decision") or "compose"
     rounds = (state.get("rounds") or 0) + 1
@@ -2459,21 +2475,19 @@ def act(state: QaState) -> dict:
                     tool_started = time.monotonic()
                     result = func.invoke(args) if hasattr(func, "invoke") else func(**args)
                     check_cancelled(state)
-                    log.info(f"工具 {tool_name} 执行成功")
-                    _emit_action(state, f"✅ {tool_name} 已获取结果",
-                                 payload=_tool_to_structured([{
-                                     "tool": tool_name, "status": "done", "result": result,
-                                 }])[0] if _tool_to_structured([{
-                                     "tool": tool_name, "status": "done", "result": result,
-                                 }]) else None)
-                    return {"tool": tool_name, "args": call_args, "status": "done", "elapsed_ms": round((time.monotonic() - tool_started) * 1000, 2),
-                            "result": result if isinstance(result, dict) else {"output": str(result)}}
                 except QaCancelled:
                     raise
                 except Exception as e:
                     log.error(f"工具 {tool_name} 执行失败: {type(e).__name__}")
                     return {"tool": tool_name, "args": call_args, "status": "error",
                             "result": {"error": f"工具 {tool_name} 暂不可用，请稍后重试。", "outcome": "unavailable", "retryable": False}}
+                log.info(f"工具 {tool_name} 执行成功")
+                entry = {"tool": tool_name, "args": call_args, "status": "done",
+                         "elapsed_ms": round((time.monotonic() - tool_started) * 1000, 2),
+                         "result": result if isinstance(result, dict) else {"output": str(result)}}
+                cards = _tool_to_structured([entry])
+                _emit_action(state, f"已获取{_tool_action_name(tool_name)}结果", cards[0] if cards else None)
+                return entry
             finally:
                 reset_qa_cancel_event(cancel_token)
                 if token is not None:
@@ -2734,6 +2748,8 @@ def compose(state: QaState) -> dict:
                     _emit_action(state, "answer_delta", {"delta": "".join(buf)})
                 answer = _strip_rule_prefix("".join(parts))
                 truncated = finish_reason == "length"
+            except QaCancelled:
+                raise
             except Exception:
                 if not "".join(parts).strip():
                     raise  # 无任何内容，走原有异常降级路径
@@ -2753,6 +2769,8 @@ def compose(state: QaState) -> dict:
                     "structured": _tool_to_structured(results)}
         return {"answer": answer, "error": error, "truncated": truncated,
                 "structured": _tool_to_structured(results)}
+    except QaCancelled:
+        raise
     except Exception as e:
         log.warning(f"QA 综合回答 LLM 失败，降级为结果格式化: {type(e).__name__}")
         from utils.llm_client import mark_llm_down_if_unreachable
@@ -2993,7 +3011,32 @@ def _week_card_items(payload: dict) -> list[dict]:
     return rows
 
 
+def _faculty_row_question(row: dict, payload: dict) -> str | None:
+    if name := row.get("name_zh"):
+        return f"请介绍{name}导师的研究方向并查询评课评价。"
+    if name := row.get("name") or row.get("canonical_name"):
+        return f"请介绍{name}并提供官方资料。"
+    return None
+
+
 _STRUCTURE_SPECS: dict[str, dict] = {
+    "query_faculty_and_org": {
+        "title": lambda p: ("院系已收录师资与相关单位（方向待核实）" if p.get("match_mode") == "org_fallback"
+                            else "官方师资、院系与实验室"),
+        "items": faculty_items,
+        "columns": ["姓名 / 名称", "院系 / 上级单位", "职称 / 类型", "研究方向"],
+        "row": lambda r: [r.get("name_zh") or r.get("canonical_name") or r.get("name") or "",
+                          r.get("org_unit") or r.get("parent") or "", r.get("title") or r.get("unit_type") or "",
+                          r.get("research_areas") or ""],
+        "row_question": _faculty_row_question,
+    },
+    "search_campus_notices": {
+        "title": "校内官方通知与公示",
+        "items_key": "results",
+        "columns": ["标题", "发布部门", "发布日期", "摘要"],
+        "row": lambda r: [r.get(key) or "" for key in ("title", "department", "published_at", "summary")],
+        "row_question": lambda r, _: f"请介绍《{r['title']}》的主要内容并提供官方通知链接。" if r.get("title") else None,
+    },
     "query_grade": {
         "title": "个人成绩单",
         "items_key": "grades",
@@ -3238,6 +3281,7 @@ def _structured_provenance(tool: str, payload: dict) -> dict:
             label = "上次成功读取的教务正式成绩单"
     elif not label:
         label = {
+            "campus_kb_official": "校内官方知识库",
             "unavailable": "数据来源暂不可用", "locked": "需登录后读取",
             "personal": "教务个人培养方案", "generic": "专业通用培养方案（非个人方案）",
             "local": "本地培养方案资料" if tool in {"get_my_program", "get_program_progress", "plan_semester"} else "本地资料",
@@ -3290,6 +3334,9 @@ def _structured_provenance(tool: str, payload: dict) -> dict:
     return result
 
 
+_CARD_FIELD_ERRORS = (AttributeError, LookupError, TypeError, ValueError)
+
+
 def _tool_to_structured(results: list[dict]) -> list[dict]:
     """工具结果 → 结构化数据卡（表格）。结果非空且 spec 匹配时输出。"""
     tables: list[dict] = []
@@ -3306,7 +3353,7 @@ def _tool_to_structured(results: list[dict]) -> list[dict]:
         items_fn = spec.get("items")
         try:
             rows_raw = items_fn(payload) if items_fn else payload.get(spec["items_key"])
-        except Exception:  # noqa: BLE001 — 取行异常不得连累工具状态
+        except _CARD_FIELD_ERRORS:
             continue
         if not isinstance(rows_raw, list) or not rows_raw:
             continue
@@ -3317,7 +3364,7 @@ def _tool_to_structured(results: list[dict]) -> list[dict]:
                 continue
             try:
                 rows.append(spec["row"](r))
-            except Exception:  # noqa: BLE001 — 单行异常只跳过该行，整卡仍可用
+            except _CARD_FIELD_ERRORS:
                 continue
             # 追问句与 rows 一一对应（前端点击该行 → 填进输入框）
             question = None
@@ -3325,7 +3372,7 @@ def _tool_to_structured(results: list[dict]) -> list[dict]:
             if q_fn is not None:
                 try:
                     question = q_fn(r, payload)
-                except Exception:  # noqa: BLE001 — 追问问句生成失败不影响卡片本身
+                except _CARD_FIELD_ERRORS:
                     question = None
             row_questions.append(question)
         if rows:
@@ -3333,7 +3380,10 @@ def _tool_to_structured(results: list[dict]) -> list[dict]:
             if callable(title):  # 动态标题：如「缺口」仅在已修记录已知时才成立
                 try:
                     title = title(payload)
-                except Exception:  # noqa: BLE001 — 标题失败退回中性名，不影响整卡
+                except QaCancelled:
+                    raise
+                except Exception as exc:
+                    log.warning("数据卡标题生成失败：%s (%s)", item["tool"], type(exc).__name__)
                     title = "数据卡"
             table = {
                 "title": title,
@@ -3349,7 +3399,7 @@ def _tool_to_structured(results: list[dict]) -> list[dict]:
                 try:
                     actions = [a for a in (actions_fn(payload) or [])
                                if isinstance(a, dict) and a.get("question")]
-                except Exception:  # noqa: BLE001
+                except _CARD_FIELD_ERRORS:
                     actions = []
                 if actions:
                     table["actions"] = actions
@@ -3372,7 +3422,66 @@ def _official_grade_summary(result: dict, statistics: dict) -> list[str]:
     return lines
 
 
-def _build_tool_summary(results: list[dict]) -> str:
+_TOOL_SUMMARY_CHAR_LIMIT = 64_000
+
+
+def _evidence_tool_summary(tool: str, result: dict, char_limit: int) -> str:
+    """Reserve space for whole source links and identities before sharing space among excerpts."""
+    rows: list[tuple[str, str]] = []
+
+    def add(row: dict, fields: tuple[str, ...], excerpt: str) -> None:
+        facts = " | ".join(f"{key}={row[key]}" for key in fields if row.get(key))
+        rows.append((facts, excerpt))
+
+    if tool == "query_faculty_and_org":
+        for row in faculty_items(result):
+            if "name_zh" in row:
+                add(row, ("name_zh", "title", "org_unit", "faculty_url", "source_url"), row.get("research_areas") or "")
+            elif "canonical_name" in row:
+                add(row, ("canonical_name", "unit_type", "parent", "admissions_code", "source_url"), "")
+            else:
+                add(row, ("name", "org_unit", "leader_name", "lab_url", "source_url"),
+                    row.get("research_areas") or row.get("summary") or "")
+    elif tool == "search_campus_notices":
+        for row in result.get("results") or ():
+            add(row, ("title", "published_at", "department", "deadline_at", "source_url"), row.get("summary") or "")
+    elif tool == "search_faq":
+        for row in result.get("results") or ():
+            add(row, ("citation_marker", "title", "source", "source_url"), row.get("content") or "")
+    elif tool == "search_web":
+        for row in result.get("sources") or ():
+            add(row, ("citation_marker", "title", "display_url", "excerpt_kind", "level"), row.get("excerpt") or "")
+
+    lines = [f"[{tool}] 本次返回 {len(rows)} 条。"]
+    if mode := result.get("match_mode"):
+        lines.append(f"match_mode={mode}" + ("：按院系列出已收录师资，研究方向匹配仍需核实。"
+                                              if mode == "org_fallback" else ""))
+    if message := result.get("message"):
+        lines.append(message)
+    lines.extend(result.get("limitations") or ())
+    omitted = "其余条目的完整数据见工具结果。"
+    remaining = char_limit - len("\n".join(lines)) - len(omitted) - 1
+    # Upstream returns up to 50 campus records per group. Shorten descriptive
+    # text across rows so a long first biography cannot displace later sources.
+    facts_size = sum(len(facts) + 1 for facts, _ in rows)
+    excerpts = sum(bool(detail) for _, detail in rows)
+    detail_limit = min(6_000, max(64, (remaining - facts_size) // max(1, excerpts) - 3))
+    skipped = False
+    for facts, detail in rows:
+        if len(detail) > detail_limit:
+            detail = detail[:detail_limit - 1] + "…"
+        line = facts + (" | " + detail if detail else "")
+        if len(line) + 1 <= remaining:
+            lines.append(line)
+            remaining -= len(line) + 1
+        else:
+            skipped = True
+    if skipped:
+        lines.append(omitted)
+    return "\n".join(lines)
+
+
+def _build_tool_summary(results: list[dict], *, char_limit: int = _TOOL_SUMMARY_CHAR_LIMIT) -> str:
     """将工具结果整理为供 LLM 参考的摘要文本"""
 
     def _src(res: dict) -> str:
@@ -3422,6 +3531,10 @@ def _build_tool_summary(results: list[dict]) -> str:
             lines.append(_young_result_text(r))
         elif res.get("error"):
             lines.append(f"[{tool}] {res['error']}")
+        elif tool in {"query_faculty_and_org", "search_campus_notices", "search_web"} or (
+            tool == "search_faq" and res.get("found") and any(row.get("citation_marker") for row in res.get("results") or ())
+        ):
+            lines.append(_evidence_tool_summary(tool, res, char_limit))
         elif isinstance(res.get("results"), list) and "found" in res and not res.get("found"):
             # 无命中不倾倒：未达阈值时明确告知 LLM，避免无关候选被拼进回答
             lines.append(f"[{tool}] 未找到与问题相关的知识（未达匹配阈值）。")

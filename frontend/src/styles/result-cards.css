@@ -1,5 +1,12 @@
 /* Compact result previews, shared by live answers and restored conversations. */
 .structured-table.result-card { margin:12px 0; max-width:100%; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:none; }
+@media (prefers-reduced-motion: no-preference) {
+  .message[data-status="streaming"] .result-card { animation: result-card-arrive 220ms var(--ease-out); }
+}
+@keyframes result-card-arrive {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .result-card__heading { display:flex; align-items:baseline; gap:12px; padding:12px 14px 6px; }
 .result-card__heading strong { min-width:0; flex:1; color:var(--ink); font-size:13px; font-weight:600; line-height:1.5; }
 .result-card__heading > span { flex:none; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }

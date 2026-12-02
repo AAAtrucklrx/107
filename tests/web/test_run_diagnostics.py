@@ -38,6 +38,17 @@ def test_diagnostics_include_bounded_round_count_and_public_tool():
     assert data["tools"][0]["outcome"] == "needs_input"
 
 
+def test_diagnostics_record_campus_tool_outcomes_and_timings():
+    names = ["search_campus_notices", "query_faculty_and_org"]
+    outcomes = [{"tool": name, "scope": "public", "outcome": "ok"} for name in names]
+    timings = [{"tool": name, "elapsed_ms": ms} for name, ms in zip(names, (12.5, 7.25))]
+    data = run_diagnostics(AnswerBundle(markdown="完成", retrieval={
+        "tool_outcomes": outcomes, "tool_timings_ms": timings,
+    }), 24)
+    assert data["tools"] == outcomes
+    assert data["tool_timings_ms"] == timings
+
+
 def test_failed_and_cancelled_runs_emit_diagnostics_once(caplog):
     import logging
     import time
@@ -55,7 +66,7 @@ def test_failed_and_cancelled_runs_emit_diagnostics_once(caplog):
     with caplog.at_level(logging.INFO, logger="xiaowo.chat.diagnostics"):
         for method, args in [("_finish_cancelled", ("synthetic-cancel",)),
                              ("_fail", ("synthetic-fail", "UPSTREAM_TIMEOUT", "不应写进诊断的正文"))]:
-            manager = ChatManager(SimpleNamespace(max_concurrent_runs=1), Store(), None)
+            manager = ChatManager(SimpleNamespace(max_concurrent_runs=1, session_secret=""), Store(), None)
             getattr(manager, method)(*args)
             getattr(manager, method)(*args)
     records = [r.message for r in caplog.records if "run_diagnostics" in r.message]

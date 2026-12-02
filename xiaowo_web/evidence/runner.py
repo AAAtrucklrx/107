@@ -15,6 +15,7 @@ from xiaowo_web.chat.models import AnswerBundle, QaRunRequest
 from xiaowo_web.chat.cache_policy import CACHE_POLICY_VERSION, answer_allows_cache, request_allows_cache, tool_data_scope
 from xiaowo_web.chat.runner import QaRunner, chitchat_reply, is_chitchat_query
 from xiaowo_web.evidence.pipeline import EvidencePipeline
+from xiaowo_web.knowledge import semantic_cache
 from xiaowo_web.chat.privacy import is_personal_query
 from agents.qa.domain import young_tasks
 
@@ -359,6 +360,8 @@ def _cache_kind(bundle) -> str | None:
         return None  # 拒答 / 证据不足
     reason = str(getattr(bundle, "terminal_reason", "") or "")
     if reason == "local_answer":
+        if statuses == {"generated"} and bundle.retrieval.get("cache_eligible") and not bundle.retrieval.get("generation_degraded"):
+            return "local"
         return "local" if statuses == {"confirmed"} else None
     if reason in {"AI_GENERATED", "web_evidence_confirmed"}:
         # 联网条目额外护栏：至少 1 条可信来源，否则不把自媒体内容冻结进缓存
@@ -419,18 +422,13 @@ class EvidenceAwareRunner:
         future.add_done_callback(lambda _: self._world_slots.release())
         return await asyncio.wrap_future(future)
 
-    def _cache_final(self, request: QaRunRequest, bundle: AnswerBundle) -> None:
-        """把**最终展示的答案**写进语义缓存（一切异常都吞掉，绝不影响回答）。"""
-        if self._semantic_cache is None:
-            return
-        if not request_allows_cache(request):
-            return
+    def _cache_final(self, request: QaRunRequest, bundle: AnswerBundle, release_id: str) -> None:
         kind = _cache_kind(bundle)
         if kind is None:
             return
         namespace = "demo" if request.principal.auth_mode == "demo" else "production"
         hashes = list(getattr(bundle, "cache_source_hashes", None) or []) if kind == "local" else []
-        try:
+        with semantic_cache.optional_cache_io():
             self._semantic_cache.store(
                 request.question, bundle.markdown, namespace,
                 source_hashes=hashes,
@@ -439,9 +437,9 @@ class EvidenceAwareRunner:
                 kind=kind,
                 limitations=list(getattr(bundle, "limitations", None) or []),
                 policy_version=CACHE_POLICY_VERSION,
+                claim_status="generated" if any(c.get("status") == "generated" for c in bundle.claims) else "confirmed",
+                kb_release_id=release_id,
             )
-        except Exception:  # noqa: BLE001
-            pass
 
     def _shadow_compare(self, request: QaRunRequest, web: AnswerBundle, latency: float) -> None:
         """把这一次线上答案（方案 A）交给影子对比后台记录方案 B。
@@ -484,9 +482,14 @@ class EvidenceAwareRunner:
 
     async def run(self, request: QaRunRequest) -> AnswerBundle:
         # 2026-09-18：先让内层决定答案（本地/联网/合并），拿到**最终** bundle 再写缓存
+        release_id = None
+        if self._semantic_cache is not None and request_allows_cache(request):
+            with semantic_cache.optional_cache_io():
+                release_id = semantic_cache.current_kb_release_id()
         bundle = await self._run_inner(request)
         bundle.retrieval.setdefault("web_attempted", False)
-        self._cache_final(request, bundle)
+        if release_id is not None:
+            self._cache_final(request, bundle, release_id)
         return bundle
 
     async def _public_answer(self, question: str, **kwargs) -> AnswerBundle:

@@ -1,11 +1,14 @@
 import { useWorkspaceDialog } from "../workspaces/WorkspaceActivity";
 import { ChevronRight } from "lucide-react";
-import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
+import { Children, createContext, isValidElement, useContext, useRef, type ReactElement, type ReactNode } from "react";
 import { Sheet } from "../ui/Sheet";
 import "../styles/answer-tables.css";
 
 type TableElement = ReactElement<{ children?: ReactNode; alt?: string }>;
 type TableRow = { cells: TableElement[]; header: boolean };
+
+/** A detail sheet defers citation navigation until Radix releases its focus trap. */
+export const TableCitationContext = createContext((openSource: () => void) => openSource());
 
 function textOf(node: ReactNode): string {
   return Children.toArray(node).map((child) => {
@@ -34,6 +37,8 @@ function rowsOf(children: ReactNode, header = false): TableRow[] {
 /** Compact presentation only: the sanitized Markdown children remain intact in details. */
 export function MarkdownResultTable({ children }: { children?: ReactNode }) {
   const [open, setOpen] = useWorkspaceDialog();
+  const followCitation = useContext(TableCitationContext);
+  const pendingCitation = useRef<(() => void) | null>(null);
   const rows = rowsOf(children);
   const body = rows.filter((row) => !row.header);
   const headings = rows.find((row) => row.header)?.cells ?? [];
@@ -66,10 +71,19 @@ export function MarkdownResultTable({ children }: { children?: ReactNode }) {
       </li>)}
     </ul>
     <Sheet title="表格详情" description={`共 ${body.length} 行 · ${columnCount} 列，完整信息如下。`} open={open} onOpenChange={setOpen}
+      onCloseAutoFocus={(event) => {
+        const openSource = pendingCitation.current;
+        if (!openSource) return;
+        event.preventDefault();
+        pendingCitation.current = null;
+        followCitation(openSource);
+      }}
       trigger={<button type="button" className="answer-table-preview__open">查看表格（{body.length} 行）<ChevronRight size={15} aria-hidden="true" /></button>}>
       <div className="markdown-body answer-table-detail">
         <div className="answer-table-detail__scroll" role="region" aria-label="完整回答表格，可横向滚动" tabIndex={0} data-wide={columnCount >= 4}>
-          <table>{children}</table>
+          <TableCitationContext.Provider value={(openSource) => { pendingCitation.current = openSource; setOpen(false); }}>
+            <table>{children}</table>
+          </TableCitationContext.Provider>
         </div>
       </div>
     </Sheet>

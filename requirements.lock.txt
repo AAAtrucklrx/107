@@ -93,6 +93,7 @@ pcodedmp==1.2.6
 pillow==12.3.0
 playwright==1.62.0
 propcache==0.5.2
+Protego==0.7.0
 protobuf==7.35.1
 pyarrow==24.0.0
 pybase64==1.4.3

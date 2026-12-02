@@ -9,6 +9,34 @@ const table: StructuredBlock = {
   row_questions: Array.from({ length: 25 }, (_, i) => `点评合成课程${i + 1}`),
 };
 
+test("campus previews and filtered notice details use the follow-up attached to the original row", async () => {
+  const user = userEvent.setup();
+  const onAsk = vi.fn();
+  const faculty: StructuredBlock = {
+    title: "官方师资、院系与实验室", source_tool: "query_faculty_and_org",
+    columns: ["姓名 / 名称", "院系 / 上级单位", "职称 / 类型", "研究方向"],
+    rows: [["张三", "示例学院", "副教授", "几何光学"], ["示例实验室", "示例学院", "", "光学"]],
+    row_questions: ["请介绍张三导师的研究方向并查询评课评价。", "请介绍示例实验室并提供官方资料。"],
+  };
+  const titles = Array.from({ length: 7 }, (_, index) => `项目申报第${index + 1}批`);
+  const notices: StructuredBlock = {
+    title: "校内官方通知与公示", source_tool: "search_campus_notices",
+    columns: ["标题", "发布部门", "发布日期", "摘要"],
+    rows: titles.map(title => [title, "科研部", "2026-11-30", "材料须经院系审核。"]),
+    row_questions: titles.map(title => `请介绍《${title}》的主要内容并提供官方通知链接。`),
+  };
+  render(<><StructuredResult table={faculty} onAsk={onAsk} /><StructuredResult table={notices} onAsk={onAsk} /></>);
+  await user.click(screen.getByRole("button", { name: "点击追问：请介绍示例实验室并提供官方资料。" }));
+  expect(onAsk).toHaveBeenLastCalledWith("请介绍示例实验室并提供官方资料。");
+  await user.click(screen.getByRole("button", { name: "查看全部数据（7 条）" }));
+  const dialog = within(screen.getByRole("dialog", { name: notices.title }));
+  await user.type(dialog.getByRole("searchbox"), "第7批");
+  await user.click(dialog.getByText("项目申报第7批"));
+  expect(dialog.getByText("材料须经院系审核。")).toBeVisible();
+  await user.click(dialog.getByRole("button", { name: "继续追问这条结果" }));
+  expect(onAsk).toHaveBeenLastCalledWith("请介绍《项目申报第7批》的主要内容并提供官方通知链接。");
+});
+
 test("details paginate without losing final rows, filter hidden fields, and keep focus on close", async () => {
   render(<StructuredResult table={table} />);
   const trigger = screen.getByRole("button", { name: "查看全部数据（25 条）" });

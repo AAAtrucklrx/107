@@ -10,12 +10,20 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
+from xiaowo_web.chat.continuation import MAX_PUBLIC_CONTINUATION_CHARS
+from xiaowo_web.chat.history_context import MAX_PUBLIC_QUESTION_CHARS
+
+
 class ChatRunCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     question: str = Field(min_length=1, max_length=50_000)
     mode: Literal["auto", "web", "local"] = "auto"
     conversation_id: str | None = Field(default=None, max_length=128)
+    previous_public_question: str | None = Field(default=None, max_length=MAX_PUBLIC_QUESTION_CHARS)
+
+    previous_public_continuation: str | None = Field(default=None, max_length=MAX_PUBLIC_CONTINUATION_CHARS)
+    continue_from_run_id: str | None = Field(default=None, max_length=128)
 
     @field_validator("question")
     @classmethod

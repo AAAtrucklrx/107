@@ -48,6 +48,17 @@ test("tool provenance directs users to the actual result rather than promising a
   expect(screen.getByText("缓存记录")).toBeInTheDocument();
 });
 
+test("a link-only PDF keeps its original link and explains why there is no excerpt", async () => {
+  const url = "https://www.ustc.edu.cn/notice/example.pdf";
+  render(<RenderedAnswer content="见附件[1]。" sources={[{
+    source_id: "notice-pdf", title: "通知附件", display_url: url, published_at: null,
+    fetched_at: null, level: "official_primary", validity: "active", citation: 1, excerpt_kind: "link_only",
+  }]} />);
+  await userEvent.click(screen.getByRole("button", { name: "查看来源 1" }));
+  expect(screen.getByText("本次仅取得标题和链接，未取得正文。")).toBeVisible();
+  expect(screen.getByRole("link", { name: "查看原文：通知附件" })).toHaveAttribute("href", url);
+});
+
 test.each([undefined, "web_page" as const])("web source without metadata derives its host from the safe original URL (%s)", async (excerpt_kind) => {
   render(<RenderedAnswer content="" sources={[{
     source_id: "web-one", title: "公开网页", display_url: "https://library.ustc.edu.cn/notice/1",
@@ -57,4 +68,23 @@ test.each([undefined, "web_page" as const])("web source without metadata derives
   await userEvent.click(screen.getByRole("button", { name: /查询过程与来源/ }));
   expect(screen.getByText("library.ustc.edu.cn")).toBeInTheDocument();
   expect(screen.queryByText("本地知识库")).not.toBeInTheDocument();
+});
+
+test("a preview uses the safe host and a short excerpt, while the opened source retains the full text", async () => {
+  const user = userEvent.setup();
+  const excerpt = "开馆时请出示本人证件。".repeat(16) + "请妥善保管证件。";
+  render(<RenderedAnswer content="请参考[3]。" sources={[{
+    source_id: "web-three", title: "入馆须知", display_url: "https://library.ustc.edu.cn/notice/3",
+    published_at: null, fetched_at: null, level: "unverified", validity: "unknown", citation: 3, excerpt,
+  }]} />);
+  const marker = screen.getByRole("button", { name: "查看来源 3" });
+  await user.tab();
+  const preview = await screen.findByRole("tooltip");
+  expect(preview).toHaveTextContent("library.ustc.edu.cn");
+  expect(preview).toHaveTextContent("待核验");
+  expect(preview).toHaveTextContent("…");
+  expect(preview).not.toHaveTextContent("请妥善保管证件");
+  await user.click(marker);
+  expect(document.activeElement).toHaveTextContent(excerpt);
+  expect(screen.getByRole("link", { name: "查看原文：入馆须知" })).toHaveAttribute("rel", "noopener noreferrer");
 });

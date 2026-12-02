@@ -1,4 +1,5 @@
 import { useWorkspaceDialog } from "../workspaces/WorkspaceActivity";
+import { parseSourceUrl } from "../lib/sourceUrl";
 import { ChevronDown, ChevronRight, Search } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import type { StructuredBlock } from "../types";
@@ -33,13 +34,6 @@ function summaryIndices(columns: string[], primary: number) {
     .filter(item => item.index !== primary)
     .sort((a, b) => (a.priority < 0 ? 99 : a.priority) - (b.priority < 0 ? 99 : b.priority))
     .slice(0, 2).map(item => item.index);
-}
-
-function sourceLink(value: string) {
-  try {
-    const url = new URL(value);
-    return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password ? url.href : null;
-  } catch { return null; }
 }
 
 export function StructuredResult({ table, onAsk }: { table: StructuredBlock; onAsk?: (question: string) => void }) {
@@ -104,7 +98,7 @@ export function StructuredResult({ table, onAsk }: { table: StructuredBlock; onA
             <summary><span><strong>{row[primary] || `结果 ${index + 1}`}</strong><span className="result-card__meta">{metadata(row)}</span></span><ChevronDown size={16} aria-hidden="true" /></summary>
             <dl>{table.columns.map((column, cellIndex) => {
               if (cellIndex === primary) return null;
-              const href = column === "评课来源" ? sourceLink(row[cellIndex] ?? "") : null;
+              const href = column === "评课来源" ? parseSourceUrl(row[cellIndex])?.href : undefined;
               return <div key={cellIndex} className={(row[cellIndex]?.length ?? 0) > 60 ? "result-detail__long" : undefined}><dt>{column}</dt><dd data-level={cellLevel(column, row[cellIndex] ?? "")}>{href ? <a href={href} target="_blank" rel="noopener noreferrer">查看评课来源</a> : row[cellIndex] || "—"}</dd></div>;
             })}</dl>
             {table.row_questions?.[index] && onAsk && <button type="button" className="result-detail__ask" onClick={() => { pendingQuestion.current = table.row_questions![index]; setOpen(false); }}>继续追问这条结果<ChevronRight size={14} aria-hidden="true" /></button>}

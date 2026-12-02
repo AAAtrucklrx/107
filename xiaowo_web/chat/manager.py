@@ -11,9 +11,10 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from xiaowo_web.auth.models import Principal
-from xiaowo_web.chat.models import AnswerBundle, QaRunRequest
+from xiaowo_web.chat.models import AnswerBundle, QaRunRequest, StreamProgress
 from xiaowo_web.chat.diagnostics import run_diagnostics
-from xiaowo_web.chat.history_context import history_for_question, normalize_table
+from xiaowo_web.chat.continuation import is_continuation, open_public_continuation, sign_public_continuation
+from xiaowo_web.chat.history_context import history_for_request, is_public_recheck, normalize_table, public_question_eligible
 from xiaowo_web.chat.privacy import is_personal_query
 from agents.qa.domain import young_tasks
 from xiaowo_web.chat.runner import QaRunner
@@ -44,8 +45,6 @@ def _table_key(table: dict[str, Any]) -> str:
 class _Job:
     request: QaRunRequest
     initial_limitations: list[str]
-    # compose 增量流式正文累积（超时部分收尾用；emit_delta 闭包写入）
-    streamed: dict[str, str] = field(default_factory=dict)
     tables: dict[str, dict] = field(default_factory=dict)
     started_at: float = field(default_factory=time.monotonic)
 
@@ -62,6 +61,7 @@ class ChatManager:
         self.settings = settings
         self.store = store
         self.runner = runner
+        self._continuation_key = settings.session_secret.encode() or secrets.token_bytes(32)
         self.ingestion_sink = ingestion_sink
         # 联网引用 → 整页候选 的抓取器（EvidencePipeline.fetch_candidates_for_ingestion）
         self.page_fetcher = page_fetcher
@@ -78,6 +78,9 @@ class ChatManager:
         question: str,
         mode: str,
         conversation_id: str | None,
+        previous_public_question: str | None = None,
+        previous_public_continuation: str | None = None,
+        continue_from_run_id: str | None = None,
     ) -> dict[str, Any]:
         if len(self._tasks) >= self.settings.max_concurrent_runs + self.settings.max_queued_runs:
             raise ApiError(503, "RUN_BUSY", "当前回答队列已满，请稍后重试。")
@@ -106,15 +109,37 @@ class ChatManager:
             conversation = self.store.create_conversation(history_owner, question)
             conversation_id = conversation["conversation_id"]
 
-        history: list[dict[str, str]] = []
+        history: list[dict] = []
         history_context_private = False
         if conversation_id and history_owner:
             conversation = self.store.get_conversation(conversation_id, history_owner)
             if conversation:
-                history, history_context_private = history_for_question(conversation["messages"], question)
+                history, history_context_private = await history_for_request(
+                    conversation["messages"], question, timeout=self.settings.search_timeout_seconds,
+                    continue_from_run_id=continue_from_run_id)
+        elif not principal.is_authenticated and is_continuation(question):
+            capsule = previous_public_continuation
+            if not capsule and continue_from_run_id:
+                saved = self.store.previous_guest_answer(continue_from_run_id, principal.session_key)
+                if saved:
+                    topic, event = saved
+                    capsule = sign_public_continuation(self._continuation_key, principal.session_key, topic,
+                                                       event.get("markdown", ""), event)
+            if capsule:
+                previous = open_public_continuation(self._continuation_key, principal.session_key, capsule)
+                history, history_context_private = await history_for_request(
+                    previous, question, timeout=self.settings.search_timeout_seconds)
+        elif (not principal.is_authenticated and effective_mode == "web" and is_public_recheck(question)
+              and previous_public_question and public_question_eligible(previous_public_question)):
+            history = [{"role": "user", "content": previous_public_question}]
+
+        requested_target = continue_from_run_id or (not principal.is_authenticated and previous_public_continuation)
+        if (requested_target and is_continuation(question)
+                and not (history and history[-1].get("continuation"))):
+            raise ApiError(409, "CONTINUATION_UNAVAILABLE", "上次回答的断点已失效，请在原问题下按原模式重试。")
 
         run = self.store.create_run(principal.session_key, mode, history_owner=history_owner, conversation_id=conversation_id)
-        streamed: dict[str, str] = {"text": ""}
+        progress = StreamProgress()
         tables: dict[str, dict] = {}
         emitted_keys = self._emitted_table_keys.setdefault(run.run_id, set())
 
@@ -136,9 +161,23 @@ class ChatManager:
         def _emit_delta(delta: str) -> None:
             if self._cancel_requested(run.run_id):
                 return
-            streamed["text"] += delta
+            progress.text += delta
             try:
                 self.store.append_event(run.run_id, "answer.delta", {"delta": delta})
+            except KeyError:
+                return
+
+        def _emit_reset() -> None:
+            if self._cancel_requested(run.run_id):
+                return
+            progress.text = ""
+            try:
+                self.store.append_event(run.run_id, "answer.segment", {
+                    "segment_id": "__placeholder__",
+                    "placeholder": True,
+                    "markdown": "小蛙助手正在为你整理答案，请稍候…",
+                    "claim_ids": [],
+                })
             except KeyError:
                 return
 
@@ -154,6 +193,8 @@ class ChatManager:
             emit_stage=lambda stage, message: self._stage(run.run_id, stage, message),
             emit_table=_emit_table,
             emit_delta=_emit_delta,
+            emit_reset=_emit_reset,
+            progress=progress,
         )
         self.store.append_event(
             run.run_id,
@@ -167,7 +208,7 @@ class ChatManager:
             },
         )
         task = asyncio.create_task(
-            self._execute(_Job(request=request, initial_limitations=limitations, streamed=streamed, tables=tables)),
+            self._execute(_Job(request=request, initial_limitations=limitations, tables=tables)),
             name=f"chat-run:{run.run_id}",
         )
         self._tasks[run.run_id] = task
@@ -178,6 +219,8 @@ class ChatManager:
             "requested_mode": mode,
             "effective_mode": effective_mode,
             "events_url": f"/chat/runs/{run.run_id}/events",
+            **({"public_question_eligible": True}
+               if not principal.is_authenticated and public_question_eligible(question) else {}),
         }
 
     async def _execute(self, job: _Job) -> None:
@@ -195,13 +238,7 @@ class ChatManager:
                         self._stage(request.run_id, "web_search", "正在联网搜索")
                     else:
                         self._stage(request.run_id, "local_retrieval", "正在理解问题")
-                    # 占位段先给出进度；completed.markdown 是唯一最终正文。
-                    self.store.append_event(request.run_id, "answer.segment", {
-                        "segment_id": "__placeholder__",
-                        "markdown": "小蛙助手正在为你整理答案，请稍候…",
-                        "claim_ids": [],
-                        "placeholder": True,
-                    })
+                    request.emit_reset()
                     if request.effective_mode == "web" and not self.settings.web_search_enabled:
                         self._stage(request.run_id, "evidence_check", "正在核验证据")
                         bundle = AnswerBundle(
@@ -228,17 +265,22 @@ class ChatManager:
                         return
                     await self._complete(job, bundle)
         except TimeoutError:
-            if (job.streamed.get("text") or "").strip() or job.tables:
+            markdown = request.progress.text.strip()
+            if markdown or job.tables:
                 # 2026-09-05 流式部分收尾：正文已在逐段推出时，超时不再整体失败，
                 # 以已生成内容收尾（truncated），前端保留已流出的文本
                 log.warning(
                     "chat run %s 生成超时，已有 %d 字流式正文，部分收尾",
-                    request.run_id, len(job.streamed["text"]),
+                    request.run_id, len(markdown),
                 )
                 # Use the normal completion path so partial text and delivered
                 # tool cards survive reload and can ground a follow-up.
+                sources = []
+                if markdown and request.progress.resolve_citations:
+                    markdown, sources = request.progress.resolve_citations(markdown)
                 await self._complete(job, AnswerBundle(
-                    markdown=(job.streamed.get("text") or "").strip() or "已取得部分查询数据，但回答尚未整理完成。可展开下方数据查看。",
+                    sources=sources,
+                    markdown=markdown or "已取得部分查询数据，但回答尚未整理完成。可展开下方数据查看。",
                     structured=list(job.tables.values()),
                     limitations=["生成超时，已保留部分内容；可继续提问获取完整回答。"],
                     terminal_reason="GENERATION_TIMEOUT_PARTIAL", truncated=True,
@@ -340,11 +382,22 @@ class ChatManager:
                         "structured": bundle.structured,
                         "terminal_reason": bundle.terminal_reason,
                         "truncated": bundle.truncated,
+                        "continuation_private": request.history_context_private or is_personal_query(request.question),
                     },
                 )
             except (KeyError, ValueError):
                 limitations.append("本次回答未能写入服务端历史。")
 
+        public_continuation = None
+        if not request.principal.is_authenticated and not request.history_context_private:
+            original = request.question
+            if is_continuation(original) and request.chat_history:
+                original = next((item["content"] for item in reversed(request.chat_history)
+                                 if item.get("role") == "user"), original)
+            public_continuation = sign_public_continuation(
+                self._continuation_key, request.principal.session_key, original, bundle.markdown,
+                {"sources": bundle.sources, "structured": bundle.structured, "truncated": bundle.truncated},
+            )
         diagnostics = run_diagnostics(bundle, (time.monotonic() - job.started_at) * 1000)
         finished = self.store.finish_run(
             request.run_id,
@@ -364,6 +417,7 @@ class ChatManager:
                 "truncated": bundle.truncated,
                 "stage": "completed",
                 "conversation_id": request.conversation_id,
+                **({"public_continuation": public_continuation} if public_continuation else {}),
             },
         )
         if finished is not None:

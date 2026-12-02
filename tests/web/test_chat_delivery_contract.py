@@ -3,6 +3,8 @@ import asyncio
 import json
 import sqlite3
 
+import pytest
+
 from tests.web.helpers import make_settings
 from xiaowo_web.auth.models import Principal
 from xiaowo_web.chat.manager import ChatManager
@@ -122,6 +124,32 @@ def test_timeout_after_tool_success_retains_data_even_before_first_text_delta(tm
     asyncio.run(scenario())
 
 
+@pytest.mark.parametrize("resumed", ["", "重新生成的部分正文。"])
+def test_timeout_only_keeps_text_after_the_last_reset(tmp_path, resumed):
+    class InterruptedRunner:
+        async def run(self, request):
+            request.emit_delta("已撤回的前缀。")
+            request.emit_reset()
+            if resumed:
+                request.emit_delta(resumed)
+            raise TimeoutError()
+
+    async def scenario():
+        manager, store = setup(tmp_path, InterruptedRunner())
+        created = await ask(manager)
+        terminal = store.list_events(created["run_id"])[-1]
+        detail = store.get_conversation(created["conversation_id"], PRINCIPAL.history_owner_key)
+        if resumed:
+            assert terminal["type"] == "answer.completed"
+            assert terminal["data"]["terminal_reason"] == "GENERATION_TIMEOUT_PARTIAL"
+            assert terminal["data"]["markdown"] == detail["messages"][-1]["content"] == resumed
+        else:
+            assert terminal["type"] == "run.failed"
+            assert terminal["data"]["code"] == "UPSTREAM_TIMEOUT"
+            assert detail["messages"] == []
+    asyncio.run(scenario())
+
+
 def test_late_worker_callbacks_after_terminal_are_ignored(tmp_path):
     async def scenario():
         runner = RecordingRunner()
@@ -129,6 +157,7 @@ def test_late_worker_callbacks_after_terminal_are_ignored(tmp_path):
         created = await ask(manager)
         before = len(store.list_events(created["run_id"]))
         request = runner.requests[-1]
+        request.emit_reset()
         request.emit_delta("不应在终态后追加")
         request.emit_table({**TABLE, "title": "迟到的卡片"})
         request.emit_stage("answering", "迟到的进度")

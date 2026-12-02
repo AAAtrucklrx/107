@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { RenderedAnswer } from "./RenderedAnswer";
 
@@ -19,6 +19,72 @@ test("a valid citation opens the single evidence disclosure and focuses its real
   expect(screen.getByText(readableSource.excerpt)).toBeInTheDocument();
   expect(document.activeElement).toHaveTextContent("学生证办理");
   expect(screen.queryByRole("link", { name: /查看原文/ })).not.toBeInTheDocument();
+});
+
+test("citation preview shows the matching source on focus or hover and can be dismissed", async () => {
+  const user = userEvent.setup();
+  const source = { ...readableSource, institution: "教务处", level: "official_primary" };
+  render(<RenderedAnswer content="提交申请[1]。" sources={[source]} />);
+  const marker = screen.getByRole("button", { name: "查看来源 1" });
+  await user.tab();
+  expect(marker).toHaveFocus();
+  const preview = await screen.findByRole("tooltip");
+  for (const text of [source.title, source.institution, "官方一手", source.excerpt]) {
+    expect(preview).toHaveTextContent(text);
+  }
+  await user.keyboard("{Escape}");
+  expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /查询过程与来源/ })).toHaveAttribute("aria-expanded", "false");
+  await user.hover(marker);
+  expect(await screen.findByRole("tooltip")).toHaveTextContent(source.title);
+});
+
+test("each adjacent citation opens and focuses its own source", async () => {
+  const user = userEvent.setup();
+  const secondSource = { ...readableSource, citation: 2, source_id: "local-2", title: "补办申请表" };
+  render(<RenderedAnswer content="详情见[1][2]。" sources={[readableSource, secondSource]} />);
+  for (const source of [secondSource, readableSource]) {
+    const marker = screen.getByRole("button", { name: `查看来源 ${source.citation}` });
+    await user.pointer([{ keys: "[TouchA>]", target: marker }, { keys: "[/TouchA]" }]);
+    expect(document.activeElement).toHaveTextContent(source.title);
+  }
+});
+
+test("citations leave code, links, and ambiguous source numbers alone, including unfinished fences", () => {
+  const sources = [readableSource, { ...readableSource, citation: 2, source_id: "second" }, { ...readableSource, citation: 2, source_id: "third" }];
+  const { container } = render(<RenderedAnswer content={'[1] [2] `[1]` [链接[1]](https://example.edu)\n\n~~~js\nconst a = "[1]"'} sources={sources} />);
+  expect(screen.getAllByRole("button", { name: /查看来源/ })).toHaveLength(1);
+  expect(screen.getByRole("link", { name: "链接[1]" })).toBeInTheDocument();
+  expect(container.querySelector("pre code")).toHaveTextContent('const a = "[1]"');
+  expect(container.querySelector("p > code")).toHaveTextContent("[1]");
+  expect(screen.queryByRole("button", { name: "查看来源 2" })).not.toBeInTheDocument();
+});
+
+test("code copies its displayed contents including indentation, and inline code gets no toolbar", async () => {
+  const user = userEvent.setup();
+  const write = vi.spyOn(navigator.clipboard, "writeText");
+  const { container } = render(<RenderedAnswer content={'`inline`\n\n```python\nif True:\n    print("<ok>")\n```\n\n```\ntext\n```'} sources={[]} />);
+  expect(screen.getByText("python")).toBeInTheDocument();
+  expect(screen.getByText("纯文本")).toBeInTheDocument();
+  const [copy] = screen.getAllByRole("button", { name: "复制代码" });
+  expect(screen.getAllByRole("button", { name: "复制代码" })).toHaveLength(2);
+  await user.click(copy);
+  expect(write).toHaveBeenCalledWith('if True:\n    print("<ok>")\n');
+  expect(copy).toHaveTextContent("已复制");
+  expect(container.querySelector('[role="status"]')).toHaveTextContent("已复制");
+  write.mockRestore();
+});
+
+test("a denied clipboard reports a retryable failure", async () => {
+  const user = userEvent.setup();
+  const write = vi.spyOn(navigator.clipboard, "writeText").mockRejectedValueOnce(new Error("denied"));
+  render(<RenderedAnswer content={'```\ntext\n```'} sources={[]} />);
+  const copy = screen.getByRole("button", { name: "复制代码" });
+  await user.click(copy);
+  expect(screen.getByRole("status")).toHaveTextContent("复制失败");
+  await user.click(copy);
+  expect(screen.getByRole("status")).toHaveTextContent("已复制");
+  write.mockRestore();
 });
 
 test("old source records are honest, unsafe links are inert and cache markers are not evidence", async () => {
@@ -174,6 +240,22 @@ test("closing full answer details restores focus to its opener", async () => {
   await user.keyboard("{Escape}");
   await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   expect(opener).toHaveFocus();
+});
+
+test("following a citation inside table details closes the sheet and transfers focus to its source", async () => {
+  const user = userEvent.setup();
+  render(<RenderedAnswer content={`${courseTable}\n| 离散数学[1] | 4 |`} sources={[readableSource]} />);
+  const opener = screen.getByRole("button", { name: "查看表格（4 行）" });
+  await user.click(opener);
+  const marker = within(screen.getByRole("dialog")).getByRole("button", { name: "查看来源 1" });
+  act(() => marker.focus());
+  await user.keyboard("{Enter}");
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  await waitFor(() => expect(screen.getByText(readableSource.excerpt).closest(".source-item")).toHaveFocus());
+  expect(screen.getByRole("button", { name: /查询过程与来源/ })).toHaveAttribute("aria-expanded", "true");
+  await user.click(opener);
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(opener).toHaveFocus());
 });
 
 test("streaming table growth preserves the open detail and updates its complete rows", async () => {

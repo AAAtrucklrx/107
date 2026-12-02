@@ -35,6 +35,9 @@ async def create_run(
         question=payload.question,
         mode=payload.mode,
         conversation_id=payload.conversation_id,
+        previous_public_question=payload.previous_public_question,
+        previous_public_continuation=payload.previous_public_continuation,
+        continue_from_run_id=payload.continue_from_run_id,
     )
 
 

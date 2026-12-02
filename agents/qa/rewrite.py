@@ -62,7 +62,7 @@ def _clean(text: str, original: str) -> str:
     return value
 
 
-def bounded_history_content(content: object, body_limit: int) -> str:
+def bounded_history_content(content: object, body_limit: int, *, continuation: bool = False) -> str:
     """Keep the manager's bounded entity references outside the prose budget.
 
     Full structured tables are never passed here. The history adapter emits at
@@ -72,6 +72,8 @@ def bounded_history_content(content: object, body_limit: int) -> str:
     marker = "\n\n[上轮已展示数据引用："
     body, separator, reference = text.partition(marker)
     suffix = separator + reference if separator and len(reference) <= 4400 else ""
+    if continuation:
+        return (body if len(body) <= 8000 else body[-6000:]) + suffix
     return body[:body_limit] + suffix
 
 
@@ -116,11 +118,14 @@ class RewriteWorker:
             return original, 0.0, True
         if deadline is not None and t0 >= deadline:
             return original, 0.0, True  # 预算已经用完，直接不试
-        recent = [
-            f"{'用户' if item.get('role') == 'user' else '小蜗'}：{bounded_history_content(item.get('content'), 80)}"
-            for item in (history or [])[-4:]
-            if isinstance(item, dict) and item.get("content")
-        ]
+        recent = []
+        for item in (history or [])[-4:]:
+            if not isinstance(item, dict) or not item.get("content"):
+                continue
+            role = "用户" if item.get("role") == "user" else "小蜗"
+            continuing = item.get("continuation") is True and item is history[-1]
+            content = bounded_history_content(item["content"], 80, continuation=continuing)
+            recent.append(f"{role}：{content}")
         prompt = _REWRITE_PROMPT.format(history="\n".join(recent) or "（无）", query=original)
         try:
             raw = self._call(prompt)

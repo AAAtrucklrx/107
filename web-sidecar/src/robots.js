@@ -1,5 +1,5 @@
 import { FetchError, throwIfAborted } from './fetch-error.js';
-import { parsePublicUrl } from './network.js';
+import { parseRedirectUrl } from './network.js';
 import { readBounded } from './bounded-body.js';
 import { runContentTask } from './content-task.js';
 
@@ -17,9 +17,8 @@ export function createRobotsPolicy(request, signal) {
         if (REDIRECTS.has(response.status)) {
           const location = response.headers.get('location');
           if (redirects === 3 || !location) throw new FetchError('ROBOTS_DISALLOWED');
-          const next = parsePublicUrl(new URL(location, current).href);
-          if (next.origin !== origin) throw new FetchError('ROBOTS_DISALLOWED');
-          current = next; continue;
+          current = parseRedirectUrl(location, current);
+          continue;
         }
         if ([404,410].includes(response.status)) return '';
         if (response.status !== 200) throw new FetchError('ROBOTS_DISALLOWED');

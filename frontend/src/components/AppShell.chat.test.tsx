@@ -1,8 +1,9 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { App } from "../App";
 import { PET_FEEDBACK_EVENT } from "../mascot/events";
+import { listLocalConversations } from "../lib/anonymousHistory";
 import type { SseEnvelope } from "../types";
 
 const streamRunEventsMock = vi.hoisted(() => vi.fn());
@@ -18,7 +19,7 @@ vi.mock("../lib/api", () => ({
   apiDelete: vi.fn(),
   streamRunEvents: streamRunEventsMock,
 }));
-vi.mock("../lib/anonymousHistory", () => ({ listLocalConversations: async () => [], putLocalConversation: vi.fn(), deleteLocalConversation: vi.fn(), clearLocalConversations: vi.fn() }));
+vi.mock("../lib/anonymousHistory", () => ({ listLocalConversations: vi.fn(async () => []), putLocalConversation: vi.fn(), deleteLocalConversation: vi.fn(), clearLocalConversations: vi.fn() }));
 
 test("the application shell supplies tooltip context to the real chat workspace", async () => {
   window.history.replaceState({}, "", "/");
@@ -26,6 +27,74 @@ test("the application shell supplies tooltip context to the real chat workspace"
   expect(await screen.findByRole("textbox", { name: "向小蛙助手提问" })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "发送" })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /今天想了解什么/ })).toBeInTheDocument();
+});
+
+describe("desktop recent chats", () => {
+  beforeEach(() => {
+    window.history.replaceState({}, "", "/");
+    vi.stubGlobal("innerWidth", 1025);
+    vi.mocked(listLocalConversations).mockResolvedValueOnce([
+      { conversation_id: "english", title: "English 选课", created_at: "2026-11-01", updated_at: "2026-11-03", mode: "auto", messages: [
+        { id: "saved-question", role: "user", content: "英语课怎么选？", createdAt: "2026-11-03", status: "completed" },
+      ] },
+      { conversation_id: "bus", title: "校车时刻", created_at: "2026-11-01", updated_at: "2026-11-02", mode: "auto", messages: [] },
+    ]);
+  });
+  afterEach(() => {
+    localStorage.clear();
+    vi.unstubAllGlobals();
+  });
+
+  test("filter local history and return keyboard focus to the composer on selection and creation", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const rail = within(await screen.findByRole("region", { name: "最近会话" }));
+    const toggle = rail.getByRole("button", { name: "最近会话" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    toggle.focus();
+    await user.keyboard("{Enter}");
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    const search = rail.getByRole("searchbox", { name: "搜索会话" });
+    await user.type(search, "找不到");
+    expect(rail.getByRole("status")).toHaveTextContent("没有匹配的会话");
+    await user.clear(search);
+    await user.type(search, "  ENGL  ");
+    expect(rail.queryByRole("button", { name: "校车时刻" })).not.toBeInTheDocument();
+    rail.getByRole("button", { name: "English 选课" }).focus();
+    await user.keyboard("{Enter}");
+    expect(await screen.findByText("英语课怎么选？")).toBeInTheDocument();
+    expect(rail.getByRole("button", { name: "English 选课" })).toHaveAttribute("aria-current", "true");
+    const composer = screen.getByRole("textbox", { name: "向小蛙助手提问" });
+    expect(composer).toHaveFocus();
+    await user.type(composer, "新问题草稿");
+    rail.getByRole("button", { name: "新建对话" }).focus();
+    await user.keyboard("{Enter}");
+    expect(screen.queryByText("英语课怎么选？")).not.toBeInTheDocument();
+    expect(composer).toHaveValue("");
+    expect(composer).toHaveFocus();
+  });
+
+  test("retain the desktop preference across reloads while smaller viewports keep their history sheet", async () => {
+    const user = userEvent.setup();
+    const view = render(<App />);
+    await user.click(await screen.findByRole("button", { name: "最近会话" }));
+    await user.click(screen.getByRole("button", { name: "我的" }));
+    expect(screen.queryByRole("region", { name: "最近会话" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "问答" }));
+    act(() => { vi.stubGlobal("innerWidth", 1024); window.dispatchEvent(new Event("resize")); });
+    expect(screen.queryByRole("region", { name: "最近会话" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "全部" }));
+    expect(screen.getByRole("dialog", { name: "会话历史" })).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("button", { name: "全部" })).toHaveFocus();
+    act(() => { vi.stubGlobal("innerWidth", 390); window.dispatchEvent(new Event("resize")); });
+    expect(screen.queryByRole("region", { name: "最近会话" })).not.toBeInTheDocument();
+
+    view.unmount();
+    vi.stubGlobal("innerWidth", 1440);
+    render(<App />);
+    expect(await screen.findByRole("button", { name: "最近会话" })).toHaveAttribute("aria-expanded", "true");
+  });
 });
 
 test("switching to profile and back preserves the unfinished chat draft", async () => {

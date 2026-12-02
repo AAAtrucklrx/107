@@ -39,7 +39,7 @@ function readJson(req, signal) {
   });
 }
 
-export function createApp({search,fetchPage,searchTimeoutMs=45000,fetchTimeoutMs=20000,maxConcurrentSearch=2,maxConcurrentFetch=4}) {
+export function createApp({search,fetchPage,searchTimeoutMs=45000,fetchTimeoutMs=20000,maxConcurrentSearch=2,maxConcurrentFetch=8}) {
   const lifetime=new AbortController();
   const states={search:{ready:false,lastSuccessAt:null,lastFailureAt:null,lastError:null},fetch:{ready:false,lastSuccessAt:null,lastFailureAt:null,lastError:null}};
   const active={search:0,fetch:0}; const limits={search:maxConcurrentSearch,fetch:maxConcurrentFetch};
@@ -53,7 +53,7 @@ export function createApp({search,fetchPage,searchTimeoutMs=45000,fetchTimeoutMs
     const timer=setTimeout(()=>controller.abort(fault('WEB_TIMEOUT')),kind==='search'?searchTimeoutMs:fetchTimeoutMs);
     try {
       const result=await (kind==='search'?search:fetchPage)(input,{signal});
-      const verified=kind==='search'?Array.isArray(result.results)&&result.provider==='deepseek':result.status===200&&result.robots_allowed===true&&result.peer_ip_verified===true&&result.untrusted===true&&!result.truncated;
+      const verified=kind==='search'?Array.isArray(result.results)&&result.provider==='deepseek':result.status===200&&result.robots_allowed===true&&result.peer_ip_verified===true&&result.untrusted===true;
       if(verified) { states[kind].ready=true;states[kind].lastSuccessAt=new Date().toISOString();states[kind].lastError=null; }
       return result;
     } catch(error) {
@@ -94,7 +94,7 @@ export function createApp({search,fetchPage,searchTimeoutMs=45000,fetchTimeoutMs
   });
   server.keepAliveTimeout=3000;server.maxRequestsPerSocket=100;server.maxConnections=64;
   let warmupPromise;let warming=false;
-  const probePage={url:'https://www.teach.ustc.edu.cn/',maxBytes:2000000,timeoutMs:20000};
+  const probePage={url:'https://www.teach.ustc.edu.cn/',maxBytes:5_000_000,timeoutMs:20000};
   function warmup(){
     if(warming)return warmupPromise;
     if(!warmupPromise) {

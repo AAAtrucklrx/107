@@ -41,11 +41,10 @@ function validateRequest(input) {
 }
 
 function sourceUrl(value) {
-  if (typeof value !== 'string' || !value || value !== value.trim() || /[\u0000-\u0020\u007f]/u.test(value)) throw fail();
-  let parsed;
-  try { parsed = new URL(value); } catch { throw fail(); }
-  if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) throw fail();
-  return value;
+  if (typeof value !== 'string' || !value || value !== value.trim() || /[\u0000-\u0020\u007f]/u.test(value)) return null;
+  const parsed = URL.parse(value);
+  if (!parsed || !['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) return null;
+  return /^(?:#\d+)+$/u.test(parsed.hash) ? value.slice(0, value.indexOf('#')) : value;
 }
 
 function optionalText(value) {
@@ -60,15 +59,14 @@ function mapResults(payload, maxResults) {
   const resultBlocks = blocks.filter((block) => isRecord(block) && block.type === 'web_search_tool_result');
   if (!resultBlocks.length) throw fail();
 
-  // The source items' encrypted_content is opaque. Only real cited_text is evidence.
+  // Prefer the first matching citation to the source item's own snippet.
   const snippets = new Map();
   for (const block of blocks) {
     if (!isRecord(block) || block.type !== 'text' || !Array.isArray(block.citations)) continue;
     for (const cite of block.citations) {
-      if (isRecord(cite) && typeof cite.url === 'string' && cite.url
-          && typeof cite.cited_text === 'string' && cite.cited_text && !snippets.has(cite.url)) {
-        snippets.set(cite.url, cite.cited_text);
-      }
+      if (!isRecord(cite) || typeof cite.cited_text !== 'string' || !cite.cited_text.trim()) continue;
+      const url = sourceUrl(cite.url);
+      if (url && !snippets.has(url)) snippets.set(url, cite.cited_text);
     }
   }
   const results = [];
@@ -81,11 +79,13 @@ function mapResults(payload, maxResults) {
       if (item.type === 'web_search_tool_result_error') throw fail();
       if (item.type !== 'web_search_result') continue;
       const url = sourceUrl(item.url);
+      if (!url) throw fail();
       const title = optionalText(item.title);
       const publishedAt = optionalText(item.page_age);
       if (seen.has(url)) continue;
       seen.add(url);
-      results.push({ title, url, snippet: snippets.get(url) ?? '', ...(publishedAt ? { publishedAt } : {}) });
+      const snippet = snippets.get(url) ?? optionalText(item.snippet).trimStart().slice(0, 4000).trimEnd();
+      results.push({ title, url, snippet, ...(publishedAt ? { publishedAt } : {}) });
     }
   }
   return {
@@ -165,7 +165,7 @@ export function createSearch({ apiKey, model = 'deepseek-v4-flash', fetchImpl = 
             accept: 'application/json', 'user-agent': 'XiaowaWebSidecar/1.0',
           },
           body: JSON.stringify({
-            model, max_tokens: 4096,
+            model, max_tokens: 8192,
             messages: [{ role: 'user', content: [{ type: 'text', text: `Perform a web search for the query: ${query}` }] }],
             tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 3 }],
             thinking: { type: 'disabled' },

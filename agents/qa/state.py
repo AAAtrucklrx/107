@@ -52,5 +52,6 @@ class QaState(TypedDict):
     action_sink: Callable | None  # A 方案动作播报：think/act 实时回调（emit_stage("action", msg)）
     answer: str  # 最终回答
     structured: list[dict]  # 结构化数据卡（工具表格：成绩/课表/考试/选课）
-    truncated: bool  # compose 时 LLM 输出触顶(finish_reason=length), 前端展示"继续生成"
+    truncated: bool  # 达到输出上限或流式回答中断，可继续生成
+    limitations: list[str]
     error: str  # 异常/错误信息（如 LLM API 不可用）

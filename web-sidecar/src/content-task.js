@@ -2,10 +2,10 @@ import { Worker } from 'node:worker_threads';
 import { FetchError, throwIfAborted } from './fetch-error.js';
 
 // Untrusted DOM parsing and robots wildcard matching must not block the HTTP event loop.
-export async function runContentTask(task, {signal, timeoutMs=1500} = {}) {
+export async function runContentTask(task, {signal, timeoutMs=task.kind === 'markdown' ? 6000 : 1500} = {}) {
   throwIfAborted(signal);
   const worker = new Worker(new URL('./content-worker.js', import.meta.url), {
-    workerData:task, execArgv:[], resourceLimits:{maxOldGenerationSizeMb:64, maxYoungGenerationSizeMb:16, stackSizeMb:2},
+    workerData:task, execArgv:[], resourceLimits:{maxOldGenerationSizeMb:task.kind === 'markdown' ? 128 : 64, maxYoungGenerationSizeMb:16, stackSizeMb:2},
   });
   let timer, abort;
   try {

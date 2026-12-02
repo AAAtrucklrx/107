@@ -53,6 +53,33 @@ test('concurrency is bounded and recovers after failure', async t => {
   assert.equal((await post(app.url,'/v1/search',{query:'y'})).status,429);
   release(); assert.equal((await first).status,200);
 });
+
+for (const [name, options, limit] of [['default', {}, 8], ['overridden', {maxConcurrentFetch: 2}, 2]]) {
+  test(`the ${name} fetch limit admits ${limit} requests and returns BUSY for the extra request`, async t => {
+    const batchSize = limit + 1;
+    const release = Promise.withResolvers();
+    let arrivals = 0;
+    // Hold admitted requests until every request has either entered fetchPage or received a rejection.
+    function arrived() {
+      if (++arrivals === batchSize) release.resolve();
+    }
+    const app = await serve(t, {...options, fetchPage: async () => {
+      arrived();
+      await release.promise;
+      return page;
+    }});
+    const responses = await Promise.all(Array.from({length: batchSize}, async () => {
+      const response = await post(app.url, '/v1/fetch', {url: page.url});
+      if (!response.ok) arrived();
+      return response;
+    }));
+    assert.equal(responses.filter(response => response.status === 200).length, limit);
+    const busy = responses.find(response => response.status === 429);
+    assert.ok(busy);
+    assert.equal((await busy.json()).error.code, 'BUSY');
+  });
+}
+
 test('deadline aborts operation and yields sanitized timeout', async t => {
   let aborted=false;
   const app=await serve(t,{searchTimeoutMs:30,search:async(_,{signal})=>new Promise((_,reject)=>signal.addEventListener('abort',()=>{aborted=true;reject(signal.reason);},{once:true}))});
@@ -65,4 +92,10 @@ test('policy denials do not mark a verified fetch service down', async t => {
   await app.warmup(); deny=true;
   assert.equal((await post(app.url,'/v1/fetch',{url:'http://127.0.0.1/'})).status,403);
   assert.equal((await (await fetch(app.url+'/health')).json()).ready,true);
+});
+
+test('a truncated page with complete safety proof verifies fetch health', async t => {
+  const app = await serve(t, {fetchPage:async () => ({...page, truncated:true})});
+  await app.warmup();
+  assert.equal((await (await fetch(app.url+'/health')).json()).fetch.ready, true);
 });

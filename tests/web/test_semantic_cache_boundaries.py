@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 
@@ -338,3 +339,229 @@ def test_policy_version_keeps_publish_hash_invalidation_and_namespaces(tmp_path)
     assert cache.invalidate_missing({"new-document-hash"}, namespace="production") == 1
     assert cache.lookup(QUESTION, "production") is None
     assert cache.lookup(QUESTION, "demo")["policy_version"] == CACHE_POLICY_VERSION
+
+
+NOTICE_TOOL = "search_campus_notices"
+NOTICE_SOURCE = {"level": "tool_result", "tool": NOTICE_TOOL, "scope": "public"}
+NOTICE_CARD = {"source_tool": NOTICE_TOOL, "title": "办理通知", "columns": ["标题"],
+               "rows": [["学生证补办指南"]], "row_questions": ["在哪里办理？"]}
+
+
+def notice_answer():
+    return {"answer": "请参阅学生证补办指南。", "structured": [NOTICE_CARD],
+            "tool_results": [{"tool": NOTICE_TOOL, "status": "done", "result": {
+                "outcome": "ok", "scope": "public",
+                "results": [{"title": "学生证补办指南", "source_url": "https://jw.ustc.edu.cn/guide"}],
+            }}]}
+
+
+@pytest.mark.parametrize("outer", [False, True])
+def test_public_tool_card_round_trips_through_shared_cache(tmp_path, outer):
+    cache = SemanticCache(tmp_path / "cards.db", embedder=lambda _: [1.0])
+    calls = []
+
+    def qa(*_args, **_kwargs):
+        calls.append(True)
+        return {**notice_answer(), "unified": True}
+
+    local = LegacyQaRunner(qa, semantic_cache=cache, defer_cache_write=outer)
+    runner = EvidenceAwareRunner(local, None, semantic_cache=cache) if outer else local
+    try:
+        first = asyncio.run(runner.run(request()))
+        hit = asyncio.run(runner.run(request()))
+    finally:
+        local.close()
+    assert calls == [True]
+    assert hit.terminal_reason == "cache_hit"
+    assert hit.structured == first.structured == [NOTICE_CARD]
+    assert hit.claims[0]["status"] == first.claims[0]["status"] == "generated"
+    assert hit.sources[1:] == first.sources
+
+
+def test_two_public_cards_with_one_official_url_share_a_versioned_cache_entry(tmp_path, monkeypatch):
+    from agents.qa.nodes import _tool_to_structured
+
+    release = "first"
+    monkeypatch.setattr("xiaowo_web.knowledge.semantic_cache.current_kb_release_id", lambda: release)
+    cache = SemanticCache(tmp_path / "shared-source.db", embedder=lambda _: [1.0])
+    url = "https://physics.ustc.edu.cn/lab"
+    results = [
+        {"tool": NOTICE_TOOL, "status": "done", "result": {
+            "results": [{"title": "实验室开放公告", "source_url": url}]}},
+        {"tool": "query_faculty_and_org", "status": "done", "result": {
+            "labs": [{"name": "合成实验室", "lab_url": url}]}},
+    ]
+    cards = _tool_to_structured(results)
+    calls = []
+
+    def qa(*_args, **_kwargs):
+        calls.append(release)
+        return {"answer": "实验室开放公告附有合成实验室的官方资料。", "unified": True,
+                "tool_results": results, "structured": cards}
+
+    runner = LegacyQaRunner(qa, semantic_cache=cache)
+    try:
+        first = asyncio.run(runner.run(request()))
+        hit = asyncio.run(runner.run(request()))
+        release = "second"
+        fresh = asyncio.run(runner.run(request()))
+    finally:
+        runner.close()
+    assert calls == ["first", "second"]
+    assert first.terminal_reason == fresh.terminal_reason == "local_answer"
+    assert hit.terminal_reason == "cache_hit"
+    assert [s["display_url"] for s in first.sources] == [url]
+    assert hit.sources[1:] == first.sources
+    assert {card["source_tool"] for card in cards} == {entry["tool"] for entry in results}
+    assert hit.structured == first.structured == cards
+
+
+@pytest.mark.parametrize(("card", "sources"), [
+    ({**NOTICE_CARD, "scope": "account"}, [NOTICE_SOURCE]),
+    ({**NOTICE_CARD, "source_tool": "query_grade"}, [NOTICE_SOURCE]),
+    ({**NOTICE_CARD, "tool": "query_grade"}, [NOTICE_SOURCE]),
+    ({**NOTICE_CARD, "source_tool": "search_faq"}, [NOTICE_SOURCE]),
+    ({**NOTICE_CARD, "rows": [{"scope": "account", "name": "合成姓名"}]}, [NOTICE_SOURCE]),
+    ({**NOTICE_CARD, "rows": [[{"name": "并非文本单元格"}]]}, [NOTICE_SOURCE]),
+    ({**NOTICE_CARD, "columns": None}, [NOTICE_SOURCE]),
+    ({**NOTICE_CARD, "row_questions": ["第一条", "第二条"]}, [NOTICE_SOURCE]),
+    ({**NOTICE_CARD, "actions": [{"question": {"scope": "public"}, "label": "问"}]}, [NOTICE_SOURCE]),
+    ({**NOTICE_CARD, "rows": [["PB99999999"]]}, [NOTICE_SOURCE]),
+    ({**NOTICE_CARD, "row_questions": ["请联系 student@example.invalid"]}, [NOTICE_SOURCE]),
+    (NOTICE_CARD, [NOTICE_SOURCE, {"level": "official_primary"}]),
+    (NOTICE_CARD, [{**NOTICE_SOURCE, "display_url": "https://ustc.edu.cn/",
+                    "tools": [NOTICE_TOOL, "query_grade"]}]),
+    ({**NOTICE_CARD, "source_tool": "search_faq"},
+     [{**NOTICE_SOURCE, "display_url": "https://ustc.edu.cn/", "tools": [NOTICE_TOOL, "search_faq"]}]),
+    (NOTICE_CARD, [{**NOTICE_SOURCE, "scope": "account"}]),
+    (NOTICE_CARD, [{**NOTICE_SOURCE, "title": "PB99999999"}]),
+])
+def test_structured_cache_write_and_read_apply_same_privacy_rules(card, sources):
+    from xiaowo_web.chat.cache_policy import answer_allows_cache, cached_answer_is_safe
+    payload = hit(sources=sources, structured=[card])
+    assert not answer_allows_cache(payload["answer"], sources, [card])
+    assert not cached_answer_is_safe(payload)
+
+
+def test_account_row_cannot_be_flattened_into_a_public_cache_entry():
+    cache = Cache()
+    result = notice_answer()
+    result["tool_results"][0]["result"]["results"][0]["scope"] = "account"
+    runner = LegacyQaRunner(lambda *_a, **_k: result, semantic_cache=cache)
+    try:
+        asyncio.run(runner.run(request()))
+    finally:
+        runner.close()
+    assert cache.writes == []
+
+
+@pytest.mark.parametrize(("truncated", "notes"), [(True, []), (False, ["学号 PB99999999"])])
+def test_incomplete_or_private_public_card_response_bypasses_cache(truncated, notes):
+    cache = Cache()
+    result = {**notice_answer(), "unified": True, "truncated": truncated}
+    result["tool_results"][0]["result"]["limitations"] = notes
+    runner = LegacyQaRunner(lambda *_a, **_k: result, semantic_cache=cache)
+    try:
+        asyncio.run(runner.run(request()))
+    finally:
+        runner.close()
+    assert cache.writes == []
+
+
+def test_local_cached_card_cannot_preempt_explicit_web_verification():
+    cache = Cache(hit(sources=[NOTICE_SOURCE], structured=[NOTICE_CARD]))
+    runner = LegacyQaRunner(lambda *_a, **_k: notice_answer(), semantic_cache=cache)
+    try:
+        result = asyncio.run(runner.run(request(mode="web")))
+    finally:
+        runner.close()
+    assert result.terminal_reason != "cache_hit"
+
+
+def test_optional_cache_io_keeps_programming_errors_visible(tmp_path):
+    class InvalidQuery(Cache):
+        def lookup(self, question, namespace):
+            with sqlite3.connect(":memory:") as db:
+                db.execute("SELECT no_such_column")
+
+    local = LegacyQaRunner(lambda *_a, **_k: notice_answer(), semantic_cache=InvalidQuery())
+    try:
+        with pytest.raises(sqlite3.OperationalError, match="no such column"):
+            asyncio.run(local.run(request()))
+        path = tmp_path / "damaged.db"
+        path.write_bytes(b"not a sqlite database")
+        local._semantic_cache = SemanticCache(path, embedder=lambda _: [1.0])
+        assert asyncio.run(local.run(request())).structured == [NOTICE_CARD]
+    finally:
+        local.close()
+
+
+@pytest.mark.parametrize("outer", [False, True])
+def test_release_switch_during_answer_does_not_publish_old_card(tmp_path, monkeypatch, outer):
+    release = "first"
+    monkeypatch.setattr("xiaowo_web.knowledge.semantic_cache.current_kb_release_id", lambda: release)
+    cache = SemanticCache(tmp_path / "cards.db", embedder=lambda _: [1.0])
+
+    def qa(*_args, **_kwargs):
+        nonlocal release
+        release = "second"
+        return notice_answer()
+
+    local = LegacyQaRunner(qa, semantic_cache=cache, defer_cache_write=outer)
+    runner = EvidenceAwareRunner(local, None, semantic_cache=cache) if outer else local
+    try:
+        result = asyncio.run(runner.run(request()))
+    finally:
+        local.close()
+    assert result.structured == [NOTICE_CARD]
+    assert cache.lookup(QUESTION, "production") is None
+
+
+@pytest.mark.parametrize("switch_release", [False, True])
+def test_deferred_web_merge_uses_local_generation_even_when_sources_are_replaced(
+    tmp_path, monkeypatch, switch_release,
+):
+    release = "first"
+    monkeypatch.setattr("xiaowo_web.knowledge.semantic_cache.current_kb_release_id", lambda: release)
+    monkeypatch.setattr("xiaowo_web.evidence.runner._llm_judge_answered", lambda *_a: False)
+    cache = SemanticCache(tmp_path / "web.db", embedder=lambda _: [1.0])
+
+    class Web:
+        async def answer(self, _question, *, local_hint, **_kwargs):
+            nonlocal release
+            assert local_hint
+            if switch_release:
+                release = "second"
+            return AnswerBundle(markdown="公开的合成答案", sources=SAFE_SOURCES,
+                                claims=[{"status": "generated"}], terminal_reason="AI_GENERATED")
+
+    local = LegacyQaRunner(lambda *_a, **_k: answer(), semantic_cache=cache, defer_cache_write=True)
+    runner = EvidenceAwareRunner(local, Web(), semantic_cache=cache)
+    try:
+        result = asyncio.run(runner.run(request(mode="auto")))
+    finally:
+        local.close()
+    assert result.sources == SAFE_SOURCES
+    hit = cache.lookup(QUESTION, "production")
+    if switch_release:
+        assert hit is None
+    else:
+        assert hit["answer"] == result.markdown
+
+
+def test_explicit_web_verification_cannot_write_to_a_replaced_release(tmp_path, monkeypatch):
+    release = "first"
+    monkeypatch.setattr("xiaowo_web.knowledge.semantic_cache.current_kb_release_id", lambda: release)
+    cache = SemanticCache(tmp_path / "web.db", embedder=lambda _: [1.0])
+
+    class Web:
+        async def answer(self, *_args, **_kwargs):
+            nonlocal release
+            release = "second"
+            return AnswerBundle(markdown="公开的合成答案", sources=SAFE_SOURCES,
+                                claims=[{"status": "generated"}], terminal_reason="AI_GENERATED")
+
+    runner = EvidenceAwareRunner(None, Web(), semantic_cache=cache)
+    result = asyncio.run(runner.run(request(mode="web")))
+    assert result.markdown == "公开的合成答案"
+    assert cache.lookup(QUESTION, "production") is None

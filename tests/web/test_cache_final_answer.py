@@ -60,8 +60,9 @@ def test_default_kind_is_local(tmp_path) -> None:
     assert cache.lookup(Q, "demo")["kind"] == "local"
 
 
-def test_legacy_table_gets_kind_and_limitations_columns(tmp_path) -> None:
-    """老库（没有 kind/limitations 列）必须能自动迁移，且旧条目按 local 处理。"""
+def test_legacy_table_gets_kind_and_limitations_columns(tmp_path, monkeypatch) -> None:
+    """未发布知识版本时，老表迁移后旧条目仍按 local 处理。"""
+    monkeypatch.setattr("xiaowo_web.knowledge.semantic_cache.current_kb_release_id", lambda: "")
     path = tmp_path / "legacy.db"
     conn = sqlite3.connect(path)
     conn.executescript(

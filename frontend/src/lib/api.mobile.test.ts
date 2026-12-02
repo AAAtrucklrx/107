@@ -164,3 +164,19 @@ test('legacy credentials still expire when school authentication expires', async
   await expect(apiGet('/academic/overview')).rejects.toMatchObject({ status: 401 });
   expect(mobile.clear).toHaveBeenCalledOnce();
 });
+
+test("SSE waits through a 60-second idle period before timing out at 65 seconds", async () => {
+  vi.useFakeTimers();
+  let signal!: AbortSignal;
+  vi.stubGlobal("fetch", (_url: string, init: RequestInit) => {
+    signal = init.signal!;
+    return new Promise((_resolve, reject) => signal.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError"))));
+  });
+  const stream = expect(streamRunEvents("/chat/runs/test/events", {
+    signal: new AbortController().signal, onEvent: () => {},
+  })).rejects.toMatchObject({ code: "REQUEST_TIMEOUT" });
+  await vi.advanceTimersByTimeAsync(60000);
+  expect(signal.aborted).toBe(false);
+  await vi.advanceTimersByTimeAsync(5001);
+  await stream;
+});

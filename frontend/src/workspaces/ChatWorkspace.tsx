@@ -3,10 +3,12 @@ import { useWorkspaceDialog } from "./WorkspaceActivity";
 import { authEpoch } from "../lib/authEpoch";
 import { usePersonalData, PersonalSyncStatus } from "../data/PersonalDataProvider";
 import { HomeWelcome } from "../components/HomeWelcome";
+import { CopyButton } from "../components/CopyButton";
+import { RecentChatSidebar } from "../components/RecentChatSidebar";
 import { StructuredResult } from "../components/StructuredResult";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Tooltip from "@radix-ui/react-tooltip";
-import { AlertTriangle, ArrowDown, Bot, CalendarRange, Check, ChevronDown, Clipboard, Database, Globe2, History, Library, Menu, Plus, ChevronRight, MapPin, MessageSquarePlus, Moon, Pencil, RotateCcw, Search, Send, Sparkles, Square, Sun, ThumbsDown, ThumbsUp, Trash2, X, LogIn } from "lucide-react";
+import { AlertTriangle, ArrowDown, Bot, CalendarRange, Check, Clipboard, Database, Globe2, History, Library, Menu, Plus, ChevronRight, MessageSquarePlus, Moon, Pencil, RotateCcw, Search, Send, Sparkles, Square, Sun, ThumbsDown, ThumbsUp, Trash2, X, LogIn } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useAppearance } from "../appearance/AppearanceProvider";
@@ -43,8 +45,10 @@ import type {
   StructuredBlock,
 } from "../types";
 
-// 占位流式文案（与后端 manager 的 placeholder 段一致）：首段 answer.delta 到达时被替换
 const STREAM_PLACEHOLDER = "小蛙助手正在为你整理答案，请稍候…";
+const STOPPED_NOTICE = "已停止生成。";
+const CONTINUE_ANSWER = "请从刚才的回答截断处继续往下写";
+const PUBLIC_WEB_FOLLOW_UP = /^(?:错误|错了|不对|不正确|再查一次|再查一下|重新查一下|重新查|再核实一下|请再核实一下|具体呢|具体点|详细点|真的吗|确定吗)[。！？!?…]*$/u;
 
 const loadRenderedAnswer = () => import("../components/RenderedAnswer");
 const RenderedAnswer = lazy(() => loadRenderedAnswer().then((module) => ({ default: module.RenderedAnswer })));
@@ -68,15 +72,8 @@ const stageLabels: Record<string, string> = {
   evidence_check: "核验证据",
   answering: "组织回答",
   action: "处理中",
-  completed: "回答完成",
-  cancelled: "已停止",
+  缓存命中: "读取已存回答",
 };
-
-const pocketPrompts = [
-  { title: "今日课表", question: "请查询我今天的课表，并按时间列出课程和地点。", icon: CalendarRange },
-  { title: "找自习室", question: "帮我找一个适合自习的空教室。", icon: MapPin },
-  { title: "选课建议", question: "我想了解选课建议，可以从哪些方面考虑？", icon: Search },
-];
 
 const starterPromptIcons: Record<StarterPromptIcon, LucideIcon> = {
   calendar: CalendarRange,
@@ -109,8 +106,13 @@ function withStage(message: ChatMessage, stage: string, actionMessage?: string):
     ...message,
     stage,
     stages: message.stages?.includes(stage) ? message.stages : [...(message.stages ?? []), stage],
-    stageMessage: actionMessage ?? message.stageMessage ?? "",
+    stageMessage: actionMessage ?? (stage === message.stage ? message.stageMessage : ""),
   };
+}
+
+// The same table may be pushed more than once or reordered in the final payload.
+function tableKey(table: StructuredBlock): string {
+  return `${table.title}|${table.source_tool ?? ""}|${JSON.stringify(table.rows ?? [])}`;
 }
 
 interface TodayCourse {
@@ -349,32 +351,37 @@ function RetrievalControl({ value, disabled, webEnabled, onChange }: {
 }
 
 function StageStrip({ message }: { message: ChatMessage }) {
-  if (message.status === "completed") return null;
-  const stages = message.stages?.length ? message.stages : message.stage ? [message.stage] : [];
-  if (!stages.length) return null;
+  if (message.status === "cancelled") return <p className="answer-stopped" role="status">{STOPPED_NOTICE}</p>;
+  const current = message.stage;
+  if (message.status !== "streaming" || !current) return null;
   return (
-    <details className="stage-progress">
-      <summary><span role="status">{stageLabels[stages.at(-1) ?? ""] ?? "正在处理"}</span><ChevronDown size={14} aria-hidden="true" /></summary>
-      <div className="stage-strip">
-      {stages.map((stage, index) => {
-        const current = index === stages.length - 1;
-        const label = stageLabels[stage] ?? "正在处理";
-        const note = current ? message.stageMessage ?? "" : "";
-        return (
-          <span key={`${stage}-${index}`} className={current ? "stage-chip doing" : "stage-chip done"} title={note}>
-            {label}{note ? ` · ${note}` : ""}
-          </span>
-        );
-      })}
-      </div>
-    </details>
+    <ol className="answer-timeline" aria-label="回答进度">
+      {message.stages?.filter(stage => stage !== current).map(stage => (
+        <li key={stage}><Check size={12} aria-hidden="true" />{stageLabels[stage] ?? "处理请求"}</li>
+      ))}
+      <li aria-current="step">
+        <span className="answer-timeline__dot" aria-hidden="true" />
+        <span role="status" className="answer-timeline__status">
+          <strong>{stageLabels[current] ?? "正在处理"}</strong>
+          {message.stageMessage && <span>{message.stageMessage}</span>}
+        </span>
+      </li>
+    </ol>
   );
+}
+
+function answerBody(message: ChatMessage): string {
+  if (message.status === "cancelled" && [STREAM_PLACEHOLDER, STOPPED_NOTICE].includes(message.content)) return "";
+  return message.content;
 }
 
 // B1: 打字机渲染 — 流式期间逐块渐显 markdown, 完成后一次全显
 function TypewrittenAnswer({ message, onAsk }: { message: ChatMessage; onAsk?: (question: string) => void }) {
   const active = message.status === "streaming";
-  const full = message.content;
+  const full = answerBody(message);
+  const cards = useMemo(() => message.structured?.map(table => (
+    <StructuredResult key={tableKey(table)} table={table} onAsk={onAsk} />
+  )), [message.structured, onAsk]);
   const [shown, setShown] = useState(active ? 0 : full.length);
   useEffect(() => {
     if (!active) {
@@ -403,9 +410,7 @@ function TypewrittenAnswer({ message, onAsk }: { message: ChatMessage; onAsk?: (
         stages={active ? [] : message.stages ?? []}
       >
         {active && <span className="streaming-cursor" aria-label="正在生成" />}
-        {(message.structured ?? []).map((table, index) => (
-          <StructuredResult key={index} table={table} onAsk={onAsk} />
-        ))}
+        {cards}
       </RenderedAnswer>
     </>
   );
@@ -682,6 +687,25 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     setMessages((current) => current.map((message) => message.id === messageId ? updater(message) : message));
   }, []);
 
+  const failAnswer = useCallback((assistantId: string, reason: string, loginRequired: boolean,
+    conversationId: string | null, selectedMode: RetrievalMode) => {
+    setMessages(current => {
+      const next = current.map(message => {
+        if (message.id !== assistantId) return message;
+        const content = [STREAM_PLACEHOLDER, STOPPED_NOTICE].includes(message.content) ? "" : message.content;
+        if (content.trim() || message.sources?.length || message.structured?.length) {
+          return { ...message, content, status: "failed" as const, truncated: true, terminalReason: "STREAM_INTERRUPTED",
+            limitations: [...(message.limitations ?? []), reason] };
+        }
+        return { ...message, content: reason, status: loginRequired ? "login_required" as const : "failed" as const };
+      });
+      if (!authenticated && conversationId && next.some(item => item.id === assistantId && item.truncated)) {
+        void persistLocal(next, conversationId, selectedMode);
+      }
+      return next;
+    });
+  }, [authenticated, persistLocal]);
+
   const handleEvent = useCallback((event: SseEnvelope, assistantId: string, conversationId: string | null, selectedMode: RetrievalMode) => {
     const data = event.data as Record<string, unknown>;
     if (event.type === "stage.changed" || event.type === "run.created") {
@@ -699,9 +723,8 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
       updateAssistant(assistantId, (message) => {
         // 同一张卡服务端可能推两次（act 节点实时推 + run 结束重推），按内容指纹覆盖去重。
         // 键必须含内容指纹：只用 title|source_tool|行数 会把「内容不同但同形」的卡误删。
-        const key = (t: StructuredBlock) =>
-          `${t.title}|${t.source_tool ?? ""}|${JSON.stringify(t.rows ?? [])}`;
-        const existing = (message.structured ?? []).filter((t) => key(t) !== key(table));
+        const incomingKey = tableKey(table);
+        const existing = (message.structured ?? []).filter((t) => tableKey(t) !== incomingKey);
         return { ...message, structured: [...existing, table] };
       });
       return;
@@ -716,20 +739,15 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     // Legacy thought events contain model reasons, not observable query actions.
     if (event.type === "thought.step") return;
     if (event.type === "answer.delta") {
-      // compose 增量流式：正文 token 逐段拼接（占位文案被首段 delta 替换）
-      updateAssistant(assistantId, (message) => {
-        const prev = message.content === STREAM_PLACEHOLDER ? "" : message.content;
-        return { ...withStage(message, "answering"), content: prev + String(data.delta ?? "") };
-      });
+      updateAssistant(assistantId, (message) => ({
+        ...withStage(message, "answering"), content: message.content + String(data.delta ?? ""),
+      }));
       return;
     }
     if (event.type === "answer.segment") {
-      // 占位段与最终段均为替换语义：流式已拼出的内容由最终段/answer.completed 覆盖
-      const markdown = String(data.markdown ?? "");
-      updateAssistant(assistantId, (message) => ({
-        ...withStage(message, "answering"),
-        content: data.placeholder === true ? STREAM_PLACEHOLDER : (markdown || message.content),
-      }));
+      updateAssistant(assistantId, (message) => data.placeholder === true
+        ? { ...withStage(message, message.stage === "answering" ? "action" : message.stage ?? "queued"), content: "" }
+        : { ...withStage(message, "answering"), content: String(data.markdown ?? message.content) });
       return;
     }
     if (event.type === "answer.completed") {
@@ -746,7 +764,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
       setMessages((current) => {
         const next = current.map((message) => message.id === assistantId ? {
           ...withStage(message, "completed"),
-          content: finalText !== undefined ? finalText : (message.content === STREAM_PLACEHOLDER ? "本次未返回完整正文，请重试。" : message.content),
+          content: finalText ?? (message.content || "本次未返回完整正文，请重试。"),
           answerId: String(data.answer_id ?? ""),
           status: "completed" as const,
           sources: (data.sources as Source[] | undefined) ?? message.sources ?? [],
@@ -754,6 +772,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
           limitations: (data.limitations as string[] | undefined) ?? [],
           terminalReason: String(data.terminal_reason ?? "completed"),
           truncated: Boolean(data.truncated),
+          publicContinuation: typeof data.public_continuation === "string" ? data.public_continuation : undefined,
           structured: Array.isArray(data.structured) ? data.structured as StructuredBlock[] : message.structured,
         } : message);
         if (!authenticated && conversationId) void persistLocal(next, conversationId, selectedMode);
@@ -766,7 +785,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
       emitMascot("idle");
       activeRun.current = null;
       setBusy(false);
-      updateAssistant(assistantId, (message) => ({ ...withStage(message, "cancelled"), status: "cancelled", content: message.content || "已停止生成。" }));
+      updateAssistant(assistantId, (message) => ({ ...withStage(message, "cancelled"), status: "cancelled" }));
       return;
     }
     if (event.type === "run.failed") {
@@ -774,11 +793,11 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
       emitPetFeedback("error", assistantId);
       activeRun.current = null;
       setBusy(false);
-      updateAssistant(assistantId, (message) => ({ ...message, status: "failed", content: String(data.message ?? "回答失败，请重试。") }));
+      failAnswer(assistantId, String(data.message ?? "回答失败，请重试。"), false, conversationId, selectedMode);
     }
-  }, [authenticated, persistLocal, reloadHistory, updateAssistant]);
+  }, [authenticated, failAnswer, persistLocal, reloadHistory, updateAssistant]);
 
-  const submitQuestion = useCallback(async (question: string, selectedMode: RetrievalMode) => {
+  const submitQuestion = useCallback(async (question: string, selectedMode: RetrievalMode, historyEnd = messages.length, selectedAnswer?: ChatMessage) => {
     const clean = question.trim();
     if (!clean || busy) return;
     cancelHistoryDetail();
@@ -795,6 +814,14 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     setShowJumpToLatest(false);
     void loadRenderedAnswer();
     const localId = authenticated ? activeId : (activeId ?? randomId("local"));
+    const recent = messages.slice(0, historyEnd).reverse();
+    const previous = recent.find(item => item.role === "user");
+    const target = selectedAnswer ?? recent[0];
+    const continuation = (clean.includes(CONTINUE_ANSWER) || /^(?:请)?(?:继续|继续生成|继续写|接着写|往下写|续写)[。！？!?…]*$/u.test(clean))
+      && target?.role === "assistant" && (target.truncated || target.sources?.length) ? target : undefined;
+    const publicContext = selectedMode === "web" && !session.principal.authenticated && activeId
+      && PUBLIC_WEB_FOLLOW_UP.test(clean) && previous?.publicQuestionEligible === true
+      && [...previous.content].length <= 300 ? previous.content : undefined;
     if (!authenticated && !activeId) setActiveId(localId);
     const userMessage: ChatMessage = { id: randomId("user"), role: "user", content: clean, createdAt: nowIso(), mode: selectedMode, status: "completed" };
     const assistantId = randomId("assistant");
@@ -812,9 +839,16 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
           question: clean,
           mode: selectedMode,
           conversation_id: authenticated ? activeId : null,
+          previous_public_question: publicContext,
+          previous_public_continuation: !authenticated ? continuation?.publicContinuation : undefined,
+          continue_from_run_id: authenticated || !continuation?.publicContinuation ? continuation?.runId : undefined,
         }),
       });
       if (!current() || controller.signal.aborted) return;
+      if (!session.principal.authenticated && created.public_question_eligible === true) {
+        setMessages(current => current.map(message => message.id === userMessage.id
+          ? { ...message, publicQuestionEligible: true } : message));
+      }
       activeRun.current = created.run_id;
       if (authenticated && created.conversation_id) setActiveId(created.conversation_id);
       updateAssistant(assistantId, (message) => ({ ...message, runId: created.run_id, mode: created.requested_mode }));
@@ -855,13 +889,9 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
       const loginRequired = reason instanceof ApiClientError && reason.code === "AUTH_REQUIRED";
       emitMascot(loginRequired ? "idle" : "error", { message: loginRequired ? "连接学校账号后，我就能帮你查啦。" : "刚才没接上，再试一次吧。" });
       if (!loginRequired) emitPetFeedback("error", assistantId);
-      updateAssistant(assistantId, (item) => ({
-        ...item,
-        content: message,
-        status: loginRequired ? "login_required" : "failed",
-      }));
+      failAnswer(assistantId, message, loginRequired, localId, selectedMode);
     }
-  }, [activeId, authenticated, beforeChatSend, busy, cancelHistoryDetail, handleEvent, session.csrf_token, updateAssistant]);
+  }, [activeId, authenticated, beforeChatSend, busy, cancelHistoryDetail, failAnswer, handleEvent, messages, session.csrf_token, session.principal.authenticated, updateAssistant]);
 
   const selectConversation = useCallback(async (conversationId: string) => {
     if (busy) return;
@@ -929,7 +959,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
       streamController.current?.abort();
       setBusy(false);
       emitMascot("idle");
-      setMessages((current) => current.map((message) => message.status === "streaming" ? { ...withStage(message, "cancelled"), status: "cancelled", content: "已停止生成。" } : message));
+      setMessages((current) => current.map((message) => message.status === "streaming" ? { ...withStage(message, "cancelled"), status: "cancelled" } : message));
       return;
     }
     try {
@@ -956,12 +986,11 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
 
   // B4: 回答触顶截断 → 以续写指令发起新一轮(历史含原问答, LLM 从断处继续)
   const continueGenerating = useCallback((message: ChatMessage) => {
-    const original = lastUserQuestion(messages.indexOf(message));
     void submitQuestion(
-      `请从刚才的回答截断处继续往下写（不要重复已经写过的内容）：\n${original}`,
-      message.mode ?? "auto",
+      `${CONTINUE_ANSWER}（不要重复已经写过的内容）`,
+      message.mode ?? "auto", messages.length, message,
     );
-  }, [lastUserQuestion, messages, submitQuestion]);
+  }, [messages.length, submitQuestion]);
 
   // B5: 编辑已发问题重新生成(本地截断到该问题, 服务端同一会话追加新回答)
   const startEdit = useCallback((message: ChatMessage) => {
@@ -978,7 +1007,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     const index = messages.indexOf(message);
     if (index < 0) return;
     setMessages((current) => current.slice(0, index));
-    void submitQuestion(cleaned, mode);
+    void submitQuestion(cleaned, mode, index);
   }, [messages, mode, submitQuestion]);
 
   useEffect(() => {
@@ -1000,6 +1029,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     <>
 
     <section className="chat-workspace">
+      <RecentChatSidebar key={session.principal.id ?? "guest"} {...historyProps} busy={busy} composerRef={composerInput} />
       <div className="conversation-pane">
         {(messages.length > 0 || starterPromptsSuppressed) && <header className="conversation-header">
           <button className="icon-button" type="button" onClick={openHistory} aria-label="打开会话历史"><Menu size={18} /></button>
@@ -1011,17 +1041,14 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
           {messages.length === 0 ? (
             <div className="chat-empty">
               {session.principal.authenticated && <details className="today-inline-card" onToggle={(event) => setTodayPopupOpen(event.currentTarget.open)}><summary>今日安排</summary><TodayPopup open={active && todayPopupOpen} onClose={() => setTodayPopupOpen(false)} session={session} /></details>}
-              <HomeWelcome personal={!!session.capabilities.personal_academic} greeting={greetingParts().greet} name={session.jw_identity?.name || session.principal.profile?.name || (session.principal.authenticated ? "同学" : undefined)} date={greetingParts().date} />
-              {!starterPromptsSuppressed && (
-                <section className="starter-prompts" aria-labelledby="starter-prompts-title">
-                  <h2 id="starter-prompts-title" className="sr-only">常见问题</h2>
-                  <div className="pocket-shortcuts">
-                    {pocketPrompts.map((prompt) => <button key={prompt.title} type="button" onClick={() => selectStarterPrompt(prompt.question)}>
-                      <prompt.icon size={20} aria-hidden="true" /><span>{prompt.title}</span>
-                    </button>)}
-                  </div>
-                </section>
-              )}
+              <HomeWelcome
+                personal={session.capabilities.personal_academic}
+                greeting={greetingParts().greet}
+                name={session.jw_identity?.name || session.principal.profile?.name || (session.principal.authenticated ? "同学" : undefined)}
+                date={greetingParts().date}
+                showPrompts={!starterPromptsSuppressed}
+                onSelectPrompt={selectStarterPrompt}
+              />
               {conversations[0] && <section className="pocket-recent" aria-labelledby="pocket-recent-title">
                 <div className="pocket-recent__heading"><h2 id="pocket-recent-title">最近聊过</h2><button type="button" onClick={openHistory}>全部<ChevronRight size={14} /></button></div>
                 <button className="pocket-recent__item" type="button" onClick={() => historyProps.onSelect(conversations[0].conversation_id)}>
@@ -1030,37 +1057,41 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
               </section>}
             </div>
           ) : messages.map((message, index) => (
-            <article key={message.id} className={`message message--${message.role}`}>
+            <article key={message.id} className={`message message--${message.role}`} data-status={message.status}>
               <div className="message__identity">{message.role === "assistant" ? <>{style === "frog" ? <Sparkles size={15} aria-hidden="true" /> : <Bot size={15} />}小蛙助手</> : "你"}</div>
               <div className="message__body">
                 {message.role === "assistant" && <StageStrip message={message} />}
+                {message.status === "streaming" && !message.content && <p>{STREAM_PLACEHOLDER}</p>}
                 {message.role === "user" && (message.editing ? (
                   <UserMessageEditor message={message} onCancel={cancelEdit} onSave={saveEdit} />
                 ) : (
                   <div className="user-message">
                     {message.content && <div className="markdown-body"><p>{message.content}</p></div>}
-                    {!busy && (
-                      <button
-                        className="message-action message-edit-button"
-                        type="button"
-                        onClick={() => startEdit(message)}
-                        aria-label="编辑并重新生成"
-                        title="编辑并重新生成"
-                      >
-                        <Pencil size={13} />
-                      </button>
-                    )}
+                    <div className="user-message__actions">
+                      <CopyButton text={message.content} label="复制提问" className="message-action" />
+                      {!busy && (
+                        <button
+                          className="message-action message-edit-button"
+                          type="button"
+                          onClick={() => startEdit(message)}
+                          aria-label="编辑并重新生成"
+                          title="编辑并重新生成"
+                        >
+                          <Pencil size={13} />
+                        </button>
+                      )}
+                    </div>
                   </div>
                 ))}
-                {message.role === "assistant" && (message.content || !!message.sources?.length || !!message.structured?.length) && (
+                {message.role === "assistant" && (message.status === "completed" || message.content || !!message.sources?.length || !!message.structured?.length) && (
                   <Suspense fallback={<Skeleton label="正在呈现回答" lines={2} />}>
                     <TypewrittenAnswer message={message} onAsk={selectStarterPrompt} />
                   </Suspense>
                 )}
                 {message.role === "assistant" && message.truncated && message.status !== "streaming" && (
                   <div className="truncated-bar">
-                    <span>{message.terminalReason === "GENERATION_TIMEOUT_PARTIAL" ? "回答未完成，已保留部分内容。" : "回答较长，已生成到输出上限。"}</span>
-                    <button type="button" disabled={busy} onClick={() => void continueGenerating(message)}>继续生成</button>
+                    <span>回答未完成，已保留部分内容。</span>
+                    {message.terminalReason !== "STREAM_INTERRUPTED" && <button type="button" disabled={busy} onClick={() => void continueGenerating(message)}>继续生成</button>}
                   </div>
                 )}
                 {message.status === "failed" && <div className="message-failure"><AlertTriangle size={15} />本次回答未完成</div>}
@@ -1076,9 +1107,9 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
                 )}
                 {message.role === "assistant" && message.status !== "streaming" && (
                   <div className="message-actions">
-                    <button className="message-action" type="button" onClick={() => void navigator.clipboard.writeText(message.content)} aria-label="复制回答"><Clipboard size={15} /></button>
-                    <button className="message-action" type="button" disabled={busy} onClick={() => void submitQuestion(lastUserQuestion(index), message.mode ?? "auto")} aria-label="按原模式重试"><RotateCcw size={15} /></button>
-                    {!(/(?:我的|本人|我这|我还|我已).*(?:成绩|课表|学时|五育|学业|待参与|培养方案)|(?:query_grade|query_schedule|get_my_young)/.test(lastUserQuestion(index) + " " + (message.structured ?? []).map(block => block.source_tool).join(" "))) && <button className="message-action message-action--web" type="button" disabled={busy || !config.features.web_search} title="使用公开资料联网核实" onClick={() => void submitQuestion(lastUserQuestion(index), "web")} aria-label="联网核实"><Globe2 size={15} /></button>}
+                    {answerBody(message) && <CopyButton text={message.content} label="复制回答" className="message-action" />}
+                    <button className="message-action" type="button" disabled={busy} onClick={() => void submitQuestion(lastUserQuestion(index), message.mode ?? "auto", index - 1)} aria-label="按原模式重试"><RotateCcw size={15} /></button>
+                    {!(/(?:我的|本人|我这|我还|我已).*(?:成绩|课表|学时|五育|学业|待参与|培养方案)|(?:query_grade|query_schedule|get_my_young)/.test(lastUserQuestion(index) + " " + (message.structured ?? []).map(block => block.source_tool).join(" "))) && <button className="message-action message-action--web" type="button" disabled={busy || !config.features.web_search} title="使用公开资料联网核实" onClick={() => void submitQuestion(lastUserQuestion(index), "web", index - 1)} aria-label="联网核实"><Globe2 size={15} /></button>}
                     <FeedbackDialog message={message} csrfToken={session.csrf_token} initialCategory="helpful" />
                     <FeedbackDialog message={message} csrfToken={session.csrf_token} initialCategory="incorrect" />
                   </div>

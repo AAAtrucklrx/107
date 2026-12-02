@@ -50,11 +50,42 @@ def test_same_page_found_by_two_searches_has_one_source_and_citation():
         runner.close()
 
 
+def test_web_cards_keep_cited_provenance_when_tools_and_repeated_searches_share_urls():
+    notice = {"title": "办事入口", "source_url": "https://www.ustc.edu.cn/notice"}
+    page = {"source_id": "web-campus", "title": "开放安排", "display_url": notice["source_url"],
+            "citation_marker": "【W1】", "level": "official_primary", "excerpt_kind": "web_page",
+            "excerpt": "周一开放。"}
+    snippet = {"source_id": "web-guide", "title": "参观攻略", "display_url": "https://example.org/guide",
+               "citation_marker": "【W2】", "level": "third_party", "excerpt_kind": "search_snippet",
+               "excerpt": "参观前需预约。"}
+    link = {**snippet, "citation_marker": "【W3】", "excerpt_kind": "link_only"}
+    del link["excerpt"]
+    runner = LegacyQaRunner(lambda *a, **kw: {
+        "answer": "先预约【W2】【W3】，周一开放【W1】。", "unified": True, "web_sources": [page, snippet, link],
+        "tool_results": [{"tool": "search_campus_notices", "status": "done", "result": {"results": [notice]}},
+                         {"tool": "search_web", "status": "done", "result": {"outcome": "ok", "sources": [page, snippet]}},
+                         {"tool": "search_web", "status": "done", "result": {"outcome": "partial", "sources": [link]}}],
+    })
+    try:
+        bundle = asyncio.run(runner.run(_request()))
+    finally:
+        runner.close()
+    assert bundle.markdown == "先预约[2]，周一开放[1]。"
+    assert [s["citation"] for s in bundle.sources] == [1, 2]
+    for card, cited in zip(bundle.sources, [page, snippet], strict=True):
+        for key in ("citation_marker", "title", "display_url", "excerpt_kind", "level", "excerpt"):
+            assert card[key] == cited[key]
+    assert [(s["source_id"], s["citation"]) for s in bundle.sources] == [
+        (e["source_id"], e["citation"]) for e in bundle.claims[0]["evidence"]
+    ]
+    assert bundle.ingestion_snippets[snippet["display_url"]]["content"] == snippet["excerpt"]
+
+
 def test_campus_notice_and_cited_faq_share_one_source_card():
     url = "https://www.ustc.edu.cn/news/1"
     notice = {"title": "官方通知", "source_url": url, "summary": "通知正文"}
     candidate = {"id": "notice:1", "title": "官方通知", "source": url,
-                 "content": "通知正文", "citation_marker": "【K1】"}
+                 "content": "通知正文" * 211, "citation_marker": "【K1】"}
     runner = LegacyQaRunner(lambda *a, **kw: {
         "answer": "通知内容【K1】", "unified": True, "candidates_found": True,
         "candidates": [candidate], "tool_results": [{
@@ -68,7 +99,8 @@ def test_campus_notice_and_cited_faq_share_one_source_card():
         runner.close()
     assert result.markdown == "通知内容[1]"
     assert [source["display_url"] for source in result.sources] == [url]
-    assert result.sources[0]["excerpt"] == "通知正文"
+    assert result.sources[0]["excerpt"] == candidate["content"][:800]
+    assert result.sources[0]["excerpt_truncated"] is True
     assert all(row["source_id"] == result.sources[0]["source_id"] for row in result.claims[0]["evidence"])
 
 
@@ -123,7 +155,11 @@ def test_campus_faculty_sources_prioritize_names_and_urls_across_tool_calls():
     assert [row["display_url"] for row in result.sources[:3]] == [name_only["faculty_url"], directory, url]
 
 
-def test_campus_faculty_sources_keep_mentioned_platform_after_five_scholars():
+@pytest.mark.parametrize(("group", "name_field", "platform_metadata"), [
+    ("org_units", "canonical_name", {"unit_type": "research_center"}),
+    ("labs", "name", {"leader_name": "合成导师"}),
+])
+def test_campus_faculty_sources_keep_mentioned_platform_after_five_scholars(group, name_field, platform_metadata):
     from xiaowo_web.chat.runner import _tool_records
 
     scholars = [
@@ -131,8 +167,8 @@ def test_campus_faculty_sources_keep_mentioned_platform_after_five_scholars():
         for i in range(1, 7)
     ]
     platform = {
-        "canonical_name": "语音及语言信息处理国家工程研究中心",
-        "unit_type": "research_center",
+        name_field: "语音及语言信息处理国家工程研究中心",
+        **platform_metadata,
         "source_url": "https://nelslip.ustc.edu.cn/",
     }
     other_platform = {
@@ -140,14 +176,17 @@ def test_campus_faculty_sources_keep_mentioned_platform_after_five_scholars():
         "unit_type": "research_center",
         "source_url": "https://www.ustc.edu.cn/unrelated",
     }
-    answer = "、".join(row["name_zh"] for row in scholars) + "。科研平台：" + platform["canonical_name"]
+    answer = "、".join(row["name_zh"] for row in scholars) + "、导师7。科研平台：" + platform[name_field]
     records = _tool_records([
-        {"tool": "query_faculty_and_org", "status": "done", "result": {"scholars": scholars}},
-        {"tool": "query_faculty_and_org", "status": "done", "result": {"org_units": [other_platform, platform]}},
+        {"tool": "query_faculty_and_org", "status": "done", "result": {"scholars": scholars, "org_units": [other_platform]}},
+        {"tool": "query_faculty_and_org", "status": "done", "result": {
+            group: [platform, platform], "scholars": [{"name_zh": "导师7", "faculty_url": platform["source_url"]}],
+        }},
     ], answer)
     assert [source["display_url"] for source, _ in records] == [
         *(row["faculty_url"] for row in scholars[:4]), platform["source_url"],
     ]
+    assert records[-1][0]["title"] == platform[name_field]
 
 
 def test_cancel_await_sets_worker_event():
@@ -183,7 +222,7 @@ def test_public_search_is_one_retrieval_without_rewriter_or_answer(tmp_path):
     assert result["sources"][0]["excerpt"] == "公开摘要"
 
 
-def test_node_results_without_snippets_fetch_at_most_three_safe_pages(tmp_path):
+def test_node_results_without_snippets_fetch_at_most_four_safe_pages(tmp_path):
     from tests.web.test_evidence_pipeline import _page
     from xiaowo_web.evidence.url_security import UrlGuard
     urls = [f"https://www.ustc.edu.cn/news/{i}" for i in range(5)]
@@ -192,9 +231,9 @@ def test_node_results_without_snippets_fetch_at_most_three_safe_pages(tmp_path):
     pipeline = EvidencePipeline(make_settings(tmp_path), search, crawler, extractor=None,
                                 url_guard=UrlGuard(lambda *_: ["8.8.8.8"]))
     result = asyncio.run(pipeline.retrieve("科大通知"))
-    assert len(crawler.crawled) == 3 and search.queries == ["科大通知"]
+    assert len(crawler.crawled) == 4 and search.queries == ["科大通知"]
     assert len(result["sources"]) == 5 and result["outcome"] == "partial"
-    assert sum(s["excerpt_kind"] == "web_page" for s in result["sources"]) == 3
+    assert sum(s["excerpt_kind"] == "web_page" for s in result["sources"]) == 4
     assert all("官网正文" in s["excerpt"] for s in result["sources"] if s.get("excerpt"))
 
 
@@ -247,3 +286,139 @@ def test_unrelated_public_question_never_exports_old_private_history():
         assert seen == ["科大最近公开的通知"]
     finally:
         runner.close()
+
+
+def test_only_current_user_can_select_the_campus_document_for_inspection():
+    target = "https://www.teach.ustc.edu.cn/notice/notice-info/20582.html"
+    seen = []
+
+    class Pipeline:
+        async def retrieve(self, query, *, requested_url=None):
+            seen.append((query, requested_url))
+            return {"outcome": "empty", "sources": []}
+
+    def graph(question, *, public_search, **kwargs):
+        public_search("科大奖项")
+        return {"answer": "查阅结果。"}
+
+    runner = LegacyQaRunner(graph, public_pipeline=Pipeline())
+    try:
+        asyncio.run(runner.run(replace(_request(), question=f"请核对名单 {target} 。", effective_mode="auto")))
+        asyncio.run(runner.run(replace(_request(), question="另一份通知", effective_mode="auto",
+                                       chat_history=[{"role": "assistant", "content": target}])))
+    finally:
+        runner.close()
+    assert seen == [("科大奖项", target), ("科大奖项", None)]
+
+
+@pytest.mark.parametrize("url", [
+    "https://fixture-user:fixture-value@www.ustc.edu.cn/notice",
+    "https://www.ustc.edu.cn/notice?realname=fixture-value",
+    "https://www.ustc.edu.cn/notice?%75id=fixture-value",
+    "https://www.ustc.edu.cn/notice#fixture-value",
+])
+def test_public_search_never_sends_private_parts_of_a_literal_link(tmp_path, url):
+    from xiaowo_web.evidence.url_security import UrlGuard
+
+    search = FakeSearch([])
+    pipeline = EvidencePipeline(make_settings(tmp_path), search, FakeCrawler({}), extractor=None,
+                                url_guard=UrlGuard(lambda *_: ["8.8.8.8"]))
+    def graph(question, *, public_search, **kwargs):
+        public_search(question)
+        public_search("校园通知 fixture-value")
+        return {"answer": "查阅结果。"}
+
+    runner = LegacyQaRunner(graph, public_pipeline=pipeline)
+    try:
+        asyncio.run(runner.run(replace(_request(), question=f"核对校园通知 {url}", effective_mode="auto")))
+    finally:
+        runner.close()
+    assert all("fixture-" not in query and "https://" not in query for query in search.queries)
+    assert search.queries and all("校园通知" in query for query in search.queries)
+
+
+def test_model_generated_url_is_removed_before_search_without_a_current_requested_url(tmp_path):
+    search = FakeSearch([])
+    pipeline = EvidencePipeline(make_settings(tmp_path), search, FakeCrawler({}), extractor=None)
+
+    def graph(question, *, public_search, **kwargs):
+        public_search("核对奖项 https://www.ustc.edu.cn/notice?realname=fixture-value")
+        return {"answer": "查阅结果。"}
+
+    runner = LegacyQaRunner(graph, public_pipeline=pipeline)
+    try:
+        asyncio.run(runner.run(replace(_request(), question="核对奖项", effective_mode="auto")))
+    finally:
+        runner.close()
+    assert search.queries == ["核对奖项"]
+
+
+def test_old_link_parameter_cannot_reappear_as_an_unlabelled_search_term(tmp_path):
+    search = FakeSearch([])
+    pipeline = EvidencePipeline(make_settings(tmp_path), search, FakeCrawler({}), extractor=None)
+    def graph(question, *, public_search, **kwargs):
+        public_search("下周的公开通知 fixture-value")
+        return {"answer": "查阅结果。"}
+    runner = LegacyQaRunner(graph, public_pipeline=pipeline)
+    try:
+        asyncio.run(runner.run(replace(_request(), question="下周的公开通知", effective_mode="auto",
+                                      chat_history=[{"role": "user", "content": "https://www.ustc.edu.cn/notice?realname=fixture-value"}])))
+    finally:
+        runner.close()
+    assert search.queries == ["下周的公开通知"]
+
+
+_PAGE_PDF = "https://www.teach.ustc.edu.cn/docs/report.pdf"
+
+
+@pytest.mark.parametrize("question, history, expected", [
+    (f"请核查 {_PAGE_PDF} 。第13页办学条件表中的体育馆面积是多少？", [], 13),
+    (f"查看 PDF 文件第 13 页。链接是 {_PAGE_PDF}", [], 13),
+    (f"{_PAGE_PDF}。请根据第13页的表头和第13页的目标行回答", [], 13),
+    (f"请按物理第十三页，而非印刷页码查阅 {_PAGE_PDF}", [], 13),
+    (f"请看 {_PAGE_PDF} 的 physical page 13", [], 13),
+    (f"请核查 {_PAGE_PDF} 大约在PDF文件第13页", [], None),
+    (f"请核查 {_PAGE_PDF} PDF第13页（指印刷页码）", [], None),
+    (f"请核查 {_PAGE_PDF} 第13页左右的表", [], None),
+    (f"请核查 {_PAGE_PDF} 约第13页的表", [], None),
+    (f"请核查 {_PAGE_PDF} 第12页到14页的表", [], None),
+    (f"请核查 {_PAGE_PDF} 第12页与14页的表", [], None),
+    (f"核对 {_PAGE_PDF} 物理第13页、印刷页码10的表", [], None),
+    (f"核对 {_PAGE_PDF} 物理页码：13 的表", [], 13),
+    (f"请核查 {_PAGE_PDF} 第12页和第13页", [], None),
+    (f"请核查 {_PAGE_PDF} 印刷页码第13页", [], None),
+    (f"请核查 {_PAGE_PDF} 第13页（指页脚印刷页码）", [], None),
+    (f"这两个文件 {_PAGE_PDF} 及 https://www.ustc.edu.cn/second.pdf 的第13页", [], None),
+    ("请核查报告第13页", [{"role": "user", "content": _PAGE_PDF}], None),
+    (f"请核查这个 PDF {_PAGE_PDF}", [{"role": "user", "content": "请看第13页"}], None),
+    (f"请核查这个 PDF {_PAGE_PDF}。第13页", [{"role": "assistant", "content": "我的成绩是87分"}], None),
+    ("请核查 https://www.ustc.edu.cn/report.html 第13页", [], None),
+    ("请核查 https://www.ustc.edu.cn/account/report.pdf 第13页", [], None),
+    ("请核查 https://www.ustc.edu.cn/report.pdf?uid=fixture-value 第13页", [], None),
+    ("请核查 https://example.org/report.pdf 第13页", [], None),
+])
+def test_physical_pdf_page_is_bound_to_an_explicit_public_document(question, history, expected):
+    calls = []
+    class Pipeline:
+        async def retrieve(self, query, **kwargs):
+            calls.append((query, kwargs))
+            return {"outcome": "empty", "sources": []}
+
+    def graph(question, *, public_search, **kwargs):
+        # The model narrows the query and omits the physical page.
+        public_search("办学条件表 体育馆面积")
+        return {"answer": "查阅结果。"}
+
+    runner = LegacyQaRunner(graph, public_pipeline=Pipeline())
+    try:
+        asyncio.run(runner.run(replace(_request(), question=question, effective_mode="auto",
+                                      chat_history=history)))
+    finally:
+        runner.close()
+    assert len(calls) == 1
+    query, options = calls[0]
+    assert "fixture-value" not in query
+    assert options.get("requested_page") == expected
+    if expected is not None:
+        assert options["requested_url"] == _PAGE_PDF
+        assert query == "办学条件表 体育馆面积"

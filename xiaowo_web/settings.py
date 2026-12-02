@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ipaddress
+import math
 import os
 from dataclasses import dataclass
 from enum import StrEnum
@@ -171,8 +172,8 @@ class WebSettings:
     run_event_retention_seconds: int = 60 * 60
     search_timeout_seconds: float = 4.0
     evidence_timeout_seconds: float = 12.0
-    generation_timeout_seconds: float = 18.0
-    run_timeout_seconds: float = 20.0
+    generation_timeout_seconds: float = 120.0
+    run_timeout_seconds: float = 150.0
     event_wait_timeout_seconds: float = 1.0
     job_done_retention_seconds: int = 7 * 24 * 60 * 60
     job_dead_retention_seconds: int = 90 * 24 * 60 * 60
@@ -292,8 +293,8 @@ class WebSettings:
                 local_relevance_min=float(source.get("XIAOWO_LOCAL_RELEVANCE_MIN", "0.60")),
                 search_timeout_seconds=float(source.get("XIAOWO_SEARCH_TIMEOUT_SECONDS", "4.0")),
                 evidence_timeout_seconds=float(source.get("XIAOWO_EVIDENCE_TIMEOUT_SECONDS", "12.0")),
-                generation_timeout_seconds=float(source.get("XIAOWO_GENERATION_TIMEOUT_SECONDS", "18.0")),
-                run_timeout_seconds=float(source.get("XIAOWO_RUN_TIMEOUT_SECONDS", "20.0")),
+                generation_timeout_seconds=float(source.get("XIAOWO_GENERATION_TIMEOUT_SECONDS", "120.0")),
+                run_timeout_seconds=float(source.get("XIAOWO_RUN_TIMEOUT_SECONDS", "150.0")),
                 run_event_retention_seconds=int(source.get(
                     "XIAOWO_RUN_EVENT_RETENTION_SECONDS", str(60 * 60),
                 )),
@@ -392,6 +393,10 @@ class WebSettings:
             raise SettingsError("XIAOWO_MAX_CONCURRENT_RUNS 必须在 1 到 500 之间")
         if self.max_queued_runs < 0 or self.max_queued_runs > 1000:
             raise SettingsError("XIAOWO_MAX_QUEUED_RUNS 必须在 0 到 1000 之间")
+        for name, seconds in (("XIAOWO_GENERATION_TIMEOUT_SECONDS", self.generation_timeout_seconds),
+                              ("XIAOWO_RUN_TIMEOUT_SECONDS", self.run_timeout_seconds)):
+            if not math.isfinite(seconds) or seconds <= 0:
+                raise SettingsError(f"{name} 必须为有限正数")
         if self.evidence_extractor_probe_timeout_seconds <= 0 or self.evidence_extractor_probe_timeout_seconds > 30:
             raise SettingsError("XIAOWO_EVIDENCE_EXTRACTOR_PROBE_TIMEOUT_SECONDS 必须在 (0, 30] 范围内")
         if self.run_event_retention_seconds < 5 * 60 or self.run_event_retention_seconds > 7 * 24 * 60 * 60:

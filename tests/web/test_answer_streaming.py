@@ -242,3 +242,23 @@ def test_generation_timeout_without_streamed_text_fails_whole_run(tmp_path) -> N
 
     assert events[-1]["type"] == "run.failed"
     assert events[-1]["data"]["code"] == "UPSTREAM_TIMEOUT"
+
+
+def test_generation_deadline_keeps_citations_for_already_streamed_evidence(tmp_path):
+    from xiaowo_web.chat.runner import LegacyQaRunner
+
+    def generate(question, action_sink, cancel_event, **kwargs):
+        page = {"source_id": "public-weather", "display_url": "https://weather.cma.cn/",
+                "title": "合肥天气", "citation_marker": "【W4】", "excerpt": "多云"}
+        action_sink("answer_evidence", {"knowledge": [], "web": [page], "fresh_web": [page]})
+        action_sink("answer_delta", {"delta": "合肥预报多云【W4】。"})
+        cancel_event.wait(3)
+        return {}
+
+    settings = make_settings(tmp_path, extra={"XIAOWO_GENERATION_TIMEOUT_SECONDS": "0.5"})
+    events = _run_events(create_app(settings, runner=LegacyQaRunner(generate)), "流式公开证据")
+    completed = events[-1]["data"]
+    assert completed["truncated"] and completed["terminal_reason"] == "GENERATION_TIMEOUT_PARTIAL"
+    assert completed["markdown"] == "合肥预报多云[1]。"
+    assert [s["source_id"] for s in completed["sources"]] == ["public-weather"]
+    assert all("answer_evidence" not in str(e["data"]) for e in events)

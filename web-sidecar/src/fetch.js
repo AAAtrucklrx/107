@@ -1,19 +1,21 @@
 import { FetchError, throwIfAborted } from './fetch-error.js';
-import { requestPublic, parsePublicUrl } from './network.js';
+import { requestPublic, parsePublicUrl, parseRedirectUrl } from './network.js';
 import { createRobotsPolicy } from './robots.js';
-import { readBounded, decodeBody } from './bounded-body.js';
+import { readBounded, decodeBody, boundUtf8 } from './bounded-body.js';
 import { runContentTask } from './content-task.js';
+
+export const MAX_BYTES = 5_000_000;
 
 const REDIRECTS = new Set([301,302,303,307,308]);
 
 export function createFetcher({request = requestPublic} = {}) {
   return async function fetchPage(input, {signal} = {}) {
     const start = performance.now();
-    const maxBytes = input?.maxBytes ?? 2_000_000;
+    const maxBytes = input?.maxBytes ?? MAX_BYTES;
     const timeoutMs = input?.timeoutMs ?? 20_000;
-    if (!Number.isInteger(maxBytes) || maxBytes < 1 || maxBytes > 2_000_000 ||
+    if (!Number.isInteger(maxBytes) || maxBytes < 1 || maxBytes > MAX_BYTES ||
         !Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 20_000) throw new FetchError('WEB_INVALID_ARGUMENT');
-    const initial = parsePublicUrl(input?.url);
+    let current = parsePublicUrl(input?.url);
     throwIfAborted(signal);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(new FetchError('WEB_FETCH_TIMEOUT')), timeoutMs);
@@ -22,7 +24,6 @@ export function createFetcher({request = requestPublic} = {}) {
     if (signal?.aborted) abort();
     const totalSignal = controller.signal;
     const robots = createRobotsPolicy(request, totalSignal);
-    let current = initial;
     try {
       for (let redirects = 0; redirects <= 3; redirects++) {
         await robots(current);
@@ -33,20 +34,18 @@ export function createFetcher({request = requestPublic} = {}) {
           if (REDIRECTS.has(response.status)) {
             const location = response.headers.get('location');
             if (redirects === 3 || !location) throw new FetchError('WEB_REDIRECT_BLOCKED');
-            let next;
-            try { next = parsePublicUrl(new URL(location, current).href); }
+            try { current = parseRedirectUrl(location, current); }
             catch { throw new FetchError('WEB_REDIRECT_BLOCKED'); }
-            if (next.origin !== initial.origin) throw new FetchError('WEB_REDIRECT_BLOCKED');
-            current = next; continue;
+            continue;
           }
           const contentType = response.headers.get('content-type') ?? '';
           const mime = contentType.split(';')[0].trim().toLowerCase();
           if (!['text/html','text/plain'].includes(mime)) throw new FetchError('WEB_UNSUPPORTED_CONTENT_TYPE');
           const body = await readBounded(response, maxBytes, totalSignal);
-          const decoded = decodeBody(body.body, contentType);
+          const decoded = decodeBody(body.body, contentType, {truncated:body.truncated});
           const converted = mime === 'text/html'
-            ? await runContentTask({kind:'markdown', html:decoded, maxChars:maxBytes, url:current.href}, {signal:totalSignal})
-            : {markdown:decoded, title:'', truncated:false};
+            ? await runContentTask({kind:'markdown', html:decoded, maxBytes, url:current.href}, {signal:totalSignal})
+            : {...boundUtf8(decoded, maxBytes), title:''};
           throwIfAborted(totalSignal);
           return {
             url:input.url, finalUrl:current.href, status:response.status, contentType, title:converted.title,

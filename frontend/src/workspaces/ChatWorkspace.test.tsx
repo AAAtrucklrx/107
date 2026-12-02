@@ -120,6 +120,43 @@ test("chat renders verified complete segments, citations, and saves anonymous hi
   expect(putLocalConversation).toHaveBeenCalledTimes(1);
 });
 
+test("anonymous web verification sends only the preceding eligible public question from this conversation", async () => {
+  const topic = "中科大中区有哪些食堂";
+  vi.mocked(apiMutation).mockResolvedValueOnce({
+    run_id: "first", events_url: "/first/events", requested_mode: "auto", public_question_eligible: true,
+  });
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} seededQuestion={topic} /></Tooltip.Provider>);
+  const user = userEvent.setup();
+  const send = () => user.click(screen.getByRole("button", { name: "发送" }));
+  const ask = async (text: string) => {
+    await user.type(screen.getByRole("textbox", { name: "向小蛙助手提问" }), text);
+    await send();
+  };
+  const body = () => JSON.parse(String(vi.mocked(apiMutation).mock.lastCall?.[2]?.body));
+  await send();
+  await ask("错误");
+  expect(body()).not.toHaveProperty("previous_public_question");
+  vi.mocked(apiMutation).mockResolvedValueOnce({
+    run_id: "again", events_url: "/again/events", requested_mode: "web", public_question_eligible: true,
+  });
+  await user.click(screen.getAllByRole("button", { name: "联网核实" }).at(-1)!);
+  expect(body()).toEqual({ question: "错误", mode: "web", conversation_id: null, previous_public_question: topic });
+  await ask("巴黎天气");
+  await user.click(screen.getAllByRole("button", { name: "联网核实" }).at(-1)!);
+  expect(body()).toEqual({ question: "巴黎天气", mode: "web", conversation_id: null });
+
+  // A private question intervenes. The older eligible topic must not be reused.
+  await ask("我的成绩是多少");
+  await ask("具体呢");
+  await user.click(screen.getAllByRole("button", { name: "联网核实" }).at(-1)!);
+  expect(body()).toEqual({ question: "具体呢", mode: "web", conversation_id: null });
+
+  await user.click(screen.getByRole("button", { name: "新建对话" }));
+  await ask("错误");
+  await user.click(screen.getByRole("button", { name: "联网核实" }));
+  expect(body()).toEqual({ question: "错误", mode: "web", conversation_id: null });
+});
+
 test("completed answers combine sources and limitations without exposing thought reasons", async () => {
   vi.mocked(streamRunEvents).mockImplementationOnce(async (_path, options) => {
     options.onEvent({ id: 1, run_id: "run-fixture", type: "thought.step", at: "now", data: { round: 1, decision: "call_tool", reason: "PRIVATE_REASON_MUST_NOT_RENDER" } });
@@ -156,6 +193,98 @@ test("request boundaries emit pet feedback but streaming tokens and stages do no
   } finally { window.removeEventListener(PET_FEEDBACK_EVENT, record); }
 });
 
+test("live progress follows the current backend step and folds into evidence after the table arrives", async () => {
+  let publish!: (event: SseEnvelope) => void;
+  let finish!: () => void;
+  vi.mocked(streamRunEvents).mockImplementationOnce((_path, options) => {
+    publish = options.onEvent;
+    return new Promise<void>(resolve => { finish = resolve; });
+  });
+  let id = 0;
+  const emit = (type: string, data: SseEnvelope["data"]) =>
+    publish({ id: ++id, run_id: "run-fixture", at: "now", type, data });
+  const user = userEvent.setup();
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} seededQuestion="查通知" /></Tooltip.Provider>);
+  await user.click(screen.getByRole("button", { name: "发送" }));
+  await waitFor(() => expect(publish).toBeTypeOf("function"));
+  act(() => {
+    emit("stage.changed", { stage: "local_retrieval", message: "正在检索教务处通知" });
+    emit("answer.segment", { placeholder: true });
+  });
+  const timeline = screen.getByRole("list", { name: "回答进度" });
+  expect(within(timeline).getByRole("status")).toHaveTextContent("检索本地资料");
+  expect(within(timeline).getByText("正在检索教务处通知")).toBeVisible();
+  act(() => {
+    emit("stage.changed", { stage: "action", message: "正在查询校历" });
+    emit("stage.changed", { stage: "evidence_check", message: "正在核对时间" });
+    emit("stage.changed", { stage: "action", message: "正在读取教务处原文" });
+    emit("data.table", { title: "校历安排", columns: ["事项"], rows: [["报到"]] });
+  });
+  expect(within(timeline).getByRole("status")).toHaveTextContent("正在读取教务处原文");
+  expect(within(timeline).getByText("核验证据")).toBeVisible();
+  const table = await screen.findByRole("region", { name: "校历安排" });
+  await act(async () => {
+    emit("answer.completed", { markdown: "已查到安排。" });
+    finish();
+  });
+  expect(screen.queryByRole("list", { name: "回答进度" })).not.toBeInTheDocument();
+  expect(screen.getByRole("region", { name: "校历安排" })).toBe(table);
+  await user.click(screen.getByRole("button", { name: /查询过程与来源/ }));
+  expect(screen.getByText("证据检查")).toBeVisible();
+});
+
+test("the user bubble and answer toolbar copy the corresponding message", async () => {
+  const user = userEvent.setup();
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} seededQuestion="公开校历是什么？" /></Tooltip.Provider>);
+  await user.click(screen.getByRole("button", { name: "发送" }));
+  await user.click(await screen.findByRole("button", { name: "复制提问" }));
+  expect(await navigator.clipboard.readText()).toBe("公开校历是什么？");
+  await user.click(await screen.findByRole("button", { name: "复制回答" }));
+  expect(await navigator.clipboard.readText()).toBe("已核验的完整回答。[1]");
+});
+
+test("a completed run with only a limitation still exposes its evidence disclosure", async () => {
+  vi.mocked(streamRunEvents).mockImplementationOnce(async (_path, options) => {
+    options.onEvent({ id: 1, run_id: "run-fixture", at: "now", type: "answer.completed",
+      data: { markdown: "", limitations: ["教务处原文暂不可用。"] } });
+  });
+  const user = userEvent.setup();
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} seededQuestion="查原文" /></Tooltip.Provider>);
+  await user.click(screen.getByRole("button", { name: "发送" }));
+  await user.click(await screen.findByRole("button", { name: /查询过程与来源/ }));
+  expect(screen.getByText("教务处原文暂不可用。")).toBeVisible();
+});
+
+test.each(["server", "local"])("a %s stop replaces the live timeline with a stopped notice", async (origin) => {
+  let cancel!: () => void;
+  vi.mocked(streamRunEvents).mockImplementationOnce(async (_path, options) => {
+    const data = origin === "server" ? { delta: "已收到的部分回答" } : { placeholder: true };
+    options.onEvent({ id: 1, run_id: "run-fixture", at: "now", type: origin === "server" ? "answer.delta" : "answer.segment", data });
+    await new Promise<void>(resolve => {
+      options.signal.addEventListener("abort", () => resolve(), { once: true });
+      cancel = () => {
+        options.onEvent({ id: 2, run_id: "run-fixture", at: "now", type: "run.cancelled", data: {} });
+        resolve();
+      };
+    });
+  });
+  const user = userEvent.setup();
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} seededQuestion="校历" /></Tooltip.Provider>);
+  await user.click(screen.getByRole("button", { name: "发送" }));
+  if (origin === "server") {
+    await screen.findByText("已收到的部分回答");
+    await act(async () => cancel());
+    expect(screen.getByText("已收到的部分回答")).toBeVisible();
+  } else {
+    await screen.findByText("小蛙助手正在为你整理答案，请稍候…");
+    await user.click(screen.getByRole("button", { name: "停止回答" }));
+    expect(screen.queryByText(/请稍候/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "复制回答" })).not.toBeInTheDocument();
+  }
+  expect(screen.getByText("已停止生成。")).toBeVisible();
+  expect(screen.queryByRole("list", { name: "回答进度" })).not.toBeInTheDocument();
+});
+
 test("server placeholders use the current brand and disappear before the first answer delta", async () => {
   let continueStream: () => void = () => {};
   vi.mocked(streamRunEvents).mockImplementationOnce(async (_path, options) => {
@@ -173,6 +302,42 @@ test("server placeholders use the current brand and disappear before the first a
   continueStream();
   expect(await screen.findByText("真实的增量回答")).toBeInTheDocument();
   expect(screen.queryByText(/正在为你整理答案/)).not.toBeInTheDocument();
+});
+
+test.each(["answer.completed", "run.cancelled", "run.failed"])("a late tool resets the prefix before %s", async (terminal) => {
+  let publish!: (event: SseEnvelope) => void;
+  let finish!: () => void;
+  vi.mocked(streamRunEvents).mockImplementationOnce((_path, options) => {
+    publish = options.onEvent;
+    return new Promise<void>(resolve => { finish = resolve; });
+  });
+  let id = 0;
+  const emit = (type: string, data: SseEnvelope["data"]) =>
+    act(() => publish({ id: ++id, run_id: "run-fixture", at: "now", type, data }));
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} seededQuestion="查校历" /></Tooltip.Provider>);
+  await userEvent.click(screen.getByRole("button", { name: "发送" }));
+  await waitFor(() => expect(publish).toBeTypeOf("function"));
+  emit("answer.delta", { delta: "需要撤回的前缀" });
+  await screen.findByText("需要撤回的前缀");
+  emit("answer.segment", { placeholder: true });
+  expect(await screen.findByText("小蛙助手正在为你整理答案，请稍候…")).toBeVisible();
+  expect(within(screen.getByRole("list", { name: "回答进度" })).getByRole("status")).toHaveTextContent("处理中");
+  expect(screen.queryByText(/需要撤回的前缀/)).not.toBeInTheDocument();
+  if (terminal === "answer.completed") {
+    emit("answer.delta", { delta: "工具返回后的草稿" });
+    await screen.findByText("工具返回后的草稿");
+  }
+  emit(terminal, { markdown: "校历最终正文。", message: "校历查询失败。" });
+  await act(async () => finish());
+  expect(screen.queryByText(/请稍候|需要撤回的前缀|工具返回后的草稿/)).not.toBeInTheDocument();
+  if (terminal === "answer.completed") {
+    expect(await screen.findByText("校历最终正文。")).toBeVisible();
+    expect(putLocalConversation).toHaveBeenLastCalledWith(expect.objectContaining({
+      messages: expect.arrayContaining([expect.objectContaining({ role: "assistant", content: "校历最终正文。" })]),
+    }));
+  } else {
+    expect(screen.getByText(terminal === "run.failed" ? "校历查询失败。" : "已停止生成。")).toBeVisible();
+  }
 });
 
 test("public starter prompt fills and focuses the composer without sending", async () => {
@@ -801,4 +966,49 @@ test("identity invalidated in the same batch as recovery release cannot send an 
   await user.click(screen.getByRole("button", { name: "发送" }));
   await act(async () => { advanceAuthEpoch(); release(); });
   expect(apiMutation).not.toHaveBeenCalled();
+});
+
+test("continuing an anonymous partial answer posts only the server-issued public context", async () => {
+  vi.mocked(streamRunEvents).mockImplementationOnce(async (_path, options) => {
+    options.onEvent({ id: 1, run_id: "guest", type: "answer.completed", at: "2026-12-02", data: {
+      markdown: "公告第一部分。", sources: [], truncated: true, public_continuation: "signed-public-context",
+    } });
+  });
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} seededQuestion="校园公告" /></Tooltip.Provider>);
+  await userEvent.click(screen.getByRole("button", { name: "发送" }));
+  await userEvent.click(await screen.findByRole("button", { name: "继续生成" }));
+  const body = JSON.parse(String(vi.mocked(apiMutation).mock.lastCall?.[2]?.body));
+  expect(body.previous_public_continuation).toBe("signed-public-context");
+  expect(body.question).toContain("请从刚才的回答截断处继续往下写");
+  expect(body.question).not.toContain("公告第一部分");
+});
+
+test.each(["run.failed", "transport"])("keeps delivered prose and sources when %s interrupts a stream", async (failure) => {
+  putLocalConversation.mockClear();
+  const interrupted = async (_path: string, options: Parameters<typeof streamRunEvents>[1]) => {
+    if (!options.afterEventId) {
+      options.onEvent({ id: 1, run_id: "partial", type: "source.found", at: "", data: {
+        source_id: "source-public", title: "已收到的公告", citation: 1, display_url: "https://example.org/a",
+      } });
+      options.onEvent({ id: 2, run_id: "partial", type: "answer.delta", at: "", data: { delta: "应保留的正文[1]。" } });
+    }
+    if (failure === "run.failed") {
+      options.onEvent({ id: 3, run_id: "partial", type: failure, at: "", data: { message: "测试断流" } });
+    } else {
+      throw new Error("测试断流");
+    }
+  };
+  vi.mocked(streamRunEvents).mockImplementationOnce(interrupted);
+  if (failure === "transport") vi.mocked(streamRunEvents).mockImplementationOnce(interrupted).mockImplementationOnce(interrupted);
+  render(<Tooltip.Provider><ChatWorkspace config={config} session={session} seededQuestion="校园公告" /></Tooltip.Provider>);
+  await userEvent.click(screen.getByRole("button", { name: "发送" }));
+  await waitFor(() => expect(putLocalConversation).toHaveBeenCalledWith(expect.objectContaining({
+    messages: expect.arrayContaining([expect.objectContaining({
+      content: "应保留的正文[1]。", truncated: true, limitations: expect.arrayContaining(["测试断流"]),
+      sources: expect.arrayContaining([expect.objectContaining({ source_id: "source-public" })]),
+    })]),
+  })), { timeout: 2500 });
+  expect(await screen.findByRole("button", { name: "查看来源 1" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "按原模式重试" })).toBeInTheDocument();
+  expect(screen.queryByText(/输出上限/)).not.toBeInTheDocument();
 });

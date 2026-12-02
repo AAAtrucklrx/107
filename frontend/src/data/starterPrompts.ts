@@ -20,7 +20,7 @@ export interface StarterPromptDefinition {
   icon: StarterPromptIcon;
 }
 
-export const publicStarterPrompts: StarterPromptDefinition[] = [
+const academicPrompts: StarterPromptDefinition[] = [
   {
     id: "academic-calendar",
     title: "本学期校历",
@@ -42,6 +42,9 @@ export const publicStarterPrompts: StarterPromptDefinition[] = [
     question: "如何查询中国科大的课程评价和教师评价？",
     icon: "reviews",
   },
+];
+
+const campusPrompts: StarterPromptDefinition[] = [
   {
     id: "campus-services",
     title: "常用办事入口",
@@ -65,14 +68,18 @@ export const publicStarterPrompts: StarterPromptDefinition[] = [
   },
 ];
 
+export const publicStarterPrompts: StarterPromptDefinition[] = [...academicPrompts, ...campusPrompts];
+
+const todaySchedule: StarterPromptDefinition = {
+  id: "today-schedule",
+  title: "今日课表",
+  description: "查看今天的课程、时间和地点",
+  question: "请查询我今天的课表，并按时间列出课程和地点。",
+  icon: "schedule",
+};
+
 export const personalStarterPrompts: StarterPromptDefinition[] = [
-  {
-    id: "today-schedule",
-    title: "今日课表",
-    description: "查看今天的课程、时间和地点",
-    question: "请查询我今天的课表，并按时间列出课程和地点。",
-    icon: "schedule",
-  },
+  todaySchedule,
   {
     id: "grades-gpa",
     title: "成绩与 GPA",
@@ -105,4 +112,32 @@ export const personalStarterPrompts: StarterPromptDefinition[] = [
 
 export function starterPromptsFor(personalAcademic: boolean): StarterPromptDefinition[] {
   return personalAcademic ? personalStarterPrompts : publicStarterPrompts;
+}
+
+type ExampleQuestion = Pick<StarterPromptDefinition, "title" | "question">;
+
+const quickQuestions: ExampleQuestion[] = [
+  todaySchedule,
+  { title: "找自习室", question: "帮我找一个适合自习的空教室。" },
+  { title: "选课建议", question: "我想了解选课建议，可以从哪些方面考虑？" },
+];
+
+const researchQuestions: ExampleQuestion[] = [
+  { title: "按方向找导师", question: "科大有哪些研究人工智能的导师？请列出研究方向和院系主页来源。" },
+  { title: "查科研平台", question: "中国科大有哪些全国重点实验室？请列出研究方向和官方来源。" },
+  { title: "本科生怎么进实验室", question: "科大本科生想进实验室做科研，可以从哪里找项目、联系导师？" },
+];
+
+const campusQuestions: ExampleQuestion[] = [
+  { title: "近期校园通知", question: "中国科大最近有哪些本科教学通知？请列出发布日期和官方来源。" },
+  ...campusPrompts,
+];
+
+export function homePromptGroupsFor(personalAcademic: boolean) {
+  return [
+    { id: "quick", label: "常用速查", questions: quickQuestions },
+    { id: "academic", label: "学业选课", questions: personalAcademic ? [...personalStarterPrompts, ...academicPrompts] : academicPrompts },
+    { id: "research", label: "科研与导师", questions: researchQuestions },
+    { id: "campus", label: "校园办事与通知", questions: campusQuestions },
+  ];
 }

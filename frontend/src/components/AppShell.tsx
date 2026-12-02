@@ -4,6 +4,7 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { BookOpen, MessageCircle, Building2, CalendarDays, ChevronDown, CircleUserRound, LogIn, LogOut, Menu, Moon, RotateCcw, SearchCheck, Sun, UserRound, X } from "lucide-react";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { Brand } from "./Brand";
+import { RecentChatSidebarHost } from "./RecentChatSidebar";
 import { AppScaffold, useViewportForm } from "../ui/AppScaffold";
 import { TabBar, type NavigationItem } from "../ui/TabBar";
 import { FamilyShortcut } from "../appearance/FamilyPicker";
@@ -40,6 +41,7 @@ export function AppShell(props: AppShellProps) {
   const { children, config, session, workspace, onWorkspaceChange, mobile = false } = props;
   const form = useViewportForm();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [recentChatHost, setRecentChatHost] = useState<HTMLDivElement | null>(null);
   const navigationSequence = useRef(0);
   const navigationInstance = useId();
   const identityName = session.principal.authenticated ? session.jw_identity?.name || session.principal.profile?.name || "同学" : "未登录";
@@ -56,7 +58,12 @@ export function AppShell(props: AppShellProps) {
   const railLinks = (drawer = false) => <nav aria-label={drawer ? "展开的主导航" : "主导航"} className={drawer ? "scaffold-drawer-links" : "scaffold-rail-links"}>{items.map(({ id, label, icon: Icon }) =>
     <button key={id} type="button" aria-label={label} aria-current={workspace === id ? "page" : undefined} onClick={() => select(id)}><Icon size={21} strokeWidth={1.8} aria-hidden="true" /><span>{label}</span></button>
   )}</nav>;
-  const rail = <><div className="scaffold-rail-brand"><Brand /></div>{railLinks()}<div className="scaffold-rail-account">{account}</div></>;
+  const rail = <>
+    <div className="scaffold-rail-brand"><Brand /></div>
+    {railLinks()}
+    {form === "desktop" && workspace === "chat" && <div className="recent-chat-host" ref={setRecentChatHost} />}
+    <div className="scaffold-rail-account">{account}</div>
+  </>;
   const header = <>
     <div className="scaffold-header-leading">
       {form === "tablet" && <Dialog.Root open={drawerOpen} onOpenChange={setDrawerOpen}>
@@ -78,7 +85,9 @@ export function AppShell(props: AppShellProps) {
   </>;
   return <Tooltip.Provider delayDuration={500}><AppScaffold form={form} header={header} native={mobile} navigation={form === "phone" ? <TabBar items={items.map((item) => item.id === "campus" ? { ...item, label: "服务" } : item)} current={workspace} onSelect={select} /> : rail}>
     {config.environment !== "production" && session.principal.auth_mode === "demo" && session.principal.authenticated && <div className="scaffold-demo-band" role="status"><span>演示数据</span><span>{session.principal.profile?.major} · {session.principal.profile?.grade}</span></div>}
-    <main className="workspace-canvas" data-workspace={workspace}>{children}</main>
+    <RecentChatSidebarHost.Provider value={recentChatHost}>
+      <main className="workspace-canvas" data-workspace={workspace}>{children}</main>
+    </RecentChatSidebarHost.Provider>
   </AppScaffold></Tooltip.Provider>;
 }
 

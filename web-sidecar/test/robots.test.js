@@ -58,3 +58,70 @@ test('rules for unrelated robots alone do not prohibit this product', async () =
   const item=fixture('User-agent: OtherBot\nDisallow: /');
   assert.equal((await item.fetchPage({url:'https://example.com/page'})).status,200);
 });
+
+const httpOrigin = 'http://example.com';
+const httpsOrigin = 'https://example.com';
+const redirect = (location, status = 302) => new Response(null, {status, headers:{location}});
+const missingRobots = () => new Response(null, {status:404});
+
+async function checkRedirects(exchanges, errorCode) {
+  const requested = [];
+  const fetchPage = createFetcher({request: async url => {
+    const index = requested.push(url.href) - 1;
+    return {response:exchanges[index][1], peerIpVerified:true, close:async () => {}};
+  }});
+  const result = fetchPage({url:httpOrigin + '/start'});
+  if (errorCode) await assert.rejects(result, {code:errorCode});
+  else assert.equal((await result).finalUrl, exchanges.at(-1)[0]);
+  assert.deepEqual(requested, exchanges.map(([url]) => url));
+}
+
+test('page and robots redirects may upgrade the same hostname and continue over HTTPS', async () => {
+  await checkRedirects([
+    [httpOrigin + '/robots.txt', redirect(httpsOrigin + '/robots.txt', 301)],
+    [httpsOrigin + '/robots.txt', redirect('/policy.txt')],
+    [httpsOrigin + '/policy.txt', missingRobots()],
+    [httpOrigin + '/start', redirect(httpsOrigin + '/next')],
+    [httpsOrigin + '/robots.txt', missingRobots()],
+    [httpsOrigin + '/next', redirect('/final', 308)],
+    [httpsOrigin + '/final', new Response('Public page')],
+  ]);
+});
+
+test('an upgraded robots policy governs the original page and an upgraded page checks its own policy', async () => {
+  const deny = () => new Response('User-agent: *\nDisallow: /private\nDisallow: /start');
+  await checkRedirects([
+    [httpOrigin + '/robots.txt', redirect(httpsOrigin + '/policy')],
+    [httpsOrigin + '/policy', deny()],
+  ], 'ROBOTS_DISALLOWED');
+  await checkRedirects([
+    [httpOrigin + '/robots.txt', missingRobots()],
+    [httpOrigin + '/start', redirect(httpsOrigin + '/private')],
+    [httpsOrigin + '/robots.txt', deny()],
+  ], 'ROBOTS_DISALLOWED');
+});
+
+test('page and robots redirects reject a different hostname, subdomain or nonstandard HTTPS port', async () => {
+  for (const target of ['https://other.example/path', 'https://sub.example.com/path', 'https://example.com:8443/path']) {
+    await checkRedirects([
+      [httpOrigin + '/robots.txt', missingRobots()],
+      [httpOrigin + '/start', redirect(target)],
+    ], 'WEB_REDIRECT_BLOCKED');
+    await checkRedirects([
+      [httpOrigin + '/robots.txt', redirect(target)],
+    ], 'ROBOTS_DISALLOWED');
+  }
+});
+
+test('page and robots redirects reject a downgrade even back to their original HTTP origin', async () => {
+  await checkRedirects([
+    [httpOrigin + '/robots.txt', missingRobots()],
+    [httpOrigin + '/start', redirect(httpsOrigin + '/next')],
+    [httpsOrigin + '/robots.txt', missingRobots()],
+    [httpsOrigin + '/next', redirect(httpOrigin + '/back')],
+  ], 'WEB_REDIRECT_BLOCKED');
+  await checkRedirects([
+    [httpOrigin + '/robots.txt', redirect(httpsOrigin + '/policy')],
+    [httpsOrigin + '/policy', redirect(httpOrigin + '/back')],
+  ], 'ROBOTS_DISALLOWED');
+});
