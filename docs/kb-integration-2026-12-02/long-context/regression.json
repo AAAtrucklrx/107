@@ -1,0 +1,240 @@
+{
+  "time_zone": "Asia/Shanghai",
+  "full_runs": [
+    {
+      "name": "node",
+      "argv": [
+        "npm",
+        "test"
+      ],
+      "started": "2026-12-02T22:41:42.780407+08:00",
+      "seconds": 2.22,
+      "exit_code": 0,
+      "summary": [
+        "ℹ tests 65",
+        "ℹ pass 65",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0"
+      ],
+      "log_sha256": "6eed09e3a91348b1249163a47a23b02fece28d4021407ec99da53d8175338121"
+    },
+    {
+      "name": "backend-page",
+      "argv": [
+        ".venv-local/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "started": "2026-12-02T22:41:42.776773+08:00",
+      "seconds": 192.28,
+      "exit_code": 0,
+      "summary": [
+        "2476 passed in 187.93s (0:03:07)"
+      ],
+      "log_sha256": "b76d939999626ba4574ecbac96365765b98292f676c1b43358725f39b39abb6e"
+    },
+    {
+      "name": "frontend",
+      "argv": [
+        "npm",
+        "test",
+        "--",
+        "--maxWorkers=4"
+      ],
+      "started": "2026-12-02T22:41:42.778324+08:00",
+      "seconds": 33.36,
+      "exit_code": 0,
+      "summary": [
+        " Test Files  56 passed (56)",
+        "      Tests  681 passed (681)"
+      ],
+      "log_sha256": "74d2c370303de2e7c5ecb06f172c09504e87983671f6d81567850c6a4b7d9c89"
+    },
+    {
+      "name": "build",
+      "argv": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "started": "2026-12-02T22:41:42.780559+08:00",
+      "seconds": 3.77,
+      "exit_code": 0,
+      "summary": [
+        "✓ built in 2.02s",
+        "Production glass CSS passed: 4 stylesheets, 20 standard glass rules with matching WebKit fallbacks."
+      ],
+      "log_sha256": "ecdddd80757e025953e7d0569a5fb46a9062dd8f68e373e07ce3f4318d843c84"
+    }
+  ],
+  "intermediate_backend": [
+    {
+      "name": "backend",
+      "argv": [
+        ".venv-local/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "started": "2026-12-02T21:40:18.076155+08:00",
+      "seconds": 185.98,
+      "exit_code": 1,
+      "summary": [
+        "FAILED tests/web/test_run_diagnostics.py::test_failed_and_cancelled_runs_emit_diagnostics_once",
+        "FAILED tests/web/test_unified_runner.py::test_node_results_without_snippets_fetch_at_most_three_safe_pages",
+        "2 failed, 2340 passed in 181.74s (0:03:01)"
+      ],
+      "log_sha256": "a8e8733dcdfcfc1b08e0ae8838a4ede9935fddbfa8a3212ff8e755dcc1e23132"
+    },
+    {
+      "name": "backend",
+      "argv": [
+        ".venv-local/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "started": "2026-12-02T21:47:40.713343+08:00",
+      "seconds": 180.33,
+      "exit_code": 0,
+      "summary": [
+        "2357 passed in 175.97s (0:02:55)"
+      ],
+      "log_sha256": "f9822d99e1e3555b89ff186d7c6a4bab191d6ade94fc3cb99eb207fd96c22599"
+    },
+    {
+      "name": "backend",
+      "argv": [
+        ".venv-local/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "started": "2026-12-02T21:50:45.654688+08:00",
+      "seconds": 174.8,
+      "exit_code": 0,
+      "summary": [
+        "2366 passed in 170.46s (0:02:50)"
+      ],
+      "log_sha256": "828aecb510046da8bd244c5bd8f2cee530fcfc32f2dc788df929bff678af32be"
+    },
+    {
+      "name": "backend",
+      "argv": [
+        ".venv-local/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "started": "2026-12-02T22:04:38.899434+08:00",
+      "seconds": 181.39,
+      "exit_code": 1,
+      "summary": [
+        "FAILED tests/test_refresh_course_db.py::test_publish_replaces_inode_and_backs_up_old_snapshot",
+        "FAILED tests/test_refresh_course_db.py::test_failed_check_keeps_original_and_cache",
+        "FAILED tests/test_refresh_course_db.py::test_shrink_in_any_protected_table_aborts[courses]",
+        "FAILED tests/test_refresh_course_db.py::test_shrink_in_any_protected_table_aborts[reviews]",
+        "FAILED tests/test_refresh_course_db.py::test_shrink_in_any_protected_table_aborts[programs]",
+        "FAILED tests/test_refresh_course_db.py::test_ninety_percent_and_explicit_override[9-options0]",
+        "FAILED tests/test_refresh_course_db.py::test_ninety_percent_and_explicit_override[8-options1]",
+        "FAILED tests/test_refresh_course_db.py::test_concurrent_lock_prevents_build",
+        "FAILED tests/test_refresh_course_db.py::test_insufficient_disk_space_prevents_build",
+        "9 failed, 2397 passed in 177.17s (0:02:57)"
+      ],
+      "log_sha256": "9e8f1b15c5588b41462608025fcc8dd46b1575edf776d2d0e25e8f539a493910"
+    },
+    {
+      "name": "backend",
+      "argv": [
+        ".venv-local/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "started": "2026-12-02T22:08:29.595055+08:00",
+      "seconds": 187.16,
+      "exit_code": 1,
+      "summary": [
+        "FAILED tests/web/test_unified_runner.py::test_old_link_parameter_cannot_reappear_as_an_unlabelled_search_term",
+        "1 failed, 2422 passed in 182.97s (0:03:02)"
+      ],
+      "log_sha256": "a01aedd8cf21ac17e88a75588620a179b573701241c5bb6340d4c673ad6ad5ef"
+    },
+    {
+      "name": "backend-final",
+      "argv": [
+        ".venv-local/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "started": "2026-12-02T22:09:26.774388+08:00",
+      "seconds": 188.52,
+      "exit_code": 0,
+      "summary": [
+        "2425 passed in 184.32s (0:03:04)"
+      ],
+      "log_sha256": "17c140d715acf7c4a1b4ec6d60ebd2807191e1bbec23d64360fcc7c99360273b"
+    },
+    {
+      "name": "backend-release",
+      "argv": [
+        ".venv-local/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "started": "2026-12-02T22:19:52.752141+08:00",
+      "seconds": 180.82,
+      "exit_code": 0,
+      "summary": [
+        "2433 passed in 176.59s (0:02:56)"
+      ],
+      "log_sha256": "d8ade811809b3e98054a6bb5d9caf8ed6c2938bdcca70b8d0c95adbb22a04293"
+    },
+    {
+      "name": "backend-last",
+      "argv": [
+        ".venv-local/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "started": "2026-12-02T22:32:22.086912+08:00",
+      "seconds": 191.27,
+      "exit_code": 0,
+      "summary": [
+        "2470 passed in 186.95s (0:03:06)"
+      ],
+      "log_sha256": "91e309b04d1993d71add40112575f9eff8742eae8a0a71dff0b5dedd69dc22a8"
+    },
+    {
+      "name": "backend-verified",
+      "argv": [
+        ".venv-local/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "started": "2026-12-02T22:34:40.434133+08:00",
+      "seconds": 187.38,
+      "exit_code": 0,
+      "summary": [
+        "2473 passed in 183.04s (0:03:03)"
+      ],
+      "log_sha256": "60480c624c99823ef733ced3ec5dbba52e62785566fb365f997a2f9959891de6"
+    }
+  ]
+}

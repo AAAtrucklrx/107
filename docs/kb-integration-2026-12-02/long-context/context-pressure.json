@@ -1,0 +1,87 @@
+{
+  "started": "2026-12-02T22:39:04.309022+08:00",
+  "mode": "one live final model turn",
+  "tool_evidence": "两轮工具调用与全部六个工具结果均为本地合成；未执行真实搜索、抓取或校内查询。",
+  "model_evidence": "真实服务商流式收尾",
+  "config": {
+    "model": "deepseek-v4-flash",
+    "temperature": 0,
+    "tool_choice": "none",
+    "max_output_tokens": 128,
+    "provider_retries": 0,
+    "input_budget_unit": "characters",
+    "single_tool_limit": 80000,
+    "summary_limit": 64000,
+    "combined_input_limit": 112000
+  },
+  "fixture": {
+    "tool_rounds": 2,
+    "tools_per_round": 3,
+    "sources_per_call": 10,
+    "excerpt_chars_each": 10000,
+    "original_total_excerpt_chars": 600000
+  },
+  "before": {
+    "tools": [
+      103950,
+      103959,
+      103959,
+      103959,
+      103959,
+      103959
+    ],
+    "tool_content_total": 623745,
+    "message_content_total": 627113,
+    "native_tool_call_chars": 612,
+    "schema_chars": 219,
+    "budget_counted_total": 627944
+  },
+  "after": {
+    "tools": [
+      17957,
+      17966,
+      17966,
+      17966,
+      17966,
+      17976
+    ],
+    "tool_content_total": 107797,
+    "message_content_total": 111165,
+    "native_tool_call_chars": 612,
+    "schema_chars": 219,
+    "budget_counted_total": 111996
+  },
+  "preserved_source_markers_and_urls": 60,
+  "input_sha256": "564f7aec2613a2a5d586a1079958cc25ea78290a2d397a563c535b2504112d48",
+  "tail_check": {
+    "source": "【W60】",
+    "expected_tag": "青苔-D0E750F03",
+    "expected_reading": "35.87米",
+    "tag_offset_in_last_original_excerpt": 519,
+    "tag_offset_in_last_packed_tool_message": 16870
+  },
+  "public_dns": {
+    "hostname": "api.deepseek.com",
+    "verified_global_addresses": [
+      "101.71.73.135",
+      "61.241.148.62"
+    ]
+  },
+  "model_turn_elapsed_ms": 1761,
+  "output": "校验词 青苔-D0E750F03，代表水位 35.87米【W60】",
+  "resolved_output": "校验词 青苔-D0E750F03，代表水位 35.87米【W60】",
+  "finish_reason": "stop",
+  "returned_model": "deepseek-flash",
+  "reported_usage": {
+    "input_tokens": 79095,
+    "output_tokens": 23,
+    "total_tokens": 79118,
+    "input_token_details": {
+      "cache_read": 1792
+    },
+    "output_token_details": {}
+  },
+  "observed_prompt_tokens": 79095,
+  "last_citation_resolves": true,
+  "output_matches": true
+}

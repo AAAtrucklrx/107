@@ -1,0 +1,296 @@
+{
+  "comparison": "本轮开始时工作树的文件内容，包含未提交的既有改动；校验值取本轮最终文件。",
+  "implementation_and_tests": [
+    {
+      "path": "README.md",
+      "change": "modified",
+      "sha256": "725fbd16b88e040e05af6275720934039cbc15fa7cec116f75f89b0375a02085"
+    },
+    {
+      "path": "agents/qa/nodes.py",
+      "change": "modified",
+      "sha256": "f11f90125e0c544b89dd1b3908d750314db32794f0bfd9947b3f8ed52f974a21"
+    },
+    {
+      "path": "agents/qa/rewrite.py",
+      "change": "modified",
+      "sha256": "ef6c8e00172a433d44e7c429d68e9651cd0786ef4ee8902f1187c704965a1956"
+    },
+    {
+      "path": "agents/qa/state.py",
+      "change": "modified",
+      "sha256": "58419f5d0d6e1234a31abcd3b223a9bc7d267646da66732493c1a32d57cd9e4b"
+    },
+    {
+      "path": "agents/qa/unified.py",
+      "change": "modified",
+      "sha256": "cb4627a653f7c13f4ad9eb2c802243e7617fde7d391487c953e778257a2d12b5"
+    },
+    {
+      "path": "agents/qa/weather.py",
+      "change": "added",
+      "sha256": "62cd602fd3a915fdbcb9d2a7196f3f9926145f98ef723d397801b8bd5faf07fa"
+    },
+    {
+      "path": "config.py",
+      "change": "modified",
+      "sha256": "0dd96a860e848a72b6181a66292d8a65084bf11ff0fbbd06b881d8af9bc6d6b3"
+    },
+    {
+      "path": "docs/kb-integration-2026-12-02/README.md",
+      "change": "modified",
+      "sha256": "4ecb518caf396c310cecfab9f3f58d3aa2c34f955bef783d74e91167cca99284"
+    },
+    {
+      "path": "docs/kb-integration-2026-12-02/发布清单.md",
+      "change": "modified",
+      "sha256": "a47d683640edf98af13637ac40ed5e14f4791d208180154a9af12638713088f3"
+    },
+    {
+      "path": "docs/tool-specs.md",
+      "change": "modified",
+      "sha256": "86b84f7edca782df6636c176f985e202d3b6c7ff882e2f8fedce600100cf4125"
+    },
+    {
+      "path": "docs/总纲与工具接口方案.md",
+      "change": "modified",
+      "sha256": "2d19628d5cf314ac7e727adc4815fc3d8f38d1993f2b1186b428797b278053e6"
+    },
+    {
+      "path": "frontend/src/lib/api.mobile.test.ts",
+      "change": "modified",
+      "sha256": "961505e553db4dcae78d7970f8adf97e10dfd9d153a44f0adb29a67a427d6a0a"
+    },
+    {
+      "path": "frontend/src/lib/api.ts",
+      "change": "modified",
+      "sha256": "3e917c64b36dff23050249798c6116cd62cbf7751f7518b09ccc9eda81a7ad05"
+    },
+    {
+      "path": "frontend/src/types.ts",
+      "change": "modified",
+      "sha256": "9e6ca07623311fd7bd3ae9c4b084b64adc72f1b1d3279be3f0b4f911534a9033"
+    },
+    {
+      "path": "frontend/src/workspaces/ChatWorkspace.test.tsx",
+      "change": "modified",
+      "sha256": "12ea9c2d6842284c28a8fe47696542adc5ca7f620c2a5e8379a69f8b42c4589d"
+    },
+    {
+      "path": "frontend/src/workspaces/ChatWorkspace.tsx",
+      "change": "modified",
+      "sha256": "70ed38c17c77402e9ec6f3472c1ab2ce5f4a7756f94f3626cb2f6f8945517b24"
+    },
+    {
+      "path": "tests/test_llm_output_budget.py",
+      "change": "added",
+      "sha256": "1b1ce1f94893e2c42ac29d7ce6b6f825edc895ce913c8210f5b5017bbc65cf81"
+    },
+    {
+      "path": "tests/test_unified_qa.py",
+      "change": "modified",
+      "sha256": "36c5c9407122a978aa9233380f77e21208622cfd9daa3a48e72121cae8bb3e08"
+    },
+    {
+      "path": "tests/web/test_answer_streaming.py",
+      "change": "modified",
+      "sha256": "f91e2ae97c82ac74cf0ed4ce1849904bdb86fdaa1bb543b44bfb06cbf0061d52"
+    },
+    {
+      "path": "tests/web/test_chat_continuation.py",
+      "change": "added",
+      "sha256": "cfff08b5291ef2ad2792d027d08f0e749bb152495ee0dc667071920a9041bff9"
+    },
+    {
+      "path": "tests/web/test_evidence_pipeline.py",
+      "change": "modified",
+      "sha256": "57a2a7f1e857c8a5c29d1d85c7050df6e67dd2baaa4a05cb544578ede02f0f9d"
+    },
+    {
+      "path": "tests/web/test_live_tool_summaries.py",
+      "change": "modified",
+      "sha256": "7bb87e8816fda2910b5638369bd085113e7e9d2461df7259644c8634d8d2b79f"
+    },
+    {
+      "path": "tests/web/test_node_sidecar.py",
+      "change": "modified",
+      "sha256": "a524a1be969553b2665c11156a7ef9555902aa072baa233d9388759aa8117147"
+    },
+    {
+      "path": "tests/web/test_review_governance.py",
+      "change": "modified",
+      "sha256": "62ffac2be59e1140b1fc2912dd2f159b28c416586eb20fd31d41f8288ed51d56"
+    },
+    {
+      "path": "tests/web/test_run_diagnostics.py",
+      "change": "modified",
+      "sha256": "b0f888cf74f7a392819fe67838ae3c4506690dfa0a5de0763b696b58e8831db4"
+    },
+    {
+      "path": "tests/web/test_settings.py",
+      "change": "modified",
+      "sha256": "a5cc86a8b0d33ac6ae7a3b18456b57e31f228bca10f271d7fa355e763e2170cf"
+    },
+    {
+      "path": "tests/web/test_source_excerpt_contract.py",
+      "change": "modified",
+      "sha256": "40cec02bd69f7f6c1a911a6990281323fd8328b90a576a6afbdcfc582e8b5215"
+    },
+    {
+      "path": "tests/web/test_unified_model_context.py",
+      "change": "modified",
+      "sha256": "9567621ffa8f8944c89383d6af1f9521ed71f47be1bfeb2fb3ab60da1a1db5fe"
+    },
+    {
+      "path": "tests/web/test_unified_runner.py",
+      "change": "modified",
+      "sha256": "dd85c5f5bac873dabbc747ef7d3cf515dd4d1e02a7633e00e5cf3e9ccd4db05e"
+    },
+    {
+      "path": "tests/web/test_unified_streaming.py",
+      "change": "modified",
+      "sha256": "ae393a52f05efe98fb826a6e7b26709ccad5d20038a45c83331604857dcbc449"
+    },
+    {
+      "path": "utils/llm_client.py",
+      "change": "modified",
+      "sha256": "4c451cfbd4a52515dda3647b5f81660279ba8d63f7cb0222f3b06a27ae69feb0"
+    },
+    {
+      "path": "web-sidecar/README.md",
+      "change": "modified",
+      "sha256": "340b7df42a4c24234fb2e6e288d02e9e5e2d777c0f1d76c33179a4aa31b9c6f1"
+    },
+    {
+      "path": "web-sidecar/src/app.js",
+      "change": "modified",
+      "sha256": "d436b168489e78741423c65fea6c7460421634d4f19d55cce0fdf962f2c45ce4"
+    },
+    {
+      "path": "web-sidecar/src/bounded-body.js",
+      "change": "modified",
+      "sha256": "b85936bc355c1417a8489b1d08d38c2debd2e374a1268028fdee9ec79332f7d8"
+    },
+    {
+      "path": "web-sidecar/src/content-task.js",
+      "change": "modified",
+      "sha256": "4971d480ac96a1f16b5e51962df70ac6d68c8fecc12851e26cf92d2a78616c51"
+    },
+    {
+      "path": "web-sidecar/src/content-worker.js",
+      "change": "modified",
+      "sha256": "1928b61c0ec28f60370d5bdd44007ca678996ce7e420c5d946c4c7d67d37d5d0"
+    },
+    {
+      "path": "web-sidecar/src/fetch.js",
+      "change": "modified",
+      "sha256": "c3478dbb94040d95d81c24488931373b1c594d63fe51c770faa2cafcacc906e9"
+    },
+    {
+      "path": "web-sidecar/src/search.js",
+      "change": "modified",
+      "sha256": "9d158144c4f4c678099a29371810e2ead53a9b5f7860644e918498df3fffd6ff"
+    },
+    {
+      "path": "web-sidecar/test/fetch.test.js",
+      "change": "modified",
+      "sha256": "b05f2e9d113e6b392be81f36bf3bc875a3a044461a91fbed94557cc4f850022d"
+    },
+    {
+      "path": "web-sidecar/test/search.test.js",
+      "change": "modified",
+      "sha256": "7987232650c121958bb0dd11c269d00844f7d250588b7480cc7ccc9dc5eaae87"
+    },
+    {
+      "path": "web-sidecar/test/server.test.js",
+      "change": "modified",
+      "sha256": "7a5bd55dbf5eae5ab34dee964efad1dbff2b60bc0d4616352575fe11f7f81ad4"
+    },
+    {
+      "path": "xiaowo_web/api/routers/chat.py",
+      "change": "modified",
+      "sha256": "729e0d1b43752b99a9504c879ebaa002e9750cebbf68870ef02a088fb16875da"
+    },
+    {
+      "path": "xiaowo_web/api/schemas.py",
+      "change": "modified",
+      "sha256": "31ff4cc1a97f888beaa1209bf6927987ca64c69e7bb25e5078354a2a23f70dc6"
+    },
+    {
+      "path": "xiaowo_web/chat/continuation.py",
+      "change": "added",
+      "sha256": "21a9995cad4c1f2e60be28576ed97107b7d2fbd432385e22dce12589b4446190"
+    },
+    {
+      "path": "xiaowo_web/chat/history_context.py",
+      "change": "modified",
+      "sha256": "15cb432e2c06112dec53bbfbd6ef06ec58faa11accf5b618c06ea751894e45a7"
+    },
+    {
+      "path": "xiaowo_web/chat/manager.py",
+      "change": "modified",
+      "sha256": "a87e842a2816cef096d037670a73210d04c5d468b01fc7979b804eb8880f7d42"
+    },
+    {
+      "path": "xiaowo_web/chat/models.py",
+      "change": "modified",
+      "sha256": "0e09723ba0f67221b805443a918de6b40da819374eb2e50d43abff8086b225a1"
+    },
+    {
+      "path": "xiaowo_web/chat/runner.py",
+      "change": "modified",
+      "sha256": "e08373d0ad63c5456c80e291dcce3e77d5f8d1e9abdd696058e55bbf3f0a96d6"
+    },
+    {
+      "path": "xiaowo_web/evidence/excerpts.py",
+      "change": "modified",
+      "sha256": "1c1b8346f2b5b7644af90664554c81de38e7e7a9c4e905c1ddfbba5f257bcaa4"
+    },
+    {
+      "path": "xiaowo_web/evidence/models.py",
+      "change": "modified",
+      "sha256": "3e1520c80253b46296402f45e8f6887f8c96c86194d4db42d74487ded8d13722"
+    },
+    {
+      "path": "xiaowo_web/evidence/pipeline.py",
+      "change": "modified",
+      "sha256": "2f6c2c75b8d2e0749574643441f2ab78f44cbb743c4417c0acc1f47848c8ffcd"
+    },
+    {
+      "path": "xiaowo_web/evidence/sidecar_client.py",
+      "change": "modified",
+      "sha256": "50ec6b3e1428de3d97c79453ea720a926c55c1a10b387d91536e2b0951d03320"
+    },
+    {
+      "path": "xiaowo_web/settings.py",
+      "change": "modified",
+      "sha256": "0cfdc2f034a082d180c73b20436c718966d58066789b30d864152a656f0e1d68"
+    },
+    {
+      "path": "xiaowo_web/storage/web_store.py",
+      "change": "modified",
+      "sha256": "ed903fed3abd1c602ef4c4c7d016100aa95b5c9123e02a1686eb3d60124ea400"
+    },
+    {
+      "path": "xiaowo_web/worker/refetch.py",
+      "change": "modified",
+      "sha256": "dde2589c580fda44fbf32a2af36de70e9bccd6fe3374503fd83bb84f7dfa3f1d"
+    }
+  ],
+  "report_artifacts": [
+    "context-pressure.json",
+    "files.json",
+    "live-01.json",
+    "live-02.json",
+    "live-03.json",
+    "live-04.json",
+    "live-05.json",
+    "official-pdf-check.json",
+    "python-doc-check.json",
+    "regression.json",
+    "weather-comparison-replay.json",
+    "发布与回滚清单.md",
+    "逐轮真实问答.md",
+    "验收报告.md"
+  ]
+}

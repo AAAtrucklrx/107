@@ -1,0 +1,2374 @@
+{
+  "started": "2026-12-02T00:32:46.688805+08:00",
+  "model": "deepseek-v4-flash",
+  "auth_mode": "authenticated non-admin demo",
+  "dns": {
+    "outside_namespace": {
+      "docs.python.org": [
+        "198.18.2.137"
+      ],
+      "api.deepseek.com": [
+        "198.18.0.38"
+      ],
+      "cs.ustc.edu.cn": [
+        "2001:da8:d800:642::248",
+        "202.38.64.246"
+      ]
+    },
+    "inside_both_services_namespace": {
+      "docs.python.org": [
+        "151.101.0.223",
+        "151.101.128.223",
+        "151.101.192.223",
+        "151.101.64.223",
+        "2a04:4e42:200::223",
+        "2a04:4e42:400::223",
+        "2a04:4e42:600::223",
+        "2a04:4e42::223"
+      ],
+      "api.deepseek.com": [
+        "101.71.73.135",
+        "61.241.148.62"
+      ],
+      "cs.ustc.edu.cn": [
+        "2001:da8:d800:642::248",
+        "218.104.71.173"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "requested_mode": "auto",
+      "effective_mode": "auto",
+      "conversation_continued": false,
+      "question": "我饿了，东区有哪些食堂",
+      "wall_ms": 9506,
+      "terminal": "answer.completed",
+      "history_roles": [],
+      "history_user_questions": [],
+      "model_rounds": [
+        {
+          "round": 1,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 1429,
+          "tools": [
+            {
+              "name": "search_faq",
+              "args": {
+                "query": "东区食堂有哪些"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 1646,
+          "tools": []
+        }
+      ],
+      "web": [],
+      "local_results": [
+        {
+          "name": "search_faq",
+          "result": {
+            "found": true,
+            "outcome": "ok",
+            "score": 0.8103,
+            "matches": [
+              {
+                "title": "各校区食堂与供餐时段",
+                "score": 0.8103,
+                "collection": null,
+                "content": "【生活 · 各校区食堂与供餐时段】 关键词：食堂, 就餐, 东区, 中区, 西区, 高新园区, 南区, 清真食堂, 夜餐部, 营业时间\n**东区**：东区学生食堂、美食广场和东苑餐厅通常供应早、中、晚餐。东区另有星座餐厅（清真餐饮）和东区教工餐厅。教工餐厅常规供应午餐、晚餐。"
+              },
+              {
+                "title": "各校区食堂与供餐时段",
+                "score": 0.7494,
+                "collection": null,
+                "content": "【生活 · 各校区食堂与供餐时段】 关键词：食堂, 就餐, 东区, 中区, 西区, 高新园区, 南区, 清真食堂, 夜餐部, 营业时间\n**西区**：西区学生食堂、西苑餐厅和芳华餐厅常规供应三餐。另有正阳楼餐厅、西三餐厅、金桔园餐厅和西区教工餐厅。需要清真餐饮可到金桔园餐厅确认当天开放的窗口。"
+              },
+              {
+                "title": "各校区食堂与供餐时段",
+                "score": 0.738,
+                "collection": null,
+                "content": "【生活 · 各校区食堂与供餐时段】 关键词：食堂, 就餐, 东区, 中区, 西区, 高新园区, 南区, 清真食堂, 夜餐部, 营业时间\n**南区**：南区学生食堂一楼常规供应早、中、晚餐，二楼供应午餐、晚餐。"
+              },
+              {
+                "title": "关于东西校区部分区域计划性停电的通知",
+                "score": 0.4873,
+                "collection": null,
+                "content": "关于东西校区部分区域计划性停电的通知\n\n东区、西区于前期突发10kV专线电缆故障，经抢修作业后故障已修复完成，现需将校园内部分负荷转至原运行方式，东区、西区部分区域供配电设备需短时停电配合负荷切换工作，具体事项通知如下：一、西区停电切换时间：11月24日上午6:30—7:30停电切换范围：科技实验楼、医算中心2#线、电一楼、电二楼、电三楼、电四楼、力一楼、力三楼、力四楼、教三花厅/A/B楼、小白楼（风洞周转房）、教工食堂、KTX实验室、热交换站、图书馆消防、..."
+              }
+            ]
+          }
+        }
+      ],
+      "answer": "东区有这些食堂：\n\n- **东区学生食堂**、**美食广场**、**东苑餐厅**：通常供应早、中、晚餐\n- **星座餐厅**：清真餐饮\n- **东区教工餐厅**：常规供应午餐、晚餐\n\n以上是通常的供餐安排，具体窗口此刻是否开放我这边没法实时确认。饿了的话，学生食堂、美食广场、东苑餐厅这几个选择最多。来源：https://ysjt.ustc.edu.cn/18042/list.htm",
+      "sources": [],
+      "unmapped_tool_markers": [],
+      "unmapped_numeric_citations": [],
+      "diagnostics": {
+        "tools": [
+          {
+            "tool": "search_faq",
+            "outcome": "ok",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_faq",
+            "elapsed_ms": 1946.8
+          }
+        ],
+        "tool_rounds": 1,
+        "phase_timings_ms": {
+          "local_qa": 9207.0
+        },
+        "total_ms": 9448.88,
+        "cache_kind": null,
+        "generation_degraded": false,
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "source_count": 0
+      },
+      "case": "1",
+      "conversation_group": "dining"
+    },
+    {
+      "requested_mode": "auto",
+      "effective_mode": "auto",
+      "conversation_continued": true,
+      "question": "西区呢",
+      "wall_ms": 3580,
+      "terminal": "answer.completed",
+      "history_roles": [
+        "user",
+        "assistant"
+      ],
+      "history_user_questions": [
+        "我饿了，东区有哪些食堂"
+      ],
+      "model_rounds": [
+        {
+          "round": 1,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 1147,
+          "tools": [
+            {
+              "name": "search_faq",
+              "args": {
+                "query": "西区食堂 有哪些"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 1447,
+          "tools": []
+        }
+      ],
+      "web": [],
+      "local_results": [
+        {
+          "name": "search_faq",
+          "result": {
+            "found": true,
+            "outcome": "ok",
+            "score": 0.7612,
+            "matches": [
+              {
+                "title": "各校区食堂与供餐时段",
+                "score": 0.7612,
+                "collection": null,
+                "content": "【生活 · 各校区食堂与供餐时段】 关键词：食堂, 就餐, 东区, 中区, 西区, 高新园区, 南区, 清真食堂, 夜餐部, 营业时间\n**西区**：西区学生食堂、西苑餐厅和芳华餐厅常规供应三餐。另有正阳楼餐厅、西三餐厅、金桔园餐厅和西区教工餐厅。需要清真餐饮可到金桔园餐厅确认当天开放的窗口。"
+              },
+              {
+                "title": "各校区食堂与供餐时段",
+                "score": 0.6661,
+                "collection": null,
+                "content": "【生活 · 各校区食堂与供餐时段】 关键词：食堂, 就餐, 东区, 中区, 西区, 高新园区, 南区, 清真食堂, 夜餐部, 营业时间\n**东区**：东区学生食堂、美食广场和东苑餐厅通常供应早、中、晚餐。东区另有星座餐厅（清真餐饮）和东区教工餐厅。教工餐厅常规供应午餐、晚餐。"
+              },
+              {
+                "title": "各校区食堂与供餐时段",
+                "score": 0.6415,
+                "collection": null,
+                "content": "【生活 · 各校区食堂与供餐时段】 关键词：食堂, 就餐, 东区, 中区, 西区, 高新园区, 南区, 清真食堂, 夜餐部, 营业时间\n**南区**：南区学生食堂一楼常规供应早、中、晚餐，二楼供应午餐、晚餐。"
+              }
+            ]
+          }
+        }
+      ],
+      "answer": "西区有这些食堂：\n\n- **西区学生食堂**、**西苑餐厅**、**芳华餐厅**：通常供应早、中、晚餐\n- **正阳楼餐厅**、**西三餐厅**、**金桔园餐厅**、**西区教工餐厅**\n- 需要清真餐饮的话，可以去**金桔园餐厅**确认当天开放的窗口\n\n以上是通常的供餐安排，具体窗口此刻是否开放我这边没法实时确认。来源：https://ysjt.ustc.edu.cn/18042/list.htm",
+      "sources": [],
+      "unmapped_tool_markers": [],
+      "unmapped_numeric_citations": [],
+      "diagnostics": {
+        "tools": [
+          {
+            "tool": "search_faq",
+            "outcome": "ok",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_faq",
+            "elapsed_ms": 874.74
+          }
+        ],
+        "tool_rounds": 1,
+        "phase_timings_ms": {
+          "local_qa": 3540.0
+        },
+        "total_ms": 3560.53,
+        "cache_kind": null,
+        "generation_degraded": false,
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "source_count": 0
+      },
+      "case": "2a",
+      "conversation_group": "dining"
+    },
+    {
+      "requested_mode": "auto",
+      "effective_mode": "auto",
+      "conversation_continued": true,
+      "question": "中区呢",
+      "wall_ms": 3091,
+      "terminal": "answer.completed",
+      "history_roles": [
+        "user",
+        "assistant",
+        "user",
+        "assistant"
+      ],
+      "history_user_questions": [
+        "我饿了，东区有哪些食堂",
+        "西区呢"
+      ],
+      "model_rounds": [
+        {
+          "round": 1,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 907,
+          "tools": [
+            {
+              "name": "search_faq",
+              "args": {
+                "query": "中区 食堂 餐厅 有哪些"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 1016,
+          "tools": []
+        }
+      ],
+      "web": [],
+      "local_results": [
+        {
+          "name": "search_faq",
+          "result": {
+            "found": true,
+            "outcome": "ok",
+            "score": 0.761,
+            "matches": [
+              {
+                "title": "各校区食堂与供餐时段",
+                "score": 0.761,
+                "collection": null,
+                "content": "【生活 · 各校区食堂与供餐时段】 关键词：食堂, 就餐, 东区, 中区, 西区, 高新园区, 南区, 清真食堂, 夜餐部, 营业时间\n**中区**：桃李苑餐厅常规供应早、中、晚餐。想在中区较晚就餐，可查夜餐部的安排。夜餐部除傍晚至夜间供餐外，也供应午餐。"
+              },
+              {
+                "title": "各校区食堂与供餐时段",
+                "score": 0.7305,
+                "collection": null,
+                "content": "【生活 · 各校区食堂与供餐时段】 关键词：食堂, 就餐, 东区, 中区, 西区, 高新园区, 南区, 清真食堂, 夜餐部, 营业时间\n**东区**：东区学生食堂、美食广场和东苑餐厅通常供应早、中、晚餐。东区另有星座餐厅（清真餐饮）和东区教工餐厅。教工餐厅常规供应午餐、晚餐。"
+              },
+              {
+                "title": "各校区食堂与供餐时段",
+                "score": 0.7155,
+                "collection": null,
+                "content": "【生活 · 各校区食堂与供餐时段】 关键词：食堂, 就餐, 东区, 中区, 西区, 高新园区, 南区, 清真食堂, 夜餐部, 营业时间\n**西区**：西区学生食堂、西苑餐厅和芳华餐厅常规供应三餐。另有正阳楼餐厅、西三餐厅、金桔园餐厅和西区教工餐厅。需要清真餐饮可到金桔园餐厅确认当天开放的窗口。"
+              }
+            ]
+          }
+        }
+      ],
+      "answer": "中区主要是**桃李苑餐厅**，通常供应早、中、晚餐。如果想在中区吃得晚一些，可以看看**夜餐部**的安排：它除了傍晚到夜间供餐，也供应午餐。[1]\n\n以上是通常的供餐安排，具体窗口此刻是否开放，我这边没法实时确认。来源：https://ysjt.ustc.edu.cn/18042/list.htm",
+      "sources": [
+        {
+          "title": "各校区食堂与供餐时段",
+          "source_id": "local-9194b2fb03bb1c7c",
+          "citation": 1,
+          "tool": "search_faq",
+          "display_url": "https://ysjt.ustc.edu.cn/18042/list.htm",
+          "level": "official_primary",
+          "domain": "ysjt.ustc.edu.cn",
+          "excerpt_kind": "local_chunk",
+          "published_at": "2026-12-01",
+          "fetched_at": null,
+          "excerpt_length": 128,
+          "excerpt_sample": "【生活 · 各校区食堂与供餐时段】 关键词：食堂, 就餐, 东区, 中区, 西区, 高新园区, 南区, 清真食堂, 夜餐部, 营业时间\n**中区**：桃李苑餐厅常规供应早、中、晚餐。想在中区较晚就餐，可查夜餐部的安排。夜餐部除傍晚至夜间供餐外，也供应午餐。"
+        }
+      ],
+      "unmapped_tool_markers": [],
+      "unmapped_numeric_citations": [],
+      "diagnostics": {
+        "tools": [
+          {
+            "tool": "search_faq",
+            "outcome": "ok",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_faq",
+            "elapsed_ms": 1020.12
+          }
+        ],
+        "tool_rounds": 1,
+        "phase_timings_ms": {
+          "local_qa": 3038.0
+        },
+        "total_ms": 3069.73,
+        "cache_kind": null,
+        "generation_degraded": false,
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "source_count": 1
+      },
+      "case": "2b",
+      "conversation_group": "dining"
+    },
+    {
+      "requested_mode": "web",
+      "effective_mode": "web",
+      "conversation_continued": true,
+      "question": "错误",
+      "wall_ms": 10627,
+      "terminal": "answer.completed",
+      "history_roles": [
+        "user",
+        "assistant",
+        "user",
+        "assistant",
+        "user",
+        "assistant"
+      ],
+      "history_user_questions": [
+        "我饿了，东区有哪些食堂",
+        "西区呢",
+        "中区呢"
+      ],
+      "model_rounds": [
+        {
+          "round": 1,
+          "force_web": true,
+          "tool_choice": {
+            "type": "function",
+            "function": {
+              "name": "search_web"
+            }
+          },
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 980,
+          "tools": [
+            {
+              "name": "search_web",
+              "args": {
+                "query": "中国科学技术大学 中区 食堂 桃李苑 夜餐部 供餐"
+              }
+            },
+            {
+              "name": "search_web",
+              "args": {
+                "query": "中国科学技术大学 饮食服务集团 食堂 餐厅 一览 中校区"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "force_web": true,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 3314,
+          "tools": []
+        }
+      ],
+      "web": [
+        {
+          "query": "中国科学技术大学 中区 食堂 桃李苑 夜餐部 供餐",
+          "elapsed_ms": 5768,
+          "outcome": "partial",
+          "sources": [
+            {
+              "title": "关于2026年暑期食堂营业时间安排的通知",
+              "source_id": "web-7d1d112e1b4f9579",
+              "citation": 1,
+              "display_url": "https://ysjt.ustc.edu.cn/2026/0717/c18033a747875/page.htm",
+              "level": "official_primary",
+              "domain": "ysjt.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-01T16:33:20.345502+00:00",
+              "excerpt_length": 1494
+            },
+            {
+              "title": "关于东区教工餐厅、中区桃李苑餐厅及夜餐部临时暂停营业的通知-中国科学技术大学",
+              "source_id": "web-cfddb3e55c62848c",
+              "citation": 2,
+              "display_url": "https://www.ustc.edu.cn/info/1366/24554.htm",
+              "level": "official_primary",
+              "domain": "www.ustc.edu.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 140
+            },
+            {
+              "title": "院校信息库_阳光高考",
+              "source_id": "web-99b271e1f5d38b11",
+              "citation": 3,
+              "display_url": "https://gaokao.chsi.com.cn/wap/sch/contentpage/276/6256",
+              "level": "reliable_independent",
+              "domain": "gaokao.chsi.com.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 125
+            },
+            {
+              "title": "中国科学技术大学 - 姓名 | 任期",
+              "source_id": "web-af2db59d02fdef35",
+              "citation": 4,
+              "display_url": "https://baike.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A6/160519?bkfr=detailtbl&bst=1795184418.2a2f73cbcd49d1ab",
+              "level": "third_party",
+              "domain": "baike.baidu.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 37
+            },
+            {
+              "title": "中国科学技术大学院校概况",
+              "source_id": "web-acbbd8d41f986688",
+              "citation": 5,
+              "display_url": "http://www.threeroad.cn/pages/college?method=roomboard&id=23530",
+              "level": "third_party",
+              "domain": "www.threeroad.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 136
+            },
+            {
+              "title": "迎新 | 真香→中国科大校园美食zip🤩",
+              "source_id": "web-3251eb2abec06802",
+              "citation": 6,
+              "display_url": "http://mp.weixin.qq.com/s?__biz=MzA4NzA0OTYyNA%3D%3D&mid=2649239458&idx=1&sn=5f5ddc59acba7c8fd49307f71ace54ab",
+              "level": "unverified",
+              "domain": "mp.weixin.qq.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 157
+            },
+            {
+              "title": "迎新 | 校园美食简介",
+              "source_id": "web-cca1aad9a2cad0d5",
+              "citation": 7,
+              "display_url": "http://mp.weixin.qq.com/s?__biz=MzU3MDYyNzY4OQ%3D%3D&mid=2247511738&idx=1&sn=696c535ad358741382394187f2bd17cf",
+              "level": "unverified",
+              "domain": "mp.weixin.qq.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 160
+            },
+            {
+              "title": "你有一份校园闯关攻略待查收！",
+              "source_id": "web-97fe126ff8a9f692",
+              "citation": 8,
+              "display_url": "http://mp.weixin.qq.com/s?__biz=MjM5NTY5ODYyMQ%3D%3D&mid=2652061367&idx=1&sn=9c263513aea9eb64349d3b66c4c3b4d1",
+              "level": "unverified",
+              "domain": "mp.weixin.qq.com",
+              "excerpt_kind": "link_only",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 0
+            }
+          ]
+        },
+        {
+          "query": "中国科学技术大学 饮食服务集团 食堂 餐厅 一览 中校区",
+          "elapsed_ms": 6181,
+          "outcome": "partial",
+          "sources": [
+            {
+              "title": "关于2026年暑期食堂营业时间安排的通知",
+              "source_id": "web-7d1d112e1b4f9579",
+              "citation": 1,
+              "display_url": "https://ysjt.ustc.edu.cn/2026/0717/c18033a747875/page.htm",
+              "level": "official_primary",
+              "domain": "ysjt.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-01T16:33:19.939026+00:00",
+              "excerpt_length": 1494
+            },
+            {
+              "title": "关于食堂恢复营业的通知",
+              "source_id": "web-fd116d7c41a98fab",
+              "citation": 2,
+              "display_url": "https://ysjt.ustc.edu.cn/2026/0225/c18033a721615/pagem.htm",
+              "level": "official_primary",
+              "domain": "ysjt.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-01T16:33:20.160326+00:00",
+              "excerpt_length": 1599
+            },
+            {
+              "title": "中国科学技术大学人才招聘网 - 科大生活",
+              "source_id": "web-80193fc6f072fbc2",
+              "citation": 3,
+              "display_url": "https://employment.ustc.edu.cn/cn/indexinfo.aspx?sign=172",
+              "level": "official_primary",
+              "domain": "employment.ustc.edu.cn",
+              "excerpt_kind": "link_only",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 0
+            },
+            {
+              "title": "中科大全校区食堂超全新生攻略",
+              "source_id": "web-d0a57866716c36b1",
+              "citation": 4,
+              "display_url": "https://www.xiaohongshu.com/discovery/item/6a48aeb90000000016027836",
+              "level": "third_party",
+              "domain": "www.xiaohongshu.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 148
+            },
+            {
+              "title": "USTC不完全入学指南-第五章上（转载，主编：施耀炜） - 物理 USTC不完全入学指南-第五章上（转载，主编：施耀炜）",
+              "source_id": "web-4fc1ccea3bd6f15c",
+              "citation": 5,
+              "display_url": "https://forum.eduzhixin.com/discuss-detail/59967?subjectType=2",
+              "level": "third_party",
+              "domain": "forum.eduzhixin.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 149
+            },
+            {
+              "title": "权益手册系列推文-饮食服务集团",
+              "source_id": "web-809553ca19dc8082",
+              "citation": 6,
+              "display_url": "http://mp.weixin.qq.com/s?__biz=MzU3MDYyNzY4OQ%3D%3D&mid=2247513428&idx=1&sn=f2e035c34c00bc358eae142c967c9a53",
+              "level": "unverified",
+              "domain": "mp.weixin.qq.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 185
+            },
+            {
+              "title": "【新生攻略】USTC美食地图，开启校园寻味之旅~",
+              "source_id": "web-d522a288c864b292",
+              "citation": 7,
+              "display_url": "http://mp.weixin.qq.com/s?__biz=MzI3NjE4MDI0OQ%3D%3D&mid=2653340822&idx=1&sn=11f475c0301bd3bc4e4f730c299af2ef",
+              "level": "unverified",
+              "domain": "mp.weixin.qq.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 178
+            },
+            {
+              "title": "迎新 | 真香→中国科大校园美食zip🤩",
+              "source_id": "web-3251eb2abec06802",
+              "citation": 8,
+              "display_url": "http://mp.weixin.qq.com/s?__biz=MzA4NzA0OTYyNA%3D%3D&mid=2649239458&idx=1&sn=5f5ddc59acba7c8fd49307f71ace54ab",
+              "level": "unverified",
+              "domain": "mp.weixin.qq.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 157
+            }
+          ]
+        }
+      ],
+      "local_results": [],
+      "answer": "抱歉，上一条把中区说少了。联网核实后，中区实际有**两个食堂**，另外还有糕点厂：\n\n- **桃李苑餐厅**：位于中区艺术教学中心旁二楼，供应大灶伙食和风味小吃，有称斤窗口（卤菜、卤肉、白切鸡、盐水鸭、鸡排等）和套餐窗口。[3][4]\n- **夜餐部**：位于中区学生公寓对面一楼，供应大灶伙食和风味小吃，主营晚餐和夜宵，是科大唯一夜间还营业的食堂。[4]\n- **糕点厂**：在桃李苑餐厅一楼。[3]\n\n另外，饮食服务集团2026年暑期营业安排表里，中区列出的也是“桃李苑”和“夜餐部”两处，与上面一致。[1]\n\n需要说明的是：以上是食堂名录和通常定位，**此刻各窗口是否开放我无法实时确认**；夜餐部此前有过分段维修、部分区域暂停营业的情况，去之前可看“科大饮食”微信服务号的最新通知。[2]\n\n来源：\n- https://ysjt.ustc.edu.cn/2026/0717/c18033a747875/page.htm\n- https://www.ustc.edu.cn/info/1366/24554.htm\n- http://mp.weixin.qq.com/s?__biz=MzU3MDYyNzY4OQ%3D%3D&mid=2247513428&idx=1&sn=f2e035c34c00bc358eae142c967c9a53\n- http://mp.weixin.qq.com/s?__biz=MzA4NzA0OTYyNA%3D%3D&mid=2649239458&idx=1&sn=5f5ddc59acba7c8fd49307f71ace54ab",
+      "sources": [
+        {
+          "title": "关于2026年暑期食堂营业时间安排的通知",
+          "source_id": "web-7d1d112e1b4f9579",
+          "citation": 1,
+          "citation_marker": "【W1】",
+          "display_url": "https://ysjt.ustc.edu.cn/2026/0717/c18033a747875/page.htm",
+          "level": "official_primary",
+          "domain": "ysjt.ustc.edu.cn",
+          "excerpt_kind": "web_page",
+          "published_at": null,
+          "fetched_at": "2026-12-01T16:33:20.345502+00:00",
+          "excerpt_length": 1494,
+          "excerpt_sample": "关于2026年暑期食堂营业时间安排的通知           \n\n   \n\n|     |     |\n| --- | --- |\n|     |     |\n\n通知公告\n\n-   [通知公告](<https://ysjt.ustc.edu.cn/18033/list.htm>)\n-   [推新服务](<https:/"
+        },
+        {
+          "title": "关于东区教工餐厅、中区桃李苑餐厅及夜餐部临时暂停营业的通知-中国科学技术大学",
+          "source_id": "web-cfddb3e55c62848c",
+          "citation": 2,
+          "citation_marker": "【W2】",
+          "display_url": "https://www.ustc.edu.cn/info/1366/24554.htm",
+          "level": "official_primary",
+          "domain": "www.ustc.edu.cn",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 140,
+          "excerpt_sample": "| 关于东区教工餐厅、中区桃李苑餐厅及夜餐部临时暂停营业的通知  \n因后堂维修改造需要，以下餐厅临时暂停营业，具体安排如下：\n三、中区夜餐部东段\n恢复营业时间：2月7日（星期六）晚餐\n改造期间，夜餐部中段照常营业，且晚餐营业时间延长至20:00。\n饮食服务集团\n2026年2月3日"
+        },
+        {
+          "title": "权益手册系列推文-饮食服务集团",
+          "source_id": "web-809553ca19dc8082",
+          "citation": 3,
+          "citation_marker": "【W14】",
+          "display_url": "http://mp.weixin.qq.com/s?__biz=MzU3MDYyNzY4OQ%3D%3D&mid=2247513428&idx=1&sn=f2e035c34c00bc358eae142c967c9a53",
+          "level": "unverified",
+          "domain": "mp.weixin.qq.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 185,
+          "excerpt_sample": "# 权益手册系列推文-饮食服务集团\n**饮食服务集团**\n**01**\n**校园食堂概况**\n**东区**\n**中区**\n**夜餐部** (中区学生公寓对面一楼)\n**桃李苑餐厅** (中区艺术教学中心旁二楼)\n**糕点厂** (桃李苑餐厅一楼)\n**南区**\n**02**\nhttps://ysjt.ustc.edu."
+        },
+        {
+          "title": "迎新 | 真香→中国科大校园美食zip🤩",
+          "source_id": "web-3251eb2abec06802",
+          "citation": 4,
+          "citation_marker": "【W16】",
+          "display_url": "http://mp.weixin.qq.com/s?__biz=MzA4NzA0OTYyNA%3D%3D&mid=2649239458&idx=1&sn=5f5ddc59acba7c8fd49307f71ace54ab",
+          "level": "unverified",
+          "domain": "mp.weixin.qq.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 157,
+          "excerpt_sample": "**食**\n**堂**\n**概**\n中区有 **2个** 食堂，分别为桃李苑和夜餐部。\n**区**\n位于 **中区艺术教学中心旁二楼** ，主要供应大灶伙食和风味小吃。\n称斤窗口提供卤菜与卤肉，亦有白切鸡、盐水鸭、鸡排等菜品；\n**2、夜餐部**\n位于 **中区学生公寓对面一楼** ，主要供应大灶伙食和风味小吃。"
+        }
+      ],
+      "unmapped_tool_markers": [],
+      "unmapped_numeric_citations": [],
+      "diagnostics": {
+        "tools": [
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          },
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_web",
+            "elapsed_ms": 5770.58
+          },
+          {
+            "tool": "search_web",
+            "elapsed_ms": 6184.28
+          }
+        ],
+        "tool_rounds": 1,
+        "phase_timings_ms": {
+          "local_qa": 10574.0
+        },
+        "total_ms": 10604.43,
+        "cache_kind": null,
+        "generation_degraded": false,
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "source_count": 4
+      },
+      "case": "3",
+      "conversation_group": "dining"
+    },
+    {
+      "requested_mode": "auto",
+      "effective_mode": "auto",
+      "conversation_continued": false,
+      "question": "曹晨红老师的实验室和相关研究项目",
+      "wall_ms": 11423,
+      "terminal": "answer.completed",
+      "history_roles": [],
+      "history_user_questions": [],
+      "model_rounds": [
+        {
+          "round": 1,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 1085,
+          "tools": [
+            {
+              "name": "query_faculty_and_org",
+              "args": {
+                "query": "曹晨红"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 750,
+          "tools": [
+            {
+              "name": "search_web",
+              "args": {
+                "query": "中国科学技术大学 曹晨红 特任副研究员 实验室 研究项目"
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "force_web": false,
+          "tool_choice": "none",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": true,
+          "elapsed_ms": 3310,
+          "tools": []
+        }
+      ],
+      "web": [
+        {
+          "query": "中国科学技术大学 曹晨红 特任副研究员 实验室 研究项目",
+          "elapsed_ms": 6084,
+          "outcome": "partial",
+          "sources": [
+            {
+              "title": "曹晨红",
+              "source_id": "web-9eebffeb5fc97ed8",
+              "citation": 1,
+              "display_url": "http://cs.ustc.edu.cn/2022/0707/c37118a654570/page.htm",
+              "level": "official_primary",
+              "domain": "cs.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-01T16:33:32.105127+00:00",
+              "excerpt_length": 1531
+            },
+            {
+              "title": "曹晨红",
+              "source_id": "web-ce5f217ecd0763aa",
+              "citation": 2,
+              "display_url": "http://cs.ustc.edu.cn/_t1744/2022/0707/c23240a643028/page.psp",
+              "level": "official_primary",
+              "domain": "cs.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-01T16:33:32.252184+00:00",
+              "excerpt_length": 1800
+            },
+            {
+              "title": "<table><tr><td>序号</td><td>立项年份</td><td>项目编号</td><td>项目名称</td><td>项目<br>级别</td><td>项目<br>类别</td><td>所属重点领域</td><td>项目类型</",
+              "source_id": "web-0f695137663eab59",
+              "citation": 3,
+              "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2026/07/%E6%95%99%E5%AD%97202622%E5%8F%B7-%E5%85%B3%E4%BA%8E%E6%88%91%E6%A0%A12026%E5%B9%B4%E2%80%9C%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E2%80%9D%E9%A1%B9%E7%9B%AE%E6%89%B9%E5%87%86%E7%AB%8B%E9%A1%B9%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+              "level": "official_primary",
+              "domain": "www.teach.ustc.edu.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 191
+            },
+            {
+              "title": "<table><tr><td>序号</td><td>立项年份</td><td>项目编号</td><td>项目名称</td><td>项目级别</td><td>项目类别</td><td>所属重点领域</td><td>项目类型</td><td>项",
+              "source_id": "web-e3a946635ea192ad",
+              "citation": 4,
+              "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/07/%E6%95%99%E5%AD%97202420%E5%8F%B7-%E5%85%B3%E4%BA%8E%E6%88%91%E6%A0%A12024%E5%B9%B4%E2%80%9C%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E2%80%9D-%E9%A1%B9%E7%9B%AE%E6%89%B9%E5%87%86%E7%AB%8B%E9%A1%B9%E7%9A%84%E9%80%9A%E7%9F%A5-%E7%9B%96%E7%AB%A0.pdf",
+              "level": "official_primary",
+              "domain": "www.teach.ustc.edu.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 187
+            },
+            {
+              "title": "<table><tr><td>序号</td><td>结题学期</td><td>立项学期</td><td>项目编号</td><td>项目名称</td><td>项目类型</td><td>项目级别</td><td>学生</td><td>学号</t",
+              "source_id": "web-3a6212cb4b5f728b",
+              "citation": 5,
+              "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2025/06/%E6%95%99%E5%AD%97202517%E5%8F%B7-%E5%85%B3%E4%BA%8E%E6%88%91%E6%A0%A12025%E5%B9%B4%E2%80%9C%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E2%80%9D%E9%A1%B9%E7%9B%AE%E7%BB%93%E9%A2%98%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+              "level": "official_primary",
+              "domain": "www.teach.ustc.edu.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 180
+            },
+            {
+              "title": "| 序号 | 项目类别 | 项目名称 | 申报单位 | 项目负责人 | - | 491 | 青年项目（A 类）（原 杰青项目） | 共轭高分子光催化海水提铀 | 中国科学技术 大学 | 王磊 |",
+              "source_id": "web-90a99d99f422e96c",
+              "citation": 6,
+              "display_url": "https://www.ahchanye.com/wp-content/uploads/2026/11/2026%E5%B9%B4%E5%BA%A6%E7%9C%81%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E5%9F%BA%E9%87%91%E5%8F%97%E7%90%86%E9%A1%B9%E7%9B%AE%E6%B8%85%E5%8D%95.pdf",
+              "level": "third_party",
+              "domain": "www.ahchanye.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 145
+            },
+            {
+              "title": "关于2024年度市自然科学基金拟立项项目名单的公示 - 斯百德项目申报",
+              "source_id": "web-dd00b5e25ecdec94",
+              "citation": 7,
+              "display_url": "https://www.ichuanghui.org/6901.html",
+              "level": "third_party",
+              "domain": "www.ichuanghui.org",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 152
+            },
+            {
+              "title": "关于2024年度合肥市自然科学基金项目立项有关工作的通知 - 斯百德项目申报",
+              "source_id": "web-3812bc2f8294e1a6",
+              "citation": 8,
+              "display_url": "https://www.ichuanghui.org/7910.html",
+              "level": "third_party",
+              "domain": "www.ichuanghui.org",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 174
+            }
+          ]
+        }
+      ],
+      "local_results": [
+        {
+          "name": "query_faculty_and_org",
+          "result": {
+            "found": true,
+            "outcome": "ok",
+            "score": null,
+            "scholars": [
+              {
+                "name_zh": "曹晨红",
+                "title": "特任副研究员",
+                "org_unit": "计算机科学与技术学院",
+                "research_areas": "智能物联网，无线网络，边缘计算",
+                "faculty_url": "https://cs.ustc.edu.cn/2022/0707/c23240a643028/page.htm",
+                "source_url": "https://cs.ustc.edu.cn/2022/0707/c23240a643028/page.htm"
+              }
+            ],
+            "labs": []
+          }
+        }
+      ],
+      "answer": "曹晨红老师是计算机科学与技术学院的特任副研究员、硕士生导师，2024年2月加入科大，研究方向为智能物联网、无线网络、边缘计算与边缘智能。\n\n**实验室/课题组**\n- 课题组主页：https://ubiot.ustc.edu.cn/ （物联网方向课题组，具体成员与在研课题以主页为准）\n- 个人主页：https://www.notion.so/cedd05637f2a4509a84f12f2f7c9ee5c?pvs=21\n- 学院教师页：http://cs.ustc.edu.cn/2022/0707/c37118a654570/page.htm\n- 邮箱：chcao@ustc.edu.cn\n\n**代表性科研项目**（学院官方教师页所列，多为在上海大学期间主持）\n1. 国家自然科学基金青年项目 62002213「面向物联网流处理的动态网络资源感知和自适应协同技术研究」，2021.01–2023.12，主持\n2. 上海市青年科技英才扬帆计划 20YF1413700「物联网流处理网络资源感知与实时协同」，2021.07–2023.06，主持\n3. 上海市科委高新技术领域项目子课题 21511102502「基于边缘计算的车路协同多任务综合优化方法」，2021.09–2023.08，主持\n4. 另参与国自然重大、重点项目等多项国家级、省部级项目\n\n**在研方向性课题**（学院页列出的研究内容）\n- 基于循环位移的单接收机 OFDM WiFi 反向散射系统设计\n- 一种高效的双向通用蓝牙反向散射系统设计\n\n**与本科生相关的线索**\n- 2026年校级大创项目「面向智慧物流的主从协同式无源监测系统设计」（省级，负责人曹晨红）[3]\n- 2024年大创项目「多种工具嵌入增强冻结大语言模型研究」（省级，导师曹晨红，2025年结题）[4][5]\n- 2026年度安徽省自然科学基金青年项目（A类）申报「复杂动态环境下无源物联网的高效互联与自适应协同机制」【W6，第三方转载的申报清单，非官方立项确认】\n\n说明：以上项目信息来自学院官方教师页与教务处公开文件，部分为搜索摘要，具体在研项目、经费与招生名额建议直接邮件询问老师；课题组主页的成员与课题列表我未逐页核实。",
+      "sources": [
+        {
+          "title": "曹晨红",
+          "source_id": "tool-57271c2ebb10e324",
+          "citation": 1,
+          "tool": "query_faculty_and_org",
+          "display_url": "https://cs.ustc.edu.cn/2022/0707/c23240a643028/page.htm",
+          "level": "tool_result",
+          "domain": "cs.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_kind": null,
+          "excerpt_length": 0,
+          "excerpt_sample": ""
+        },
+        {
+          "title": "计算机科学与技术学院",
+          "source_id": "tool-afaf23efdf722672",
+          "citation": 2,
+          "tool": "query_faculty_and_org",
+          "display_url": "https://yz.ustc.edu.cn/article/2826/182?num=-1",
+          "level": "tool_result",
+          "domain": "yz.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_kind": null,
+          "excerpt_length": 0,
+          "excerpt_sample": ""
+        },
+        {
+          "title": "<table><tr><td>序号</td><td>立项年份</td><td>项目编号</td><td>项目名称</td><td>项目<br>级别</td><td>项目<br>类别</td><td>所属重点领域</td><td>项目类型</",
+          "source_id": "web-0f695137663eab59",
+          "citation": 3,
+          "citation_marker": "【W3】",
+          "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2026/07/%E6%95%99%E5%AD%97202622%E5%8F%B7-%E5%85%B3%E4%BA%8E%E6%88%91%E6%A0%A12026%E5%B9%B4%E2%80%9C%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E2%80%9D%E9%A1%B9%E7%9B%AE%E6%89%B9%E5%87%86%E7%AB%8B%E9%A1%B9%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+          "level": "official_primary",
+          "domain": "www.teach.ustc.edu.cn",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 191,
+          "excerpt_sample": "<td>项目名称</td><td>项目<br>...<td>所属重点领域</td><td>项目类型</td><td>项目<br>期限</td><td>项目负责人<br>...</tr>...<td>S202610358064</td><td>面向智慧物流的主从协同式无源监测系统设计</td><td>省级</td>..."
+        },
+        {
+          "title": "<table><tr><td>序号</td><td>立项年份</td><td>项目编号</td><td>项目名称</td><td>项目级别</td><td>项目类别</td><td>所属重点领域</td><td>项目类型</td><td>项",
+          "source_id": "web-e3a946635ea192ad",
+          "citation": 4,
+          "citation_marker": "【W4】",
+          "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/07/%E6%95%99%E5%AD%97202420%E5%8F%B7-%E5%85%B3%E4%BA%8E%E6%88%91%E6%A0%A12024%E5%B9%B4%E2%80%9C%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E2%80%9D-%E9%A1%B9%E7%9B%AE%E6%89%B9%E5%87%86%E7%AB%8B%E9%A1%B9%E7%9A%84%E9%80%9A%E7%9F%A5-%E7%9B%96%E7%AB%A0.pdf",
+          "level": "official_primary",
+          "domain": "www.teach.ustc.edu.cn",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 187,
+          "excerpt_sample": "<td>项目名称</td><td>项目级别</td>...<td>S202410358051</td><td>多种工具嵌入增强冻结大语言模型研究</td><td>省级</td><td>一般项目</td><td></td><td>创新训练项目</td><td>一年期</td><td>郑佳艺</td>...<td></td"
+        },
+        {
+          "title": "<table><tr><td>序号</td><td>结题学期</td><td>立项学期</td><td>项目编号</td><td>项目名称</td><td>项目类型</td><td>项目级别</td><td>学生</td><td>学号</t",
+          "source_id": "web-3a6212cb4b5f728b",
+          "citation": 5,
+          "citation_marker": "【W5】",
+          "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2025/06/%E6%95%99%E5%AD%97202517%E5%8F%B7-%E5%85%B3%E4%BA%8E%E6%88%91%E6%A0%A12025%E5%B9%B4%E2%80%9C%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E2%80%9D%E9%A1%B9%E7%9B%AE%E7%BB%93%E9%A2%98%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+          "level": "official_primary",
+          "domain": "www.teach.ustc.edu.cn",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 180,
+          "excerpt_sample": "<td>结题学期</td><td>立项学期</td><td>项目编号</td>...<td>项目组员</td><td>导师</td></tr>...<td>S202410358051</td><td>多种工具嵌入增强冻结大语言模型研究</td><td>创新训练项目</td><td>省级</td><td>郑佳艺</td>"
+        }
+      ],
+      "unmapped_tool_markers": [],
+      "unmapped_numeric_citations": [],
+      "diagnostics": {
+        "tools": [
+          {
+            "tool": "query_faculty_and_org",
+            "outcome": "ok",
+            "scope": "public"
+          },
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "query_faculty_and_org",
+            "elapsed_ms": 45.73
+          },
+          {
+            "tool": "search_web",
+            "elapsed_ms": 6085.45
+          }
+        ],
+        "tool_rounds": 2,
+        "phase_timings_ms": {
+          "local_qa": 11358.0
+        },
+        "total_ms": 11401.03,
+        "cache_kind": null,
+        "generation_degraded": false,
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "source_count": 5
+      },
+      "case": "4",
+      "conversation_group": "faculty"
+    },
+    {
+      "requested_mode": "auto",
+      "effective_mode": "auto",
+      "conversation_continued": true,
+      "question": "那龚伟老师的呢",
+      "wall_ms": 12837,
+      "terminal": "answer.completed",
+      "history_roles": [
+        "user",
+        "assistant"
+      ],
+      "history_user_questions": [
+        "曹晨红老师的实验室和相关研究项目"
+      ],
+      "model_rounds": [
+        {
+          "round": 1,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 759,
+          "tools": [
+            {
+              "name": "query_faculty_and_org",
+              "args": {
+                "query": "龚伟"
+              }
+            },
+            {
+              "name": "search_web",
+              "args": {
+                "query": "中国科学技术大学 龚伟 教授 实验室 研究方向 科研项目"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 4519,
+          "tools": []
+        }
+      ],
+      "web": [
+        {
+          "query": "中国科学技术大学 龚伟 教授 实验室 研究方向 科研项目",
+          "elapsed_ms": 7423,
+          "outcome": "partial",
+          "sources": [
+            {
+              "title": "泛在无源物联网实验室荣获2项日内瓦发明奖银奖",
+              "source_id": "web-475b4de840a1ddd8",
+              "citation": 1,
+              "display_url": "https://ubiot.ustc.edu.cn/2025/0420/c32892a681237/page.htm",
+              "level": "official_primary",
+              "domain": "ubiot.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-01T16:33:43.421483+00:00",
+              "excerpt_length": 846
+            },
+            {
+              "title": "龚 伟",
+              "source_id": "web-561aa4e583a5a6d3",
+              "citation": 2,
+              "display_url": "http://cs.ustc.edu.cn/_t1744/2020/0828/c23235a460078/page.psp",
+              "level": "official_primary",
+              "domain": "cs.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-01T16:33:43.189643+00:00",
+              "excerpt_length": 1800
+            },
+            {
+              "title": "龚伟教授团队在第50届日内瓦发明展斩获两项银奖",
+              "source_id": "web-12d93a438c1fd7f2",
+              "citation": 3,
+              "display_url": "https://ubiot.ustc.edu.cn/2025/0420/c35914a681233/page.htm",
+              "level": "official_primary",
+              "domain": "ubiot.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-01T16:33:43.829035+00:00",
+              "excerpt_length": 848
+            },
+            {
+              "title": "<table><tr><td>项目名称</td><td>动态物联网低功耗高精度定位的理论与方法</td></tr><tr><td>提名者</td><td>中国科学技术大学</td></tr><tr><td>提名意见</td><td>项目面向",
+              "source_id": "web-8572ea7b295575f0",
+              "citation": 4,
+              "display_url": "http://kyb.ustc.edu.cn/_upload/article/files/ab/ed/fabca20b458391f078e63982a99a/3ce53740-fb19-47a8-b106-cb44ef2496fa.pdf",
+              "level": "official_primary",
+              "domain": "kyb.ustc.edu.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 197
+            },
+            {
+              "title": "龚伟",
+              "source_id": "web-2d9ea63396263430",
+              "citation": 5,
+              "display_url": "https://baike.baidu.com/item/%E9%BE%9A%E4%BC%9F/60983299?bst=1791336489.4f335c76b6e9905f",
+              "level": "third_party",
+              "domain": "baike.baidu.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 183
+            },
+            {
+              "title": "龚伟：A penalty approach for topology optimization problems摘要：We propose a novel penalty method framework for compliant mec",
+              "source_id": "web-c37a94db3dc3c066",
+              "citation": 6,
+              "display_url": "https://ssemsc.cuhk.edu.cn/sites/default/files/2026-06/%E7%A7%91%E5%AD%A6%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%BF%AB%E9%80%9F%E6%B1%82%E8%A7%A3%E5%99%A8%E7%A0%94%E8%AE%A8%E4%BC%9A%20%E4%BC%9A%E8%AE%AE%E6%89%8B%E5%86%8C.pdf",
+              "level": "third_party",
+              "domain": "ssemsc.cuhk.edu.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 265
+            },
+            {
+              "title": "主题论坛18基于多模态融合的智能感知前沿论坛",
+              "source_id": "web-f15951f84f9253e1",
+              "citation": 7,
+              "display_url": "http://hhme.ccf.org.cn/m/forum23.html",
+              "level": "third_party",
+              "domain": "hhme.ccf.org.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 188
+            },
+            {
+              "title": "夸克-新生代智能搜索",
+              "source_id": "web-b3ed5381bf09854e",
+              "citation": 8,
+              "display_url": "https://m.quark.cn/s?uc_param_str=dnntnwvepffrbijbprsvchgputdemennosstodcaaapcgidsdieinipikp&from=kkframenew_site&extra_params=LuFQyCOz0fS0Rp24NdUqzTWn4BxoRNTeatKf40EFwHsJN6gLC9oOIcSIk9nePXlnMskTv%2BvXYS7m1ArcgibhKyUQ9CDszZml9Z3UG6FIv%2FQ2BQ%3D%3D&q=%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A6%E9%BE%9A%E4%BC%9F&by=relative&qk_open_new=1",
+              "level": "third_party",
+              "domain": "m.quark.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 92
+            }
+          ]
+        }
+      ],
+      "local_results": [
+        {
+          "name": "query_faculty_and_org",
+          "result": {
+            "found": true,
+            "outcome": "ok",
+            "score": null,
+            "scholars": [
+              {
+                "name_zh": "龚伟",
+                "title": "教授",
+                "org_unit": "计算机科学与技术学院",
+                "research_areas": "无源物联网、智能感知、绿色计算等",
+                "faculty_url": "https://faculty.ustc.edu.cn/gongwei/zh_CN/index.htm",
+                "source_url": "https://cs.ustc.edu.cn/2020/0828/c23235a460078/page.htm"
+              }
+            ],
+            "labs": [
+              {
+                "name": "泛在无源物联网实验室",
+                "org_unit": "计算机科学与技术学院",
+                "research_areas": "无源计算、无源网络、智慧医疗、智慧社会",
+                "source_url": "https://ubiot.ustc.edu.cn/"
+              }
+            ]
+          }
+        }
+      ],
+      "answer": "龚伟老师是计算机科学与技术学院教授、国家特聘青年专家，研究方向为无源物联网、智能感知、绿色计算。\n\n**实验室**\n- 泛在无源物联网实验室（Ubiquitous Battery-free IoT Lab，UBIoT），由龚伟教授于2018年建立，他担任负责人。\n- 实验室主页：https://ubiot.ustc.edu.cn/\n- 个人主页：https://ubiot.ustc.edu.cn/weigong/\n- 邮箱：weigong@ustc.edu.cn\n- 研究布局：无源计算、无源网络、智能感知三大方向，下设无源计算、无源网络、智慧交通、智慧医疗四个研究小组；与清华、浙大、西蒙菲莎大学等联合攻关，与中车、国家电网、科大附一院、招行等合作。\n- 成果体量（实验室自述）：发表论文100余篇，其中CCF A类30余篇，授权专利7项；学院教师页则称龚伟本人发表论文200余篇。\n\n**主持科研项目**（学院官方教师页所列）\n1. 国家自然科学基金面上项目「面向商用的高效无源蓝牙通信网络关键技术研究」，2025.01–2028.12，在研，主持\n2. 国家自然科学基金重点项目「面向智慧物流的高效能物联网感知理论与关键技术」，2020.01–2024.12，已结题，主持\n3. 国家自然科学基金面上项目「高吞吐量移动无源网络传输协议及关键技术」，2020.01–2023.12，已结题，主持\n\n**近期代表性成果**\n- 2025年4月第50届日内瓦国际发明展两项银奖：「铁路星链」轨道交通列车无源高精度定位传感系统（与清华、华东交大、华科、北理工等联合，已在芜湖中车浦镇、南京地铁七号线实地测试）；「生命卫士」AI赋能的PICU智能监测诊断治疗系统（与科大附一院牵头，联合西安交大、东南大学）[4][6]\n- 专利方向集中在蓝牙反向散射通信、智慧医疗辅助决策、知识蒸馏等，如「一种面向智慧医疗的高效蓝牙反向散射通信系统及方法」ZL202410694546.5[5]\n- 以「动态物联网低功耗高精度定位的理论与方法」申报奖项，完成人含龚伟、惠维、王帅、丰芸芸、黄展翔【W4，申报材料摘要】\n\n**与本科生相关的线索**\n- 龚伟与曹晨红同属 UBIoT 实验室（曹晨红是实验室成员），两人方向高度重合，都在无源物联网、反向散射方向；如果你想进组，UBIoT 主页的「加入我们」是统一入口。\n\n说明：项目清单来自学院官方教师页，为页面当前所列，可能未覆盖全部在研项目；实验室规模、招生名额与本科生参与方式建议直接邮件询问。以上网页内容为官方页面正文节选，未逐页独立核验。",
+      "sources": [
+        {
+          "title": "龚伟",
+          "source_id": "tool-c04553a019055ec2",
+          "citation": 1,
+          "tool": "query_faculty_and_org",
+          "display_url": "https://faculty.ustc.edu.cn/gongwei/zh_CN/index.htm",
+          "level": "tool_result",
+          "domain": "faculty.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_kind": null,
+          "excerpt_length": 0,
+          "excerpt_sample": ""
+        },
+        {
+          "title": "计算机科学与技术学院",
+          "source_id": "tool-afaf23efdf722672",
+          "citation": 2,
+          "tool": "query_faculty_and_org",
+          "display_url": "https://yz.ustc.edu.cn/article/2826/182?num=-1",
+          "level": "tool_result",
+          "domain": "yz.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_kind": null,
+          "excerpt_length": 0,
+          "excerpt_sample": ""
+        },
+        {
+          "title": "泛在无源物联网实验室",
+          "source_id": "tool-4160f894faaeb777",
+          "citation": 3,
+          "tool": "query_faculty_and_org",
+          "display_url": "https://ubiot.ustc.edu.cn/",
+          "level": "tool_result",
+          "domain": "ubiot.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_kind": null,
+          "excerpt_length": 0,
+          "excerpt_sample": ""
+        },
+        {
+          "title": "泛在无源物联网实验室荣获2项日内瓦发明奖银奖",
+          "source_id": "web-475b4de840a1ddd8",
+          "citation": 4,
+          "citation_marker": "【W1】",
+          "display_url": "https://ubiot.ustc.edu.cn/2025/0420/c32892a681237/page.htm",
+          "level": "official_primary",
+          "domain": "ubiot.ustc.edu.cn",
+          "excerpt_kind": "web_page",
+          "published_at": null,
+          "fetched_at": "2026-12-01T16:33:43.421483+00:00",
+          "excerpt_length": 846,
+          "excerpt_sample": "泛在无源物联网实验室荣获2项日内瓦发明奖银奖        \n\n \n\nEnglish\n\n# 泛在无源物联网实验室荣获2项日内瓦发明奖银奖\n\n2025年4月9日\\-13日，第50届“日内瓦国际发明展览会”在瑞士日内瓦举行。日内瓦发明展创办于1973年，由瑞士联邦政府、日内瓦州政府、日内瓦市政府、世界知识产权组织共同举办，"
+        },
+        {
+          "title": "龚 伟",
+          "source_id": "web-561aa4e583a5a6d3",
+          "citation": 5,
+          "citation_marker": "【W2】",
+          "display_url": "http://cs.ustc.edu.cn/_t1744/2020/0828/c23235a460078/page.psp",
+          "level": "official_primary",
+          "domain": "cs.ustc.edu.cn",
+          "excerpt_kind": "web_page",
+          "published_at": null,
+          "fetched_at": "2026-12-01T16:33:43.189643+00:00",
+          "excerpt_length": 1800,
+          "excerpt_sample": "龚 伟      \n\n-   [English](<http://en.cs.ustc.edu.cn/>)\n\n|     |     |\n| --- | --- |\n|     |     |\n\n# 龚 伟\n\n发布者：朱博涵发布时间：2020-08-28浏览次数：28111\n\nE-Mail：weigong@ustc.e"
+        },
+        {
+          "title": "龚伟教授团队在第50届日内瓦发明展斩获两项银奖",
+          "source_id": "web-12d93a438c1fd7f2",
+          "citation": 6,
+          "citation_marker": "【W3】",
+          "display_url": "https://ubiot.ustc.edu.cn/2025/0420/c35914a681233/page.htm",
+          "level": "official_primary",
+          "domain": "ubiot.ustc.edu.cn",
+          "excerpt_kind": "web_page",
+          "published_at": null,
+          "fetched_at": "2026-12-01T16:33:43.829035+00:00",
+          "excerpt_length": 848,
+          "excerpt_sample": "龚伟教授团队在第50届日内瓦发明展斩获两项银奖        \n\n \n\nEnglish\n\n# 龚伟教授团队在第50届日内瓦发明展斩获两项银奖\n\n2025年4月9日\\-13日，第50届“日内瓦国际发明展览会”在瑞士日内瓦举行。日内瓦发明展创办于1973年，由瑞士联邦政府、日内瓦州政府、日内瓦市政府、世界知识产权组织共同举"
+        }
+      ],
+      "unmapped_tool_markers": [],
+      "unmapped_numeric_citations": [],
+      "diagnostics": {
+        "tools": [
+          {
+            "tool": "query_faculty_and_org",
+            "outcome": "ok",
+            "scope": "public"
+          },
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "query_faculty_and_org",
+            "elapsed_ms": 48.22
+          },
+          {
+            "tool": "search_web",
+            "elapsed_ms": 7425.27
+          }
+        ],
+        "tool_rounds": 1,
+        "phase_timings_ms": {
+          "local_qa": 12778.0
+        },
+        "total_ms": 12816.44,
+        "cache_kind": null,
+        "generation_degraded": false,
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "source_count": 6
+      },
+      "case": "5",
+      "conversation_group": "faculty"
+    },
+    {
+      "requested_mode": "auto",
+      "effective_mode": "auto",
+      "conversation_continued": false,
+      "question": "今天合肥天气怎么样",
+      "wall_ms": 8604,
+      "terminal": "answer.completed",
+      "history_roles": [],
+      "history_user_questions": [],
+      "model_rounds": [
+        {
+          "round": 1,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 986,
+          "tools": [
+            {
+              "name": "search_web",
+              "args": {
+                "query": "合肥今天天气 2026年12月2日"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 1938,
+          "tools": []
+        }
+      ],
+      "web": [
+        {
+          "query": "合肥今天天气 2026年12月2日",
+          "elapsed_ms": 5551,
+          "outcome": "partial",
+          "sources": [
+            {
+              "title": "直冲30℃！中雨大雨、雨夹雪，将抵安徽",
+              "source_id": "web-b1d4d00873a685f9",
+              "citation": 1,
+              "display_url": "https://m.gmw.cn/2026-12/01/content_1304590919.htm",
+              "level": "reliable_independent",
+              "domain": "m.gmw.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 154
+            },
+            {
+              "title": "【合肥三国新城遗址公园今天天气】_今天合肥三国新城遗址公园天气_今日天气预报",
+              "source_id": "web-441f3b0a4e43021e",
+              "citation": 2,
+              "display_url": "https://tianqi.moji.com/today/china/anhui/hefei-three-kingdoms-new-town-relics-park",
+              "level": "third_party",
+              "domain": "tianqi.moji.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 125
+            },
+            {
+              "title": "包河天气",
+              "source_id": "web-5f59263119519a47",
+              "citation": 3,
+              "display_url": "https://tianqi.eastday.com/baohequ/",
+              "level": "third_party",
+              "domain": "tianqi.eastday.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 150
+            },
+            {
+              "title": "蜀山天气",
+              "source_id": "web-e7faa3043c0537ea",
+              "citation": 4,
+              "display_url": "https://tianqi.eastday.com/shushanqu/",
+              "level": "third_party",
+              "domain": "tianqi.eastday.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 149
+            },
+            {
+              "title": "【合肥市天气预报15天】_合肥市天气预报15天查询 - 预报查询",
+              "source_id": "web-b3b390d0c37a0a6d",
+              "citation": 5,
+              "display_url": "https://tianqi.moji.com/forecast15/china/anhui/hefei",
+              "level": "third_party",
+              "domain": "tianqi.moji.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 103
+            },
+            {
+              "title": "瑶海天气",
+              "source_id": "web-2ca508688a1d7de1",
+              "citation": 6,
+              "display_url": "https://tianqi.eastday.com/yaohai/",
+              "level": "third_party",
+              "domain": "tianqi.eastday.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 152
+            },
+            {
+              "title": "合肥-天气预报",
+              "source_id": "web-ad63c79a5d6181ae",
+              "citation": 7,
+              "display_url": "https://www.nmc.cn/publish/forecast/AAH/hefei.html",
+              "level": "third_party",
+              "domain": "www.nmc.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 102
+            },
+            {
+              "title": "合肥天气预报,合肥7天天气预报,合肥15天天气预报,合肥天气查询",
+              "source_id": "web-d4ab0eeeeba6503e",
+              "citation": 8,
+              "display_url": "https://www.weather.com.cn/weather/101220101.shtml",
+              "level": "third_party",
+              "domain": "www.weather.com.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 116
+            }
+          ]
+        }
+      ],
+      "local_results": [],
+      "answer": "今天（12月2日）合肥以多云转晴为主，气温大约在 9℃～18℃ 之间，风力不大，西北风微风。\n\n- 中央气象台（12月1日20时发布）：12月2日多云转晴，18℃/9℃，西北风微风[4]\n- 中国天气网：2日多云转晴，18℃/9℃，风力小于3级[5]\n- 部分区级站点显示白天最高温在20℃左右，并提示有轻度雾霾、空气质量轻度污染，出门可以留意一下[2][3]\n\n另外，据合肥气象预报，6日起有一股较强冷空气影响，气温会明显下降，周末前后可能还有雨雪，记得提前备好厚衣服[1]。\n\n以上信息来自联网搜索的预报摘要，尚未逐条独立核验；临近出门前，建议再看一眼实时天气。",
+      "sources": [
+        {
+          "title": "直冲30℃！中雨大雨、雨夹雪，将抵安徽",
+          "source_id": "web-b1d4d00873a685f9",
+          "citation": 1,
+          "citation_marker": "【W1】",
+          "display_url": "https://m.gmw.cn/2026-12/01/content_1304590919.htm",
+          "level": "reliable_independent",
+          "domain": "m.gmw.cn",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 154,
+          "excerpt_sample": "中雨大雨、雨夹雪，将抵安徽\n2026-12-01 09:20来源： 合肥日报\n据合肥气象最新预报\n本周末前后\n一股较强冷空气来袭\n受冷空气影响\n6日起合肥气温将有明显下降\n全省逐日预报：\n2日（周三）：淮河以北晴天转多云；\n城市天气预报：\n一周城市预报\n12月2日\n合肥\n（综合中国天气、合肥气象、安徽气象）"
+        },
+        {
+          "title": "包河天气",
+          "source_id": "web-5f59263119519a47",
+          "citation": 2,
+          "citation_marker": "【W3】",
+          "display_url": "https://tianqi.eastday.com/baohequ/",
+          "level": "third_party",
+          "domain": "tianqi.eastday.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 150,
+          "excerpt_sample": "2026年12月02日 星期三 丙午年十月廿四\n# 包河天气\n轻度雾霾 11~23℃\n14\n℃  \n湿度\n81%\n风向\n东风 2级\n紫外线\n无\n空气质量：轻度污染\nPM：101\n日出：06:52\n日落：17:06\n23点\n14℃\n晴\n东风\n13℃\n晴\n阴\n东风\n温馨提示：数据来源中国气象局，仅供参考"
+        },
+        {
+          "title": "瑶海天气",
+          "source_id": "web-2ca508688a1d7de1",
+          "citation": 3,
+          "citation_marker": "【W6】",
+          "display_url": "https://tianqi.eastday.com/yaohai/",
+          "level": "third_party",
+          "domain": "tianqi.eastday.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 152,
+          "excerpt_sample": "2026年12月02日 星期三 丙午年十月廿四\n# 瑶海天气\n轻度雾霾转小雨 11~20℃\n14\n℃  \n湿度\n81%\n风向\n东风 2级\n紫外线\n无\n空气质量：轻度污染\nPM：104\n日出：06:53\n日落：17:06\n00点\n13℃\n12℃\n东风\n11℃\n09点\n温馨提示：数据来源中国气象局，仅供参考"
+        },
+        {
+          "title": "合肥-天气预报",
+          "source_id": "web-ad63c79a5d6181ae",
+          "citation": 4,
+          "citation_marker": "【W7】",
+          "display_url": "https://www.nmc.cn/publish/forecast/AAH/hefei.html",
+          "level": "third_party",
+          "domain": "www.nmc.cn",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 102,
+          "excerpt_sample": "发布时间：12-01 20:00\n12/01\n周二\n7℃\n小雨\n东南风\n3~4级\n12/02\n周三\n多云\n西北风\n微风\n18℃\n9℃\n晴\n西北风\n微风\n12/01\n降水\n气温\n风速\n风向\n气压\n湿度\n云量"
+        },
+        {
+          "title": "合肥天气预报,合肥7天天气预报,合肥15天天气预报,合肥天气查询",
+          "source_id": "web-d4ab0eeeeba6503e",
+          "citation": 5,
+          "citation_marker": "【W8】",
+          "display_url": "https://www.weather.com.cn/weather/101220101.shtml",
+          "level": "third_party",
+          "domain": "www.weather.com.cn",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 116,
+          "excerpt_sample": "18:00更新 | 数据来源 中央气象台\n# 2日（明天）\n多云转晴\n18℃/9℃\n<3级\n分时段预报 生活指数\n蓝天预报\n### 蓝天预报综合天气现象、能见度、空气质量等因子，预测未来一周的天空状况。\n风力较大，洗车后会蒙上..."
+        }
+      ],
+      "unmapped_tool_markers": [],
+      "unmapped_numeric_citations": [],
+      "diagnostics": {
+        "tools": [
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_web",
+            "elapsed_ms": 5552.95
+          }
+        ],
+        "tool_rounds": 1,
+        "phase_timings_ms": {
+          "local_qa": 8548.0
+        },
+        "total_ms": 8584.52,
+        "cache_kind": null,
+        "generation_degraded": false,
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "source_count": 5
+      },
+      "case": "6",
+      "conversation_group": "weather"
+    },
+    {
+      "requested_mode": "auto",
+      "effective_mode": "auto",
+      "conversation_continued": false,
+      "question": "Python 3.13 有哪些新特性？",
+      "wall_ms": 12978,
+      "terminal": "answer.completed",
+      "history_roles": [],
+      "history_user_questions": [],
+      "model_rounds": [
+        {
+          "round": 1,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 680,
+          "tools": [
+            {
+              "name": "search_web",
+              "args": {
+                "query": "Python 3.13 新特性 官方 What's New"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 3944,
+          "tools": []
+        }
+      ],
+      "web": [
+        {
+          "query": "Python 3.13 新特性 官方 What's New",
+          "elapsed_ms": 8219,
+          "outcome": "partial",
+          "sources": [
+            {
+              "title": "Python 3.13 有什么新变化",
+              "source_id": "web-e7dcf5f33b183e64",
+              "citation": 1,
+              "display_url": "https://docs.python.org/zh-cn/3.13/whatsnew/3.13.html",
+              "level": "third_party",
+              "domain": "docs.python.org",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 197
+            },
+            {
+              "title": "Nowości w Pythonie 3.13",
+              "source_id": "web-48ab135962e54ab9",
+              "citation": 2,
+              "display_url": "https://docs.python.org/pl/3.13/whatsnew/3.13.html",
+              "level": "third_party",
+              "domain": "docs.python.org",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 306
+            },
+            {
+              "title": "What's New In Python 3.13",
+              "source_id": "web-8b47f85f75972628",
+              "citation": 3,
+              "display_url": "https://docs.python.org/ja/3.15/whatsnew/3.13.html",
+              "level": "third_party",
+              "domain": "docs.python.org",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 227
+            },
+            {
+              "title": "Python 3.13 有什麼新功能¶ - Python 3.13 有什麼新功能¶",
+              "source_id": "web-93fd932d667e0941",
+              "citation": 4,
+              "display_url": "https://python.github.io/python-docs-zh-tw/pr-preview/pr-1148/whatsnew/3.13.html",
+              "level": "third_party",
+              "domain": "python.github.io",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 355
+            },
+            {
+              "title": "Doc/whatsnew/3.13.rst - external/github.com/python/cpython - blob: e681a9d974621226d1b0af0e157ee575fcc27ecc [file]",
+              "source_id": "web-0ef88673a40d4dda",
+              "citation": 5,
+              "display_url": "https://chromium.googlesource.com/external/github.com/python/cpython/+/ded5f1f287674ad404ddd042745433388dc073a5/Doc/whatsnew/3.13.rst",
+              "level": "third_party",
+              "domain": "chromium.googlesource.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 363
+            },
+            {
+              "title": "raw.githubusercontent.com",
+              "source_id": "web-d453f88475452c56",
+              "citation": 6,
+              "display_url": "https://raw.githubusercontent.com/python/cpython/6a95676bb526261434dd068d6c49927c44d24a9b/Doc/whatsnew/3.13.rst",
+              "level": "third_party",
+              "domain": "raw.githubusercontent.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 354
+            },
+            {
+              "title": "cpython/Doc/whatsnew/3.13.rst at 3.13 · python/cpython · GitHub",
+              "source_id": "web-d5c8ce2ca72e12bc",
+              "citation": 7,
+              "display_url": "https://github.com/python/cpython/blob/3.13/Doc/whatsnew/3.13.rst?plain=1",
+              "level": "third_party",
+              "domain": "github.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 360
+            },
+            {
+              "title": "What's New In Python 3.13",
+              "source_id": "web-1a266b90057f046e",
+              "citation": 8,
+              "display_url": "https://raw.githubusercontent.com/python/cpython/4c74e877a792dd796794d7f3ce114072b6f6461e/Doc/whatsnew/3.13.rst",
+              "level": "third_party",
+              "domain": "raw.githubusercontent.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 361
+            }
+          ]
+        }
+      ],
+      "local_results": [],
+      "answer": "Python 3.13 于 2024 年 10 月 7 日正式发布[3][4]。主要新特性如下：\n\n**语言与解释器层面**\n- **实验性 JIT 编译器**：基于 copy-and-patch 技术，默认不启用，需要自行构建并开启（Windows 上可用 `PCbuild/build.bat --experimental-jit`）[3]。\n- **实验性 free-threaded 模式（PEP 703）**：可以构建出不启用 GIL 的 CPython，官方 Windows/macOS 安装包也提供标记为 free-threaded 的预编译版本[6]。\n- **`locals()` 语义标准化（PEP 667）**：统一了 CPython 在大多数代码执行作用域中的历史行为，并改变了优化作用域下的表现；这也会影响 `exec()`、`eval()` 等隐式以 `locals()` 为目标的默认行为[1][4]。\n- **新的交互式解释器**：基于 PyPy 的 REPL，支持多行编辑、颜色提示等。\n\n**类型系统**\n- **`typing.ReadOnly`**：用于把 `TypedDict` 的条目标记为只读，供类型检查器使用[3]。\n- 支持类型参数的默认值（PEP 696）、`typing.TypeIs` 等。\n\n**标准库与性能**\n- 移除了一批已弃用的 API 和模块，同时做了易用性与正确性改进[2]。\n- `.pyc` 文件体积有所减小，例如 SQLAlchemy 2.0 的 `sqlalchemy.orm.session` 约减少 5%[1][2]。\n- `email.utils.getaddresses` / `parseaddr` 在遇到无效地址时更多返回 `('', '')`，而不是可能不准确的值[5]。\n- 新增 `os.timerfd_gettime`、`os.timerfd_gettime_ns`、`os.TFD_NONBLOCK`、`os.TFD_CLOEXEC` 等接口[5]。\n\n**其他**\n- 移动平台（iOS、Android）支持提升为 Tier 3 级别。\n- 若干 C API 的弃用与移除。\n\n完整清单见官方文档《Python 3.13 有什么新变化》：https://docs.python.org/zh-cn/3.13/whatsnew/3.13.html [1]\n\n说明：以上内容来自搜索摘要，未逐条独立核验；如需精确细节（尤其是 JIT 和 free-threaded 的构建方式），建议以官方文档原文为准。",
+      "sources": [
+        {
+          "title": "Python 3.13 有什么新变化",
+          "source_id": "web-e7dcf5f33b183e64",
+          "citation": 1,
+          "citation_marker": "【W1】",
+          "display_url": "https://docs.python.org/zh-cn/3.13/whatsnew/3.13.html",
+          "level": "third_party",
+          "domain": "docs.python.org",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 197,
+          "excerpt_sample": "# Python 3.13 有什么新变化¶\n现在\n## 新的特性¶\n在已优化作用域中对locals() 语义的这项修改也会影响隐式地以 locals() 为目标的代码执行函数的默认行为，如果没有提供显式命名空间的话（例如 exec() 和 eval() 等）。\n.pyc 文件），例如在 SQLAlchemy 2.0 的"
+        },
+        {
+          "title": "Nowości w Pythonie 3.13",
+          "source_id": "web-48ab135962e54ab9",
+          "citation": 2,
+          "citation_marker": "【W2】",
+          "display_url": "https://docs.python.org/pl/3.13/whatsnew/3.13.html",
+          "level": "third_party",
+          "domain": "docs.python.org",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 306,
+          "excerpt_sample": "# Nowości w Pythonie 3.13¶\nZmiany w bibliotece obejmują usunięcie zdezaprobowanych API i modułów, a także zwykłe ulepszenia w zakresie łatwości obsługi i popraw"
+        },
+        {
+          "title": "What's New In Python 3.13",
+          "source_id": "web-8b47f85f75972628",
+          "citation": 3,
+          "citation_marker": "【W3】",
+          "display_url": "https://docs.python.org/ja/3.15/whatsnew/3.13.html",
+          "level": "third_party",
+          "domain": "docs.python.org",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 227,
+          "excerpt_sample": "Python 3.13 は2024年10月7日にリリースされました。\ntyping.ReadOnly は、型チェッカーに対して typing.TypedDict の項目を読み取り専用としてマークするために使用できます。\nWindows では PCbuild/build.bat --experimental-jit で "
+        },
+        {
+          "title": "Python 3.13 有什麼新功能¶ - Python 3.13 有什麼新功能¶",
+          "source_id": "web-93fd932d667e0941",
+          "citation": 4,
+          "citation_marker": "【W4】",
+          "display_url": "https://python.github.io/python-docs-zh-tw/pr-preview/pr-1148/whatsnew/3.13.html",
+          "level": "third_party",
+          "domain": "python.github.io",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 355,
+          "excerpt_sample": "# Python 3.13 有什麼新功能¶\nPython 3.13 已於 2024 年 10 月 7 日發布。\nPython 3.13 is a stable release of the Python programming language, with a mix of changes to the languag"
+        },
+        {
+          "title": "raw.githubusercontent.com",
+          "source_id": "web-d453f88475452c56",
+          "citation": 5,
+          "citation_marker": "【W6】",
+          "display_url": "https://raw.githubusercontent.com/python/cpython/6a95676bb526261434dd068d6c49927c44d24a9b/Doc/whatsnew/3.13.rst",
+          "level": "third_party",
+          "domain": "raw.githubusercontent.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 354,
+          "excerpt_sample": "Summary -- Release highlights\n* :func:`email.utils.getaddresses` and :func:`email.utils.parseaddr` now return\n``('', '')`` 2-tuples in more situations where inv"
+        },
+        {
+          "title": "cpython/Doc/whatsnew/3.13.rst at 3.13 · python/cpython · GitHub",
+          "source_id": "web-d5c8ce2ca72e12bc",
+          "citation": 6,
+          "citation_marker": "【W7】",
+          "display_url": "https://github.com/python/cpython/blob/3.13/Doc/whatsnew/3.13.rst?plain=1",
+          "level": "third_party",
+          "domain": "github.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 360,
+          "excerpt_sample": "What's New In Python 3.13\n..\n:term:`global interpreter lock` disabled. See :ref:`Free-threaded CPython\nNew typing features:\nPre-built binaries marked as *free-t"
+        }
+      ],
+      "unmapped_tool_markers": [],
+      "unmapped_numeric_citations": [],
+      "diagnostics": {
+        "tools": [
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_web",
+            "elapsed_ms": 8221.15
+          }
+        ],
+        "tool_rounds": 1,
+        "phase_timings_ms": {
+          "local_qa": 12918.0
+        },
+        "total_ms": 12956.99,
+        "cache_kind": null,
+        "generation_degraded": false,
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "source_count": 6
+      },
+      "case": "7",
+      "conversation_group": "python"
+    }
+  ],
+  "sidecar": {
+    "status": 200,
+    "data": {
+      "status": "ok",
+      "ready": true,
+      "search": {
+        "ready": true,
+        "lastSuccessAt": "2026-12-01T16:32:51.115Z",
+        "lastFailureAt": null,
+        "lastError": null,
+        "provider": "deepseek"
+      },
+      "fetch": {
+        "ready": true,
+        "lastSuccessAt": "2026-12-01T16:32:48.796Z",
+        "lastFailureAt": null,
+        "lastError": null,
+        "egress_protection": true,
+        "robots": true,
+        "allow_internal_urls": false,
+        "peer_ip_verification": true
+      }
+    }
+  },
+  "ready": {
+    "status": 200,
+    "data": {
+      "status": "ready",
+      "checks": {
+        "database": true,
+        "review_database": true,
+        "approved_index": false,
+        "search_quality": true,
+        "web_evidence": true,
+        "evidence_extractor": true
+      },
+      "intent_embedding": {
+        "initialized": false,
+        "example_count": 0,
+        "dimensions": null,
+        "last_failure_type": null,
+        "last_failure_status": null
+      }
+    }
+  },
+  "supplemental_runs": [
+    {
+      "requested_mode": "web",
+      "effective_mode": "web",
+      "conversation_continued": false,
+      "question": "请联网对照 Python 官方文档和一篇独立第三方教程（例如 Real Python），说明 Python 3.13 有哪些新特性，分别给出两类来源。",
+      "wall_ms": 14257,
+      "terminal": "answer.completed",
+      "error": null,
+      "history_roles": [],
+      "history_user_questions": [],
+      "model_rounds": [
+        {
+          "round": 1,
+          "force_web": true,
+          "tool_choice": {
+            "type": "function",
+            "function": {
+              "name": "search_web"
+            }
+          },
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 788,
+          "tools": [
+            {
+              "name": "search_web",
+              "args": {
+                "query": "Python 3.13 新特性 官方文档 What's New"
+              }
+            },
+            {
+              "name": "search_web",
+              "args": {
+                "query": "Real Python Python 3.13 new features tutorial"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "force_web": true,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 6465,
+          "tools": []
+        }
+      ],
+      "web": [
+        {
+          "query": "Python 3.13 新特性 官方文档 What's New",
+          "elapsed_ms": 6375,
+          "outcome": "partial",
+          "sources": [
+            {
+              "title": "Nowości w Pythonie 3.13",
+              "source_id": "web-48ab135962e54ab9",
+              "citation": 1,
+              "display_url": "https://docs.python.org/pl/3.13/whatsnew/3.13.html",
+              "level": "third_party",
+              "domain": "docs.python.org",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 341,
+              "excerpt_sample": "# Nowości w Pythonie 3.13¶\nPython 3.13 został wydany 7 października 2024 roku.\nThe\nStarting from Python 3.13, PEP 667 standardises\nthe historical behavior of CP"
+            },
+            {
+              "title": "What’s New In Python 3.13",
+              "source_id": "web-4b823d30bda37098",
+              "citation": 2,
+              "display_url": "https://docs.python.org/3.14/whatsnew/3.13.html",
+              "level": "third_party",
+              "domain": "docs.python.org",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 474,
+              "excerpt_sample": "# What’s New In Python 3.13\n## New Features\n but changes optimized scopes (functions, generators, coroutines, comprehensions, and generator expressions) to expl"
+            },
+            {
+              "title": "Python 3.13 有什么新变化",
+              "source_id": "web-e7dcf5f33b183e64",
+              "citation": 3,
+              "display_url": "https://docs.python.org/zh-cn/3.13/whatsnew/3.13.html",
+              "level": "third_party",
+              "domain": "docs.python.org",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 197,
+              "excerpt_sample": "# Python 3.13 有什么新变化¶\n现在\n## 新的特性¶\n在已优化作用域中对locals() 语义的这项修改也会影响隐式地以 locals() 为目标的代码执行函数的默认行为，如果没有提供显式命名空间的话（例如 exec() 和 eval() 等）。\n.pyc 文件），例如在 SQLAlchemy 2.0 的"
+            },
+            {
+              "title": "Python 3.13 有什麼新功能¶ - Python 3.13 有什麼新功能¶",
+              "source_id": "web-93fd932d667e0941",
+              "citation": 4,
+              "display_url": "https://python.github.io/python-docs-zh-tw/pr-preview/pr-1148/whatsnew/3.13.html",
+              "level": "third_party",
+              "domain": "python.github.io",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 355,
+              "excerpt_sample": "# Python 3.13 有什麼新功能¶\nPython 3.13 已於 2024 年 10 月 7 日發布。\nPython 3.13 is a stable release of the Python programming language, with a mix of changes to the languag"
+            },
+            {
+              "title": "Doc/whatsnew/3.13.rst - external/github.com/python/cpython - blob: e681a9d974621226d1b0af0e157ee575fcc27ecc [file]",
+              "source_id": "web-0ef88673a40d4dda",
+              "citation": 5,
+              "display_url": "https://chromium.googlesource.com/external/github.com/python/cpython/+/ded5f1f287674ad404ddd042745433388dc073a5/Doc/whatsnew/3.13.rst",
+              "level": "third_party",
+              "domain": "chromium.googlesource.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 363,
+              "excerpt_sample": "What's New In Python 3.13 \nThis article explains the new features in Python 3.13, compared to 3.12.\nFor full details, see the :ref:`changelog <changelog>`.\n..\nB"
+            },
+            {
+              "title": "raw.githubusercontent.com",
+              "source_id": "web-d453f88475452c56",
+              "citation": 6,
+              "display_url": "https://raw.githubusercontent.com/python/cpython/6a95676bb526261434dd068d6c49927c44d24a9b/Doc/whatsnew/3.13.rst",
+              "level": "third_party",
+              "domain": "raw.githubusercontent.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 342,
+              "excerpt_sample": "..\n:\nNew Features\n* :func:`email.utils.getaddresses` and :func:`email.utils.parseaddr` now return\n``('', '')`` 2-tuples in more situations where invalid email a"
+            },
+            {
+              "title": "cpython/Doc/whatsnew/3.13.rst at 3.13 · python/cpython · GitHub",
+              "source_id": "web-d5c8ce2ca72e12bc",
+              "citation": 7,
+              "display_url": "https://github.com/python/cpython/blob/3.13/Doc/whatsnew/3.13.rst?plain=1",
+              "level": "third_party",
+              "domain": "github.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 360,
+              "excerpt_sample": "What's New In Python 3.13\n..\n:term:`global interpreter lock` disabled. See :ref:`Free-threaded CPython\nNew typing features:\nPre-built binaries marked as *free-t"
+            },
+            {
+              "title": "What's New In Python 3.13",
+              "source_id": "web-1a266b90057f046e",
+              "citation": 8,
+              "display_url": "https://raw.githubusercontent.com/python/cpython/4c74e877a792dd796794d7f3ce114072b6f6461e/Doc/whatsnew/3.13.rst",
+              "level": "third_party",
+              "domain": "raw.githubusercontent.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 361,
+              "excerpt_sample": "..\ncgitb`, :mod:`!\n* :func:`email.utils.getaddresses` and :func:`email.utils.parseaddr` now return\n``('', '')`` 2-tuples in more situations where invalid email "
+            }
+          ]
+        },
+        {
+          "query": "Real Python Python 3.13 new features tutorial",
+          "elapsed_ms": 6852,
+          "outcome": "partial",
+          "sources": [
+            {
+              "title": "What's New in Python 3.13 – Real Python",
+              "source_id": "web-f6a3b0670ff6a7d6",
+              "citation": 1,
+              "display_url": "https://realpython.com/courses/new-features-python-313/",
+              "level": "third_party",
+              "domain": "realpython.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 428,
+              "excerpt_sample": "# What's New in Python 3.13\nIn this video course, you’ll learn about some of the improvements in the new version, including:\n- Improvements made to the interact"
+            },
+            {
+              "title": "Python 3.13: Cool New Features for You to Try – Real Python",
+              "source_id": "web-1f6585bf397f3040",
+              "citation": 2,
+              "display_url": "https://realpython.com/python313-new-features/?source=post_page-----3f7550d42599---------------------------------------",
+              "level": "third_party",
+              "domain": "realpython.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 405,
+              "excerpt_sample": "# Python 3.13:\nOne improvement is that you can now use REPL-specific commands without calling them with parentheses as if they are Python functions.\n...\n...\nbre"
+            },
+            {
+              "title": "Python 3.13: A Modern REPL – Real Python",
+              "source_id": "web-823d6344d0cecc19",
+              "citation": 3,
+              "display_url": "https://realpython.com/python313-repl/",
+              "level": "third_party",
+              "domain": "realpython.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 431,
+              "excerpt_sample": "# Python 3.13: A Modern REPL\nBy runningpython you start the interactive interpreter, or REPL, which allows you to perform quick calculations or explore and expe"
+            },
+            {
+              "title": "Feeds",
+              "source_id": "web-8330e5605b02d771",
+              "citation": 4,
+              "display_url": "https://flosshub.org/AGGREGATOR/news/atlassian.com/software/reference/five-principles-for-building-better-components?page=55",
+              "level": "third_party",
+              "domain": "flosshub.org",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 418,
+              "excerpt_sample": "One way to recognize that you’re using the new interpreter shipping with Python 3.13 is that the prompt consisting of three chevrons (>>>) is subtly colored:\n- "
+            },
+            {
+              "title": "PyCoder’s Weekly | Issue #649",
+              "source_id": "web-c5d860ad5480841d",
+              "citation": 5,
+              "display_url": "https://pycoders.com/issues/649",
+              "level": "third_party",
+              "domain": "pycoders.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 373,
+              "excerpt_sample": "|  Python 3.13: Cool New Features for You to Try\nIn this tutorial, you’ll learn about the new features in Python 3.13. You’ll take a tour of the new REPL and er"
+            },
+            {
+              "title": "Feeds",
+              "source_id": "web-eaa743cdbcb83810",
+              "citation": 6,
+              "display_url": "https://flosshub.org/aggregator/en.wikipedia.org/wiki/category/reference/image-styles-in-drupal?page=70",
+              "level": "third_party",
+              "domain": "flosshub.org",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 399,
+              "excerpt_sample": "### Real Python: The Real Python Podcast – Episode #223: Exploring the New Features of Python 3.13\nThis year, Geir Arne coordinated a series of preview articles"
+            },
+            {
+              "title": "Feeds",
+              "source_id": "web-1d43be09a9655b1f",
+              "citation": 7,
+              "display_url": "https://flosshub.org/AGGREGATOR/news/invent.kde.org/reference/kde.orgMain?page=68",
+              "level": "third_party",
+              "domain": "flosshub.org",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 359,
+              "excerpt_sample": "Python 3.13: Cool New Features for You to Try\nIn this tutorial, you’ll learn about the new features in Python 3.13. You’ll take a tour of the new REPL and error"
+            },
+            {
+              "title": "Spotify - 切至主要内容",
+              "source_id": "web-179fbbd144373267",
+              "citation": 8,
+              "display_url": "https://open.spotify.com/search/Exploring%20the%20New%20Features%20of%20Python%203.10%20The%20Real%20Python%20Podcast/episodes",
+              "level": "third_party",
+              "domain": "open.spotify.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "excerpt_length": 418,
+              "excerpt_sample": "Python 3.13 is here! Our regular guests, Geir Arne Hjelle and Christopher Trudeau, return to discuss the new version. This year, Geir Arne coordinated a series "
+            }
+          ]
+        }
+      ],
+      "local_results": [],
+      "answer": "Python 3.13 于 2024 年 10 月 7 日发布[1][4]。下面按两类来源分别列出，并说明哪些点两边都提到、哪些只有一边提到。\n\n## 一、官方文档（docs.python.org）\n\n来源：Python 官方文档《What's New In Python 3.13》，中文版为《Python 3.13 有什么新变化》\n- 中文版：https://docs.python.org/zh-cn/3.13/whatsnew/3.13.html [3]\n- 英文版（3.14 文档树中的 3.13 章节）：https://docs.python.org/3.14/whatsnew/3.13.html [2]\n\n从检索到的摘要能确认的要点：\n- **PEP 667：`locals()` 语义标准化**。从 3.13 起，CPython 在大多数代码执行作用域中的历史行为被标准化；但优化作用域（函数、生成器、协程、推导式、生成器表达式）改为显式返回当前已赋值局部变量的独立快照。这一改动也会影响 `exec()`、`eval()` 等未显式传入命名空间时默认以 `locals()` 为目标的代码[2][3]。\n- **类作用域中的注解作用域**现在可以包含 lambda 和推导式；位于类作用域内的推导式不再被内联到父作用域[2]。\n- **`.pyc` 文件体积下降**，官方举例 SQLAlchemy 2.0 的 `sqlalchemy.orm.session` 约减少 5%[1][3]。\n- **自由线程（free-threaded）CPython**：可禁用 GIL 的构建版本，官方 Windows/macOS 安装包提供标记为 free-threaded 的预编译二进制，也可从源码构建[6]。\n- **typing 新特性**（官方文档设有 \"New typing features\" 小节）[6]。\n- 标准库细节改动，例如 `email.utils.getaddresses` / `parseaddr` 在更多无效地址情形下返回 `('', '')` 二元组；新增 `os.timerfd_gettime`、`os.timerfd_gettime_ns`、`os.TFD_NONBLOCK`、`os.TFD_CLOEXEC` 等[5]。\n\n## 二、第三方教程（Real Python）\n\n来源：\n- 图文教程《Python 3.13: Cool New Features for You to Try》：https://realpython.com/python313-new-features/ [8]\n- 视频课程《What's New in Python 3.13》：https://realpython.com/courses/new-features-python-313/ [7]\n- 专题文章《Python 3.13: A Modern REPL》：https://realpython.com/python313-repl/ [9]\n\nReal Python 侧重点（偏\"上手体验\"）：\n- **新版交互式解释器（REPL）**：提示符 `>>>` 带颜色；REPL 专用命令可以不加括号直接使用；支持 `clear` 清屏；粘贴多行代码时按整体处理，不再因空行报错（3.12 及更早需要先去掉空行）[7][8][10]。\n- **更清晰的错误信息**，帮助定位常见错误，例如把 `sorted(numbers, reversed=True)` 这类参数错误提示得更明确[7][8]。\n- **去除 GIL / free-threading 的进展**，以及**实验性 JIT 编译器**，教程里演示了如何自己试用这两个实验性构建[7][11]。\n\n## 三、两类来源的对照\n\n| 特性 | 官方文档 | Real Python |\n|---|---|---|\n| 新 REPL（彩色提示符、无括号命令、粘贴处理） | 摘要中未直接体现 | 重点讲解[7][8][10] |\n| 改进的错误信息 | 摘要中未直接体现 | 重点讲解[7][8] |\n| free-threaded / 去 GIL | 有（安装包与构建方式）[6] | 有（并演示试用）[7] |\n| 实验性 JIT | 摘要中未直接体现 | 有[7] |\n| PEP 667 `locals()` 语义 | 有[2][3] | 摘要中未体现 |\n| typing 新特性、`.pyc` 变小、标准库细节 | 有[5][6][1] | 摘要中未体现 |\n\n一句话概括：官方文档是\"完整变更清单\"，覆盖语言语义、标准库和实现层面；Real Python 是\"挑重点带你试\"，集中在 REPL、报错信息、free-threading 和 JIT 这几个用户能直接感知的变化。\n\n**说明**：以上均来自搜索摘要（`search_snippet`），未逐页打开正文独立核验，且搜索结果不完整——官方文档的 typing 新特性、JIT 等小节的具体条目，以及 Real Python 文中其余章节，可能还有未列出的内容。若要写进作业或报告，建议直接打开上面两个官方链接和 Real Python 教程原文核对细节。",
+      "sources": [
+        {
+          "title": "Nowości w Pythonie 3.13",
+          "source_id": "web-48ab135962e54ab9",
+          "citation": 1,
+          "citation_marker": "【W1】",
+          "display_url": "https://docs.python.org/pl/3.13/whatsnew/3.13.html",
+          "level": "third_party",
+          "domain": "docs.python.org",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 341,
+          "excerpt_sample": "# Nowości w Pythonie 3.13¶\nPython 3.13 został wydany 7 października 2024 roku.\nThe\nStarting from Python 3.13, PEP 667 standardises\nthe historical behavior of CP"
+        },
+        {
+          "title": "What’s New In Python 3.13",
+          "source_id": "web-4b823d30bda37098",
+          "citation": 2,
+          "citation_marker": "【W2】",
+          "display_url": "https://docs.python.org/3.14/whatsnew/3.13.html",
+          "level": "third_party",
+          "domain": "docs.python.org",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 474,
+          "excerpt_sample": "# What’s New In Python 3.13\n## New Features\n but changes optimized scopes (functions, generators, coroutines, comprehensions, and generator expressions) to expl"
+        },
+        {
+          "title": "Python 3.13 有什么新变化",
+          "source_id": "web-e7dcf5f33b183e64",
+          "citation": 3,
+          "citation_marker": "【W3】",
+          "display_url": "https://docs.python.org/zh-cn/3.13/whatsnew/3.13.html",
+          "level": "third_party",
+          "domain": "docs.python.org",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 197,
+          "excerpt_sample": "# Python 3.13 有什么新变化¶\n现在\n## 新的特性¶\n在已优化作用域中对locals() 语义的这项修改也会影响隐式地以 locals() 为目标的代码执行函数的默认行为，如果没有提供显式命名空间的话（例如 exec() 和 eval() 等）。\n.pyc 文件），例如在 SQLAlchemy 2.0 的"
+        },
+        {
+          "title": "Python 3.13 有什麼新功能¶ - Python 3.13 有什麼新功能¶",
+          "source_id": "web-93fd932d667e0941",
+          "citation": 4,
+          "citation_marker": "【W4】",
+          "display_url": "https://python.github.io/python-docs-zh-tw/pr-preview/pr-1148/whatsnew/3.13.html",
+          "level": "third_party",
+          "domain": "python.github.io",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 355,
+          "excerpt_sample": "# Python 3.13 有什麼新功能¶\nPython 3.13 已於 2024 年 10 月 7 日發布。\nPython 3.13 is a stable release of the Python programming language, with a mix of changes to the languag"
+        },
+        {
+          "title": "raw.githubusercontent.com",
+          "source_id": "web-d453f88475452c56",
+          "citation": 5,
+          "citation_marker": "【W6】",
+          "display_url": "https://raw.githubusercontent.com/python/cpython/6a95676bb526261434dd068d6c49927c44d24a9b/Doc/whatsnew/3.13.rst",
+          "level": "third_party",
+          "domain": "raw.githubusercontent.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 342,
+          "excerpt_sample": "..\n:\nNew Features\n* :func:`email.utils.getaddresses` and :func:`email.utils.parseaddr` now return\n``('', '')`` 2-tuples in more situations where invalid email a"
+        },
+        {
+          "title": "cpython/Doc/whatsnew/3.13.rst at 3.13 · python/cpython · GitHub",
+          "source_id": "web-d5c8ce2ca72e12bc",
+          "citation": 6,
+          "citation_marker": "【W7】",
+          "display_url": "https://github.com/python/cpython/blob/3.13/Doc/whatsnew/3.13.rst?plain=1",
+          "level": "third_party",
+          "domain": "github.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 360,
+          "excerpt_sample": "What's New In Python 3.13\n..\n:term:`global interpreter lock` disabled. See :ref:`Free-threaded CPython\nNew typing features:\nPre-built binaries marked as *free-t"
+        },
+        {
+          "title": "What's New in Python 3.13 – Real Python",
+          "source_id": "web-f6a3b0670ff6a7d6",
+          "citation": 7,
+          "citation_marker": "【W9】",
+          "display_url": "https://realpython.com/courses/new-features-python-313/",
+          "level": "third_party",
+          "domain": "realpython.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 428,
+          "excerpt_sample": "# What's New in Python 3.13\nIn this video course, you’ll learn about some of the improvements in the new version, including:\n- Improvements made to the interact"
+        },
+        {
+          "title": "Python 3.13: Cool New Features for You to Try – Real Python",
+          "source_id": "web-1f6585bf397f3040",
+          "citation": 8,
+          "citation_marker": "【W10】",
+          "display_url": "https://realpython.com/python313-new-features/?source=post_page-----3f7550d42599---------------------------------------",
+          "level": "third_party",
+          "domain": "realpython.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 405,
+          "excerpt_sample": "# Python 3.13:\nOne improvement is that you can now use REPL-specific commands without calling them with parentheses as if they are Python functions.\n...\n...\nbre"
+        },
+        {
+          "title": "Python 3.13: A Modern REPL – Real Python",
+          "source_id": "web-823d6344d0cecc19",
+          "citation": 9,
+          "citation_marker": "【W11】",
+          "display_url": "https://realpython.com/python313-repl/",
+          "level": "third_party",
+          "domain": "realpython.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 431,
+          "excerpt_sample": "# Python 3.13: A Modern REPL\nBy runningpython you start the interactive interpreter, or REPL, which allows you to perform quick calculations or explore and expe"
+        },
+        {
+          "title": "Feeds",
+          "source_id": "web-8330e5605b02d771",
+          "citation": 10,
+          "citation_marker": "【W12】",
+          "display_url": "https://flosshub.org/AGGREGATOR/news/atlassian.com/software/reference/five-principles-for-building-better-components?page=55",
+          "level": "third_party",
+          "domain": "flosshub.org",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 418,
+          "excerpt_sample": "One way to recognize that you’re using the new interpreter shipping with Python 3.13 is that the prompt consisting of three chevrons (>>>) is subtly colored:\n- "
+        },
+        {
+          "title": "PyCoder’s Weekly | Issue #649",
+          "source_id": "web-c5d860ad5480841d",
+          "citation": 11,
+          "citation_marker": "【W13】",
+          "display_url": "https://pycoders.com/issues/649",
+          "level": "third_party",
+          "domain": "pycoders.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_length": 373,
+          "excerpt_sample": "|  Python 3.13: Cool New Features for You to Try\nIn this tutorial, you’ll learn about the new features in Python 3.13. You’ll take a tour of the new REPL and er"
+        }
+      ],
+      "unmapped_tool_markers": [],
+      "unmapped_numeric_citations": [],
+      "diagnostics": {
+        "tools": [
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          },
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_web",
+            "elapsed_ms": 6378.44
+          },
+          {
+            "tool": "search_web",
+            "elapsed_ms": 6854.96
+          }
+        ],
+        "tool_rounds": 1,
+        "phase_timings_ms": {
+          "local_qa": 14185.0
+        },
+        "total_ms": 14234.41,
+        "cache_kind": null,
+        "generation_degraded": false,
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "source_count": 11
+      },
+      "case": "7-supplement",
+      "conversation_group": "fresh supplemental Python",
+      "purpose": "独立作者与官方文档来源对照"
+    }
+  ],
+  "finished": "2026-12-02T00:34:24.541616+08:00"
+}

@@ -1,0 +1,370 @@
+{
+  "started_at": "2026-12-02T13:58:51.277217+00:00",
+  "model_calls": 0,
+  "paid_search_calls": 0,
+  "method": "Known official URLs. Public-DNS wrapper, Python UrlGuard, production Node fetchPage, then production public_excerpt on the entire returned Markdown.",
+  "query": "Python 3.13 新特性 自由线程 free-threaded CPython 实验性 JIT 交互式解释器 REPL",
+  "max_excerpt_chars": 10000,
+  "node_max_fetch_seconds": 20,
+  "comparison": "Default 20s fetch budget, 10s per attempt when the page candidate pool exceeds four. Timings below are an independent observation, not a trace of the prior search.",
+  "finished_at": "2026-12-02T14:01:05.033958+00:00",
+  "observations": [
+    {
+      "language": "zh-CN",
+      "requested_url": "https://docs.python.org/zh-cn/3.13/whatsnew/3.13.html",
+      "started_at": "2026-12-02T13:57:37.779854+00:00",
+      "public_dns_count": 8,
+      "fetch_seconds": 20.172,
+      "error_category": "WEB_FETCH_TIMEOUT",
+      "elapsed_seconds": 20.341,
+      "ex_len": 0,
+      "excerpt_kind": null,
+      "privacy_rejection_categories": null,
+      "privacy_scan_executed": false
+    },
+    {
+      "language": "en",
+      "requested_url": "https://docs.python.org/3.13/whatsnew/3.13.html",
+      "started_at": "2026-12-02T13:57:58.121334+00:00",
+      "public_dns_count": 8,
+      "fetch_seconds": 12.203,
+      "error_category": "WEB_PROVIDER_ERROR",
+      "elapsed_seconds": 12.445,
+      "ex_len": 0,
+      "excerpt_kind": null,
+      "privacy_rejection_categories": null,
+      "privacy_scan_executed": false
+    },
+    {
+      "language": "zh-CN",
+      "requested_url": "https://docs.python.org/zh-cn/3.13/whatsnew/3.13.html",
+      "started_at": "2026-12-02T13:58:51.277637+00:00",
+      "public_dns_count": 8,
+      "fetch_seconds": 13.562,
+      "stages": [
+        {
+          "kind": "robots",
+          "status": 200,
+          "peer_ip_verified": true,
+          "headers_or_error_ms": 8664
+        },
+        {
+          "kind": "document",
+          "status": 200,
+          "peer_ip_verified": true,
+          "headers_or_error_ms": 3658
+        }
+      ],
+      "final_url": "https://docs.python.org/zh-cn/3.13/whatsnew/3.13.html",
+      "status": 200,
+      "content_type": "text/html",
+      "truncated": false,
+      "robots_allowed": true,
+      "peer_ip_verified": true,
+      "untrusted": true,
+      "raw_bytes": 491761,
+      "markdown_chars": 202858,
+      "markdown_sha256": "ec1578f01df025ed288656e5f3f49b7e7a4c8d6be594da95cf6f878e920c31b7",
+      "node_reported_ms": 13392,
+      "public_excerpt_seconds": 0.0954,
+      "excerpt_kind": "web_page",
+      "ex_len": 9981,
+      "excerpt_truncated": true,
+      "privacy_rejection_categories": [],
+      "target_offsets": {
+        "free_threading": {
+          "full": 1342,
+          "excerpt": 1328
+        },
+        "capi_trashcan_begin": {
+          "full": 156085,
+          "excerpt": null
+        },
+        "capi_trashcan_end": {
+          "full": 156107,
+          "excerpt": null
+        },
+        "jit": {
+          "full": 1500,
+          "excerpt": 1486
+        },
+        "interactive_interpreter": {
+          "full": 1227,
+          "excerpt": 1213
+        }
+      },
+      "capi_query": {
+        "ex_len": 9868,
+        "target_begin": true,
+        "target_end": true
+      },
+      "completion_within_10s": false,
+      "elapsed_seconds": 14.203,
+      "privacy_scan_executed": true
+    },
+    {
+      "language": "en",
+      "requested_url": "https://docs.python.org/3.13/whatsnew/3.13.html",
+      "started_at": "2026-12-02T13:59:05.481642+00:00",
+      "public_dns_count": 8,
+      "fetch_seconds": 20.184,
+      "stages": [
+        {
+          "kind": "robots",
+          "error_category": "WEB_FETCH_TIMEOUT",
+          "headers_or_error_ms": 20005
+        }
+      ],
+      "error_category": "WEB_FETCH_TIMEOUT",
+      "elapsed_seconds": 20.407,
+      "ex_len": 0,
+      "excerpt_kind": null,
+      "privacy_rejection_categories": null,
+      "privacy_scan_executed": false
+    },
+    {
+      "language": "en",
+      "requested_url": "https://docs.python.org/3.13/whatsnew/3.13.html",
+      "started_at": "2026-12-02T14:00:33.777117+00:00",
+      "public_dns_count": 8,
+      "fetch_seconds": 11.269,
+      "stages": [
+        {
+          "kind": "robots",
+          "status": 200,
+          "peer_ip_verified": true,
+          "headers_or_error_ms": 4427
+        },
+        {
+          "kind": "document",
+          "status": 200,
+          "peer_ip_verified": true,
+          "headers_or_error_ms": 4669
+        }
+      ],
+      "final_url": "https://docs.python.org/3.13/whatsnew/3.13.html",
+      "status": 200,
+      "content_type": "text/html",
+      "truncated": false,
+      "robots_allowed": true,
+      "peer_ip_verified": true,
+      "untrusted": true,
+      "raw_bytes": 475173,
+      "markdown_chars": 237967,
+      "markdown_sha256": "120aa6c5c8af4bef8e4135e5a75dcac5a5fe5a808f80a206d78999a061c5bf11",
+      "node_reported_ms": 11089,
+      "public_excerpt_seconds": 0.0968,
+      "excerpt_kind": "web_page",
+      "ex_len": 9936,
+      "excerpt_truncated": true,
+      "privacy_rejection_categories": [],
+      "target_offsets": {
+        "free_threading": {
+          "full": 1639,
+          "excerpt": 2411
+        },
+        "capi_trashcan_begin": {
+          "full": 186847,
+          "excerpt": null
+        },
+        "capi_trashcan_end": {
+          "full": 186871,
+          "excerpt": null
+        },
+        "jit": {
+          "full": 1889,
+          "excerpt": 2607
+        },
+        "interactive_interpreter": {
+          "full": 1480,
+          "excerpt": 1506
+        }
+      },
+      "capi_query": {
+        "ex_len": 9946,
+        "target_begin": true,
+        "target_end": true
+      },
+      "completion_within_10s": false,
+      "elapsed_seconds": 12.084,
+      "privacy_scan_executed": true
+    },
+    {
+      "language": "en (3.14 docs, same article)",
+      "requested_url": "https://docs.python.org/3.14/whatsnew/3.13.html",
+      "started_at": "2026-12-02T14:00:45.861774+00:00",
+      "public_dns_count": 8,
+      "fetch_seconds": 17.446,
+      "stages": [
+        {
+          "kind": "robots",
+          "status": 200,
+          "peer_ip_verified": true,
+          "headers_or_error_ms": 4400
+        },
+        {
+          "kind": "document",
+          "status": 200,
+          "peer_ip_verified": true,
+          "headers_or_error_ms": 10201
+        }
+      ],
+      "final_url": "https://docs.python.org/3.14/whatsnew/3.13.html",
+      "status": 200,
+      "content_type": "text/html",
+      "truncated": false,
+      "robots_allowed": true,
+      "peer_ip_verified": true,
+      "untrusted": true,
+      "raw_bytes": 492845,
+      "markdown_chars": 244883,
+      "markdown_sha256": "a6f28c620606eeb1b27ceb38aabeafc161ebb48d372d0339aef41adf0cc983da",
+      "node_reported_ms": 17275,
+      "public_excerpt_seconds": 0.0955,
+      "excerpt_kind": "web_page",
+      "ex_len": 9968,
+      "excerpt_truncated": true,
+      "privacy_rejection_categories": [],
+      "target_offsets": {
+        "free_threading": {
+          "full": 1629,
+          "excerpt": 2104
+        },
+        "capi_trashcan_begin": {
+          "full": 190196,
+          "excerpt": null
+        },
+        "capi_trashcan_end": {
+          "full": 190220,
+          "excerpt": null
+        },
+        "jit": {
+          "full": 1879,
+          "excerpt": 2300
+        },
+        "interactive_interpreter": {
+          "full": 1470,
+          "excerpt": 2598
+        }
+      },
+      "capi_query": {
+        "ex_len": 9956,
+        "target_begin": true,
+        "target_end": true
+      },
+      "completion_within_10s": false,
+      "elapsed_seconds": 19.171,
+      "privacy_scan_executed": true
+    }
+  ],
+  "snapshot_replay": [
+    {
+      "url": "https://docs.python.org/zh-cn/3.13/whatsnew/3.13.html",
+      "provenance": "URL and content digest from isolated local acceptance review.db web_snapshots, raw SHA-256 verified",
+      "sha256": "ec1578f01df025ed288656e5f3f49b7e7a4c8d6be594da95cf6f878e920c31b7",
+      "body_chars": 202858,
+      "final_url_dns_revalidation_ms": 159.7,
+      "full_privacy_rejection_categories": [],
+      "full_last_occurrence": {
+        "free-thread": 192066,
+        "自由线程": 191996,
+        "JIT": 192205,
+        "REPL": 64507,
+        "Py_TRASHCAN_BEGIN": 182367,
+        "Py_TRASHCAN_END": 181908
+      },
+      "queries": [
+        {
+          "query": "Python 3.13 新特性 官方 What's New",
+          "ex_len": 9924,
+          "excerpt_kind": "web_page",
+          "elapsed_ms": 78.1,
+          "target_present": {
+            "free-thread": true,
+            "自由线程": true,
+            "JIT": true,
+            "REPL": true,
+            "Py_TRASHCAN_BEGIN": false,
+            "Py_TRASHCAN_END": false
+          }
+        },
+        {
+          "query": "What's New In Python 3.13 Porting to Python 3.13 Py_TRASHCAN_BEGIN Py_TRASHCAN_END",
+          "ex_len": 9970,
+          "excerpt_kind": "web_page",
+          "elapsed_ms": 77.1,
+          "target_present": {
+            "free-thread": true,
+            "自由线程": true,
+            "JIT": true,
+            "REPL": false,
+            "Py_TRASHCAN_BEGIN": true,
+            "Py_TRASHCAN_END": true
+          }
+        }
+      ],
+      "prior_search_run": {
+        "fetch_ms": 9917,
+        "status": 200,
+        "truncated": false,
+        "matched_recorded_target_offsets": true,
+        "remaining_from_10000ms": 83,
+        "returned_excerpt_kind": "search_snippet",
+        "returned_ex_len": 197,
+        "query": "Python 3.13 新特性 官方 What's New"
+      }
+    },
+    {
+      "url": "https://docs.python.org/3.14/whatsnew/3.13.html",
+      "provenance": "URL and content digest from isolated local acceptance review.db web_snapshots, raw SHA-256 verified",
+      "sha256": "a6f28c620606eeb1b27ceb38aabeafc161ebb48d372d0339aef41adf0cc983da",
+      "body_chars": 244883,
+      "final_url_dns_revalidation_ms": 411.8,
+      "full_privacy_rejection_categories": [],
+      "full_last_occurrence": {
+        "free-thread": 234675,
+        "自由线程": -1,
+        "JIT": 234835,
+        "REPL": 230177,
+        "Py_TRASHCAN_BEGIN": 227520,
+        "Py_TRASHCAN_END": 226992
+      },
+      "queries": [
+        {
+          "query": "Python 3.13 新特性 官方 What's New",
+          "ex_len": 9940,
+          "excerpt_kind": "web_page",
+          "elapsed_ms": 93.7,
+          "target_present": {
+            "free-thread": true,
+            "自由线程": false,
+            "JIT": true,
+            "REPL": false,
+            "Py_TRASHCAN_BEGIN": false,
+            "Py_TRASHCAN_END": false
+          }
+        },
+        {
+          "query": "What's New In Python 3.13 Porting to Python 3.13 Py_TRASHCAN_BEGIN Py_TRASHCAN_END",
+          "ex_len": 10000,
+          "excerpt_kind": "web_page",
+          "elapsed_ms": 81.4,
+          "target_present": {
+            "free-thread": true,
+            "自由线程": false,
+            "JIT": false,
+            "REPL": true,
+            "Py_TRASHCAN_BEGIN": true,
+            "Py_TRASHCAN_END": true
+          }
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "Three complete guarded HTTP 200 bodies (two locales of the official 3.13 documentation and the English article in 3.14 documentation) passed the entire public_excerpt privacy scan. Their 10,000-character feature summaries measured 9,981, 9,936 and 9,968 characters. Each C API query selected both Py_TRASHCAN_BEGIN and Py_TRASHCAN_END.",
+    "The newly measured successful fetches completed between 11.269s and 17.446s. All three would have exceeded a 10s per-attempt cutoff; all fit within 20s. Two additional attempts exhausted the full transport deadline and one had a provider error.",
+    "In the earlier instrumented search trace the Chinese 3.13 URL completed the Node crawl in 9,917ms. The retained result for this exact URL was a 197-character search snippet. The saved 202,858-character body matches the digest and target offsets. Replaying its actual search query produced a valid full-page excerpt. Independent final DNS validation took 159.7ms and excerpt construction 78.1ms, versus 83ms of nominal time remaining. The trace did not time those two post-fetch operations separately on that original run."
+  ],
+  "scope": "Direct public fetches and local replay only. No model or paid search invocation. Timing reflects these observations; transient transport failures remain explicit."
+}

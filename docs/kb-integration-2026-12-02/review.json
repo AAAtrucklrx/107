@@ -1,0 +1,356 @@
+{
+  "source": "/home/aaatrucklrx/桌面/小蜗项目/107_repo/data/review.db",
+  "source_before": {
+    "sha256_db": "b70d8db5f181262cf7c0cfe084314fa7d67be58a26e0cdda4a4284861faf3f45",
+    "sha256_nonempty_wal": null,
+    "namespace_status_items": [
+      [
+        "demo",
+        "active",
+        50
+      ],
+      [
+        "demo",
+        "draft",
+        118
+      ],
+      [
+        "demo",
+        "expired",
+        17
+      ],
+      [
+        "demo",
+        "in_review",
+        9
+      ],
+      [
+        "demo",
+        "rejected",
+        11
+      ],
+      [
+        "demo",
+        "revoked",
+        8
+      ],
+      [
+        "production",
+        "draft",
+        20
+      ]
+    ],
+    "generations": [
+      [
+        "demo",
+        "active",
+        1
+      ],
+      [
+        "demo",
+        "orphan",
+        30
+      ],
+      [
+        "demo",
+        "verified",
+        1
+      ]
+    ]
+  },
+  "campus_db": "/home/aaatrucklrx/桌面/小蜗项目/107_repo/data/campus_kb.db",
+  "ready_before": false,
+  "preview": {
+    "target_db": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/approved/review.db",
+    "evidence_dir": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/approved/evidence",
+    "chroma_dir": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/approved/chroma",
+    "bm25_dir": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/approved/bm25",
+    "mode": "dry-run",
+    "selected": [
+      {
+        "item_id": "item-ebvIbNdd8k6LSHxsJ8hDMA",
+        "title": "学术交流、人才培养与平台建设",
+        "url": "http://linke.ustc.edu.cn/2022/0211/c30327a545634/page.htm",
+        "chunks": 1
+      },
+      {
+        "item_id": "item-vuKA71c_l1OB0Ynov14u5w",
+        "title": "常进同志任中国科学技术大学校长",
+        "url": "http://emba.ustc.edu.cn/2024/1012/c21892a656534/page.htm",
+        "chunks": 1
+      }
+    ],
+    "resume": [],
+    "skipped": {
+      "snippet_or_low_quality": 6,
+      "not_official_campus_source": 5,
+      "time_sensitive_category": 30,
+      "pre_review_ineligible": 4,
+      "site_landing_page": 2,
+      "covered_by_campus_kb": 1
+    },
+    "generation_id": null
+  },
+  "commit": {
+    "target_db": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/approved/review.db",
+    "evidence_dir": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/approved/evidence",
+    "chroma_dir": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/approved/chroma",
+    "bm25_dir": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/approved/bm25",
+    "mode": "commit",
+    "selected": [
+      {
+        "item_id": "item-ebvIbNdd8k6LSHxsJ8hDMA",
+        "title": "学术交流、人才培养与平台建设",
+        "url": "http://linke.ustc.edu.cn/2022/0211/c30327a545634/page.htm",
+        "chunks": 1
+      },
+      {
+        "item_id": "item-vuKA71c_l1OB0Ynov14u5w",
+        "title": "常进同志任中国科学技术大学校长",
+        "url": "http://emba.ustc.edu.cn/2024/1012/c21892a656534/page.htm",
+        "chunks": 1
+      }
+    ],
+    "resume": [],
+    "skipped": {
+      "snippet_or_low_quality": 6,
+      "not_official_campus_source": 5,
+      "time_sensitive_category": 30,
+      "pre_review_ineligible": 4,
+      "site_landing_page": 2,
+      "covered_by_campus_kb": 1
+    },
+    "generation_id": "gen-I6iNZg4SoIdllC-q2ZXrMg"
+  },
+  "rerun": {
+    "target_db": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/approved/review.db",
+    "evidence_dir": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/approved/evidence",
+    "chroma_dir": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/approved/chroma",
+    "bm25_dir": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/approved/bm25",
+    "mode": "commit",
+    "selected": [],
+    "resume": [],
+    "skipped": {
+      "snippet_or_low_quality": 6,
+      "not_official_campus_source": 5,
+      "time_sensitive_category": 30,
+      "pre_review_ineligible": 4,
+      "site_landing_page": 2,
+      "covered_by_campus_kb": 1,
+      "already_in_production": 2
+    },
+    "generation_id": "gen-I6iNZg4SoIdllC-q2ZXrMg"
+  },
+  "ready_after": true,
+  "generation_validation": true,
+  "chroma_count": 2,
+  "queries": [
+    {
+      "query": "学术交流、人才培养与平台建设",
+      "target_title": "学术交流、人才培养与平台建设",
+      "url": "http://linke.ustc.edu.cn/2022/0211/c30327a545634/page.htm",
+      "approved_found": true,
+      "approved_hit_rank": 1,
+      "approved_first_title": "学术交流、人才培养与平台建设",
+      "approved_first_score": 0.8136,
+      "approved_retrieval_mode": "approved_bm25",
+      "vector_hit_rank": 1,
+      "vector_first_title": "学术交流、人才培养与平台建设",
+      "vector_first_distance": 0.5814254283905029,
+      "dimension": 1024
+    },
+    {
+      "query": "下一代移动计算团队的人才培养与科研平台建设",
+      "target_title": "学术交流、人才培养与平台建设",
+      "url": "http://linke.ustc.edu.cn/2022/0211/c30327a545634/page.htm",
+      "approved_found": true,
+      "approved_hit_rank": 1,
+      "approved_first_title": "学术交流、人才培养与平台建设",
+      "approved_first_score": 0.65,
+      "approved_retrieval_mode": "approved_bm25",
+      "vector_hit_rank": 1,
+      "vector_first_title": "学术交流、人才培养与平台建设",
+      "vector_first_distance": 0.4413102865219116,
+      "dimension": 1024
+    },
+    {
+      "query": "常进同志任中国科学技术大学校长",
+      "target_title": "常进同志任中国科学技术大学校长",
+      "url": "http://emba.ustc.edu.cn/2024/1012/c21892a656534/page.htm",
+      "approved_found": true,
+      "approved_hit_rank": 1,
+      "approved_first_title": "常进同志任中国科学技术大学校长",
+      "approved_first_score": 0.95,
+      "approved_retrieval_mode": "approved_bm25",
+      "vector_hit_rank": 1,
+      "vector_first_title": "常进同志任中国科学技术大学校长",
+      "vector_first_distance": 0.2217809557914734,
+      "dimension": 1024
+    },
+    {
+      "query": "2024年常进任中国科学技术大学校长的教师干部会议",
+      "target_title": "常进同志任中国科学技术大学校长",
+      "url": "http://emba.ustc.edu.cn/2024/1012/c21892a656534/page.htm",
+      "approved_found": true,
+      "approved_hit_rank": 1,
+      "approved_first_title": "常进同志任中国科学技术大学校长",
+      "approved_first_score": 0.8548,
+      "approved_retrieval_mode": "approved_bm25",
+      "vector_hit_rank": 1,
+      "vector_first_title": "常进同志任中国科学技术大学校长",
+      "vector_first_distance": 0.16188830137252808,
+      "dimension": 1024
+    }
+  ],
+  "source_after": {
+    "sha256_db": "b70d8db5f181262cf7c0cfe084314fa7d67be58a26e0cdda4a4284861faf3f45",
+    "sha256_nonempty_wal": null,
+    "namespace_status_items": [
+      [
+        "demo",
+        "active",
+        50
+      ],
+      [
+        "demo",
+        "draft",
+        118
+      ],
+      [
+        "demo",
+        "expired",
+        17
+      ],
+      [
+        "demo",
+        "in_review",
+        9
+      ],
+      [
+        "demo",
+        "rejected",
+        11
+      ],
+      [
+        "demo",
+        "revoked",
+        8
+      ],
+      [
+        "production",
+        "draft",
+        20
+      ]
+    ],
+    "generations": [
+      [
+        "demo",
+        "active",
+        1
+      ],
+      [
+        "demo",
+        "orphan",
+        30
+      ],
+      [
+        "demo",
+        "verified",
+        1
+      ]
+    ]
+  },
+  "source_unchanged": true,
+  "integrity": "ok",
+  "foreign_key_violations": 0,
+  "production_generations": 1,
+  "api_embedding": "api",
+  "initial_search_before_idf_fix": [
+    {
+      "query": "学术交流、人才培养与平台建设",
+      "target_title": "学术交流、人才培养与平台建设",
+      "url": "http://linke.ustc.edu.cn/2022/0211/c30327a545634/page.htm",
+      "approved_found": false,
+      "approved_hit_rank": null,
+      "approved_first_title": null,
+      "approved_first_score": null,
+      "approved_retrieval_mode": null,
+      "vector_hit_rank": 1,
+      "vector_first_title": "学术交流、人才培养与平台建设",
+      "vector_first_distance": 0.5814254283905029,
+      "dimension": 1024
+    },
+    {
+      "query": "下一代移动计算团队的人才培养与科研平台建设",
+      "target_title": "学术交流、人才培养与平台建设",
+      "url": "http://linke.ustc.edu.cn/2022/0211/c30327a545634/page.htm",
+      "approved_found": false,
+      "approved_hit_rank": null,
+      "approved_first_title": null,
+      "approved_first_score": null,
+      "approved_retrieval_mode": null,
+      "vector_hit_rank": 1,
+      "vector_first_title": "学术交流、人才培养与平台建设",
+      "vector_first_distance": 0.4413102865219116,
+      "dimension": 1024
+    },
+    {
+      "query": "常进同志任中国科学技术大学校长",
+      "target_title": "常进同志任中国科学技术大学校长",
+      "url": "http://emba.ustc.edu.cn/2024/1012/c21892a656534/page.htm",
+      "approved_found": false,
+      "approved_hit_rank": null,
+      "approved_first_title": null,
+      "approved_first_score": null,
+      "approved_retrieval_mode": null,
+      "vector_hit_rank": 1,
+      "vector_first_title": "常进同志任中国科学技术大学校长",
+      "vector_first_distance": 0.2217809557914734,
+      "dimension": 1024
+    },
+    {
+      "query": "2024年常进任中国科学技术大学校长的教师干部会议",
+      "target_title": "常进同志任中国科学技术大学校长",
+      "url": "http://emba.ustc.edu.cn/2024/1012/c21892a656534/page.htm",
+      "approved_found": false,
+      "approved_hit_rank": null,
+      "approved_first_title": null,
+      "approved_first_score": null,
+      "approved_retrieval_mode": null,
+      "vector_hit_rank": 1,
+      "vector_first_title": "常进同志任中国科学技术大学校长",
+      "vector_first_distance": 0.16188830137252808,
+      "dimension": 1024
+    }
+  ],
+  "content_review": [
+    {
+      "title": "学术交流、人才培养与平台建设",
+      "official_url": "https://linke.ustc.edu.cn/2022/0211/c30327a545634/page.htm",
+      "note": "2022年项目成果总结，须注明团队身份、统计口径及截至时间。"
+    },
+    {
+      "title": "常进同志任中国科学技术大学校长",
+      "official_url": "https://emba.ustc.edu.cn/2024/1012/c21892a656534/page.htm",
+      "note": "2024年10月任命事件，建议去除正文末尾EMBA中心联系方式，明确作为历史任命证据。"
+    }
+  ],
+  "negative_control": {
+    "query": "南极企鹅宇宙奶酪蓝鲸烤箱",
+    "found": false,
+    "reason": "APPROVED_INDEX_NO_MATCH",
+    "result_count": 0
+  },
+  "loopback_http_ready": {
+    "status_code": 200,
+    "status": "ready",
+    "checks": {
+      "database": true,
+      "review_database": true,
+      "approved_index": true,
+      "search_quality": true
+    },
+    "auth_mode": "anonymous",
+    "web_search_enabled": false
+  }
+}

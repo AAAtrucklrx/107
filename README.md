@@ -16,6 +16,7 @@
 - 最新同签名 APK 为 **1.3.17 / versionCode 26**。Android 在启动后查询[官网版本清单](https://xn--fiqy8y78zk5k.com/downloads/latest.json)，也可在「我的 → 版本与更新」手动检查。该页底部提供 App 备案链接。安装流程见[移动端说明](mobile/README.md)。1.3.16 的学校恢复实测见[学校恢复发布记录](docs/school-recovery-release-2026-11-29/README.md)。
 - 2026-11-16 核对：服务器与本地 **167 个核心源码、配置和依赖声明文件 SHA-256 一致**；FastAPI、onnxruntime、Node 的实际版本存在差异。数据、密钥、知识索引与 APK 内嵌代码不在该一致性结论内。
 - 生产目录 `/opt/xiaowo`，侧车 `/opt/xiaowo-web-sidecar`；systemd 管理，公网 HTTPS 由 nginx 反代。部署以文件覆盖进行，服务器不是 Git 仓库。
+- 评课库由 `xiaowa-icourse-refresh.timer` 每月 1 日北京时间 02:30 起刷新。查看进度用 `journalctl -u xiaowa-icourse-refresh.service -f`。发布前的数据库及 SHA-256 保存在 `/var/backups/xiaowa-course-db/`，保留最近三份。
 - 完整整理、验证、恢复和待办见 [本次整理记录](docs/项目整理记录-2026-11-16.md)。
 
 移动端在启动、回前台、网络恢复或切换、定时检查和业务接口报告学校会话过期时检查连接。手机优先复用学校会话，临时失败按 30 秒至 5 分钟退避；学校明确要求人工验证时显示「学校验证」。
@@ -51,10 +52,14 @@ Git 保存源码、测试、依赖声明、素材清单和经过检查的文档�
 
 本地校园权威知识库可运行 `.venv-local/bin/python scripts/sync_campus_kb.py --all`。运行结果写入 `data/campus_kb.db`、`data/campus_snapshots/`、`knowledge/chroma_campus/` 和 `data/campus_kb_diff_report.md`。单独复测图书馆可用 `--collect-notices --notice-source library`。
 
-本地问答已接入校园权威政策检索和官方通知、师资工具。运行 `python3 scripts/deploy_campus_kb_remote.py --dry-run` 校验待发布产物。正式发布由两个产物共用的 `data/campus_kb_current` 指针切换，每次发布保留独立回滚脚本。
+匿名用户在联网模式回复“错误”“再查一次”等短追问时，客户端可带上同一会话上一条通过隐私校验的公开问题。
+
+本地问答已接入校园权威政策检索和官方通知、师资工具。通知、导师、院系和实验室的预览卡支持逐行追问。匿名公开问答的语义缓存按校园知识库发布代次隔离。运行 `python3 scripts/deploy_campus_kb_remote.py --dry-run` 校验待发布产物。正式发布由两个产物共用的 `data/campus_kb_current` 指针切换，每次发布保留独立回滚脚本。
 
 本地检索可为同一文档保留至多三段独立证据。通知支持多关键词、分类简称和正文节选。师资按命中的研究词数与精确度排序，指定院系而方向查空时提供该院系的部分公开师资。按研究主题查询可同时召回相关科研平台，按类别列清单时默认覆盖更多平台。两种工具的来源卡优先保留正文提及的条目。本科科研入门、毕业离校和医保报销等流程先查 FAQ，旧政策需说明版本或适用年度。
 
-校内政策、办事流程、生活服务、菜单入口与联系方式优先查校园知识库核实。
+校内政策、办事流程、生活服务、菜单入口与联系方式优先查校园知识库核实。明确询问本校或某校区有哪些食堂、在哪儿、几点营业时，常规问答首轮指定可用的 `search_faq`。同一话题接着问“西区呢”“中区呢”，每次带上食堂主题和新地点重新查库。手动选择联网模式时，首轮指定可用的 `search_web` 核实。FAQ 更新、校园库 release 切换和 production 审核代数切换都会使旧答案缓存失效。[本地集成验收与发布清单](docs/kb-integration-2026-12-02/README.md)
+
+服务端返回截断状态时，可从已生成的末段继续，来源卡保留对应引用。浏览器重连失败时保留屏幕上的正文并提供重试。公开检索按问题从长网页和校内 PDF 选取段落与表头。[长上下文本地验收](docs/kb-integration-2026-12-02/long-context/验收报告.md)
 
 历史 README 完整保存在 [README.history.md](README.history.md)，其中旧测试数、旧服务器与部署命令不代表现状。项目根目录之外的备份和调研资料见上一级项目入口。

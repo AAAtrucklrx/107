@@ -1,0 +1,543 @@
+{
+  "started": "2026-12-02T22:45:06.899907+08:00",
+  "model": "deepseek-v4-flash",
+  "auth_mode": "authenticated non-admin demo",
+  "dns": {
+    "outside_namespace": {
+      "docs.python.org": [
+        "198.18.2.137"
+      ],
+      "api.deepseek.com": [
+        "198.18.0.38"
+      ],
+      "cs.ustc.edu.cn": [
+        "2001:da8:d800:642::248",
+        "202.38.64.246"
+      ]
+    },
+    "inside_both_services_namespace": {
+      "docs.python.org": [
+        "151.101.0.223",
+        "151.101.128.223",
+        "151.101.192.223",
+        "151.101.64.223",
+        "2a04:4e42:200::223",
+        "2a04:4e42:400::223",
+        "2a04:4e42:600::223",
+        "2a04:4e42::223"
+      ],
+      "api.deepseek.com": [
+        "101.71.73.135",
+        "61.241.148.62"
+      ],
+      "cs.ustc.edu.cn": [
+        "2001:da8:d800:642::248",
+        "218.104.71.173"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "requested_mode": "web",
+      "effective_mode": "web",
+      "conversation_continued": false,
+      "question": "请核对中国科学技术大学教务处《中国科学技术大学2023-2024学年本科教学质量报告》 https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/中国科学技术大学2023-2024学年本科教学质量报告.pdf 。第13页办学条件表的体育馆面积总量和生均量是多少？请带表头、单位与 PDF 原文来源。",
+      "wall_ms": 28832,
+      "terminal": "answer.completed",
+      "run_id": "zoBwQKzCDQIjPAR1owP8JUgn",
+      "deltas_after_reset": 290,
+      "delta_chars": 552,
+      "resets": 1,
+      "delta_sha256": "e02dda947c8810a67a451cca50e9d79a03a6549d2ce4c8af9eda62d5b54b355e",
+      "truncated": false,
+      "limitations": [
+        "引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。",
+        "公开搜索暂不可用，已取得用户指定校内文档的公开正文。"
+      ],
+      "public_continuation_available": false,
+      "error": null,
+      "continuation_trace": {
+        "continuation": false,
+        "carry": [],
+        "previous_tail_sha256": null,
+        "previous_length": 0
+      },
+      "history_roles": [],
+      "history_user_questions": [],
+      "model_rounds": [
+        {
+          "round": 1,
+          "force_web": true,
+          "tool_choice": {
+            "type": "function",
+            "function": {
+              "name": "search_web"
+            }
+          },
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 2529,
+          "finish_reason": "tool_calls",
+          "max_tokens_override": null,
+          "model_message_chars": 3797,
+          "stream_finish": "tool_calls",
+          "usage": {
+            "input_tokens": 2617,
+            "output_tokens": 111,
+            "total_tokens": 2728,
+            "input_token_details": {
+              "cache_read": 2432
+            },
+            "output_token_details": {}
+          },
+          "last_chunk_position": "last",
+          "stream_chunks": 68,
+          "received_prior_tail": false,
+          "prior_urls_in_model": 0,
+          "tools": [
+            {
+              "name": "search_web",
+              "args": {
+                "query": "中国科学技术大学2023-2024学年本科教学质量报告 办学条件 体育馆 面积 生均"
+              }
+            },
+            {
+              "name": "search_web",
+              "args": {
+                "query": "中国科学技术大学 本科教学质量报告 2023-2024 办学条件表 生均占地面积 生均教学行政用房 体育馆"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "force_web": true,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 4167,
+          "finish_reason": "stop",
+          "max_tokens_override": null,
+          "model_message_chars": 18726,
+          "stream_finish": "stop",
+          "usage": {
+            "input_tokens": 13506,
+            "output_tokens": 301,
+            "total_tokens": 13807,
+            "input_token_details": {
+              "cache_read": 5632
+            },
+            "output_token_details": {}
+          },
+          "last_chunk_position": "last",
+          "stream_chunks": 304,
+          "received_prior_tail": false,
+          "prior_urls_in_model": 0,
+          "tools": []
+        }
+      ],
+      "web": [
+        {
+          "query": "中国科学技术大学2023-2024学年本科教学质量报告 办学条件 体育馆 面积 生均",
+          "elapsed_ms": 6358,
+          "limitations": [
+            "引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。",
+            "公开搜索暂不可用，已取得用户指定校内文档的公开正文。"
+          ],
+          "outcome": "partial",
+          "sources": [
+            {
+              "title": "中国科学技术大学2023-2024学年本科教学质量报告.pdf",
+              "source_id": "web-1e9c5ba92388e1c4",
+              "citation": 1,
+              "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf",
+              "level": "official_primary",
+              "domain": "www.teach.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 1189,
+              "excerpt_truncated": true,
+              "excerpt": "〔PDF 文件第 13 页，印刷页码 11〕\n类别       总面积（平方米）      生均面积（平方米）\n\n  体育馆面积               33355.16                       0.86\n\n  运动场面积               180022.37                       4.65\n\n\n2．教学科研仪器设备与实验室建设\n\n  学校现有教学、科研仪器设备资产总值78.68 亿元，生均教学科研仪器设备\n\n值12.28 万元。当年新增教学科研仪器设备值64654.17 万元，新增值达到教学\n\n科研仪器设备总值的8.95%。\n\n  本科教学实验仪器设备14677 台（套），合计总值3.436 亿元，其中单价\n\n10 万元以上的实验仪器设备733 台（套），总值20567.73 万元，按本科在校生\n\n8006 人计算，本科生均实验仪器设备值42923.87 元。\n\n  学校有国家级实验教学中心4 个，省部级实验教学中心3 个，国家级虚拟仿\n\n真实验教学中心2 个；国家级虚拟仿真实验教学项目6 个，省部级虚拟仿真实验\n\n教学项目39 个。\n\n\n3．图书文献资源\n\n   截至2024 年9 月，学校拥有图书馆7 个，图书馆总面积达到35392.67m 2，\n\n阅览室座位数7800 个。图书馆拥有纸质图书251.90 万册，当年新增30909 册，\n\n生均纸质图书39.33 册；拥有电子期刊417.01 万册，学位论文1577.51 万册，\n\n音视频586972 小时。2023 年图书流通量达到9.36 万本册，电子资源访问量\n\n2023.37 万次，当年电子资源下载量3864.96 万篇次。\n\n  图书馆有良好的网络环境和学习环境。设置有图书借阅区、自习室、学术报\n\n告厅、交流共享学习空间、预约研修室、英才书苑教学学习中心、语言学习与国\n\n际交流中心、主题体验区、文化展陈空间，还有网络课程录播室、编辑室、教师\n\n工坊等，是师生在校园最重要的文化学习、知识分享交流场所之一。图书馆还通\n\n过中国科学院文献情报体系、教育部CALIS 系统、国家科技图书文献中心NSTL、\n\n国家图书馆、上海图书馆、长三角图书馆联盟、安徽省高校数字图书馆等平台，\n\n为校内师生提供文献传递服务，更进一步提高文献保障水平。\n\n\n4．信息化建设\n\n  学校建成第五代100G 校园网主干，出口实际可使用带宽IPv4 达25.5Gbps，\n\nIPv6 达10Gbps，合肥、苏州、上海、北京四地十余园区wifi6 基本全覆盖，充\n\n                                           11\n…\n〔文档导语，PDF 文件第 2 页〕\n中国科学技术大学\n本科教学质量报告·2023-2024 学年"
+            }
+          ]
+        },
+        {
+          "query": "中国科学技术大学 本科教学质量报告 2023-2024 办学条件表 生均占地面积 生均教学行政用房 体育馆",
+          "elapsed_ms": 17031,
+          "limitations": [
+            "引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。"
+          ],
+          "outcome": "ok",
+          "sources": [
+            {
+              "title": "中国科学技术大学2023-2024学年本科教学质量报告.pdf",
+              "source_id": "web-1e9c5ba92388e1c4",
+              "citation": 1,
+              "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf",
+              "level": "official_primary",
+              "domain": "www.teach.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 1189,
+              "excerpt_truncated": true,
+              "excerpt": "〔PDF 文件第 13 页，印刷页码 11〕\n类别       总面积（平方米）      生均面积（平方米）\n\n  体育馆面积               33355.16                       0.86\n\n  运动场面积               180022.37                       4.65\n\n\n2．教学科研仪器设备与实验室建设\n\n  学校现有教学、科研仪器设备资产总值78.68 亿元，生均教学科研仪器设备\n\n值12.28 万元。当年新增教学科研仪器设备值64654.17 万元，新增值达到教学\n\n科研仪器设备总值的8.95%。\n\n  本科教学实验仪器设备14677 台（套），合计总值3.436 亿元，其中单价\n\n10 万元以上的实验仪器设备733 台（套），总值20567.73 万元，按本科在校生\n\n8006 人计算，本科生均实验仪器设备值42923.87 元。\n\n  学校有国家级实验教学中心4 个，省部级实验教学中心3 个，国家级虚拟仿\n\n真实验教学中心2 个；国家级虚拟仿真实验教学项目6 个，省部级虚拟仿真实验\n\n教学项目39 个。\n\n\n3．图书文献资源\n\n   截至2024 年9 月，学校拥有图书馆7 个，图书馆总面积达到35392.67m 2，\n\n阅览室座位数7800 个。图书馆拥有纸质图书251.90 万册，当年新增30909 册，\n\n生均纸质图书39.33 册；拥有电子期刊417.01 万册，学位论文1577.51 万册，\n\n音视频586972 小时。2023 年图书流通量达到9.36 万本册，电子资源访问量\n\n2023.37 万次，当年电子资源下载量3864.96 万篇次。\n\n  图书馆有良好的网络环境和学习环境。设置有图书借阅区、自习室、学术报\n\n告厅、交流共享学习空间、预约研修室、英才书苑教学学习中心、语言学习与国\n\n际交流中心、主题体验区、文化展陈空间，还有网络课程录播室、编辑室、教师\n\n工坊等，是师生在校园最重要的文化学习、知识分享交流场所之一。图书馆还通\n\n过中国科学院文献情报体系、教育部CALIS 系统、国家科技图书文献中心NSTL、\n\n国家图书馆、上海图书馆、长三角图书馆联盟、安徽省高校数字图书馆等平台，\n\n为校内师生提供文献传递服务，更进一步提高文献保障水平。\n\n\n4．信息化建设\n\n  学校建成第五代100G 校园网主干，出口实际可使用带宽IPv4 达25.5Gbps，\n\nIPv6 达10Gbps，合肥、苏州、上海、北京四地十余园区wifi6 基本全覆盖，充\n\n                                           11\n…\n〔文档导语，PDF 文件第 2 页〕\n中国科学技术大学\n本科教学质量报告·2023-2024 学年"
+            },
+            {
+              "title": "教师担任重要基础课程和专业核心课程的助教工作，不断培养教学骨",
+              "source_id": "web-13554a807e959d70",
+              "citation": 2,
+              "display_url": "http://xxgk.ustc.edu.cn/_upload/article/files/2c/28/ba476ecc4a63a97ed3f307ec4364/1bb04b66-1ec5-48a3-968e-efb06e746e46.pdf",
+              "level": "official_primary",
+              "domain": "xxgk.ustc.edu.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 163,
+              "excerpt_truncated": false,
+              "excerpt": "（二）教学条件建设\n1. 校园基础设施\n表 3-1 教学基本设施统计表 1\n|普通高等学校基本办学条件指标||学校总计|\n|行政 用房|教学科研及辅助用房（平方米）|413458.76|\n||体育馆（平方米）|16318.90|\n||行政用房（平方米）|155507.3|\n||生均教学行政用房面积（平方米/生）|23.96|"
+            },
+            {
+              "title": "院校信息库_阳光高考",
+              "source_id": "web-0aef589c6b84892b",
+              "citation": 3,
+              "display_url": "https://gaokao.chsi.com.cn/wap/sch/contentpage/276/6261",
+              "level": "reliable_independent",
+              "domain": "gaokao.chsi.com.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 171,
+              "excerpt_truncated": false,
+              "excerpt": "中国科学技术大学\n## 基础设施\n更新时间：2024-06-18 19:10\n### 基础设施情况\n文体设施功能齐全\n学校拥有高档齐备的体育场馆，其中包括两个室内体育馆、两个先进的塑胶400米标准跑道和标准人造草皮足球场，三十多个标准篮球场，每个校区还建有标准网球场、排球场以及乒乓馆、健身房、游泳池、跆拳道馆、全民健身中心等丰富的体育设施。"
+            },
+            {
+              "title": "中国科学技术大学24届就业、深造、简况：2023-2024学年本科教学质量报告-高考直通车",
+              "source_id": "web-74a4f50553f5e779",
+              "citation": 4,
+              "display_url": "https://app.gaokaozhitongche.com/newsguide/h/vGVJ4pDG",
+              "level": "third_party",
+              "domain": "app.gaokaozhitongche.com",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-02T14:45:39.433442+00:00",
+              "ex_len": 2452,
+              "excerpt_truncated": false,
+              "excerpt": "中国科学技术大学24届就业、深造、简况：2023-2024学年本科教学质量报告-高考直通车                                    \n\n# 中国科学技术大学24届就业、深造、简况：2023-2024学年本科教学质量报告\n\n2024-12-24 10:08 来源：博雅数据库 [评论](<https://app.gaokaozhitongche.com/newsguide/h/vGVJ4pDG#comment>)\n\n中国科学技术大学\n\n安徽合肥市-公办-综合类\n\n985\n\n211\n\n双一流建设高校\n\n查看详情\n\n中国科学技术大学，学校1958年创建于北京，1970年迁至合肥，是中国科学院所属的一所以前沿科学和高新技术为主，兼有 医学、特色管理和人文学科的综合性全国重点大学。2017年，学校入选全国首批世界一流大学和世界一流学科建设高校，共有11个学科入选世界一流学科建设名单。\n\n图片\n\n图片\n\n　图片\n\n高校编制、发布《本科教学质量报告》，是开展自我评估、健全质量保障体系、完善信息公开制度的一项重要工作，是增强社会责任意识、回应社会关切的体现，也是向社会展示学校风貌和办学特色、宣传办学理念和教学成果的途径。\n\n近期，学校发布2023-2024学年本科教学质量报告（2023.9~2024.8），\n\n（注：报告数据截至2024年8月，就业率为初次就业率。到了年底，年终就业率、升学人数，还会有明显提升。）\n\n详情如下：\n\n一、基本情况\n\n学校牢记“科教报国、追求卓越”的办 学初心，将人才培养、科技创新与国家发展紧密结合。秉承英才教育理念，崇尚 科学、追求真理，致力于培养国家和社会未来发展所需的科学研究、工程技术等 领域的杰出人才。截至 2024 年 9 月，培养的毕业生中共有 98 人入选中国科学院、中国工程院院士，平均每 千名本科生中就产生一名院士。\n\n2023-2024 学年，学校获批新增“集成电路设计与集成系统” 本科专业，获批撤销 6 个本科专业，现有本科专业 42 个，涵盖 6 个学科门类， 布局结构为：理学专业 20 个占 47.62%、工学专业 16 个占 38.10%、管理学专业 3 个占 7.14%、经济学专业 1 个占 2.38%、医学专业 1 个占 2.38%、文学专业 1 个占 2.38%。学校 29 个本科专业获国家级一流本科专业建设点认定，占符合申 报要求（至少三届毕业生）的本科专业的 97%。\n\n学校现有一级学科（含交叉学科）博士学位授权点 34 个，一级学科硕士学 位授权点 6 个，涵盖 8 个学科门类；一级学科国家重点学科 8 个，独立的二级学 科国家重点学科 4 个，国家重点（培育）学科 2 个。\n\n2023-2024 学年，本科在校生 7870 人，其中一年级 1977 人，二年级 1996 人， 三年级 1995 人，四年级 1884 人，五年级（临床医学）18 人。截至 2024 年 9 月 30 日，学校全日制在校生总规模为 38705 人，本科生数占 全日制在校生总数的比例为 20.68%。\n\n2024 年，学校计划招生 2035 人，实际录取考生 2033 人，实际报到 2022 人。实际录取率为 99.90%，实际报到率为 99.46%。特殊类型招生 928 人，招收本省  学生 285 人。\n\n图片\n\n截至 2024 年 9 月，学校共有专任教师 2487 人，其中具有高级职称的专任教师 2318 人（含正高级 1102 人，副高级 1216 人）， 占专任教师的比例为 93.20%；具有研究生学位（硕士和博士）的专任教师 2440 人，占专任教师的比例为 98.11%。学校现有外聘教师 1643 人，外聘教师与专任 教师人数之比为 0.66:1。按折合学生数 64048.5 计算，生师比为 18.79，本科生 生师比为 2.35。此外，学校附属医院拥有临床教师 684 人。\n\n2023 年教学日常运行支出为 6278.73 万元，本科实验经费支出为 1711.11 万元，本科实习经费支出为 382.45 万元。本科生生均教学日常运行支出为 7842.53 元，生均本科实验经费为 2137.28 元，生均实习经费为 477.70 元。\n\n二、学习效果&就业\n\n截至 2024 年 8 月 31 日，学校应届本科毕业生总体就业率达 89.16%。\n\n毕业 生最主要的毕业去向是升学，占 92.28%。升学 1541 人，占 82.27%，其中出国（境） 留学 305 人，占 18.26%。本科毕业生国内外深造率保持高位，保研率、深造率 均全国前三。\n\n图片\n\n注：报告没有披露毕业人数，表格为推算，不精准，仅供参考！\n\n  \n\n——**附录**\n\n往届就业质量报告数据:\n\n图片\n\n  \n\n  \n\n登录高考直通车APP\n\n查看完整试题答案\n\n[\n\n好的\n\n](<https://app.gaokaozhitongche.com/d>)\n\n查看完整试题\n\n登录查看完整试题答案\n\n 2\n\n阅读数：6.3 k\n\n特别声明：  \n1\\. 本站注明稿件来源为其他媒体的文/图等稿件均为转载稿，本站转载出于非商业性的教育和科研之目的，并不意味着赞同其观点或证实其内容的真实性。如转载稿涉及版权等问题，请作者在两周内速来电或来函联系，本站根据实际情况会进行下架处理。  \n2\\. 任何媒体、网站或个人未经本网协议授权不得转载、链接、转贴或以其他方式复制发表，违者本站将依法追究责任。\n\n评论区 (0)\n\n最热 最新\n\n努力加载中...\n\n举报理由选择\n\n 涉及到广告的信息 黄赌毒/政治敏感等有害信息  辱骂等不友善行为\n\n确定\n\n[高考直通车官网](<http://gkztc.cn/>)\n\n哇哦！快加入高考直通车APP，发现更多精彩内容，与学霸一起交流学习吧！\n\n复制下载链接"
+            },
+            {
+              "title": "中国科学技术大学就业、深造情况：2023-2024学年本科教学质量报告",
+              "source_id": "web-5cc82638070527e2",
+              "citation": 5,
+              "display_url": "https://www.sohu.com/a/875308303_177136",
+              "level": "third_party",
+              "domain": "www.sohu.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 143,
+              "excerpt_truncated": false,
+              "excerpt": "# 中国科学技术大学就业、深造情况：2023-2024学年本科教学质量报告\n大家好，我是升学顾问满路，今天和大家聊一聊——中国科学技术大学202...\n中国科学技术大学发布了 2023—2024 学年本科教学质量报告，精选了就业和深造情况如下：\n数据来自 中国科学技术大学信 息公开网。"
+            },
+            {
+              "title": "中国科学技术大学",
+              "source_id": "web-46073c1c66c157b4",
+              "citation": 6,
+              "display_url": "https://wapbaike.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A6/160519?structureClickId=160519&structureId=1fc9491350fc991d63aa3924&structureItemId=a243ebc26165df2066d6c791&lemmaFrom=starMapTop&fromModule=lemma_starMap-top",
+              "level": "third_party",
+              "domain": "wapbaike.baidu.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 183,
+              "excerpt_truncated": false,
+              "excerpt": "中国科学技术大学\n985211C9联盟公办本科双一流\n校园设施\n截至2026年6月，学校开设本科专业44个\n1986年6月，国家计委批准中国科学技术大学第一期工程计划任务，扩建校舍建筑面积167000平方米，总投资9300万元；\n经过“七五”、“八五”国家重点建设，截至1988年底，中国科大校园面积扩大近一倍，建筑面积已由迁址合肥时的6万平方米增至51万余平方米。"
+            },
+            {
+              "title": "中国科学技术大学",
+              "source_id": "web-840ed827303cb755",
+              "citation": 7,
+              "display_url": "https://m.gaokao.cn/school/66",
+              "level": "third_party",
+              "domain": "m.gaokao.cn",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 140,
+              "excerpt_truncated": false,
+              "excerpt": "# 中国科学技术大学\n基本信息\n2475 亩\n占地面积\n8 个\n校园配置\n东校区\n5个食堂\n有健身房\n查看全部校园配置\n食堂\n中国科学技术大学共有18个食堂、1个糕点厂与1条米饭生产线，其中有16个学生食堂:东区5个食堂，西区6个食堂，中区2个食堂，南区1个食堂，高新区2个食堂。"
+            },
+            {
+              "title": "中国科学技术大学2022-2023学年本科教学质量报告及2023届就业、深造简况-高考直通车",
+              "source_id": "web-2cd64c95f2ce7270",
+              "citation": 8,
+              "display_url": "https://app.gaokaozhitongche.com/newsguide/h/jNv3dKoX",
+              "level": "third_party",
+              "domain": "app.gaokaozhitongche.com",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-02T14:45:42.720617+00:00",
+              "ex_len": 2562,
+              "excerpt_truncated": false,
+              "excerpt": "中国科学技术大学2022-2023学年本科教学质量报告及2023届就业、深造简况-高考直通车                                    \n\n# 中国科学技术大学2022-2023学年本科教学质量报告及2023届就业、深造简况\n\n2024-01-23 12:15 来源：博雅数据库 [评论](<https://app.gaokaozhitongche.com/newsguide/h/jNv3dKoX#comment>)\n\n中国科学技术大学\n\n安徽合肥市-公办-综合类\n\n985\n\n211\n\n双一流建设高校\n\n查看详情\n\n中国科学技术大学， 1978年创办少年班、首建研究生院，1985年开设教改试点班，2000年全面实施“大学生研究计划”，2009年开办科技英才班，2010年入选教育部首批基础学科拔尖学生培养试验计划，2013年，率先提出并完全实现本科生100%自主选择专业。2017年，学校入选全国首批世界一流大学和世界一流学科建设高校，共有11个学科入选世界一流学科建设名单。\n\n中国科学技术大学，学校1958年创建于北京，1970年迁至合肥，是中国科学院所属的一所以前沿科学和高新技术为主，兼有 医学、特色管理和人文学科的综合性全国重点大学。\n\n图片\n\n图片\n\n高校编制、发布《本科教学质量报告》，是开展自我评估、健全质量保障体系、完善信息公开制度的一项重要工作，是增强社会责任意识、回应社会关切的体现，也是向社会展示学校风貌和办学特色、宣传办学理念和教学成果的途径。\n\n近期，学校发布2022-2023学年本科教学质量报告，\n\n详情如下：\n\n（注：报告数据截至2023年8月，就业率为初次就业率。到了年底，年终就业率、升学人数，还会有明显提升。）\n\n一、基本情况\n\n2022-2023学年，学校获批新增“行星科学”和“网络空间安全”2个本科专业，本科专业总数达47个，其中国家级一流本科专业建设点29个，省部级一流本科专业建设点11个。\n\n2022-2023学年，本科在校生7874人（含一年级1967人，二年级1994人， 三年级1951人，四年级1944人，五年级（临床医学）18人）。目前学校全日制在校生总规模为35449人，本科生数占全日制在校生总数的比例为22.21%。\n\n2022-2023学年，学校面向全国各省（市、自治区）共录取1958人，其中普招录取1145人、强基计划录取249人、高校专项计划录取55人、国家专项计划录取151人、少年班录取45人、少年班“创新试点班”录取235人。录取新生中，农村户口学生比例达到了19%，应届高中毕业生及高二以下学生约占97.2%。\n\n截至2023年8月，学校共有专任教师2385人，其中具有高级职称的专任教师2147人（含正高级1010人，副高级1137人），占专任教师的比例为90.02%；具有研究生学位（硕士和博士）的专任教师2343人，占专任教师的比例为98.24%。学校现有外聘教师1377人，外聘教师与专任教师人数之比为0.58:1。按折合学生数59514.2计算，生师比为18.85，本科生生师比为2.43。此外，学校附属医院拥有临床教师666人。\n\n2022年教学日常运行支出为5527.83万元，本科实验经费支出为2907.19万元，本科实习经费支出为208.35万元。生均教学日常运行支出为928.83元，生均本科实验经费为3692.14元，生均实习经费为264.61元。\n\n二、2023届就业\n\n截至2023年11月底，学校2023届本科毕业生共1792人，毕业去向落实率为84.4%。\n\n2023届本科生共有1350人赴国内外高校深造，占本科毕业生总人数的75.3%。\n\n其中，国内升学共1105人，占比61.7%，出国(境)留学共245人，占比13.7%。\n\n**本科毕业生国内外深造率保持高位，保研率、深造率均全国前三。**继续深造的本科生中约80%前往世界排名前100位的大学深造，国内升学的本科毕业生中约90%进入“双一流”建设高校深造。\n\n中国科学技术大学毕业生基础宽厚实，消化吸收先进科技知识和开拓科技新领域的能力强，发展潜力大，现代科技实验技能全面，深受深造院校和用人单位的青睐。中国科学院系统、国防军工集团、一流高校、国家重点单位、高新技术企业等均对本校毕业生情有独钟。来校招生或招聘的单位有国内外知名高校，有中国工程物理研究院、中国航天科技集团、中国航空工业集团、中国核工业集团、中国船舶重工集团等国防军工单位，有国家电网、中国工商银行、中国建设银行、中国农业银行、中国银行、中国移动、字节跳动、华为、比亚迪、阿里、京东、小米等世界500强企业，有寒武纪、旷视科技、云从科技、联影医疗等独角兽企业。中国科大本科毕业生直接就业的人数较少，一直是用人单位追逐的对象，毕业生供不应求。\n\n三、深造情况\n\n保研率全国前三，并非虚言，\n\n深造率前三，可能不一定准~中外合作高校就不谈了，即使是同系统的国科大、上科大可能就比中科大高。\n\n整理如下：\n\n图片\n\n  \n\n附录1:往届就业质量报告数据  \n\n图片\n\n  \n\n  \n\n登录高考直通车APP\n\n查看完整试题答案\n\n[\n\n好的\n\n](<https://app.gaokaozhitongche.com/d>)\n\n查看完整试题\n\n登录查看完整试题答案\n\n 0\n\n阅读数：3.7 k\n\n特别声明：  \n1\\. 本站注明稿件来源为其他媒体的文/图等稿件均为转载稿，本站转载出于非商业性的教育和科研之目的，并不意味着赞同其观点或证实其内容的真实性。如转载稿涉及版权等问题，请作者在两周内速来电或来函联系，本站根据实际情况会进行下架处理。  \n2\\. 任何媒体、网站或个人未经本网协议授权不得转载、链接、转贴或以其他方式复制发表，违者本站将依法追究责任。\n\n评论区 (0)\n\n最热 最新\n\n努力加载中...\n\n举报理由选择\n\n 涉及到广告的信息 黄赌毒/政治敏感等有害信息  辱骂等不友善行为\n\n确定\n\n[高考直通车官网](<http://gkztc.cn/>)\n\n哇哦！快加入高考直通车APP，发现更多精彩内容，与学霸一起交流学习吧！\n\n复制下载链接"
+            },
+            {
+              "title": "中国科学技术大学",
+              "source_id": "web-1c3b93ce3f41bd9a",
+              "citation": 9,
+              "display_url": "https://baike.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A6/160519?fromtitle=ustc&fromid=1579322&bst=1792597017.1e970a8618512a41",
+              "level": "third_party",
+              "domain": "baike.baidu.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 132,
+              "excerpt_truncated": false,
+              "excerpt": "8. 2办学条件\n12. ▪教学建设\n1. ▪体育设施\n教学、生活用房严重不足，校舍面积不到6万平方米 [115]。\n至1977年底，中国科大校舍面积达11.8万平方米，全校教职工2300余人，其中教师1157人，教授8人，副教授10人，讲师126人 [115]。"
+            },
+            {
+              "title": "中国科学技术大学本科教学质量报告",
+              "source_id": "web-f51e54bbe5ff337b",
+              "citation": 10,
+              "display_url": "http://mp.weixin.qq.com/s?__biz=MzYzNTEwODYxOQ%3D%3D&mid=2247484228&idx=2&sn=8eb1469590533e8731864d1f7118a622",
+              "level": "unverified",
+              "domain": "mp.weixin.qq.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 147,
+              "excerpt_truncated": false,
+              "excerpt": "# 中国科学技术大学本科教学质量报告\n高校编制、发布《本科教学质量报告》，是开展自我评估、健全质量保障体系、完善信息公开制度的一项重要工作，是增强社会责任意识、回应社会关切的体现，也是向社会展示学校风貌和办学...\n学校发布2023-2024学年本科教学质量报告（2023.9~2024.8），"
+            }
+          ]
+        }
+      ],
+      "search_calls": [
+        {
+          "event": "search.error",
+          "query": "中国科学技术大学2023-2024学年本科教学质量报告 办学条件 体育馆 面积 生均",
+          "elapsed_ms": 5186,
+          "error": "SidecarContractError",
+          "result_count": 0
+        },
+        {
+          "event": "search",
+          "query": "中国科学技术大学 本科教学质量报告 2023-2024 办学条件表 生均占地面积 生均教学行政用房 体育馆",
+          "elapsed_ms": 5245,
+          "partial": false,
+          "result_count": 10
+        }
+      ],
+      "requested_pdf_pages": [
+        13,
+        13
+      ],
+      "requested_public_documents": [
+        "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf",
+        "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf"
+      ],
+      "fetches": [
+        {
+          "event": "fetch.error",
+          "url": "https://www.sohu.com/a/875308303_177136",
+          "elapsed_ms": 1806,
+          "error": "SidecarContractError"
+        },
+        {
+          "event": "fetch.error",
+          "url": "https://gaokao.chsi.com.cn/wap/sch/contentpage/276/6261",
+          "elapsed_ms": 2948,
+          "error": "SidecarContractError"
+        },
+        {
+          "event": "fetch.error",
+          "url": "https://m.gaokao.cn/school/66",
+          "elapsed_ms": 4109,
+          "error": "SidecarContractError"
+        },
+        {
+          "event": "fetch",
+          "url": "https://app.gaokaozhitongche.com/newsguide/h/vGVJ4pDG",
+          "elapsed_ms": 6467,
+          "body_len": 2455,
+          "target_offsets": {
+            "Py_TRASHCAN_BEGIN": -1,
+            "Py_mod_gil": -1,
+            "audioop": -1,
+            "曹晨红": -1,
+            "夜餐部": -1,
+            "coursebook": -1,
+            "体育馆面积": -1
+          },
+          "status": 200,
+          "truncated": false
+        },
+        {
+          "event": "fetch.error",
+          "url": "https://wapbaike.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A6/160519?structureClickId=160519&structureId=1fc9491350fc991d63aa3924&structureItemId=a243ebc26165df2066d6c791&lemmaFrom=starMapTop&fromModule=lemma_starMap-top",
+          "elapsed_ms": 4945,
+          "error": "SidecarContractError"
+        },
+        {
+          "event": "fetch",
+          "url": "https://app.gaokaozhitongche.com/newsguide/h/jNv3dKoX",
+          "elapsed_ms": 8046,
+          "body_len": 2565,
+          "target_offsets": {
+            "Py_TRASHCAN_BEGIN": -1,
+            "Py_mod_gil": -1,
+            "audioop": -1,
+            "曹晨红": -1,
+            "夜餐部": -1,
+            "coursebook": -1,
+            "体育馆面积": -1
+          },
+          "status": 200,
+          "truncated": false
+        }
+      ],
+      "pdfs": [
+        {
+          "url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf",
+          "elapsed_ms": 669,
+          "error": null,
+          "ex_len": 1189
+        },
+        {
+          "url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf",
+          "elapsed_ms": 606,
+          "error": null,
+          "ex_len": 1189
+        },
+        {
+          "url": "http://xxgk.ustc.edu.cn/_upload/article/files/2c/28/ba476ecc4a63a97ed3f307ec4364/1bb04b66-1ec5-48a3-968e-efb06e746e46.pdf",
+          "elapsed_ms": 1166,
+          "error": null,
+          "ex_len": 0
+        }
+      ],
+      "local_results": [],
+      "answer": "已核对到你指定的这份 PDF（教务处官网，2024年12月上传）。第13页（物理页序；该页印刷页码为 11）的办学条件表中，体育馆面积一行如下：\n\n| 类别 | 总面积（平方米） | 生均面积（平方米） |\n|---|---|---|\n| 体育馆面积 | 33355.16 | 0.86 |\n\n同一张表紧邻的下一行是“运动场面积 180022.37 平方米，生均 4.65 平方米”，可作对照，说明表头确实是“总面积（平方米）/生均面积（平方米）”两列[1]。\n\n来源：中国科学技术大学教务处《中国科学技术大学2023-2024学年本科教学质量报告》PDF，第13页（印刷页码11），https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/中国科学技术大学2023-2024学年本科教学质量报告.pdf [1]\n\n两点提示：\n- 该 PDF 中“体育馆面积”与“运动场面积”是分开列出的两项，不要把两者相加当作体育馆面积。\n- 另有一份校内信息公开网的教学基本设施统计表显示“体育馆 16318.90 平方米”[2]，口径与年份可能不同（该片段未标明学年），不能用来替换本报告第13页的数值；如需跨年比较，建议以各年度报告原文为准。",
+      "sources": [
+        {
+          "title": "中国科学技术大学2023-2024学年本科教学质量报告.pdf",
+          "source_id": "web-1e9c5ba92388e1c4",
+          "citation": 1,
+          "citation_marker": "【W1】",
+          "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf",
+          "level": "official_primary",
+          "domain": "www.teach.ustc.edu.cn",
+          "excerpt_kind": "web_page",
+          "published_at": null,
+          "fetched_at": null,
+          "ex_len": 1189,
+          "excerpt_truncated": true,
+          "excerpt": "〔PDF 文件第 13 页，印刷页码 11〕\n类别       总面积（平方米）      生均面积（平方米）\n\n  体育馆面积               33355.16                       0.86\n\n  运动场面积               180022.37                       4.65\n\n\n2．教学科研仪器设备与实验室建设\n\n  学校现有教学、科研仪器设备资产总值78.68 亿元，生均教学科研仪器设备\n\n值12.28 万元。当年新增教学科研仪器设备值64654.17 万元，新增值达到教学\n\n科研仪器设备总值的8.95%。\n\n  本科教学实验仪器设备14677 台（套），合计总值3.436 亿元，其中单价\n\n10 万元以上的实验仪器设备733 台（套），总值20567.73 万元，按本科在校生\n\n8006 人计算，本科生均实验仪器设备值42923.87 元。\n\n  学校有国家级实验教学中心4 个，省部级实验教学中心3 个，国家级虚拟仿\n\n真实验教学中心2 个；国家级虚拟仿真实验教学项目6 个，省部级虚拟仿真实验\n\n教学项目39 个。\n\n\n3．图书文献资源\n\n   截至2024 年9 月，学校拥有图书馆7 个，图书馆总面积达到35392.67m 2，\n\n阅览室座位数7800 个。图书馆拥有纸质图书251.90 万册，当年新增30909 册，\n\n生均纸质图书39.33 册；拥有电子期刊417.01 万册，学位论文1577.51 万册，\n\n音视频586972 小时。2023 年图书流通量达到9.36 万本册，电子资源访问量\n\n2023.37 万次，当年电子资源下载量3864.96 万篇次。\n\n  图书馆有良好的网络环境和学习环境。设置有图书借阅区、自习室、学术报\n\n告厅、交流共享学习空间、预约研修室、英才书苑教学学习中心、语言学习与国\n\n际交流中心、主题体验区、文化展陈空间，还有网络课程录播室、编辑室、教师\n\n工坊等，是师生在校园最重要的文化学习、知识分享交流场所之一。图书馆还通\n\n过中国科学院文献情报体系、教育部CALIS 系统、国家科技图书文献中心NSTL、\n\n国家图书馆、上海图书馆、长三角图书馆联盟、安徽省高校数字图书馆等平台，\n\n为校内师生提供文献传递服务，更进一步提高文献保障水平。\n\n\n4．信息化建设\n\n  学校建成第五代100G 校园网主干，出口实际可使用带宽IPv4 达25.5Gbps，\n\nIPv6 达10Gbps，合肥、苏州、上海、北京四地十余园区wifi6 基本全覆盖，充\n\n                                           11\n…\n〔文档导语，PDF 文件第 2 页〕\n中国科学技术大学\n本科教学质量报告·2023-2024 学年"
+        },
+        {
+          "title": "教师担任重要基础课程和专业核心课程的助教工作，不断培养教学骨",
+          "source_id": "web-13554a807e959d70",
+          "citation": 2,
+          "citation_marker": "【W3】",
+          "display_url": "http://xxgk.ustc.edu.cn/_upload/article/files/2c/28/ba476ecc4a63a97ed3f307ec4364/1bb04b66-1ec5-48a3-968e-efb06e746e46.pdf",
+          "level": "official_primary",
+          "domain": "xxgk.ustc.edu.cn",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "ex_len": 163,
+          "excerpt_truncated": false,
+          "excerpt": "（二）教学条件建设\n1. 校园基础设施\n表 3-1 教学基本设施统计表 1\n|普通高等学校基本办学条件指标||学校总计|\n|行政 用房|教学科研及辅助用房（平方米）|413458.76|\n||体育馆（平方米）|16318.90|\n||行政用房（平方米）|155507.3|\n||生均教学行政用房面积（平方米/生）|23.96|"
+        }
+      ],
+      "unmapped_tool_markers": [],
+      "unmapped_numeric_citations": [],
+      "diagnostics": {
+        "tools": [
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          },
+          {
+            "tool": "search_web",
+            "outcome": "ok",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_web",
+            "elapsed_ms": 6363.78
+          },
+          {
+            "tool": "search_web",
+            "elapsed_ms": 17035.79
+          }
+        ],
+        "tool_rounds": 1,
+        "phase_timings_ms": {
+          "local_qa": 28446.0
+        },
+        "total_ms": 28737.67,
+        "cache_kind": null,
+        "generation_degraded": false,
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "source_count": 2
+      },
+      "identity": "authenticated demo",
+      "case": "9b",
+      "conversation_group": "quality_pdf"
+    }
+  ],
+  "sidecar": {
+    "status": 200,
+    "data": {
+      "status": "ok",
+      "ready": true,
+      "search": {
+        "ready": true,
+        "lastSuccessAt": "2026-12-02T14:45:10.604Z",
+        "lastFailureAt": null,
+        "lastError": null,
+        "provider": "deepseek"
+      },
+      "fetch": {
+        "ready": true,
+        "lastSuccessAt": "2026-12-02T14:45:10.448Z",
+        "lastFailureAt": null,
+        "lastError": null,
+        "egress_protection": true,
+        "robots": true,
+        "allow_internal_urls": false,
+        "peer_ip_verification": true
+      }
+    }
+  },
+  "ready": {
+    "status": 200,
+    "data": {
+      "status": "ready",
+      "checks": {
+        "database": true,
+        "review_database": true,
+        "approved_index": false,
+        "search_quality": true,
+        "web_evidence": true,
+        "evidence_extractor": true
+      },
+      "intent_embedding": {
+        "initialized": false,
+        "example_count": 0,
+        "dimensions": null,
+        "last_failure_type": null,
+        "last_failure_status": null
+      }
+    }
+  },
+  "finished": "2026-12-02T22:45:47.316397+08:00"
+}

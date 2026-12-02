@@ -1,0 +1,233 @@
+{
+  "kind": "independent_public_fetch_checks",
+  "started_at": "2026-12-02T13:53:07.947517+00:00",
+  "model_calls": 0,
+  "paid_search_calls": 0,
+  "dns_environment": "wave1-01a23252/verification/resolver/with-public-dns",
+  "pdf_checks": [
+    {
+      "title": "教务处·教字〔2026〕22号大学生创新训练计划批准立项通知",
+      "url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2026/07/%E6%95%99%E5%AD%97202622%E5%8F%B7-%E5%85%B3%E4%BA%8E%E6%88%91%E6%A0%A12026%E5%B9%B4%E2%80%9C%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E2%80%9D%E9%A1%B9%E7%9B%AE%E6%89%B9%E5%87%86%E7%AB%8B%E9%A1%B9%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+      "query": "中国科学技术大学教字202622号 曹晨红 S202610358064 项目编号 项目名称 指导教师姓名",
+      "target": "S202610358064",
+      "fetched_at": "2026-12-02T13:53:07.963893+00:00",
+      "requests": [
+        {
+          "path": "robots",
+          "status": 200,
+          "peer_ip": "2001:da8:d800:642::248",
+          "matches_pinned_ip": true,
+          "content_type": "text/plain"
+        },
+        {
+          "path": "document",
+          "status": 200,
+          "peer_ip": "2001:da8:d800:642::248",
+          "matches_pinned_ip": true,
+          "content_type": "application/pdf"
+        }
+      ],
+      "byte_count": 547166,
+      "sha256": "bcff60321adfa0be40a207a233617df65154279ad43e8de4f58d6dd4b4b563c1",
+      "pages": 18,
+      "ex_len": 0,
+      "full_privacy_passed": false,
+      "target_page": 14,
+      "target_found_in_selected_window": false,
+      "headers_in_selected_window": [],
+      "target_excerpt": null,
+      "approved_ips": [
+        "2001:da8:d800:642::248",
+        "218.22.21.25"
+      ],
+      "robots_allowed": true,
+      "matches_pinned_sha256": true,
+      "excerpt_truncated": null,
+      "scanned_pages": 18,
+      "scanned_chars": 65037,
+      "privacy_rejection_categories": [
+        "student_identifier"
+      ],
+      "target_offset": 48562,
+      "target_offset_on_page": 981,
+      "source_kind": "link_only",
+      "failure": "Full extracted material rejected by privacy checks; content omitted.",
+      "elapsed_seconds": 2.597
+    },
+    {
+      "title": "中国科学技术大学2023-2024学年本科教学质量报告",
+      "url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf",
+      "query": "中国科学技术大学2023-2024学年本科教学质量报告 体育馆面积 生均面积 总面积",
+      "target": "体育馆面积",
+      "fetched_at": "2026-12-02T13:53:10.561593+00:00",
+      "requests": [
+        {
+          "path": "robots",
+          "status": 200,
+          "peer_ip": "2001:da8:d800:642::248",
+          "matches_pinned_ip": true,
+          "content_type": "text/plain"
+        },
+        {
+          "path": "document",
+          "status": 200,
+          "peer_ip": "2001:da8:d800:642::248",
+          "matches_pinned_ip": true,
+          "content_type": "application/pdf"
+        }
+      ],
+      "byte_count": 691301,
+      "sha256": "2aa5c66508d36461a67d11d43d734c9260e17d816f1afe8f1f16512e21a0eea1",
+      "pages": 33,
+      "ex_len": 9994,
+      "full_privacy_passed": true,
+      "target_page": 13,
+      "target_found_in_selected_window": true,
+      "headers_in_selected_window": [
+        "类别 总面积（平方米） 生均面积（平方米）"
+      ],
+      "target_excerpt": "体育馆面积 33355.16 0.86",
+      "approved_ips": [
+        "2001:da8:d800:642::248",
+        "218.104.71.173"
+      ],
+      "robots_allowed": true,
+      "excerpt_truncated": true,
+      "scanned_pages": 33,
+      "scanned_chars": 32039,
+      "privacy_rejection_categories": [],
+      "target_offset": 11940,
+      "target_offset_on_page": 34,
+      "source_kind": "web_page",
+      "elapsed_seconds": 1.041,
+      "post_fix_page_location_replay": {
+        "checked_at": "2026-12-02T14:19:56.550159+00:00",
+        "input": "local campus PDF snapshot; SHA-256 equals original verified download",
+        "sha256": "2aa5c66508d36461a67d11d43d734c9260e17d816f1afe8f1f16512e21a0eea1",
+        "query": "中国科学技术大学2023-2024学年本科教学质量报告 体育馆面积 生均面积 总面积",
+        "model_calls": 0,
+        "paid_search_calls": 0,
+        "ex_len": 9942,
+        "excerpt_truncated": true,
+        "file_page_to_printed_footer": {
+          "12": "10",
+          "13": "11"
+        },
+        "note": "物理文件第12页（印刷页10）有体育馆面积的文字说明，物理文件第13页（印刷页11）有带列头的目标表格行。",
+        "selected_table_header": "类别 总面积（平方米） 生均面积（平方米）",
+        "selected_target_row": "体育馆面积 33355.16 0.86",
+        "nearest_location_before_row": "〔PDF 文件第 13 页〕"
+      },
+      "post_fix_explicit_page_replay": {
+        "checked_at": "2026-12-02T14:31:44.757501+00:00",
+        "input_sha256": "2aa5c66508d36461a67d11d43d734c9260e17d816f1afe8f1f16512e21a0eea1",
+        "input_source": "本地留存、与原独立实抓 SHA-256 一致的官方质量报告",
+        "requested_file_page": 13,
+        "file_page_chars": 1114,
+        "model_calls": 0,
+        "paid_search_calls": 0,
+        "queries": [
+          {
+            "query": "中国科学技术大学2023-2024学年本科教学质量报告 办学条件 体育馆面积 生均",
+            "unfocused_ex_len": 9877,
+            "unfocused_target_row_present": false,
+            "page_scoped_ex_len": 9892,
+            "page_scoped_target_row_present": true,
+            "starts_with_complete_requested_page": true,
+            "page_scoped_source_header": "类别 总面积（平方米） 生均面积（平方米）",
+            "page_scoped_target_row": "体育馆面积 33355.16 0.86"
+          },
+          {
+            "query": "teach.ustc.edu.cn 2023-2024学年本科教学质量报告 pdf",
+            "unfocused_ex_len": 9972,
+            "unfocused_target_row_present": false,
+            "page_scoped_ex_len": 9820,
+            "page_scoped_target_row_present": true,
+            "starts_with_complete_requested_page": true,
+            "page_scoped_source_header": "类别 总面积（平方米） 生均面积（平方米）",
+            "page_scoped_target_row": "体育馆面积 33355.16 0.86"
+          }
+        ]
+      },
+      "post_fix_verified_footer_replay": {
+        "checked_at": "2026-12-02T14:41:25.013628+00:00",
+        "input_sha256": "2aa5c66508d36461a67d11d43d734c9260e17d816f1afe8f1f16512e21a0eea1",
+        "input": "官方原件哈希一致的本地 PDF",
+        "model_calls": 0,
+        "paid_search_calls": 0,
+        "requested_file_page": 13,
+        "file_page_to_printed_footer": {
+          "12": 10,
+          "13": 11
+        },
+        "footer_measurement": "目标页底部居中的独立数字块为 11，底部无其他正文，邻页同类页脚的连续数值佐证。",
+        "queries": [
+          {
+            "query": "中国科学技术大学2023-2024学年本科教学质量报告 办学条件 体育馆面积 生均",
+            "ex_len": 1189,
+            "target_label": "〔PDF 文件第 13 页，印刷页码 11〕",
+            "includes_full_requested_page": true,
+            "includes_file_page_12_body": false,
+            "includes_file_page_12_footer": false,
+            "target_header": "类别 总面积（平方米） 生均面积（平方米）",
+            "target_row": "体育馆面积 33355.16 0.86",
+            "document_intro": "中国科学技术大学\n本科教学质量报告·2023-2024 学年"
+          },
+          {
+            "query": "teach.ustc.edu.cn 2023-2024学年本科教学质量报告 pdf",
+            "ex_len": 1189,
+            "target_label": "〔PDF 文件第 13 页，印刷页码 11〕",
+            "includes_full_requested_page": true,
+            "includes_file_page_12_body": false,
+            "includes_file_page_12_footer": false,
+            "target_header": "类别 总面积（平方米） 生均面积（平方米）",
+            "target_row": "体育馆面积 33355.16 0.86",
+            "document_intro": "中国科学技术大学\n本科教学质量报告·2023-2024 学年"
+          }
+        ]
+      }
+    }
+  ],
+  "html_check": {
+    "url": "https://www.teach.ustc.edu.cn/notice/notice-info/20582.html",
+    "query": "中国科学技术大学 一〇七杯 算力与智能体开发大赛 获奖名单 coursebook 与你共读的AI学习伙伴",
+    "fetched_at": "2026-12-02T13:53:11.587907+00:00",
+    "ex_len": 9938,
+    "target": "coursebook",
+    "source_kind": "web_page",
+    "full_privacy_passed": true,
+    "approved_ips": [
+      "2001:da8:d800:642::248",
+      "218.104.71.173"
+    ],
+    "status": 200,
+    "contentType": "text/html; charset=UTF-8",
+    "truncated": false,
+    "robots_allowed": true,
+    "peer_ip_verified": true,
+    "untrusted": true,
+    "bytes": 57017,
+    "tookMs": 1275,
+    "byte_count": 57017,
+    "markdown_sha256": "39026681de0d241042c200bb633733ff27f48bb8581c9e09ec7f51a929255d25",
+    "markdown_chars": 12040,
+    "target_offset": 9369,
+    "selected_target_offset": 7420,
+    "privacy_rejection_categories": [],
+    "target_found_in_selected_window": true,
+    "target_excerpt": "| coursebook——与你共读的AI学习伙伴 | 张卜艺 高宁宁 |",
+    "headers_in_selected_window": [
+      "| 获奖作品 | 获奖队员 |"
+    ],
+    "elapsed_seconds": 1.811,
+    "original_nearest_header_line_1based": 258,
+    "original_target_line_1based": 291,
+    "original_table_section": "优秀奖",
+    "original_column_headers": "| 获奖作品 | 获奖队员 |",
+    "original_table_section_in_selected_window": false,
+    "selected_nearest_header_line_1based": 203,
+    "selected_target_line_1based": 232,
+    "omitted_spans_between_selected_header_and_target": 1
+  },
+  "completed_at": "2026-12-02T13:53:13.399533+00:00"
+}

@@ -13,9 +13,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import re
-import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -34,6 +35,7 @@ PROG_LIST_FILE = DATA_DIR / "program_list.json"
 
 SLEEP_MIN, SLEEP_MAX = 0.3, 0.8
 MAX_RETRY = 3
+SESSION = requests.Session()
 
 
 def log(msg: str) -> None:
@@ -44,7 +46,7 @@ def http_get(url: str, timeout: int = 25) -> requests.Response:
     """带指数退避的 GET。"""
     for attempt in range(1, MAX_RETRY + 1):
         try:
-            r = requests.get(url, headers=HEADERS, timeout=timeout)
+            r = SESSION.get(url, headers=HEADERS, timeout=timeout)
             if r.status_code == 200:
                 return r
             if r.status_code == 404:
@@ -60,7 +62,10 @@ def http_get(url: str, timeout: int = 25) -> requests.Response:
 
 def parse_list_page(html: str) -> list[dict]:
     """解析课程列表页：返回课程卡片字典列表（含均分/人数, 便于筛选）。"""
-    soup = BeautifulSoup(html, "html.parser")
+    return _list_items(BeautifulSoup(html, "html.parser"))
+
+
+def _list_items(soup: BeautifulSoup) -> list[dict]:
     out = []
     for block in soup.select("div.col-md-12.col-xs-12"):
         link = block.select_one("a.px16[href*='/course/']")
@@ -94,50 +99,73 @@ def parse_list_page(html: str) -> list[dict]:
     return out
 
 
+def write_json(path: Path, data: object) -> None:
+    """Publish only complete JSON so interrupted workers can safely resume."""
+    fd, name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
+    tmp = Path(name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(data, stream, ensure_ascii=False, indent=1)
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def cmd_list(force: bool = False) -> None:
-    collected: list[dict] = []
-    seen_ids: set[int] = set()
-    page = 1
-    if LIST_FILE.exists() and not force:
-        collected = json.loads(LIST_FILE.read_text(encoding="utf-8"))
-        seen_ids = {c["id"] for c in collected}
-        page = len(collected) // 10 + 1
-        log(f"列表缓存 {len(collected)} 门, 从 page={page} 续爬")
-    elif force:
-        log("--force: 列表全量重爬（刷新课程与评论数快照）")
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    empty_streak = 0
+    checkpoint = LIST_FILE.with_suffix(".partial")
+    collected: dict[int, dict] = {}
+    page = 1
+    if checkpoint.exists() and not force:
+        resume = json.loads(checkpoint.read_text(encoding="utf-8"))
+        collected = {item["id"]: item for item in resume["items"]}
+        page = resume["next_page"]
+        log(f"列表从 page={page} 续爬")
+    elif LIST_FILE.exists() and not force:
+        log("使用已有列表，--force 可启动新一轮全量爬取")
+        return
+    if force:
+        checkpoint.unlink(missing_ok=True)
     while True:
-        r = http_get(f"{BASE}/course/?page={page}")
-        if r.status_code == 404:
-            log(f"page={page} → 404, 列表结束")
+        response = http_get(f"{BASE}/course/?page={page}")
+        if response.status_code != 200:
+            raise RuntimeError(f"列表 page={page} HTTP {response.status_code}，请重试")
+        soup = BeautifulSoup(response.text, "html.parser")
+        summary = re.search(r"共\s*(\d+)\s*门课\s*[（(]\s*当前第\s*(\d+)\s*页",
+                            soup.get_text(" ", strip=True))
+        if not summary or int(summary[2]) != page:
+            raise RuntimeError(f"列表 page={page} 缺少正确的分页信息")
+        total = int(summary[1])
+        items = _list_items(soup)
+        expected = min(10, total - 10 * (page - 1))
+        if not items or len(items) != expected:
+            raise RuntimeError(f"列表 page={page} 解析到 {len(items)} 门，预期 {expected}")
+        collected.update((item["id"], item) for item in items)
+        if page * 10 >= total:
             break
-        items = parse_list_page(r.text)
-        if not items:
-            empty_streak += 1
-            if empty_streak >= 3:
-                log(f"page={page} 连续空页, 结束")
-                break
-        else:
-            empty_streak = 0
-        for it in items:
-            if it["id"] not in seen_ids:
-                seen_ids.add(it["id"])
-                collected.append(it)
-        if page % 100 == 0:
-            log(f"列表进度: page={page} 累计 {len(collected)} 门 (有评论 {sum(1 for c in collected if c['review_count'] > 0)})")
-        LIST_FILE.write_text(json.dumps(collected, ensure_ascii=False, indent=1), encoding="utf-8")
+        if page % 50 == 0:
+            log(f"列表进度: page={page} 累计 {len(collected)} 门")
+            write_json(checkpoint, {"next_page": page + 1, "items": list(collected.values())})
         page += 1
         time.sleep(random.uniform(SLEEP_MIN, SLEEP_MAX))
-    log(f"列表完成: 共 {len(collected)} 门, 有评论 {sum(1 for c in collected if c['review_count'] > 0)} 门")
+    if len(collected) != total:
+        raise RuntimeError(f"列表去重后 {len(collected)} 门，站点显示 {total} 门；请重新执行 list --force")
+    for item in collected.values():
+        item["snapshot_version"] = 2
+    write_json(LIST_FILE, list(collected.values()))
+    checkpoint.unlink(missing_ok=True)
+    log(f"列表完成: 共 {total} 门, 有评论 {sum(c['review_count'] > 0 for c in collected.values())} 门")
 
 
 # ───────────────────────── 课程详情 ─────────────────────────
 
-def parse_course_detail(html: str) -> dict:
+def parse_course_detail(html: str, *, validate: bool = False) -> dict:
     """解析课程详情页 → 结构化字典。"""
     soup = BeautifulSoup(html, "html.parser")
     title = soup.title.get_text(strip=True) if soup.title else ""
+    if validate and ("USTC评课社区" not in title or not soup.select_one(
+            "span.small.grey.align-bottom, table.table-condensed.no-border, div.review")):
+        raise ValueError("响应缺少课程详情页标记")
     # 教师: 标题形如 组合数学（邵帅） - USTC评课社区
     teacher = ""
     tm = re.match(r"(.+?)（(.+?)）\s*-\s*USTC评课社区", title)
@@ -247,8 +275,9 @@ def parse_course_detail(html: str) -> dict:
 
 
 def cmd_detail(limit: int = 0, cids: list[int] | None = None, shard: int = 0, shards: int = 1,
-               force: bool = False) -> None:
+               force: bool = False, current_list: bool = False) -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
+    generation = LIST_FILE.stat().st_mtime_ns if current_list else None
     if cids:
         targets = [{"id": c, "title": str(c), "review_count": 1, "rating": 0.0} for c in cids]
     else:
@@ -268,23 +297,42 @@ def cmd_detail(limit: int = 0, cids: list[int] | None = None, shard: int = 0, sh
         cid = c["id"]
         out_file = RAW_DIR / f"{cid}.json"
         if out_file.exists() and not force:
-            done += 1
-            continue
+            if not current_list:
+                done += 1
+                continue
+            try:
+                cached = json.loads(out_file.read_text(encoding="utf-8"))
+                if (cached.get("id") == cid and cached.get("list_mtime_ns") == generation
+                        and cached.get("course_name") and isinstance(cached.get("reviews"), list)):
+                    done += 1
+                    continue
+            except (ValueError, AttributeError):
+                pass  # Re-fetch a damaged cache entry.
+
         r = http_get(f"{BASE}/course/{cid}/")
         if r.status_code != 200:
             failed.append(cid)
             log(f"FAIL {cid} {c['title'][:30]}")
             continue
-        data = parse_course_detail(r.text)
+        try:
+            data = parse_course_detail(r.text, validate=True)
+        except ValueError as exc:
+            failed.append(cid)
+            log(f"FAIL {cid} {exc}")
+            continue
+        if current_list:
+            data["list_mtime_ns"] = generation
         data["id"] = cid
         data["list_rating"] = c["rating"]
         data["list_review_count"] = c["review_count"]
-        out_file.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        write_json(out_file, data)
         done += 1
         if done % 50 == 0 or i == len(targets):
             log(f"详情进度: {done}/{len(targets)} (本次新增) 失败 {len(failed)}")
         time.sleep(random.uniform(SLEEP_MIN, SLEEP_MAX))
-    log(f"详情完成: 本次新增 {done}, 累计失败 {len(failed)}: {failed[:20]}")
+    log(f"详情完成: 已完成 {done}, 累计失败 {len(failed)}: {failed[:20]}")
+    if failed:
+        raise RuntimeError(f"详情分片 {shard}/{shards} 缺少 {len(failed)} 页")
 
 
 def cmd_refill_stars() -> None:
@@ -460,12 +508,13 @@ def main() -> None:
     ap.add_argument("--shard", type=int, default=0, help="detail 分片序号 (1..shards)")
     ap.add_argument("--shards", type=int, default=1, help="detail 分片总数")
     ap.add_argument("--force", action="store_true", help="强制重爬（不跳过已有缓存，刷新旧数据）")
+    ap.add_argument("--current-list", action="store_true", help="仅复用本次完整列表生成后的详情")
     args = ap.parse_args()
     if args.stage in ("list", "all"):
         cmd_list(force=args.force)
     if args.stage in ("detail", "all"):
         cmd_detail(limit=args.limit, cids=args.cids, shard=args.shard, shards=args.shards,
-                   force=args.force)
+                   force=args.force, current_list=args.current_list)
     if args.stage == "refill_stars":
         cmd_refill_stars()
     if args.stage in ("programs", "all"):

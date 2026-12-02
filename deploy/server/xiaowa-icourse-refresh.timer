@@ -1,0 +1,10 @@
+[Unit]
+Description=Monthly Xiaowa course review refresh
+
+[Timer]
+OnCalendar=*-*-01 02:30:00 Asia/Shanghai
+RandomizedDelaySec=600
+Persistent=true
+
+[Install]
+WantedBy=timers.target

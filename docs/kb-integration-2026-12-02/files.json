@@ -1,0 +1,815 @@
+{
+  "git_head": "a5448c7013294f56a7aa3ad8271f155605b4bcc6",
+  "scope": "仓库路径相对 107_repo，验收副本目录为本机绝对路径。公用文件在 Wave 1 和串行集成栏均列出。工作树中的其他改动另列，未计入本次串行集成。",
+  "integration_source_docs_tests": [
+    "README.md",
+    "agents/qa/unified.py",
+    "campus_kb/retrieval.py",
+    "docs/tool-specs.md",
+    "docs/总纲与工具接口方案.md",
+    "knowledge/data/生活/图书馆开放时间.md",
+    "knowledge/vector_store.py",
+    "tests/test_campus_kb_phase3.py",
+    "tests/test_faq_lexical_recovery.py",
+    "tests/test_unified_qa.py",
+    "tests/web/test_cache_final_answer.py",
+    "tests/web/test_semantic_cache.py",
+    "tests/web/test_unified_runner.py",
+    "xiaowo_web/chat/runner.py"
+  ],
+  "wave1_source_tests_fixtures": [
+    "agents/qa/unified.py",
+    "campus_kb/collectors.py",
+    "campus_kb/retrieval.py",
+    "knowledge/document_loader.py",
+    "knowledge/vector_store.py",
+    "scripts/publish_review_production.py",
+    "scripts/sync_campus_kb.py",
+    "tests/fixtures/school_faculty/cs_list.html",
+    "tests/fixtures/school_faculty/cs_profile.html",
+    "tests/fixtures/school_faculty/lab_home.html",
+    "tests/fixtures/school_faculty/lab_leader.html",
+    "tests/fixtures/school_faculty/math_table.html",
+    "tests/fixtures/school_faculty/school_layouts.html",
+    "tests/test_campus_kb_school_faculty.py",
+    "tests/test_faq_and_fusion_decoupling.py",
+    "tests/test_unified_qa.py",
+    "tests/web/test_publish_review_production.py",
+    "tests/web/test_semantic_cache.py",
+    "xiaowo_web/knowledge/semantic_cache.py",
+    "xiaowo_web/review/promotion.py",
+    "xiaowo_web/review/publisher.py",
+    "xiaowo_web/review/store.py"
+  ],
+  "wave1_faq_data": [
+    {
+      "change": "归档",
+      "from": "knowledge/data/办事/在学证明.md",
+      "path": "data/archive_faq/办事/在学证明.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/办事/成绩单打印.md",
+      "path": "data/archive_faq/办事/成绩单打印.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/办事/教务处常见事务办理时间.md",
+      "path": "data/archive_faq/办事/教务处常见事务办理时间.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/办事/本科学习指南_成绩单与证明办理.md",
+      "path": "data/archive_faq/办事/本科学习指南_成绩单与证明办理.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/办事/网上教学资源.md",
+      "path": "data/archive_faq/办事/网上教学资源.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/办事/请假流程.md",
+      "path": "data/archive_faq/办事/请假流程.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/教务/学生证补办.md",
+      "path": "data/archive_faq/教务/学生证补办.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/教务/官方信息渠道.md",
+      "path": "data/archive_faq/教务/官方信息渠道.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/教务/本科专业设置.md",
+      "path": "data/archive_faq/教务/本科专业设置.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/教务/本科学习指南_学籍异动与毕业.md",
+      "path": "data/archive_faq/教务/本科学习指南_学籍异动与毕业.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/教务/本科学习指南_成绩记载与GPA.md",
+      "path": "data/archive_faq/教务/本科学习指南_成绩记载与GPA.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/教务/本科学习指南_课程考核与缓考补考.md",
+      "path": "data/archive_faq/教务/本科学习指南_课程考核与缓考补考.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/教务/本科学习指南_辅修与微专业.md",
+      "path": "data/archive_faq/教务/本科学习指南_辅修与微专业.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/教务/选课管理规则.md",
+      "path": "data/archive_faq/教务/选课管理规则.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/教务/选课通知_2026秋季.md",
+      "path": "data/archive_faq/教务/选课通知_2026秋季.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/生活/图书馆规则.md",
+      "path": "data/archive_faq/生活/图书馆规则.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/生活/心理健康.md",
+      "path": "data/archive_faq/生活/心理健康.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/生活/打印复印.md",
+      "path": "data/archive_faq/生活/打印复印.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/科研与升学/本科学习指南_毕业论文.md",
+      "path": "data/archive_faq/科研与升学/本科学习指南_毕业论文.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/第二课堂/各学院第二课堂综测运用方案.md",
+      "path": "data/archive_faq/第二课堂/各学院第二课堂综测运用方案.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/通讯/教务处工作人员分工.md",
+      "path": "data/archive_faq/通讯/教务处工作人员分工.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/通讯/教学秘书联系方式.md",
+      "path": "data/archive_faq/通讯/教学秘书联系方式.md"
+    },
+    {
+      "change": "归档",
+      "from": "knowledge/data/通讯/第二课堂通讯录.md",
+      "path": "data/archive_faq/通讯/第二课堂通讯录.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/办事/勤工助学.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/办事/医保报销.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/办事/国家助学贷款.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/办事/奖助体系与困难补助.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/办事/奖助学金申请.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/办事/学生证补办.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/办事/学费住宿费缴纳.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/办事/户籍迁移.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/办事/数据安全与个人信息保护管理办法.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/办事/校园卡办理.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/办事/证明开具.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/办事/请假条模板.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/就业/三方协议.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/就业/创业支持.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/就业/实习指南.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/就业/报到证.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/就业/本科毕业生离校指南.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/就业/档案转递.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/GPA计算方法.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/休学复学.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/学业预警.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/学位英语.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/学分认定.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/教学评估.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/本科学习指南_体育与体质测试.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/本科学习指南_入学注册与请假.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/本科学习指南_学制学分与培养方案.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/本科学习指南_思政课与科学与社会研讨课.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/本科学习指南_课程修读与选课.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/校历与学期安排.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/校定通修课程设置.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/毕业审核.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/科技英才班选拔.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/缓考申请.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/考试纪律.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/英语四六级考试报名.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/补考规则.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/转专业政策.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/辅修双学位.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/教务/选课退课规则.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/生活/周边交通.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/生活/学生优惠火车票.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/生活/宿舍管理.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/生活/心理咨询.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/生活/快递收发.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/生活/本科新生入学报到流程.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/生活/校医院指南.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/生活/校园报修指南.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/生活/校车时刻表.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/生活/洗澡洗衣.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/生活/网络接入.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/生活/运动场馆.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/生活/食堂指南.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/科研与升学/保研政策.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/科研与升学/出国交流.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/科研与升学/大研计划.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/科研与升学/学术会议.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/科研与升学/实验室安全.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/科研与升学/本科学习指南_大研大创与竞赛.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/科研与升学/考研指南.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/科研与升学/论文提交.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/第二课堂/劳动教育课程实施细则.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/第二课堂/学生骨干述职评议办法.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/第二课堂/志愿服务时长转化劳育学时.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/第二课堂/本科生综合素质评价实施办法.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/第二课堂/第二课堂培养方案与五育模块.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/第二课堂/第二课堂学年静态成绩单.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/第二课堂/第二课堂学时获取途径.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/第二课堂/第二课堂平台使用指南.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/第二课堂/第二课堂成绩单管理办法.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/第二课堂/第二课堂项目建设管理办法.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/第二课堂/第二课堂项目督导与处罚细则.md"
+    },
+    {
+      "change": "修订",
+      "path": "knowledge/data/第二课堂/艺术实践课程实施细则.md"
+    },
+    {
+      "change": "新增",
+      "path": "knowledge/data/通讯/教务与第二课堂联系方式查询.md"
+    }
+  ],
+  "integration_report_files": [
+    "docs/kb-integration-2026-12-02/README.md",
+    "docs/kb-integration-2026-12-02/campus-collection.md",
+    "docs/kb-integration-2026-12-02/campus-summary.json",
+    "docs/kb-integration-2026-12-02/faculty-reference.json",
+    "docs/kb-integration-2026-12-02/faq.json",
+    "docs/kb-integration-2026-12-02/files.json",
+    "docs/kb-integration-2026-12-02/live-final.json",
+    "docs/kb-integration-2026-12-02/live-initial.json",
+    "docs/kb-integration-2026-12-02/live-intermediate.json",
+    "docs/kb-integration-2026-12-02/live-third.json",
+    "docs/kb-integration-2026-12-02/regression.json",
+    "docs/kb-integration-2026-12-02/review.json",
+    "docs/kb-integration-2026-12-02/发布清单.md",
+    "docs/kb-integration-2026-12-02/真模型逐轮记录.md"
+  ],
+  "additional_pending_workspace_files": [
+    {
+      "git_status": " M",
+      "path": "agents/qa/nodes.py"
+    },
+    {
+      "git_status": " M",
+      "path": "config/source_trust.yaml"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/components/AppShell.chat.test.tsx"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/components/AppShell.tsx"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/components/HomeWelcome.tsx"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/components/MarkdownResultTable.tsx"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/components/RenderedAnswer.test.tsx"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/components/RenderedAnswer.tsx"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/components/SourceList.test.tsx"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/components/SourceList.tsx"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/components/StructuredResult.test.tsx"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/components/StructuredResult.tsx"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/data/starterPrompts.ts"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/styles/chat.css"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/styles/result-cards.css"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/types.ts"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/workspaces/ChatWorkspace.test.tsx"
+    },
+    {
+      "git_status": " M",
+      "path": "frontend/src/workspaces/ChatWorkspace.tsx"
+    },
+    {
+      "git_status": " M",
+      "path": "requirements.lock.txt"
+    },
+    {
+      "git_status": " M",
+      "path": "requirements.txt"
+    },
+    {
+      "git_status": " M",
+      "path": "tests/web/test_api.py"
+    },
+    {
+      "git_status": " M",
+      "path": "tests/web/test_chat_delivery_contract.py"
+    },
+    {
+      "git_status": " M",
+      "path": "tests/web/test_evidence_pipeline.py"
+    },
+    {
+      "git_status": " M",
+      "path": "tests/web/test_evidence_security.py"
+    },
+    {
+      "git_status": " M",
+      "path": "tests/web/test_live_tool_summaries.py"
+    },
+    {
+      "git_status": " M",
+      "path": "tests/web/test_node_sidecar.py"
+    },
+    {
+      "git_status": " M",
+      "path": "tests/web/test_run_diagnostics.py"
+    },
+    {
+      "git_status": " M",
+      "path": "tests/web/test_semantic_cache_boundaries.py"
+    },
+    {
+      "git_status": " M",
+      "path": "tests/web/test_source_excerpt_contract.py"
+    },
+    {
+      "git_status": " M",
+      "path": "tools/campus_kb_tools.py"
+    },
+    {
+      "git_status": " M",
+      "path": "web-sidecar/README.md"
+    },
+    {
+      "git_status": " M",
+      "path": "web-sidecar/src/app.js"
+    },
+    {
+      "git_status": " M",
+      "path": "web-sidecar/src/content-worker.js"
+    },
+    {
+      "git_status": " M",
+      "path": "web-sidecar/src/fetch.js"
+    },
+    {
+      "git_status": " M",
+      "path": "web-sidecar/src/network.js"
+    },
+    {
+      "git_status": " M",
+      "path": "web-sidecar/src/robots.js"
+    },
+    {
+      "git_status": " M",
+      "path": "web-sidecar/src/search.js"
+    },
+    {
+      "git_status": " M",
+      "path": "web-sidecar/test/fetch.test.js"
+    },
+    {
+      "git_status": " M",
+      "path": "web-sidecar/test/robots.test.js"
+    },
+    {
+      "git_status": " M",
+      "path": "web-sidecar/test/search.test.js"
+    },
+    {
+      "git_status": " M",
+      "path": "web-sidecar/test/server.test.js"
+    },
+    {
+      "git_status": " M",
+      "path": "xiaowo_web/api/routers/chat.py"
+    },
+    {
+      "git_status": " M",
+      "path": "xiaowo_web/api/schemas.py"
+    },
+    {
+      "git_status": " M",
+      "path": "xiaowo_web/chat/cache_policy.py"
+    },
+    {
+      "git_status": " M",
+      "path": "xiaowo_web/chat/diagnostics.py"
+    },
+    {
+      "git_status": " M",
+      "path": "xiaowo_web/chat/history_context.py"
+    },
+    {
+      "git_status": " M",
+      "path": "xiaowo_web/chat/manager.py"
+    },
+    {
+      "git_status": " M",
+      "path": "xiaowo_web/chat/models.py"
+    },
+    {
+      "git_status": " M",
+      "path": "xiaowo_web/evidence/excerpts.py"
+    },
+    {
+      "git_status": " M",
+      "path": "xiaowo_web/evidence/pipeline.py"
+    },
+    {
+      "git_status": " M",
+      "path": "xiaowo_web/evidence/runner.py"
+    },
+    {
+      "git_status": " M",
+      "path": "xiaowo_web/evidence/sidecar_client.py"
+    },
+    {
+      "git_status": " M",
+      "path": "xiaowo_web/evidence/trust.py"
+    },
+    {
+      "git_status": " M",
+      "path": "xiaowo_web/evidence/url_security.py"
+    },
+    {
+      "git_status": "??",
+      "path": "docs/web-integration-2026-12-01/README.md"
+    },
+    {
+      "git_status": "??",
+      "path": "docs/web-integration-2026-12-01/live-results.json"
+    },
+    {
+      "git_status": "??",
+      "path": "frontend/src/components/CopyButton.tsx"
+    },
+    {
+      "git_status": "??",
+      "path": "frontend/src/components/HomeWelcome.test.tsx"
+    },
+    {
+      "git_status": "??",
+      "path": "frontend/src/components/RecentChatSidebar.tsx"
+    },
+    {
+      "git_status": "??",
+      "path": "frontend/src/lib/sourceUrl.ts"
+    },
+    {
+      "git_status": "??",
+      "path": "tests/test_query_embedding_cache.py"
+    },
+    {
+      "git_status": "??",
+      "path": "tests/web/test_unified_model_context.py"
+    },
+    {
+      "git_status": "??",
+      "path": "tests/web/test_unified_streaming.py"
+    }
+  ],
+  "faq": {
+    "historical_backup_root": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/faq-before",
+    "pre_rebuild_files_excluding_nested_approved": [
+      "3dbadbd3-824a-4e38-b98a-0ccfa243c7fb/data_level0.bin",
+      "3dbadbd3-824a-4e38-b98a-0ccfa243c7fb/header.bin",
+      "3dbadbd3-824a-4e38-b98a-0ccfa243c7fb/index_metadata.pickle",
+      "3dbadbd3-824a-4e38-b98a-0ccfa243c7fb/length.bin",
+      "3dbadbd3-824a-4e38-b98a-0ccfa243c7fb/link_lists.bin",
+      "94b538c5-8cca-491a-acc2-d38adf8534f6/data_level0.bin",
+      "94b538c5-8cca-491a-acc2-d38adf8534f6/header.bin",
+      "94b538c5-8cca-491a-acc2-d38adf8534f6/index_metadata.pickle",
+      "94b538c5-8cca-491a-acc2-d38adf8534f6/length.bin",
+      "94b538c5-8cca-491a-acc2-d38adf8534f6/link_lists.bin",
+      "chroma.sqlite3"
+    ],
+    "rebuilt_working_root": "knowledge/chroma_db",
+    "working_rebuilt_files_and_initial_sha256": {
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/data_level0.bin": "41b1d6558680207762d59e507f9dcba0cb9fbbd4c23c79e14025206d3742e17f",
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/header.bin": "bf12d4486518c7addf488cb4854526902c78e91951990e1e2f4e055cec814e5d",
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/length.bin": "bd20cef91bba4237d8bd002263817e85309ded27d892b3bf3827f569216e0752",
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/link_lists.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chroma.sqlite3": "299d9548810a96737d8816b515c19b3c046dce0c1bcbea11e4389beeeced6609"
+    },
+    "files_changed_by_chroma_checkpoint": [
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/data_level0.bin",
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/length.bin",
+      "chroma.sqlite3"
+    ],
+    "deploy_frozen_root": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/faq-release",
+    "deploy_frozen_files_and_sha256": {
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/data_level0.bin": "cbcff98f63080e398930f0b737f703819133e56e8042b535a45c614eb56d96ed",
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/header.bin": "bf12d4486518c7addf488cb4854526902c78e91951990e1e2f4e055cec814e5d",
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/length.bin": "266ef3e214e1582dbe3ce789286153e9f4354eb4da62a3a65283eb60d48f0617",
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/link_lists.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chroma.sqlite3": "4ab596cc187dedc4e1ff43211e863bdf0a898e8a9b33fb9f47f0103b2b676d97"
+    },
+    "nested_approved_files_preserved": 186
+  },
+  "campus": {
+    "working_files": [
+      "data/campus_kb.db",
+      "knowledge/chroma_campus/646c1a4f-061c-496a-b53c-0f1393faf286/data_level0.bin",
+      "knowledge/chroma_campus/646c1a4f-061c-496a-b53c-0f1393faf286/header.bin",
+      "knowledge/chroma_campus/646c1a4f-061c-496a-b53c-0f1393faf286/length.bin",
+      "knowledge/chroma_campus/646c1a4f-061c-496a-b53c-0f1393faf286/link_lists.bin",
+      "knowledge/chroma_campus/chroma.sqlite3"
+    ],
+    "current_release_symlink": "data/campus_kb_current",
+    "release_root": "data/campus_kb_releases/20261201T161110Z-308faa6a",
+    "release_manifest": "data/campus_kb_releases/20261201T161110Z-308faa6a/manifest.json",
+    "release_files_and_sha256": {
+      "campus_kb.db": "308faa6a9feb00532ef1b3fd3267a1bd8992156ae7d66c021231af6cfb0bb5d4",
+      "chroma_campus/chroma.sqlite3": "3506de78769483d96d41a5688aec7405207cd281c9eb843025c65fe60039d89d",
+      "chroma_campus/646c1a4f-061c-496a-b53c-0f1393faf286/data_level0.bin": "41b1d6558680207762d59e507f9dcba0cb9fbbd4c23c79e14025206d3742e17f",
+      "chroma_campus/646c1a4f-061c-496a-b53c-0f1393faf286/header.bin": "bf12d4486518c7addf488cb4854526902c78e91951990e1e2f4e055cec814e5d",
+      "chroma_campus/646c1a4f-061c-496a-b53c-0f1393faf286/length.bin": "7a12e561363385e9dfeeab326368731c030ed4b374e7f5897ac819159d2884c5",
+      "chroma_campus/646c1a4f-061c-496a-b53c-0f1393faf286/link_lists.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "new_or_modified_campus_snapshots": 0,
+    "restored_manual_report": "data/campus_kb_diff_report.md",
+    "collection_report_copy": "docs/kb-integration-2026-12-02/campus-collection.md"
+  },
+  "approved_local_copy": {
+    "root": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/approved",
+    "copy_and_index_files": [
+      "bm25/production/gen-I6iNZg4SoIdllC-q2ZXrMg.json",
+      "chroma/572f79cb-2736-440a-a92a-542db3e3d4e3/data_level0.bin",
+      "chroma/572f79cb-2736-440a-a92a-542db3e3d4e3/header.bin",
+      "chroma/572f79cb-2736-440a-a92a-542db3e3d4e3/length.bin",
+      "chroma/572f79cb-2736-440a-a92a-542db3e3d4e3/link_lists.bin",
+      "chroma/chroma.sqlite3",
+      "evidence/approved/manifests/production/gen-I6iNZg4SoIdllC-q2ZXrMg.json",
+      "evidence/raw/5f/5f6ea565c1c0653d2a7c5ef44a7b3823930f3a6fbe9144cef1e26e94df222b87.txt",
+      "evidence/raw/96/96473b6a40efa8875aa793ae050bbc8c105c6211a487df3cca2d41de95691ea4.txt",
+      "review.db"
+    ],
+    "runtime_cache_or_sqlite_sidefiles_excluded_from_payload": [
+      "chroma/.embedding-cache.json",
+      "review.db-shm",
+      "review.db-wal"
+    ],
+    "scope": "只在验收副本执行提交，生产切换还需通过内容复核并匹配服务器审核数据库的活跃代数。两个 evidence/raw 文本为副本内审核证据。"
+  },
+  "frontend_dist": {
+    "root": "frontend/dist",
+    "files": 537,
+    "file_names_and_sha256": "docs/kb-integration-2026-12-02/regression.json#/frontend_dist_sha256"
+  }
+}

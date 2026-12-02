@@ -1,0 +1,348 @@
+{
+  "sqlite": {
+    "integrity_check": [
+      "ok"
+    ],
+    "foreign_key_violations": 0
+  },
+  "chroma_sqlite": {
+    "integrity_check": [
+      "ok"
+    ],
+    "foreign_key_violations": 2,
+    "before_fk_details": [
+      [
+        "segments",
+        1,
+        "collection",
+        0
+      ],
+      [
+        "segments",
+        2,
+        "collection",
+        0
+      ]
+    ],
+    "after_fk_details": [
+      [
+        "segments",
+        1,
+        "collection",
+        0
+      ],
+      [
+        "segments",
+        2,
+        "collection",
+        0
+      ]
+    ],
+    "actual_segments_without_collection": 0,
+    "foreign_key_schema": "CREATE TABLE \"segments\" (\n    id TEXT PRIMARY KEY,\n    type TEXT NOT NULL,\n    scope TEXT NOT NULL,\n    collection TEXT REFERENCES collection(id) NOT NULL\n)"
+  },
+  "tables": {
+    "source_registry": {
+      "changed_or_new": 10,
+      "deleted": 0
+    },
+    "raw_snapshots": {
+      "changed_or_new": 0,
+      "deleted": 0
+    },
+    "org_units": {
+      "changed_or_new": 0,
+      "deleted": 0,
+      "before_active": 84,
+      "after_active": 84
+    },
+    "scholars": {
+      "changed_or_new": 402,
+      "deleted": 0,
+      "before_active": 2487,
+      "after_active": 2563
+    },
+    "campus_notices": {
+      "changed_or_new": 1,
+      "deleted": 0,
+      "before_active": 131,
+      "after_active": 131
+    },
+    "policy_docs": {
+      "changed_or_new": 0,
+      "deleted": 0,
+      "before_active": 27,
+      "after_active": 27
+    },
+    "research_labs": {
+      "changed_or_new": 9,
+      "deleted": 0,
+      "before_active": 78,
+      "after_active": 82
+    }
+  },
+  "scan": {
+    "changed_rows_strings": 3334,
+    "full_vector_documents": 580,
+    "violations": {},
+    "legacy_exception": {
+      "legacy_public_notice_email": 31,
+      "reviewed_gradschool_pdf_timestamp_with_suffix": 63
+    }
+  },
+  "notice_fts_rows": 131,
+  "course_link_counts": {
+    "before": 983,
+    "after": 983
+  },
+  "prior_vectors": 576,
+  "targets": {
+    "scholars": [
+      {
+        "name_zh": "曹晨红",
+        "title": "特任副研究员",
+        "research_areas": "智能物联网，无线网络，边缘计算",
+        "faculty_url": "https://cs.ustc.edu.cn/2022/0707/c23240a643028/page.htm",
+        "source_url": "https://cs.ustc.edu.cn/2022/0707/c23240a643028/page.htm",
+        "canonical_name": "计算机科学与技术学院"
+      },
+      {
+        "name_zh": "龚伟",
+        "title": "教授",
+        "research_areas": "无源物联网、智能感知、绿色计算等",
+        "faculty_url": "https://faculty.ustc.edu.cn/gongwei/zh_CN/index.htm",
+        "source_url": "https://cs.ustc.edu.cn/2020/0828/c23235a460078/page.htm",
+        "canonical_name": "计算机科学与技术学院"
+      }
+    ],
+    "ubiot": [
+      {
+        "name": "泛在无源物联网实验室",
+        "leader_name": "龚伟",
+        "linked_scholar": "龚伟",
+        "research_areas": "无源计算、无源网络、智慧医疗、智慧社会",
+        "summary": "泛在无源物联网实验室（Ubiquitous Battery-free Internet of Things Lab，简称UBIoT） 由龚伟教授于2018年建立，实验室瞄准国家战略需求，以医疗健康、交通物流、能源电力等国家重点行业需求为牵引；深耕基础科学研究，利用多交叉学科的基础原理、工具及理论构建新一代的万物智联体系结构；面向世界科技前沿，以在“无人区”创新为驱动，致力于建设实现“两个一百年”伟大目标的智慧社会数字基础设施。 实验室主要专注于无源计算、无源网络、智能感知三大方向的研究，设立了无源计算、无源网络、智慧交通、智慧医疗四个创新研究小组。以国自然重点项目、国自然面上基金、安徽省重点基金等重点项目为依托，与清华大学、浙江大学、西蒙菲莎大学等国际知名高校进行联合攻关，与中车、国家电网、科大附一院、招行等企、事业单位开展深入合作，深耕新一代物联网技术研究，打破国外技术垄断，解决现有行业难题。 实验室在无源物联网研究领域处于世界领先地位，在物联网体系架构、传输与组网及系统设计方面开展创新性研究，取得了一系列国际领先的重要科研成果，相关研究成果发表在ACM MobiCom, CoNEXT, IEEE INFOCOM, IEEE/ACM Trans. on Networking等国际顶级会议和期刊上，现已发表论文100余篇，其中CCF A类论文30余篇，已授权专利7项。 实验室始终秉持“苟日新，日日新”的进取精神，始终恪守“不法古不修今”的创新精神，以“一流的学风”作为最重要的准则，以构建“团结的集体”为发展的基石，在实事求是中不断创新进取，最终取得“卓越的成果”。实验室以建设世界一流物联网基础设施和平台为目标，以培养世界一流物联网人才为己任，全力推动我国物联网事业的跨越式发展。 泛在无源物联网实验室欢迎所有志同道合的老师、同学的加入。我们期待着与您携手并进，共创美好未来！",
+        "lab_url": "https://ubiot.ustc.edu.cn/"
+      }
+    ]
+  },
+  "snapshots_changed": 0,
+  "chroma": {
+    "actual": 580,
+    "expected": 580,
+    "mismatch": 0,
+    "embedding": {
+      "hnsw:space": "cosine",
+      "embedding_model": "text-embedding-v4",
+      "embedder_mode": "api",
+      "embedding_dimension": 1024
+    }
+  },
+  "release": {
+    "id": "20261201T161110Z-308faa6a",
+    "local_pointer": "data/campus_kb_current",
+    "local_path": "data/campus_kb_releases/20261201T161110Z-308faa6a",
+    "manifest": {
+      "campus_kb.db": "308faa6a9feb00532ef1b3fd3267a1bd8992156ae7d66c021231af6cfb0bb5d4",
+      "chroma_campus/chroma.sqlite3": "3506de78769483d96d41a5688aec7405207cd281c9eb843025c65fe60039d89d",
+      "chroma_campus/646c1a4f-061c-496a-b53c-0f1393faf286/data_level0.bin": "41b1d6558680207762d59e507f9dcba0cb9fbbd4c23c79e14025206d3742e17f",
+      "chroma_campus/646c1a4f-061c-496a-b53c-0f1393faf286/header.bin": "bf12d4486518c7addf488cb4854526902c78e91951990e1e2f4e055cec814e5d",
+      "chroma_campus/646c1a4f-061c-496a-b53c-0f1393faf286/length.bin": "7a12e561363385e9dfeeab326368731c030ed4b374e7f5897ac819159d2884c5",
+      "chroma_campus/646c1a4f-061c-496a-b53c-0f1393faf286/link_lists.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "manifest_files": 6,
+    "dimensions": {
+      "campus_official_chunks": 1024
+    },
+    "retriever_sample": {
+      "曹晨红": {
+        "scholars": [
+          "曹晨红"
+        ],
+        "labs": []
+      },
+      "龚伟": {
+        "scholars": [
+          "龚伟",
+          "龚伟峰"
+        ],
+        "labs": [
+          "泛在无源物联网实验室"
+        ]
+      }
+    }
+  },
+  "verification_scope": {
+    "collector": "--collect-school-faculty --collect-linked-labs --faculty-limit 60 --build-vectors",
+    "scan": "枚举增改行文本（含 URL 解码、失活行）及全库学者/实验室/机构/通知/政策/信源，全部校园向量文本及元数据。项目手机号/身份证/邮箱、学校常见学工号、银行卡样式长数字、会话凭据。语义内容哈希不作为个人数据。旧通知按项目规则保留的历史公开联系邮箱单列；研究生院 PDF 校方上传时间戳与后缀已按其官方 URL 结构核对。",
+    "source_interval_seconds": 1.5,
+    "new_snapshots": 0,
+    "backup": "/tmp/xiaowo-wave1-campus-01a23252"
+  },
+  "source_rows": [
+    {
+      "name": "计算机科学与技术学院·师资",
+      "url": "https://cs.ustc.edu.cn/trfyjy/list.htm",
+      "status": "部分成功",
+      "fetched": 60,
+      "new": 21,
+      "upgrade": 0,
+      "enrich": 37,
+      "skip": 2,
+      "needs_ocr": 0,
+      "failed": 2,
+      "notes": "warning https://cs.ustc.edu.cn/_redirect?siteId=56&columnId=22640&articleId=450343（域名 dm.ustc.edu.cn 不在采集白名单）；warning https://cs.ustc.edu.cn/_redirect?siteId=56&columnId=22640&articleId=451156（域名 ai.ustc.edu.cn 不在采集白名单）"
+    },
+    {
+      "name": "物理学院·师资",
+      "url": "https://physics.ustc.edu.cn/2022/1208/c32968a584668/page.htm",
+      "status": "部分成功",
+      "fetched": 60,
+      "new": 18,
+      "upgrade": 0,
+      "enrich": 0,
+      "skip": 42,
+      "needs_ocr": 0,
+      "failed": 24,
+      "notes": "warning 景益鹏 详情（师资详情未匹配公开姓名），保留目录字段；warning 常进 详情（师资详情未匹配公开姓名），保留目录字段；warning 陈仙辉 详情（师资详情未匹配公开姓名），保留目录字段；warning 杜江峰 详情（师资详情未匹配公开姓名），保留目录字段；warning 赵政国 详情（师资详情未匹配公开姓名），保留目录字段；warning 沈保根 详情（师资详情未匹配公开姓名），保留目录字段；warning 潘建伟 详情（师资详情未匹配公开姓名），保留目录字段；warning 王建宇 详情（师资详情未匹配公开姓名），保留目录字段；warning 高鸿钧 详情（师资详情未匹配公开姓名），保留目录字段；warning 李建刚 详情（师资详情未匹配公开姓名），保留目录字段；warning 封东来 详情（师资详情未匹配公开姓名），保留目录字段；warning 张裕恒 详情（师资详情未匹配公开姓名），保留目录字段；warning 侯建国 详情（师资详情未匹配公开姓名），保留目录字段；warning 郭光灿 详情（师资详情未匹配公开姓名），保留目录字段；warning 许祖彦 详情（师资详情未匹配公开姓名），保留目录字段；warning 欧阳钟灿 详情（师资详情未匹配公开姓名），保留目录字段；warning 郑炜 详情（师资详情未匹配公开姓名），保留目录字段；warning 张扬 详情（师资详情未匹配公开姓名），保留目录字段；warning 严飞 详情（师资详情未匹配公开姓名），保留目录字段；warning 王震宇 详情（师资详情未匹配公开姓名），保留目录字段；warning 王进红 详情（详情姓名与师资目录不符），保留目录字段；warning 浦实 详情（师资详情未匹配公开姓名），保留目录字段；warning 鲁楠 详情（详情姓名与师资目录不符），保留目录字段；warning 李阳 详情（师资详情未匹配公开姓名），保留目录字段"
+    },
+    {
+      "name": "化学与材料科学学院·师资",
+      "url": "https://chem.ustc.edu.cn/2476/list.htm",
+      "status": "部分成功",
+      "fetched": 55,
+      "new": 9,
+      "upgrade": 0,
+      "enrich": 43,
+      "skip": 3,
+      "needs_ocr": 0,
+      "failed": 3,
+      "notes": "warning 庄涛涛 详情（详情姓名与师资目录不符），保留目录字段；warning 孙尚政 详情（详情姓名与师资目录不符），保留目录字段；warning 韩志勇 详情（师资详情未匹配公开姓名），保留目录字段"
+    },
+    {
+      "name": "数学科学学院·师资",
+      "url": "https://math.ustc.edu.cn/szdw/list.htm",
+      "status": "部分成功",
+      "fetched": 60,
+      "new": 7,
+      "upgrade": 0,
+      "enrich": 50,
+      "skip": 3,
+      "needs_ocr": 0,
+      "failed": 3,
+      "notes": "warning 陈士祥 详情（师资详情未匹配公开姓名），保留目录字段；warning 盛茂 详情（师资详情未匹配公开姓名），保留目录字段；warning 杨迪 详情（师资详情未匹配公开姓名），保留目录字段"
+    },
+    {
+      "name": "信息科学技术学院·师资",
+      "url": "https://eeis.ustc.edu.cn/2648/list.htm",
+      "status": "成功",
+      "fetched": 60,
+      "new": 4,
+      "upgrade": 0,
+      "enrich": 13,
+      "skip": 43,
+      "needs_ocr": 0,
+      "failed": 0,
+      "notes": "—"
+    },
+    {
+      "name": "网络空间安全学院·师资",
+      "url": "https://cybersec.ustc.edu.cn/zg/list.htm",
+      "status": "成功",
+      "fetched": 39,
+      "new": 17,
+      "upgrade": 0,
+      "enrich": 20,
+      "skip": 2,
+      "needs_ocr": 0,
+      "failed": 0,
+      "notes": "—"
+    },
+    {
+      "name": "现行师资主页关联实验室",
+      "url": "https://faculty.ustc.edu.cn/",
+      "status": "成功",
+      "fetched": 60,
+      "new": 0,
+      "upgrade": 0,
+      "enrich": 0,
+      "skip": 0,
+      "needs_ocr": 0,
+      "failed": 0,
+      "notes": "—"
+    },
+    {
+      "name": "ubiot.ustc.edu.cn·实验室",
+      "url": "https://ubiot.ustc.edu.cn/",
+      "status": "成功",
+      "fetched": 1,
+      "new": 1,
+      "upgrade": 0,
+      "enrich": 0,
+      "skip": 0,
+      "needs_ocr": 0,
+      "failed": 0,
+      "notes": "—"
+    },
+    {
+      "name": "kdelab.ustc.edu.cn·实验室",
+      "url": "https://kdelab.ustc.edu.cn/",
+      "status": "成功",
+      "fetched": 1,
+      "new": 1,
+      "upgrade": 0,
+      "enrich": 0,
+      "skip": 0,
+      "needs_ocr": 0,
+      "failed": 0,
+      "notes": "—"
+    },
+    {
+      "name": "linke.ustc.edu.cn·实验室",
+      "url": "https://linke.ustc.edu.cn/",
+      "status": "成功",
+      "fetched": 1,
+      "new": 1,
+      "upgrade": 0,
+      "enrich": 0,
+      "skip": 0,
+      "needs_ocr": 0,
+      "failed": 0,
+      "notes": "—"
+    },
+    {
+      "name": "adsl.ustc.edu.cn·实验室",
+      "url": "https://adsl.ustc.edu.cn/",
+      "status": "成功",
+      "fetched": 1,
+      "new": 1,
+      "upgrade": 0,
+      "enrich": 0,
+      "skip": 0,
+      "needs_ocr": 0,
+      "failed": 0,
+      "notes": "—"
+    }
+  ],
+  "totals": {
+    "fetched": 398,
+    "new": 80,
+    "upgrade": 0,
+    "enrich": 163,
+    "skip": 95,
+    "needs_ocr": 0,
+    "failed": 32
+  },
+  "log_tail": [
+    "[INFO] xiaowo.vector: Embedding: API 模式",
+    "有效单位 84 · 有效政策 27 · 有效师资 2563 · 课程教师关联 983 · 有效实验室/团队 82",
+    "校园报修指南已更新（Tier 1）",
+    "本机实测向量维度与目标 qwen3-embedding 4096 维不同",
+    "向量库 580 切片，写入 5，清理 1，embedder api / text-embedding-v4，1024 维，12,327,076 字节",
+    "校园知识库 SQLite 数据文件 3,108,864 字节",
+    "NEW=80 UPGRADE=0 ENRICH=163 SKIP_STALE=95",
+    "报告 /home/aaatrucklrx/桌面/小蜗项目/107_repo/data/campus_kb_diff_report.md",
+    "数据库 /home/aaatrucklrx/桌面/小蜗项目/107_repo/data/campus_kb.db"
+  ],
+  "completed_cst": "2026-12-02T00:11:27+08:00"
+}

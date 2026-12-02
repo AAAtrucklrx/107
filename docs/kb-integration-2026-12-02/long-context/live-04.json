@@ -1,0 +1,1337 @@
+{
+  "started": "2026-12-02T22:37:54.626495+08:00",
+  "model": "deepseek-v4-flash",
+  "auth_mode": "authenticated non-admin demo",
+  "dns": {
+    "outside_namespace": {
+      "docs.python.org": [
+        "198.18.2.137"
+      ],
+      "api.deepseek.com": [
+        "198.18.0.38"
+      ],
+      "cs.ustc.edu.cn": [
+        "2001:da8:d800:642::248",
+        "202.38.64.246"
+      ]
+    },
+    "inside_both_services_namespace": {
+      "docs.python.org": [
+        "151.101.0.223",
+        "151.101.128.223",
+        "151.101.192.223",
+        "151.101.64.223",
+        "2a04:4e42:200::223",
+        "2a04:4e42:400::223",
+        "2a04:4e42:600::223",
+        "2a04:4e42::223"
+      ],
+      "api.deepseek.com": [
+        "101.71.73.135",
+        "61.241.148.62"
+      ],
+      "cs.ustc.edu.cn": [
+        "2001:da8:d800:642::248",
+        "218.22.21.25"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "requested_mode": "auto",
+      "effective_mode": "auto",
+      "conversation_continued": false,
+      "question": "曹晨红老师的实验室和相关研究项目",
+      "wall_ms": 23830,
+      "terminal": "answer.completed",
+      "run_id": "Q9VGOJEvpBncvkSEQ-KDG9Cs",
+      "deltas_after_reset": 480,
+      "delta_chars": 852,
+      "resets": 1,
+      "delta_sha256": "1452c76e0d761e8075c16c5125c674d91d6e37ced77391d9f96d2b156cbe09fa",
+      "truncated": false,
+      "limitations": [
+        "引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。",
+        "部分表格搜索摘要省略了行或列，仅保留文档链接。无法据此判定人员角色、项目状态或字段对应关系。",
+        "部分结果仅标题和链接，未取得正文，不能据此推断开放时间、政策条款或新闻细节。",
+        "搜索结果不完整。"
+      ],
+      "public_continuation_available": false,
+      "error": null,
+      "continuation_trace": {
+        "continuation": false,
+        "carry": [],
+        "previous_tail_sha256": null,
+        "previous_length": 0
+      },
+      "history_roles": [],
+      "history_user_questions": [],
+      "model_rounds": [
+        {
+          "round": 1,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 2407,
+          "finish_reason": "tool_calls",
+          "max_tokens_override": null,
+          "model_message_chars": 3617,
+          "stream_finish": "tool_calls",
+          "usage": {
+            "input_tokens": 5760,
+            "output_tokens": 44,
+            "total_tokens": 5804,
+            "input_token_details": {
+              "cache_read": 1536
+            },
+            "output_token_details": {}
+          },
+          "last_chunk_position": "last",
+          "stream_chunks": 13,
+          "received_prior_tail": false,
+          "prior_urls_in_model": 0,
+          "tools": [
+            {
+              "name": "query_faculty_and_org",
+              "args": {
+                "query": "曹晨红"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 999,
+          "finish_reason": "tool_calls",
+          "max_tokens_override": null,
+          "model_message_chars": 4367,
+          "stream_finish": "tool_calls",
+          "usage": {
+            "input_tokens": 6098,
+            "output_tokens": 54,
+            "total_tokens": 6152,
+            "input_token_details": {
+              "cache_read": 5632
+            },
+            "output_token_details": {}
+          },
+          "last_chunk_position": "last",
+          "stream_chunks": 27,
+          "received_prior_tail": false,
+          "prior_urls_in_model": 0,
+          "tools": [
+            {
+              "name": "search_web",
+              "args": {
+                "query": "中国科学技术大学 曹晨红 特任副研究员 实验室 研究项目"
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "force_web": false,
+          "tool_choice": "none",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": true,
+          "elapsed_ms": 3694,
+          "finish_reason": "stop",
+          "max_tokens_override": null,
+          "model_message_chars": 28372,
+          "stream_finish": "stop",
+          "usage": {
+            "input_tokens": 14955,
+            "output_tokens": 480,
+            "total_tokens": 15435,
+            "input_token_details": {
+              "cache_read": 1920
+            },
+            "output_token_details": {}
+          },
+          "last_chunk_position": "last",
+          "stream_chunks": 483,
+          "received_prior_tail": false,
+          "prior_urls_in_model": 0,
+          "tools": []
+        }
+      ],
+      "web": [
+        {
+          "query": "中国科学技术大学 曹晨红 特任副研究员 实验室 研究项目",
+          "elapsed_ms": 11289,
+          "limitations": [
+            "引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。",
+            "部分表格搜索摘要省略了行或列，仅保留文档链接。无法据此判定人员角色、项目状态或字段对应关系。",
+            "部分结果仅标题和链接，未取得正文，不能据此推断开放时间、政策条款或新闻细节。",
+            "搜索结果不完整。"
+          ],
+          "outcome": "partial",
+          "sources": [
+            {
+              "title": "曹晨红",
+              "source_id": "web-9eebffeb5fc97ed8",
+              "citation": 1,
+              "display_url": "http://cs.ustc.edu.cn/2022/0707/c37118a654570/page.htm",
+              "level": "official_primary",
+              "domain": "cs.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-02T14:38:24.824135+00:00",
+              "ex_len": 1531,
+              "excerpt_truncated": false,
+              "excerpt": "曹晨红      \n\n-   [English](<http://en.cs.ustc.edu.cn/>)\n\n|     |     |\n| --- | --- |\n|     |     |\n\n# 曹晨红\n\n  \n\n姓名：曹晨红\n\n电子邮箱：chcao@ustc.edu.cn\n\n个人主页：[曹晨红 (notion.site)](<https://www.notion.so/cedd05637f2a4509a84f12f2f7c9ee5c?pvs=21>)\n\n课题组主页：[https://ubiot.ustc.edu.cn/](<https://ubiot.ustc.edu.cn/>)\n\n**主要研究方向**：智能物联网，无线网络，边缘计算  \n\n  \n\n曹晨红，女，安徽庐江人，特任副研究员，硕士生导师。2024年2月加入中国科学技术大学计算机科学与技术学院。2018年毕业于浙江大学，获计算机科学与技术工学博士学位。主要研究方向为智能物联网，无线网络，边缘计算与边缘智能等。近年来，在国内外知名会议及期刊累计发表/录用高质量论文30余 篇，包括IEEE/ACM Transactions on Networking ，IEEE Transactions on Mobile Computing, IEEE INFOCOM, ACM/IEEE IPSN等。2020年上海市青年科技英才扬帆计划项目获得者，主持国家基金委青年项目1项，上海市科委项目1项，参与国自然重大项目、国自然重点项目等多项国家级及省部级项目。曾于2018年至2019年4月在浙江大学从事博士后工作，2019年4月至2023年3月任上海大学讲师，2023年3月至2024年1月任上海大学副教授。\n\n  \n\n| \\|     \\|     \\|<br>\\| --- \\| --- \\|<br>\\| 基于循环位移的单接收机OFDM WiFi反向散射系统设计 \\| 环境反向散射技术是低功耗无线传输研究的热点，其主要原理是利用环境中已有的无线信号作为激励源，标签通过调制在其上搭载信息，然后再反射到接收端。OFDM WiFi是一种生活中非常常见的室内无线技术，因此是反向散射通信的理想激励源。现有的 OFDM WiFi反向散射系统通常依赖环境数据对标签数据进行解码，这需要多个接入点进行解调，并产生额外的带宽开销。我们拟设计一种新型的反向散射系统，该系统可以完全与商用的OFDM WiFi激励源兼容而不需要对其做任何的修改，且使用单个接收机就可以实现标签数据的调制和解调。具体来说，我们拟设计一种基于离散傅里叶变换移位定理的循环移位调制方案，并将其与相位调制相结合，以实现高阶调制。此外，我们还将开发一种利用频域和时域不变性的新型单AP解调方案。 \\|<br>\\| 一种高效的双向通用蓝牙反向散射系统设计 \\| 为了有效降低大规模物联网应用场景下的设备生产和维护成本，发展具有的低功耗、低成本、易维护、好部署的无线通信技术显得尤为重要。在此背景下，基于无线能量收集的反向散射技术引起了学术界和工业界的广泛关注。其中与WiFi、蓝牙等通用设备兼容的反向散射系统具有广阔的应用前景。双向反向散射能够提供丰富的交互功能，以支持通用设备上的多样化应用，因此对于通用反向散射系统来说至关重要。然而，现有的通用蓝牙反向散射系统一方面因载波识别能力差而导致上行链路不稳定，另一方面因使用包长调制而导致下行链路效率低下。为了解决这些问题，我们拟设计一种高效的双向通用蓝牙反向散射系统，引入边缘反向散射服务器，并利用新的同步方案重新设计传输链路，既能够减轻标签的计算负担，又能够实现链路的高效传输。 \\| |"
+            },
+            {
+              "title": "曹晨红",
+              "source_id": "web-ce5f217ecd0763aa",
+              "citation": 2,
+              "display_url": "http://cs.ustc.edu.cn/_t1744/2022/0707/c23240a643028/page.psp",
+              "level": "official_primary",
+              "domain": "cs.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-02T14:38:25.667613+00:00",
+              "ex_len": 2867,
+              "excerpt_truncated": false,
+              "excerpt": "曹晨红      \n\n-   [English](<http://en.cs.ustc.edu.cn/>)\n\n|     |     |\n| --- | --- |\n|     |     |\n\n# 曹晨红\n\n发布者：朱博涵发布时间：2024-08-22浏览次数：12110\n\n  \n\n姓名：曹晨红\n\n电子邮箱：chcao@ustc.edu.cn\n\n个人主页：[曹晨红 (notion.site)](<https://www.notion.so/cedd05637f2a4509a84f12f2f7c9ee5c?pvs=21>)\n\n课题组主页：[https://ubiot.ustc.edu.cn/](<https://ubiot.ustc.edu.cn/>)\n\n**主要研究方向**：智能物联网，无线网络，边缘计算  \n\n  \n\n曹晨红，女，安徽庐江人，特任副研究员，硕士生导师。2024年2月加入中国科学技术大学计算机科学与技术学院。2018年毕业于浙江大学，获计算机科学与技术工学博士学位。主要研究方向为智能物联网，无线网络，边缘计算与边缘智能等。近年来，在国内外知名会议及期刊累计发表/录用高质量论文30余 篇，包括IEEE/ACM Transactions on Networking ，IEEE Transactions on Mobile Computing, IEEE INFOCOM, ACM/IEEE IPSN等。2020年上海市青年科技英才扬帆计划项目获得者，主持国家基金委青年项目1项，上海市科委项目1项，参与国自然重大项目、国自然重点项目等多项国家级及省部级项目。曾于2018年至2019年4月在浙江大学从事博士后工作，2019年4月至2023年3月任上海大学讲师，2023年3月至2024年1月任上海大学副教授。\n\n  \n\n**招生信息：**欢迎感兴趣的同学与我联系。请发送邮件至 chcao@ustc.edu.cn。\n\n  \n\n**代表性项目：**\n\n1\\. 国家自然科学基金青年项目 , 62002213, 面向物联网流处理的动态网络资源感知和 自适应协同技术研究, 2021-01-01 至 2023-12-31, 主持\n\n2\\. 上海市青年科技英才扬帆计划, 20YF1413700, 物联网流处理网络资源感知与 实时协同, 2021-07 至 2023-06, 主持\n\n3\\. 上海市科委高新技术领域项目子课题, 21511102502，基于边缘计算的车路协同多任务综合优化方法，2021-09 至 2023-08，主持\n\n  \n\n  \n\n**代表性著作：**\n\n1.  Chenhong Cao; Miaoling Dai; Bonan Shen; Guobing Zou; Wei Dong; Neural adaptive      IoT: streaming analytics with RL-Adapt, Computer Networks, 2023, 235:      109924 \\[CCF B\\]\n    \n2.  Chenhong Cao; Wei Dong; Wenzhao Zhang; Yi Gao; WiEdge: Edge Computing for Audio      Sensing Applications With Accurate Wireless Link Prediction, IEEE Internet      of Things Journal, 2023, 10(5): 3982-3994 \\[SCI一区\\]\n    \n3.  Chenhong Cao; Yi Gao; Yang Luo; Mingyuan Xia; Wei Dong; Chun Chen; Xue Liu ;      AdSherlock:Efficient and Deployable Click Fraud Detection for Mobile      Applications, IEEE Transactions on Mobile Computing, 2021, 20(4):      1285-1297 \\[CCF A\\]\n    \n4.  Chenhong Cao; Wei Gong; Wei Dong; Jihong Yu; Chun Chen; Jiangchuan Liu ; Network      Measurement in Multihop Wireless Networks with Lossy and Correlated Links,      IEEE INFOCOM 2018, Honolulu, HI, USA, 2018-4-16至2018-4-19 \\[CCF A\\]\n    \n5.  Chenhong Cao; Yi Gao; Wei Dong; Jiajun Bu; Accurate per-link loss tomography in      dynamic sensor networks, Computer Networks, 2018, 139: 81-91 \\[CCF B\\]\n    \n6.  Wei Dong, Chenhong Cao, Xiaoyu Zhang, and Yi Gao,      Understanding Path Reconstruction Algorithms in Multihop Wireless      Networks, IEEE/ACM Transactions on Networking（ToN）,      2019. \\[CCF A\\]\n    \n7.  Yi Gao, Wei Dong, Chenhong Cao，Xiaoyu Zhang, “Universal Path      Tracing for Large-Scale Sensor Net-works”, IEEE/ACM Transactions on      Networking（ToN）, 2020.      \\[CCF A\\]\n    \n8.  Guobing Zou, Shaogang Wu, Shengxiang Hu, Chenhong Cao,      Yanglan Gan, Bofeng Zhang, Yixin Chen, “NCRL: Neighborhood-Based      Collaborative Residual Learning for Adaptive QoS Prediction”, IEEE      Transactions on Services Computing（TSC）, 2023. \\[CCF A\\]\n    \n\n  \n\n  \n\n  \n\n**（更新于2024年7月）**"
+            },
+            {
+              "title": "教字202622号-关于我校2026年“大学生创新训练计划”项目批准立项的通知.pdf",
+              "source_id": "web-0f695137663eab59",
+              "citation": 3,
+              "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2026/07/%E6%95%99%E5%AD%97202622%E5%8F%B7-%E5%85%B3%E4%BA%8E%E6%88%91%E6%A0%A12026%E5%B9%B4%E2%80%9C%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E2%80%9D%E9%A1%B9%E7%9B%AE%E6%89%B9%E5%87%86%E7%AB%8B%E9%A1%B9%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+              "level": "official_primary",
+              "domain": "www.teach.ustc.edu.cn",
+              "excerpt_kind": "link_only",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 0,
+              "excerpt_truncated": null,
+              "excerpt": ""
+            },
+            {
+              "title": "教字202420号-关于我校2024年“大学生创新训练计划”-项目批准立项的通知-盖章.pdf",
+              "source_id": "web-e3a946635ea192ad",
+              "citation": 4,
+              "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/07/%E6%95%99%E5%AD%97202420%E5%8F%B7-%E5%85%B3%E4%BA%8E%E6%88%91%E6%A0%A12024%E5%B9%B4%E2%80%9C%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E2%80%9D-%E9%A1%B9%E7%9B%AE%E6%89%B9%E5%87%86%E7%AB%8B%E9%A1%B9%E7%9A%84%E9%80%9A%E7%9F%A5-%E7%9B%96%E7%AB%A0.pdf",
+              "level": "official_primary",
+              "domain": "www.teach.ustc.edu.cn",
+              "excerpt_kind": "link_only",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 0,
+              "excerpt_truncated": null,
+              "excerpt": ""
+            },
+            {
+              "title": "教字202517号-关于我校2025年“大学生创新训练计划”项目结题的通知.pdf",
+              "source_id": "web-3a6212cb4b5f728b",
+              "citation": 5,
+              "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2025/06/%E6%95%99%E5%AD%97202517%E5%8F%B7-%E5%85%B3%E4%BA%8E%E6%88%91%E6%A0%A12025%E5%B9%B4%E2%80%9C%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E2%80%9D%E9%A1%B9%E7%9B%AE%E7%BB%93%E9%A2%98%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+              "level": "official_primary",
+              "domain": "www.teach.ustc.edu.cn",
+              "excerpt_kind": "link_only",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 0,
+              "excerpt_truncated": null,
+              "excerpt": ""
+            },
+            {
+              "title": "2026年度省自然科学基金受理项目清单.pdf",
+              "source_id": "web-90a99d99f422e96c",
+              "citation": 6,
+              "display_url": "https://www.ahchanye.com/wp-content/uploads/2026/11/2026%E5%B9%B4%E5%BA%A6%E7%9C%81%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E5%9F%BA%E9%87%91%E5%8F%97%E7%90%86%E9%A1%B9%E7%9B%AE%E6%B8%85%E5%8D%95.pdf",
+              "level": "third_party",
+              "domain": "www.ahchanye.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 145,
+              "excerpt_truncated": false,
+              "excerpt": "| 509 | 青年项目（A 类）（原 杰青项目） | 高帧率结构光照明超分辨显微主动成像理论与仪器智能体 | 中国科学技术 大学 | 陈怀安 |\n| 518 | 青年项目（A 类）（原杰青项目） | 复杂动态环境下无源物联网的高效互联与自适应协同机制 | 中国科学技术大学 | 曹晨红 |"
+            },
+            {
+              "title": "关于2024年度市自然科学基金拟立项项目名单的公示 - 斯百德项目申报",
+              "source_id": "web-dd00b5e25ecdec94",
+              "citation": 7,
+              "display_url": "https://www.ichuanghui.org/6901.html",
+              "level": "third_party",
+              "domain": "www.ichuanghui.org",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-02T14:38:26.230778+00:00",
+              "ex_len": 6944,
+              "excerpt_truncated": false,
+              "excerpt": "关于2024年度市自然科学基金拟立项项目名单的公示 - 斯百德项目申报                                       \n\n关闭菜单\n\n[首页](<https://www.ichuanghui.org/>) [申报通知](<https://www.ichuanghui.org/notice>) 关于2024年度市自然科学基金拟立项项目名单的公示\n\n根据《合肥市自然科学基金管理办法》（合科﹝2022﹞149号），我局组织开展了2024年度市自然科学基金立项相关工作，经专家评审推荐、局长办公会集体研究等程序，现将2024年度拟立项项目名单（含候补项目）公示，公示期7天（2024年8月26日至2024年9月1日）。\n\n根据管理办法要求，项目立项前，有单位出资的研究项目，出资单位应将出资经费转入项目负责人所在的依托单位，不能转账的不予立项，空缺名额按照集体决策顺序依次递补。请各单位抓紧落实出资，并提供相关凭证。\n\n公示期间，对公示项目名单有异议的，要以书面形式写明异议内容和事实根据。以单位名义提出异议的，应写明单位负责人和联系人姓名，并加盖单位公章；个人提出异议的，应写明本人真实姓名、工作单位、联系地址和方式。\n\n机关纪委电话：63538658\n\n业务咨询电话：63538656\n\n附件：2024年度市自然科学基金拟立项项目名单.pdf\n\n附件\n\n|     |     |     |     |     |\n| --- | --- | --- | --- | --- |\n|     | 2024 年度市自然科学基金拟立项项目名单 |\n| 序号  | 依托单位 | 项目负责人 | 项目名称 | 备注  |\n| 1   | 安徽大学 | 胡志家 | 血液压力光纤传感器件研发 |     |\n| 2   | 安徽大学 | 杨博  | 面向城市智能交通多目标优化的数字孪生管控系统研究 |     |\n| 3   | 合肥工业大学 | 殷文斐 | 城市桥梁/建筑变形监测的毫米波雷达关键技术研究 |     |\n| 4   | 安徽大学 | 陈向成 | 基于 Time Lens 的高速动态场景实时测量技术 |     |\n| 5   | 中国科学技术大学 | 苏兆锋 | 基于里德堡原子体系的量子计算应用研究 |     |\n| 6   | 安徽大学 | 吴明在 | 高性能高安全水系金属空气电池表界面调控及应用研究 |     |\n| 7   | 中国科学技术大学 | 曹晨红 | 面向轨道交通精准定位的国产高端信标装备研制 |     |\n| 8   | 合肥工业大学 | 庄远  | 氢氨零碳融合替代燃料在内燃机上的应用 |     |\n| 9   | 安徽大学 | 王俊  | 光接入用 100GPON 核心硅基光电子调制及探测器芯片研制 |     |\n| 10  | 安徽大学 | 李伟  | 高可靠一体化低压大电流永磁伺服同步电机系统研发 |     |\n| 11  | 中国科学技术大学 | 谈鹏  | 高性能高安全水系金属空气电池表界面调控及应用研究 | 候补项目，序号 6 课题的竞争课题，  <br>如 6 课题出现不能出资等不符合管理  <br>办法和通知要求的情况，将依次递补 |\n| 12  | 安徽大学 | 张顺  | 面向移动众包平台的多目标隐私保护关键技术研究 |     |\n| 13  | 安徽大学 | 鲍文霞 | 基于视觉-知识大模型的害虫识别算法研究及边缘计算终端研制 |     |\n| 14  | 中国科学技术大学先进  <br>技术研究院 | 黄芳胜 | 一种热响应灭火微胶囊及贴片研发 |     |\n| 15  | 安徽农业大学 | 时国龙 | 面向规模化肉牛养殖的标识传感信息融合与数智化示范应用 |     |\n| 16  | 中国科学院合肥物质科  <br>学研究院 | 曹平国 | 工厂化生猪养殖高通量疫苗接种机器人关键技术研究 |     |\n| 17  | 中国科学院合肥物质科  <br>学研究院 | 高会议 | 果蔬磁场保鲜技术及产业化 |     |\n| 18  | 安徽大学 | 邓学松 | 面向无人机群等多电磁目标超分辨探测技术研究 |     |\n| 19  | 中科合肥技术创新工程  <br>院 | 张洁  | 基于多模态大模型的工业园区无人机智能感知与预警技术  <br>研究及应用 |     |\n| 20  | 合肥工业大学 | 陈兵  | 基于多功能驱动膝踝康复矫形器设计与控制方法研究 |     |\n| 21  | 安徽建筑大学 | 吕科锋 | 成盐反应分节式连续流反应器内气-液-固多维耦合流场特征及放大规  <br>律研究 |     |\n| 22  | 中国科学院合肥物质科  <br>学研究院 | 马婷婷 | 基于柔性传感阵列的胎心胎动监护关键技术研发 |     |\n| 23  | 合肥大学 | 陈圣兵 | 基于多感知信息融合的设备运行状态无损探测关键技术研究 |     |\n| 24  | 安徽大学 | 洪靖君 | 高纯度Ⅲ型胶原蛋白的生物合成及应用研究 |     |\n| 25  | 安徽工业技术创新研究  <br>院 | 郑守国 | 基于图-高光谱超分的稻种综合品质检测与智能分选系统 |     |\n| 26  | 合肥综合性国家科学中  <br>心大健康研究院 | 金腾川 | 阴道拭子 HPV 抗原快速诊断试剂盒 |     |\n| 27  | 安徽建筑大学 | 王秀芳 | 高性能、高稳定性的金属氧化物光阳极研发及产业化制氢应用 |     |\n| 28  | 合肥市第一人民医院 | 余骏马 | 可气管内表面麻醉加压面罩和多功能气管导管包的开发及其在全麻  <br>诱导期的应用 |     |\n| 29  | 安徽农业大学 | 涂健  | 合成生物蛋白在兽用抗菌药减量化中的产业化应用研究 |     |\n| 30  | 中国科学技术大学先进  <br>技术研究院 | 邬婧  | 功效型生物技术美容护肤创新产品的开发和应用 |     |\n| 31  | 合肥市第一人民医院 | 汪毅  | 富含奇数脂肪酸的功能油脂产品开发及其在辅助治疗食管鳞癌放疗  <br>中的应用 |     |\n| 32  | 合肥工业大学智能制造  <br>技术研究院 | 杨帆  | 基于多模态大模型的工业园区无人机智能感知与预警技术  <br>研究及应用 | 候补项目，序号 19 课题的竞争课题，  <br>如19 课题出现不能出资等不符合管理  <br>办法和通知要求的情况，将依次递补 |\n| 33  | 中国科学院合肥物质科  <br>学研究院 | 夏滑  | 气态氢泄漏光谱传感器研发 |     |\n| 34  | 中国科学技术大学 | 於俊  | 基于标准化患者模型的智能模拟诊疗系统研究与应用示范 |     |\n| 35  | 安徽建筑大学 | 刘涛  | 激光熔覆铜基复合材料研发及其动态力学性能调控 |     |\n| 36  | 安徽省农业科学院 | 李廷春 | 大刍草抗虫基因的挖掘及其在玉米种质创制中的应用 |     |\n| 37  | 合肥综合性国家科学中  <br>心能源研究院（安徽省能  <br>源实验室） | 毕文团 | 锂离子电池固态电解质的超快烧结工艺开发 |     |\n| 38  | 中国科学技术大学 | 汪峰  | 基于聚酰亚胺气体分离薄膜的分子设计与可控合成 |     |\n| 39  | 安徽中医药大学 | 吴大强 | 冬虫夏草菌（中华被毛孢）与其寄主及环境相互作用机制和高效人工  <br>环境拟生态培育冬虫夏草产品的开发研究 |     |\n| 40  | 中国科学院合肥物质科  <br>学研究院 | 王耀雄 | 音叉晶振晶圆缺陷自动检测设备研发 |     |\n| 41  | 中国科学技术大学先进  <br>技术研究院 | 吕文君 | 火力发电厂 CEMS 碳排放监测数据挖掘技术研究及平台开发 |     |\n| 42  | 合肥工业大学 | 潘巧生 | 应用于光刻机物镜微位移调整的高性能压电马达研究与开发 |     |\n| 43  | 合肥工业大学 | 朱仲文 | 燃料电池汽车热-电多域耦合能量转换模型研究及应用 |     |\n| 44  | 合肥市疾病预防控制中  <br>心 | 靳玉惠 | 合肥市流脑基础免疫策略转换对流脑防控效果影响的研究 |     |\n| 45  | 中国科学技术大学附属  <br>第一医院 | 彭程  | 适用于盆底手术后复发的子宫托 |     |\n| 46  | 合肥大学 | 王储炎 | 米线食品现代化加工关键技术研究 |     |\n| 47  | 合肥市第一人民医院 | 宁仁德 | 滑膜成纤维细胞脂肪酸代谢介导TLC4 驱动B 细胞增殖与分化促进骨  <br>关节炎进展 |     |\n| 48  | 合肥市第二人民医院 | 魏灿  | 基于 EPIC-1 标记的前列腺癌病理诊断的新方法 |     |\n| 49  | 中国科学技术大学附属  <br>第一医院 | 穆景颂 | 脊柱矫正系统研发 |     |\n| 50  | 合肥大学 | 年福东 | 面向公共视频监控的基于时空交互关系网络的群体行为  <br>识别方法研究 |     |\n| 51  | 中国科学技术大学附属  <br>第一医院 | 薛磊  | 抗耗竭 CAR-T 细胞临床转化研究 |     |\n| 52  | 安徽农业大学 | 赵良侠 | 低转育起点温度粳型水稻两系不育系的设计育种技术 |     |\n| 53  | 中国科学技术大学 | 李家文 | 超薄大尺寸玻璃导光板的超快激光高效制备及装备研制 |     |\n| 54  | 合肥工业大学智能制造  <br>技术研究院 | 徐娟  | 基于因果小样本学习的工业车辆可信远程诊断系统研发 |     |\n| 55  | 合肥工业大学智能制造  <br>技术研究院 | 刘节华 | 高性能高安全水系金属空气电池表界面调控及应用研究 | 候补项目，序号 6 、11 课题的竞争课  <br>题，如 6 、11 课题均出现不能出资等  <br>不符合管理办法和通知要求的情况，  <br>将依次递补 |\n| 56  | 安徽大学 | 杨斌  | 阻燃高耐磨低滚动阻力轮胎橡胶复合体系设计及应用 |     |\n| 57  | 安徽建筑大学 | 高婷  | 多功能多模态压力管道缺陷点/预警点智能检测装备研发  <br>与产业化研究 | 候补项目，若排序 56 之前项目（不  <br>含 11、32、55）出现不能出资等不  <br>符合管理办法和通知要求的情况，根  <br>据年度预算资金总额递补 |\n| 58  | 合肥工业大学 | 张炳力 | 智能车滑板底盘域控制器的关键技术研究 | 候补项目，若排序 56 之前项目（不  <br>含 11、32、55）出现不能出资等不  <br>符合管理办法和通知要求的情况，根  <br>据年度预算资金总额递补 |\n| 59  | 安徽医科大学第二附属  <br>医院 | 洪永锋 | MDSS 调控卒中偏瘫者缘上回-前运动皮层-初级运动区神经环路改善  <br>手部表征的疗效价值研究 | 候补项目，若排序 56 之前项目（不  <br>含 11、32、55）出现不能出资等不  <br>符合管理办法和通知要求的情况，根  <br>据年度预算资金总额递补 |\n| 60  | 合肥工业大学 | 平炜炜 | 锂离子电池固态电解质的超快烧结工艺开发 | 候补项目，序号 37 课题的竞争课题，  <br>若第 37 名不能出资，同时排序 56 名  <br>之前项目（不含 11、32、55）出现  <br>不能出资等不符合管理办法和通知要  <br>求的情况，将依次递补 |\n| 61  | 中国科学技术大学 | 管剑  | 基于聚酰亚胺气体分离薄膜的分子设计与可控合成 | 候补项目，序号 38 课题的竞争课题，  <br>如第 38 名不能出资，同时排序 56 名  <br>之前项目（不含 11、32、55）出现  <br>不能出资等不符合管理办法和通知要  <br>求的情况，将依次递补 |\n| 62  | 合肥工业大学 | 史骏  | 临床组织病理切片人工智能质量检测系统 | 候补项目，若排序 56 之前项目（不  <br>含 11、32、55）出现不能出资等不  <br>符合管理办法和通知要求的情况，根  <br>据年度预算资金总额递补 |\n| 63  | 合肥大学 | 唐超  | 面向公共视频监控的基于时空交互关系网络的群体行为  <br>识别方法研究 | 候补项目，序号 50 课题的竞争课题，  <br>如第 50 名项目不能出资，同时排序 56  <br>名之前项目（不含 11、32、55）出  <br>现不能出资等不符合管理办法和通知  <br>要求的情况，将依次递补 |\n| 64  | 合肥综合性国家科学中  <br>心人工智能研究院（安徽  <br>省人工智能实验室） | 李泽瑞 | 基于激光雷达的煤矿复杂环境快速建模技术研究 | 候补项目，若排序 56 之前项目（不  <br>含 11、32、55）出现不能出资等不  <br>符合管理办法和通知要求的情况，根  <br>据年度预算资金总额递补 |\n| 65  | 合肥工业大学 | 王伟  | 电网高压电接续关键技术与装备 | 候补项目，若排序 56 之前项目（不  <br>含 11、32、55）出现不能出资等不  <br>符合管理办法和通知要求的情况，根  <br>据年度预算资金总额递补 |\n| 66  | 中国科学技术大学 | 王功名 | PEM 电解水负载型低依催化剂开发 | 候补项目，若排序 56 之前项目（不  <br>含 11、32、55）出现不能出资等不  <br>符合管理办法和通知要求的情况，根  <br>据年度预算资金总额递补 |\n\n[自然科学基金](<https://www.ichuanghui.org/tag/%e8%87%aa%e7%84%b6%e7%a7%91%e5%ad%a6%e5%9f%ba%e9%87%91>)\n\n### 相关推荐\n\n-   ### [关于申报支持科普事业发展进口税收优惠政策享惠主体资格的通知](<https://www.ichuanghui.org/11666.html>)\n    \n-   ### [关于开展安徽省“十五五”期间享受科技创新进口税收优惠政策的科研机构名单核定工作的通知](<https://www.ichuanghui.org/11664.html>)\n    \n-   ### [关于申报支持科普事业发展进口税收优惠政策享惠主体资格的通知](<https://www.ichuanghui.org/11662.html>)\n    \n-   ### [关于下达2026年“同心科创工程”项目计划的通知](<https://www.ichuanghui.org/11660.html>)\n    \n-   ### [安徽省工业和信息化厅关于开展安徽省制造业中试平台（第一批）申报工作的通知](<https://www.ichuanghui.org/11655.html>)\n    \n-   ### [国家重点研发计划颠覆性技术创新重点专项2026年度项目申报指引](<https://www.ichuanghui.org/11652.html>)\n    \n-   ### [关于做好2026年度第二批首台套重大技术装备申报评定工作的通知](<https://www.ichuanghui.org/11633.html>)\n    \n-   ### [关于征集2026年绿色低碳产品技术及供应商目录的通知](<https://www.ichuanghui.org/11630.html>)\n    \n-   ### [关于开展2026年度绿色工厂推荐和动态管理工作的通知](<https://www.ichuanghui.org/11628.html>)\n    \n-   ### [关于征集住建行业人工智能应用场景的通知](<https://www.ichuanghui.org/11621.html>)\n    \n\n联系我们\n\n### 联系我们\n\n**0551-62586667**\n\n关注微信\n\n微信扫一扫关注我们\n\n### 微信扫一扫关注我们\n\n[返回顶部](<https://www.ichuanghui.org/6901.html#top>)"
+            },
+            {
+              "title": "关于2024年度合肥市自然科学基金项目立项有关工作的通知 - 斯百德项目申报",
+              "source_id": "web-3812bc2f8294e1a6",
+              "citation": 8,
+              "display_url": "https://www.ichuanghui.org/7910.html",
+              "level": "third_party",
+              "domain": "www.ichuanghui.org",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-02T14:38:27.349126+00:00",
+              "ex_len": 6152,
+              "excerpt_truncated": false,
+              "excerpt": "关于2024年度合肥市自然科学基金项目立项有关工作的通知 - 斯百德项目申报                                        \n\n关闭菜单\n\n[首页](<https://www.ichuanghui.org/>) [知识库](<https://www.ichuanghui.org/zsk>) 关于2024年度合肥市自然科学基金项目立项有关工作的通知\n\n各项目依托单位、项目负责人：\n\n根据《合肥市自然科学基金管理办法》《关于开展2024年度市自然科学基金申报工作的通知》要求,经单位申报、专家评审、公示公告、会议研究等程序，2024年度合肥市自然科学基金项目立项52项，详见附件。\n\n请各单位通知项目负责人严格按照《合肥市自然科学基金项目申报书》有关内容填写《合肥市自然科学基金项目任务书》，审核盖章后，于2025年1月6日前将任务书纸质版（一式3份）寄送至市科技局政策法规与创新体系建设处。\n\n联系人：李锋 张彬 联系电话：63538656\n\n地址：东流路100号市政务中心B座6楼612室\n\n附件1.2024年度合肥市自然科学基金项目立项名单\n\n[附件2.合肥市自然科学基金项目任务书](<https://www.ichuanghui.org/wp-content/uploads/2024/12/%E9%99%84%E4%BB%B62.%E5%90%88%E8%82%A5%E5%B8%82%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E5%9F%BA%E9%87%91%E9%A1%B9%E7%9B%AE%E4%BB%BB%E5%8A%A1%E4%B9%A6.doc>)\n\n附件3.关于印发合肥市自然科学基金项目经费使用负面清单的通知\n\n2024年12月23日\n\n附件1\n\n|     |     |     |     |     |     |\n| --- | --- | --- | --- | --- | --- |\n| **2024年度合肥市自然科学基金项目立项名单** |\n| 序号  | 编号  | 项目名称 | 依托单位 | 负责人 | 支持金额（万元） |\n| 1   | HZR2401 | 血液压力光纤传感器件研发 | 安徽大学 | 胡志家 | 20  |\n| 2   | HZR2402 | 面向城市智能交通多目标优化的数字孪生管控系统研究 | 安徽大学 | 杨博  | 20  |\n| 3   | HZR2403 | 城市桥梁/建筑变形监测的毫米波雷达关键技术研究 | 合肥工业大学 | 殷文斐 | 20  |\n| 4   | HZR2404 | 基于Time Lens的高速动态场景实时测量技术 | 安徽大学 | 陈向成 | 20  |\n| 5   | HZR2405 | 高性能高安全水系金属空气电池表界面调控及应用研究 | 安徽大学 | 吴明在 | 20  |\n| 6   | HZR2406 | 面向轨道交通精准定位的国产高端信标装备研制 | 中国科学技术大学 | 曹晨红 | 20  |\n| 7   | HZR2407 | 氢氨零碳融合替代燃料在内燃机上的应用 | 合肥工业大学 | 庄远  | 20  |\n| 8   | HZR2408 | 光接入用100G PON核心硅基光电子调制及探测器芯片研制 | 安徽大学 | 王俊  | 20  |\n| 9   | HZR2409 | 高可靠一体化低压大电流永磁伺服同步电机系统研发 | 安徽大学 | 李伟  | 20  |\n| 10  | HZR2410 | 面向移动众包平台的多目标隐私保护关键技术研究 | 安徽大学 | 张顺  | 10  |\n| 11  | HZR2411 | 基于视觉-知识大模型的害虫识别算法研究及边缘计算终端研制 | 安徽大学 | 鲍文霞 | 20  |\n| 12  | HZR2412 | 一种热响应灭火微胶囊及贴片研发 | 中国科学技术大学先进技术研究院 | 黄芳胜 | 20  |\n| 13  | HZR2413 | 面向规模化肉牛养殖的标识传感信息融合与数智化示范应用 | 安徽农业大学 | 时国龙 | 20  |\n| 14  | HZR2414 | 工厂化生猪养殖高通量疫苗接种机器人关键技术研究 | 中国科学院合肥物质科学研究院 | 曹平国 | 20  |\n| 15  | HZR2415 | 果蔬磁场保鲜技术及产业化 | 中国科学院合肥物质科学研究院 | 高会议 | 20  |\n| 16  | HZR2416 | 面向无人机群等多电磁目标超分辨探测技术研究 | 安徽大学 | 邓学松 | 20  |\n| 17  | HZR2417 | 基于多模态大模型的工业园区无人机智能感知与预警技术研究及应用 | 中科合肥技术创新工程院 | 张洁  | 20  |\n| 18  | HZR2418 | 基于多功能驱动膝踝康复矫形器设计与控制方法研究 | 合肥工业大学 | 陈兵  | 20  |\n| 19  | HZR2419 | 成盐反应分节式连续流反应器内气-液-固多维耦合流场特征及放大规律研究 | 安徽建筑大学 | 吕科锋 | 20  |\n| 20  | HZR2420 | 基于柔性传感阵列的胎心胎动监护关键技术研发 | 中国科学院合肥物质科学研究院 | 马婷婷 | 20  |\n| 21  | HZR2421 | 基于多感知信息融合的设备运行状态无损探测关键技术研究 | 合肥大学 | 陈圣兵 | 20  |\n| 22  | HZR2422 | 高纯度Ⅲ型胶原蛋白的生物合成及应用研究 | 安徽大学 | 洪靖君 | 20  |\n| 23  | HZR2423 | 基于图-高光谱超分的稻种综合品质检测与智能分选系统 | 安徽工业技术创新研究院 | 郑守国 | 20  |\n| 24  | HZR2424 | 阴道拭子HPV抗原快速诊断试剂盒 | 合肥综合性国家科学中心大健康研究院 | 金腾川 | 20  |\n| 25  | HZR2425 | 高性能、高稳定性的金属氧化物光阳极研发及产业化制氢应用 | 安徽建筑大学 | 王秀芳 | 20  |\n| 26  | HZR2426 | 可气管内表面麻醉加压面罩和多功能气管导管包的开发及其在全麻诱导期的应用 | 合肥市第一人民医院 | 余骏马 | 20  |\n| 27  | HZR2427 | 合成生物蛋白在兽用抗菌药减量化中的产业化应用研究 | 安徽农业大学 | 涂健  | 20  |\n| 28  | HZR2428 | 功效型生物技术美容护肤创新产品的开发和应用 | 中国科学技术大学先进技术研究院 | 邬婧  | 20  |\n| 29  | HZR2429 | 富含奇数脂肪酸的功能油脂产品开发及其在辅助治疗食管鳞癌放疗中的应用 | 合肥市第一人民医院 | 汪毅  | 20  |\n| 30  | HZR2430 | 气态氢泄漏光谱传感器研发 | 中国科学院合肥物质科学研究院 | 夏滑  | 20  |\n| 31  | HZR2431 | 基于标准化患者模型的智能模拟诊疗系统研究与应用示范 | 中国科学技术大学 | 於俊  | 20  |\n| 32  | HZR2432 | 激光熔覆铜基复合材料研发及其动态力学性能调控 | 安徽建筑大学 | 刘涛  | 20  |\n| 33  | HZR2433 | 大刍草抗虫基因的挖掘及其在玉米种质创制中的应用 | 安徽省农业科学院 | 李廷春 | 20  |\n| 34  | HZR2434 | 锂离子电池固态电解质的超快烧结工艺开发 | 合肥综合性国家科学中心能源研究院（安徽省能源实验室） | 毕文团 | 10  |\n| 35  | HZR2435 | 基于聚酰亚胺气体分离薄膜的分子设计与可控合成 | 中国科学技术大学 | 汪峰  | 10  |\n| 36  | HZR2436 | 冬虫夏草菌（中华被毛孢）与其寄主及环境相互作用机制和高效人工环境拟生态培育冬虫夏草产品的开发研究 | 安徽中医药大学 | 吴大强 | 20  |\n| 37  | HZR2437 | 音叉晶振晶圆缺陷自动检测设备研发 | 中国科学院合肥物质科学研究院 | 王耀雄 | 20  |\n| 38  | HZR2438 | 火力发电厂CEMS碳排放监测数据挖掘技术研究及平台开发 | 中国科学技术大学先进技术研究院 | 吕文君 | 20  |\n| 39  | HZR2439 | 应用于光刻机物镜微位移调整的高性能压电马达研究与开发 | 合肥工业大学 | 潘巧生 | 20  |\n| 40  | HZR2440 | 燃料电池汽车热-电多域耦合能量转换模型研究及应用 | 合肥工业大学 | 朱仲文 | 20  |\n| 41  | HZR2441 | 合肥市流脑基础免疫策略转换对流脑防控效果影响的研究 | 合肥市疾病预防控制中心 | 靳玉惠 | 10  |\n| 42  | HZR2442 | 适用于盆底手术后复发的子宫托 | 中国科学技术大学附属第一医院 | 彭程  | 20  |\n| 43  | HZR2443 | 米线食品现代化加工关键技术研究 | 合肥大学 | 王储炎 | 20  |\n| 44  | HZR2444 | 滑膜成纤维细胞脂肪酸代谢介导TLC4驱动B细胞增殖与分化促进骨关节炎进展 | 合肥市第一人民医院 | 宁仁德 | 10  |\n| 45  | HZR2445 | 基于EPIC-1标记的前列腺癌病理诊断的新方法 | 合肥市第二人民医院 | 魏灿  | 10  |\n| 46  | HZR2446 | 脊柱矫正系统研发 | 中国科学技术大学附属第一医院 | 穆景颂 | 20  |\n| 47  | HZR2447 | 面向公共视频监控的基于时空交互关系网络的群体行为识别方法研究 | 合肥大学 | 年福东 | 20  |\n| 48  | HZR2448 | 抗耗竭CAR-T细胞临床转化研究 | 中国科学技术大学附属第一医院 | 薛磊  | 20  |\n| 49  | HZR2449 | 低转育起点温度粳型水稻两系不育系的设计育种技术 | 安徽农业大学 | 赵良侠 | 20  |\n| 50  | HZR2450 | 超薄大尺寸玻璃导光板的超快激光高效制备及装备研制 | 中国科学技术大学 | 李家文 | 20  |\n| 51  | HZR2451 | 基于因果小样本学习的工业车辆可信远程诊断系统研发 | 合肥工业大学智能制造技术研究院 | 徐娟  | 20  |\n| 52  | HZR2452 | 阻燃高耐磨低滚动阻力轮胎橡胶复合体系设计及应用 | 安徽大学 | 杨斌  | 20  |\n\n附件3\n\n**关于印发合肥市自然科学基金项目经费使用负面清单的通知**\n\n各有关单位:\n\n为进一步加强和规范合肥市自然科学基金项目经费管理,针对经费使用中有可能出现的违反中央八项规定精神、违背科学共同体公认道德以及套取、挪用等违法违规行为,结合我市实际,制定合肥市自然科学基金项目经费使用负面清单,明确如下:\n\n一、不得列支基建费。\n\n二、不得编造虚假合同,以测试费、合作费等名义违规将项目经费转拨至利益相关单位或个人，不得虚报冒领项目绩效、劳务费和专家咨询费，专家咨询费不得支付给参与项目研究及管理相关的工作人员。\n\n三、不得通过虚构测试化验内容、提高测试化验支出标准等方式违规开支测试化验加工费。\n\n四、不得报销没有真实经济业务发生、从其他渠道获取的发票。如无明细清单的大额书费、打印费、办公用品费，大量连号出租车车票，发票内容和开票单位经营范围不符的发票等。\n\n五、不得虚构会议、培训，列支、转移项目经费。\n\n六、不得列支与项目无关的差旅费，如用项目经费开支因私出国或旅游等。\n\n七、不得用项目经费购买购物卡、礼品和各类有价消费券等；不得用项目经费开支娱乐场所消费费用、旅游费用，用于支付各种罚款、赔偿款、违约金、滞纳金、捐款、赞助、投资等支出。\n\n八、不得支出与项目无关的设备、材料、办公用品、个人用品、家庭消费等，如与项目无关的交通用车、服装、生活用品、健身、医疗、培训等。\n\n九、不得将同一笔业务进行拆分审批或财务报销，以规避审查监督。\n\n十、不得随意调账变动支出、随意修改记账凭证。\n\n对结题的合肥市自然科学基金项目，将按一定比例抽查，惩戒严重失信行为。\n\n本通知自发布之日起实施。\n\n合肥市科技局\n\n合肥市财政局\n\n2021年12月24日\n\n### 相关推荐\n\n-   ### [重点关注！2026十二月安徽省可申报项目精选汇总](<https://www.ichuanghui.org/11671.html>)\n    \n-   ### [关于组织申报重点新材料研发及应用国家科技重大专项2026年度第三批和2027年度第一批项目（非密类）的通知](<https://www.ichuanghui.org/11619.html>)\n    \n-   ### [关于征询社会公众对《安徽省科技厅科技赋能社会民生项目管理办法（征求意见稿）》意见的公告](<https://www.ichuanghui.org/11613.html>)\n    \n-   ### [合肥产业政策综合服务平台怎么用？企业查政策要看哪些入口](<https://www.ichuanghui.org/11262.html>)\n    \n-   ### [重点关注！2026七月安徽省可申报项目精选汇总](<https://www.ichuanghui.org/11258.html>)\n    \n-   ### [安徽惠企政策网上超市怎么用？企业找政策要看哪些信息](<https://www.ichuanghui.org/11239.html>)\n    \n-   ### [重点关注！2026六月安徽省可申报项目精选汇总](<https://www.ichuanghui.org/11148.html>)\n    \n-   ### [2026五月安徽省可申报项目精选汇总](<https://www.ichuanghui.org/10980.html>)\n    \n-   ### [2026专精特新小巨人新旧认定标准对比](<https://www.ichuanghui.org/10941.html>)\n    \n-   ### [2026年安徽省高企认定条件自查指南](<https://www.ichuanghui.org/10939.html>)\n    \n\n联系我们\n\n### 联系我们\n\n**0551-62586667**\n\n关注微信\n\n微信扫一扫关注我们\n\n### 微信扫一扫关注我们\n\n[返回顶部](<https://www.ichuanghui.org/7910.html#top>)"
+            },
+            {
+              "title": "2023年度国家科学技术奖拟提名候选项目国",
+              "source_id": "web-473b20d367988ea9",
+              "citation": 9,
+              "display_url": "https://www.soundai.com/annex.pdf",
+              "level": "third_party",
+              "domain": "www.soundai.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 107,
+              "excerpt_truncated": false,
+              "excerpt": "# 2023年度国家科学技术奖拟提名候选项目国\n家科学技术进步奖公示材料\n## (2023年度)\n| 项目名称    | 无人系统集群智能及其安全关键技术与应用 |\n二、主要知识产权和标准规范等目录（不超过10件）"
+            },
+            {
+              "title": "s琶洲 × 学者网·产创才融合平台",
+              "source_id": "web-d0eadef9d7ed5ac7",
+              "citation": 10,
+              "display_url": "https://zhiku.scholat.com/searchdisplay?q=%E8%BE%B9%E7%BC%98%E8%AE%A1%E7%AE%97%E4%B8%8E%E8%BE%B9%E7%BC%98%E6%99%BA%E8%83%BD",
+              "level": "third_party",
+              "domain": "zhiku.scholat.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 126,
+              "excerpt_truncated": false,
+              "excerpt": "琶洲 × 学者网·产创才融合平台\n搜索结果\n曹晨红\n特任副研究员，硕士生导师\n中国科学技术大学计算机科学与技术学院\n智能物联网，无线网络，\n边缘计算与边缘智能\n等\n查看学者\n方维维\n教授，博士生导师\n北京交通大学计算机科学与技术学院\n边缘计算与边缘智能"
+            }
+          ]
+        }
+      ],
+      "search_calls": [
+        {
+          "event": "search",
+          "query": "中国科学技术大学 曹晨红 特任副研究员 实验室 研究项目",
+          "elapsed_ms": 6574,
+          "partial": true,
+          "result_count": 10
+        }
+      ],
+      "requested_pdf_pages": [],
+      "requested_public_documents": [],
+      "fetches": [
+        {
+          "event": "fetch",
+          "url": "http://cs.ustc.edu.cn/2022/0707/c37118a654570/page.htm",
+          "elapsed_ms": 1042,
+          "body_len": 1543,
+          "target_offsets": {
+            "Py_TRASHCAN_BEGIN": -1,
+            "Py_mod_gil": -1,
+            "audioop": -1,
+            "曹晨红": 344,
+            "夜餐部": -1,
+            "coursebook": -1,
+            "体育馆面积": -1
+          },
+          "status": 200,
+          "truncated": false
+        },
+        {
+          "event": "fetch",
+          "url": "http://cs.ustc.edu.cn/_t1744/2022/0707/c23240a643028/page.psp",
+          "elapsed_ms": 1886,
+          "body_len": 2877,
+          "target_offsets": {
+            "Py_TRASHCAN_BEGIN": -1,
+            "Py_mod_gil": -1,
+            "audioop": -1,
+            "曹晨红": 376,
+            "夜餐部": -1,
+            "coursebook": -1,
+            "体育馆面积": -1
+          },
+          "status": 200,
+          "truncated": false
+        },
+        {
+          "event": "fetch",
+          "url": "https://www.ichuanghui.org/6901.html",
+          "elapsed_ms": 2532,
+          "body_len": 6951,
+          "target_offsets": {
+            "Py_TRASHCAN_BEGIN": -1,
+            "Py_mod_gil": -1,
+            "audioop": -1,
+            "曹晨红": 1063,
+            "夜餐部": -1,
+            "coursebook": -1,
+            "体育馆面积": -1
+          },
+          "status": 200,
+          "truncated": false
+        },
+        {
+          "event": "fetch",
+          "url": "https://www.ichuanghui.org/7910.html",
+          "elapsed_ms": 3483,
+          "body_len": 6159,
+          "target_offsets": {
+            "Py_TRASHCAN_BEGIN": -1,
+            "Py_mod_gil": -1,
+            "audioop": -1,
+            "曹晨红": 1291,
+            "夜餐部": -1,
+            "coursebook": -1,
+            "体育馆面积": -1
+          },
+          "status": 200,
+          "truncated": false
+        }
+      ],
+      "pdfs": [
+        {
+          "url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2026/07/%E6%95%99%E5%AD%97202622%E5%8F%B7-%E5%85%B3%E4%BA%8E%E6%88%91%E6%A0%A12026%E5%B9%B4%E2%80%9C%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E2%80%9D%E9%A1%B9%E7%9B%AE%E6%89%B9%E5%87%86%E7%AB%8B%E9%A1%B9%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+          "elapsed_ms": 717,
+          "error": null,
+          "ex_len": 0
+        },
+        {
+          "url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/07/%E6%95%99%E5%AD%97202420%E5%8F%B7-%E5%85%B3%E4%BA%8E%E6%88%91%E6%A0%A12024%E5%B9%B4%E2%80%9C%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E2%80%9D-%E9%A1%B9%E7%9B%AE%E6%89%B9%E5%87%86%E7%AB%8B%E9%A1%B9%E7%9A%84%E9%80%9A%E7%9F%A5-%E7%9B%96%E7%AB%A0.pdf",
+          "elapsed_ms": 702,
+          "error": null,
+          "ex_len": 0
+        },
+        {
+          "url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2025/06/%E6%95%99%E5%AD%97202517%E5%8F%B7-%E5%85%B3%E4%BA%8E%E6%88%91%E6%A0%A12025%E5%B9%B4%E2%80%9C%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E2%80%9D%E9%A1%B9%E7%9B%AE%E7%BB%93%E9%A2%98%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+          "elapsed_ms": 589,
+          "error": null,
+          "ex_len": 0
+        }
+      ],
+      "local_results": [
+        {
+          "name": "query_faculty_and_org",
+          "result": {
+            "keys": [
+              "found",
+              "source",
+              "org_units",
+              "scholars",
+              "labs",
+              "outcome",
+              "retryable"
+            ],
+            "found": true,
+            "outcome": "ok",
+            "score": null,
+            "scholars": [
+              {
+                "name_zh": "曹晨红",
+                "title": "特任副研究员",
+                "org_unit": "计算机科学与技术学院",
+                "research_areas": "智能物联网，无线网络，边缘计算",
+                "faculty_url": "https://cs.ustc.edu.cn/2022/0707/c23240a643028/page.htm",
+                "source_url": "https://cs.ustc.edu.cn/2022/0707/c23240a643028/page.htm"
+              }
+            ],
+            "labs": []
+          }
+        }
+      ],
+      "answer": "曹晨红老师是计算机科学与技术学院的特任副研究员、硕士生导师，研究方向为智能物联网、无线网络、边缘计算与边缘智能[3][4]。\n\n**实验室/课题组**\n- 课题组主页：https://ubiot.ustc.edu.cn/ [3][4]\n- 校内知识库中她的所属单位只记录到“计算机科学与技术学院”，没有单独登记实验室名称，因此课题组的具体名称和成员构成，建议直接看上面的课题组主页。\n\n**研究项目**\n学院主页“代表性项目”一栏列出的是她在上海大学期间主持的项目（2021–2023年）[4]：\n1. 国家自然科学基金青年项目（62002213）“面向物联网流处理的动态网络资源感知和自适应协同技术研究”，2021-01 至 2023-12，主持\n2. 上海市青年科技英才扬帆计划（20YF1413700）“物联网流处理网络资源感知与实时协同”，2021-07 至 2023-06，主持\n3. 上海市科委高新技术领域项目子课题（21511102502）“基于边缘计算的车路协同多任务综合优化方法”，2021-09 至 2023-08，主持\n\n另外，公开名单中还有两项与她相关的项目：\n- 2024年度合肥市自然科学基金立项项目“面向轨道交通精准定位的国产高端信标装备研制”（编号 HZR2406，负责人曹晨红，支持20万元）[6]\n- 2026年度安徽省自然科学基金受理项目清单中列有“复杂动态环境下无源物联网的高效互联与自适应协同机制”，申报类别为青年项目（A类）[5]。注意这是**受理清单**，只说明申报被受理，不代表已获批立项。\n\n**缺口说明**：她2024年2月入职科大后新主持或参与的项目，公开页面尚未系统更新（学院页面更新于2024年7月）[4]；课题组主页上的在研项目清单我这次没有逐条读取，如需最新情况，建议直接访问 https://ubiot.ustc.edu.cn/ 或发邮件 chcao@ustc.edu.cn 询问。她主页也写明欢迎感兴趣的同学联系[4]。",
+      "sources": [
+        {
+          "title": "曹晨红",
+          "source_id": "tool-57271c2ebb10e324",
+          "citation": 1,
+          "tool": "query_faculty_and_org",
+          "display_url": "https://cs.ustc.edu.cn/2022/0707/c23240a643028/page.htm",
+          "level": "tool_result",
+          "domain": "cs.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_kind": null,
+          "ex_len": 0,
+          "excerpt_truncated": null,
+          "excerpt": ""
+        },
+        {
+          "title": "计算机科学与技术学院",
+          "source_id": "tool-afaf23efdf722672",
+          "citation": 2,
+          "tool": "query_faculty_and_org",
+          "display_url": "https://yz.ustc.edu.cn/article/2826/182?num=-1",
+          "level": "tool_result",
+          "domain": "yz.ustc.edu.cn",
+          "published_at": null,
+          "fetched_at": null,
+          "excerpt_kind": null,
+          "ex_len": 0,
+          "excerpt_truncated": null,
+          "excerpt": ""
+        },
+        {
+          "title": "曹晨红",
+          "source_id": "web-9eebffeb5fc97ed8",
+          "citation": 3,
+          "citation_marker": "【W1】",
+          "display_url": "http://cs.ustc.edu.cn/2022/0707/c37118a654570/page.htm",
+          "level": "official_primary",
+          "domain": "cs.ustc.edu.cn",
+          "excerpt_kind": "web_page",
+          "published_at": null,
+          "fetched_at": "2026-12-02T14:38:24.824135+00:00",
+          "ex_len": 1531,
+          "excerpt_truncated": false,
+          "excerpt": "曹晨红      \n\n-   [English](<http://en.cs.ustc.edu.cn/>)\n\n|     |     |\n| --- | --- |\n|     |     |\n\n# 曹晨红\n\n  \n\n姓名：曹晨红\n\n电子邮箱：chcao@ustc.edu.cn\n\n个人主页：[曹晨红 (notion.site)](<https://www.notion.so/cedd05637f2a4509a84f12f2f7c9ee5c?pvs=21>)\n\n课题组主页：[https://ubiot.ustc.edu.cn/](<https://ubiot.ustc.edu.cn/>)\n\n**主要研究方向**：智能物联网，无线网络，边缘计算  \n\n  \n\n曹晨红，女，安徽庐江人，特任副研究员，硕士生导师。2024年2月加入中国科学技术大学计算机科学与技术学院。2018年毕业于浙江大学，获计算机科学与技术工学博士学位。主要研究方向为智能物联网，无线网络，边缘计算与边缘智能等。近年来，在国内外知名会议及期刊累计发表/录用高质量论文30余 篇，包括IEEE/ACM Transactions on Networking ，IEEE Transactions on Mobile Computing, IEEE INFOCOM, ACM/IEEE IPSN等。2020年上海市青年科技英才扬帆计划项目获得者，主持国家基金委青年项目1项，上海市科委项目1项，参与国自然重大项目、国自然重点项目等多项国家级及省部级项目。曾于2018年至2019年4月在浙江大学从事博士后工作，2019年4月至2023年3月任上海大学讲师，2023年3月至2024年1月任上海大学副教授。\n\n  \n\n| \\|     \\|     \\|<br>\\| --- \\| --- \\|<br>\\| 基于循环位移的单接收机OFDM WiFi反向散射系统设计 \\| 环境反向散射技术是低功耗无线传输研究的热点，其主要原理是利用环境中已有的无线信号作为激励源，标签通过调制在其上搭载信息，然后再反射到接收端。OFDM WiFi是一种生活中非常常见的室内无线技术，因此是反向散射通信的理想激励源。现有的 OFDM WiFi反向散射系统通常依赖环境数据对标签数据进行解码，这需要多个接入点进行解调，并产生额外的带宽开销。我们拟设计一种新型的反向散射系统，该系统可以完全与商用的OFDM WiFi激励源兼容而不需要对其做任何的修改，且使用单个接收机就可以实现标签数据的调制和解调。具体来说，我们拟设计一种基于离散傅里叶变换移位定理的循环移位调制方案，并将其与相位调制相结合，以实现高阶调制。此外，我们还将开发一种利用频域和时域不变性的新型单AP解调方案。 \\|<br>\\| 一种高效的双向通用蓝牙反向散射系统设计 \\| 为了有效降低大规模物联网应用场景下的设备生产和维护成本，发展具有的低功耗、低成本、易维护、好部署的无线通信技术显得尤为重要。在此背景下，基于无线能量收集的反向散射技术引起了学术界和工业界的广泛关注。其中与WiFi、蓝牙等通用设备兼容的反向散射系统具有广阔的应用前景。双向反向散射能够提供丰富的交互功能，以支持通用设备上的多样化应用，因此对于通用反向散射系统来说至关重要。然而，现有的通用蓝牙反向散射系统一方面因载波识别能力差而导致上行链路不稳定，另一方面因使用包长调制而导致下行链路效率低下。为了解决这些问题，我们拟设计一种高效的双向通用蓝牙反向散射系统，引入边缘反向散射服务器，并利用新的同步方案重新设计传输链路，既能够减轻标签的计算负担，又能够实现链路的高效传输。 \\| |"
+        },
+        {
+          "title": "曹晨红",
+          "source_id": "web-ce5f217ecd0763aa",
+          "citation": 4,
+          "citation_marker": "【W2】",
+          "display_url": "http://cs.ustc.edu.cn/_t1744/2022/0707/c23240a643028/page.psp",
+          "level": "official_primary",
+          "domain": "cs.ustc.edu.cn",
+          "excerpt_kind": "web_page",
+          "published_at": null,
+          "fetched_at": "2026-12-02T14:38:25.667613+00:00",
+          "ex_len": 2867,
+          "excerpt_truncated": false,
+          "excerpt": "曹晨红      \n\n-   [English](<http://en.cs.ustc.edu.cn/>)\n\n|     |     |\n| --- | --- |\n|     |     |\n\n# 曹晨红\n\n发布者：朱博涵发布时间：2024-08-22浏览次数：12110\n\n  \n\n姓名：曹晨红\n\n电子邮箱：chcao@ustc.edu.cn\n\n个人主页：[曹晨红 (notion.site)](<https://www.notion.so/cedd05637f2a4509a84f12f2f7c9ee5c?pvs=21>)\n\n课题组主页：[https://ubiot.ustc.edu.cn/](<https://ubiot.ustc.edu.cn/>)\n\n**主要研究方向**：智能物联网，无线网络，边缘计算  \n\n  \n\n曹晨红，女，安徽庐江人，特任副研究员，硕士生导师。2024年2月加入中国科学技术大学计算机科学与技术学院。2018年毕业于浙江大学，获计算机科学与技术工学博士学位。主要研究方向为智能物联网，无线网络，边缘计算与边缘智能等。近年来，在国内外知名会议及期刊累计发表/录用高质量论文30余 篇，包括IEEE/ACM Transactions on Networking ，IEEE Transactions on Mobile Computing, IEEE INFOCOM, ACM/IEEE IPSN等。2020年上海市青年科技英才扬帆计划项目获得者，主持国家基金委青年项目1项，上海市科委项目1项，参与国自然重大项目、国自然重点项目等多项国家级及省部级项目。曾于2018年至2019年4月在浙江大学从事博士后工作，2019年4月至2023年3月任上海大学讲师，2023年3月至2024年1月任上海大学副教授。\n\n  \n\n**招生信息：**欢迎感兴趣的同学与我联系。请发送邮件至 chcao@ustc.edu.cn。\n\n  \n\n**代表性项目：**\n\n1\\. 国家自然科学基金青年项目 , 62002213, 面向物联网流处理的动态网络资源感知和 自适应协同技术研究, 2021-01-01 至 2023-12-31, 主持\n\n2\\. 上海市青年科技英才扬帆计划, 20YF1413700, 物联网流处理网络资源感知与 实时协同, 2021-07 至 2023-06, 主持\n\n3\\. 上海市科委高新技术领域项目子课题, 21511102502，基于边缘计算的车路协同多任务综合优化方法，2021-09 至 2023-08，主持\n\n  \n\n  \n\n**代表性著作：**\n\n1.  Chenhong Cao; Miaoling Dai; Bonan Shen; Guobing Zou; Wei Dong; Neural adaptive      IoT: streaming analytics with RL-Adapt, Computer Networks, 2023, 235:      109924 \\[CCF B\\]\n    \n2.  Chenhong Cao; Wei Dong; Wenzhao Zhang; Yi Gao; WiEdge: Edge Computing for Audio      Sensing Applications With Accurate Wireless Link Prediction, IEEE Internet      of Things Journal, 2023, 10(5): 3982-3994 \\[SCI一区\\]\n    \n3.  Chenhong Cao; Yi Gao; Yang Luo; Mingyuan Xia; Wei Dong; Chun Chen; Xue Liu ;      AdSherlock:Efficient and Deployable Click Fraud Detection for Mobile      Applications, IEEE Transactions on Mobile Computing, 2021, 20(4):      1285-1297 \\[CCF A\\]\n    \n4.  Chenhong Cao; Wei Gong; Wei Dong; Jihong Yu; Chun Chen; Jiangchuan Liu ; Network      Measurement in Multihop Wireless Networks with Lossy and Correlated Links,      IEEE INFOCOM 2018, Honolulu, HI, USA, 2018-4-16至2018-4-19 \\[CCF A\\]\n    \n5.  Chenhong Cao; Yi Gao; Wei Dong; Jiajun Bu; Accurate per-link loss tomography in      dynamic sensor networks, Computer Networks, 2018, 139: 81-91 \\[CCF B\\]\n    \n6.  Wei Dong, Chenhong Cao, Xiaoyu Zhang, and Yi Gao,      Understanding Path Reconstruction Algorithms in Multihop Wireless      Networks, IEEE/ACM Transactions on Networking（ToN）,      2019. \\[CCF A\\]\n    \n7.  Yi Gao, Wei Dong, Chenhong Cao，Xiaoyu Zhang, “Universal Path      Tracing for Large-Scale Sensor Net-works”, IEEE/ACM Transactions on      Networking（ToN）, 2020.      \\[CCF A\\]\n    \n8.  Guobing Zou, Shaogang Wu, Shengxiang Hu, Chenhong Cao,      Yanglan Gan, Bofeng Zhang, Yixin Chen, “NCRL: Neighborhood-Based      Collaborative Residual Learning for Adaptive QoS Prediction”, IEEE      Transactions on Services Computing（TSC）, 2023. \\[CCF A\\]\n    \n\n  \n\n  \n\n  \n\n**（更新于2024年7月）**"
+        },
+        {
+          "title": "2026年度省自然科学基金受理项目清单.pdf",
+          "source_id": "web-90a99d99f422e96c",
+          "citation": 5,
+          "citation_marker": "【W6】",
+          "display_url": "https://www.ahchanye.com/wp-content/uploads/2026/11/2026%E5%B9%B4%E5%BA%A6%E7%9C%81%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E5%9F%BA%E9%87%91%E5%8F%97%E7%90%86%E9%A1%B9%E7%9B%AE%E6%B8%85%E5%8D%95.pdf",
+          "level": "third_party",
+          "domain": "www.ahchanye.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "ex_len": 145,
+          "excerpt_truncated": false,
+          "excerpt": "| 509 | 青年项目（A 类）（原 杰青项目） | 高帧率结构光照明超分辨显微主动成像理论与仪器智能体 | 中国科学技术 大学 | 陈怀安 |\n| 518 | 青年项目（A 类）（原杰青项目） | 复杂动态环境下无源物联网的高效互联与自适应协同机制 | 中国科学技术大学 | 曹晨红 |"
+        },
+        {
+          "title": "关于2024年度合肥市自然科学基金项目立项有关工作的通知 - 斯百德项目申报",
+          "source_id": "web-3812bc2f8294e1a6",
+          "citation": 6,
+          "citation_marker": "【W8】",
+          "display_url": "https://www.ichuanghui.org/7910.html",
+          "level": "third_party",
+          "domain": "www.ichuanghui.org",
+          "excerpt_kind": "web_page",
+          "published_at": null,
+          "fetched_at": "2026-12-02T14:38:27.349126+00:00",
+          "ex_len": 6152,
+          "excerpt_truncated": false,
+          "excerpt": "关于2024年度合肥市自然科学基金项目立项有关工作的通知 - 斯百德项目申报                                        \n\n关闭菜单\n\n[首页](<https://www.ichuanghui.org/>) [知识库](<https://www.ichuanghui.org/zsk>) 关于2024年度合肥市自然科学基金项目立项有关工作的通知\n\n各项目依托单位、项目负责人：\n\n根据《合肥市自然科学基金管理办法》《关于开展2024年度市自然科学基金申报工作的通知》要求,经单位申报、专家评审、公示公告、会议研究等程序，2024年度合肥市自然科学基金项目立项52项，详见附件。\n\n请各单位通知项目负责人严格按照《合肥市自然科学基金项目申报书》有关内容填写《合肥市自然科学基金项目任务书》，审核盖章后，于2025年1月6日前将任务书纸质版（一式3份）寄送至市科技局政策法规与创新体系建设处。\n\n联系人：李锋 张彬 联系电话：63538656\n\n地址：东流路100号市政务中心B座6楼612室\n\n附件1.2024年度合肥市自然科学基金项目立项名单\n\n[附件2.合肥市自然科学基金项目任务书](<https://www.ichuanghui.org/wp-content/uploads/2024/12/%E9%99%84%E4%BB%B62.%E5%90%88%E8%82%A5%E5%B8%82%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E5%9F%BA%E9%87%91%E9%A1%B9%E7%9B%AE%E4%BB%BB%E5%8A%A1%E4%B9%A6.doc>)\n\n附件3.关于印发合肥市自然科学基金项目经费使用负面清单的通知\n\n2024年12月23日\n\n附件1\n\n|     |     |     |     |     |     |\n| --- | --- | --- | --- | --- | --- |\n| **2024年度合肥市自然科学基金项目立项名单** |\n| 序号  | 编号  | 项目名称 | 依托单位 | 负责人 | 支持金额（万元） |\n| 1   | HZR2401 | 血液压力光纤传感器件研发 | 安徽大学 | 胡志家 | 20  |\n| 2   | HZR2402 | 面向城市智能交通多目标优化的数字孪生管控系统研究 | 安徽大学 | 杨博  | 20  |\n| 3   | HZR2403 | 城市桥梁/建筑变形监测的毫米波雷达关键技术研究 | 合肥工业大学 | 殷文斐 | 20  |\n| 4   | HZR2404 | 基于Time Lens的高速动态场景实时测量技术 | 安徽大学 | 陈向成 | 20  |\n| 5   | HZR2405 | 高性能高安全水系金属空气电池表界面调控及应用研究 | 安徽大学 | 吴明在 | 20  |\n| 6   | HZR2406 | 面向轨道交通精准定位的国产高端信标装备研制 | 中国科学技术大学 | 曹晨红 | 20  |\n| 7   | HZR2407 | 氢氨零碳融合替代燃料在内燃机上的应用 | 合肥工业大学 | 庄远  | 20  |\n| 8   | HZR2408 | 光接入用100G PON核心硅基光电子调制及探测器芯片研制 | 安徽大学 | 王俊  | 20  |\n| 9   | HZR2409 | 高可靠一体化低压大电流永磁伺服同步电机系统研发 | 安徽大学 | 李伟  | 20  |\n| 10  | HZR2410 | 面向移动众包平台的多目标隐私保护关键技术研究 | 安徽大学 | 张顺  | 10  |\n| 11  | HZR2411 | 基于视觉-知识大模型的害虫识别算法研究及边缘计算终端研制 | 安徽大学 | 鲍文霞 | 20  |\n| 12  | HZR2412 | 一种热响应灭火微胶囊及贴片研发 | 中国科学技术大学先进技术研究院 | 黄芳胜 | 20  |\n| 13  | HZR2413 | 面向规模化肉牛养殖的标识传感信息融合与数智化示范应用 | 安徽农业大学 | 时国龙 | 20  |\n| 14  | HZR2414 | 工厂化生猪养殖高通量疫苗接种机器人关键技术研究 | 中国科学院合肥物质科学研究院 | 曹平国 | 20  |\n| 15  | HZR2415 | 果蔬磁场保鲜技术及产业化 | 中国科学院合肥物质科学研究院 | 高会议 | 20  |\n| 16  | HZR2416 | 面向无人机群等多电磁目标超分辨探测技术研究 | 安徽大学 | 邓学松 | 20  |\n| 17  | HZR2417 | 基于多模态大模型的工业园区无人机智能感知与预警技术研究及应用 | 中科合肥技术创新工程院 | 张洁  | 20  |\n| 18  | HZR2418 | 基于多功能驱动膝踝康复矫形器设计与控制方法研究 | 合肥工业大学 | 陈兵  | 20  |\n| 19  | HZR2419 | 成盐反应分节式连续流反应器内气-液-固多维耦合流场特征及放大规律研究 | 安徽建筑大学 | 吕科锋 | 20  |\n| 20  | HZR2420 | 基于柔性传感阵列的胎心胎动监护关键技术研发 | 中国科学院合肥物质科学研究院 | 马婷婷 | 20  |\n| 21  | HZR2421 | 基于多感知信息融合的设备运行状态无损探测关键技术研究 | 合肥大学 | 陈圣兵 | 20  |\n| 22  | HZR2422 | 高纯度Ⅲ型胶原蛋白的生物合成及应用研究 | 安徽大学 | 洪靖君 | 20  |\n| 23  | HZR2423 | 基于图-高光谱超分的稻种综合品质检测与智能分选系统 | 安徽工业技术创新研究院 | 郑守国 | 20  |\n| 24  | HZR2424 | 阴道拭子HPV抗原快速诊断试剂盒 | 合肥综合性国家科学中心大健康研究院 | 金腾川 | 20  |\n| 25  | HZR2425 | 高性能、高稳定性的金属氧化物光阳极研发及产业化制氢应用 | 安徽建筑大学 | 王秀芳 | 20  |\n| 26  | HZR2426 | 可气管内表面麻醉加压面罩和多功能气管导管包的开发及其在全麻诱导期的应用 | 合肥市第一人民医院 | 余骏马 | 20  |\n| 27  | HZR2427 | 合成生物蛋白在兽用抗菌药减量化中的产业化应用研究 | 安徽农业大学 | 涂健  | 20  |\n| 28  | HZR2428 | 功效型生物技术美容护肤创新产品的开发和应用 | 中国科学技术大学先进技术研究院 | 邬婧  | 20  |\n| 29  | HZR2429 | 富含奇数脂肪酸的功能油脂产品开发及其在辅助治疗食管鳞癌放疗中的应用 | 合肥市第一人民医院 | 汪毅  | 20  |\n| 30  | HZR2430 | 气态氢泄漏光谱传感器研发 | 中国科学院合肥物质科学研究院 | 夏滑  | 20  |\n| 31  | HZR2431 | 基于标准化患者模型的智能模拟诊疗系统研究与应用示范 | 中国科学技术大学 | 於俊  | 20  |\n| 32  | HZR2432 | 激光熔覆铜基复合材料研发及其动态力学性能调控 | 安徽建筑大学 | 刘涛  | 20  |\n| 33  | HZR2433 | 大刍草抗虫基因的挖掘及其在玉米种质创制中的应用 | 安徽省农业科学院 | 李廷春 | 20  |\n| 34  | HZR2434 | 锂离子电池固态电解质的超快烧结工艺开发 | 合肥综合性国家科学中心能源研究院（安徽省能源实验室） | 毕文团 | 10  |\n| 35  | HZR2435 | 基于聚酰亚胺气体分离薄膜的分子设计与可控合成 | 中国科学技术大学 | 汪峰  | 10  |\n| 36  | HZR2436 | 冬虫夏草菌（中华被毛孢）与其寄主及环境相互作用机制和高效人工环境拟生态培育冬虫夏草产品的开发研究 | 安徽中医药大学 | 吴大强 | 20  |\n| 37  | HZR2437 | 音叉晶振晶圆缺陷自动检测设备研发 | 中国科学院合肥物质科学研究院 | 王耀雄 | 20  |\n| 38  | HZR2438 | 火力发电厂CEMS碳排放监测数据挖掘技术研究及平台开发 | 中国科学技术大学先进技术研究院 | 吕文君 | 20  |\n| 39  | HZR2439 | 应用于光刻机物镜微位移调整的高性能压电马达研究与开发 | 合肥工业大学 | 潘巧生 | 20  |\n| 40  | HZR2440 | 燃料电池汽车热-电多域耦合能量转换模型研究及应用 | 合肥工业大学 | 朱仲文 | 20  |\n| 41  | HZR2441 | 合肥市流脑基础免疫策略转换对流脑防控效果影响的研究 | 合肥市疾病预防控制中心 | 靳玉惠 | 10  |\n| 42  | HZR2442 | 适用于盆底手术后复发的子宫托 | 中国科学技术大学附属第一医院 | 彭程  | 20  |\n| 43  | HZR2443 | 米线食品现代化加工关键技术研究 | 合肥大学 | 王储炎 | 20  |\n| 44  | HZR2444 | 滑膜成纤维细胞脂肪酸代谢介导TLC4驱动B细胞增殖与分化促进骨关节炎进展 | 合肥市第一人民医院 | 宁仁德 | 10  |\n| 45  | HZR2445 | 基于EPIC-1标记的前列腺癌病理诊断的新方法 | 合肥市第二人民医院 | 魏灿  | 10  |\n| 46  | HZR2446 | 脊柱矫正系统研发 | 中国科学技术大学附属第一医院 | 穆景颂 | 20  |\n| 47  | HZR2447 | 面向公共视频监控的基于时空交互关系网络的群体行为识别方法研究 | 合肥大学 | 年福东 | 20  |\n| 48  | HZR2448 | 抗耗竭CAR-T细胞临床转化研究 | 中国科学技术大学附属第一医院 | 薛磊  | 20  |\n| 49  | HZR2449 | 低转育起点温度粳型水稻两系不育系的设计育种技术 | 安徽农业大学 | 赵良侠 | 20  |\n| 50  | HZR2450 | 超薄大尺寸玻璃导光板的超快激光高效制备及装备研制 | 中国科学技术大学 | 李家文 | 20  |\n| 51  | HZR2451 | 基于因果小样本学习的工业车辆可信远程诊断系统研发 | 合肥工业大学智能制造技术研究院 | 徐娟  | 20  |\n| 52  | HZR2452 | 阻燃高耐磨低滚动阻力轮胎橡胶复合体系设计及应用 | 安徽大学 | 杨斌  | 20  |\n\n附件3\n\n**关于印发合肥市自然科学基金项目经费使用负面清单的通知**\n\n各有关单位:\n\n为进一步加强和规范合肥市自然科学基金项目经费管理,针对经费使用中有可能出现的违反中央八项规定精神、违背科学共同体公认道德以及套取、挪用等违法违规行为,结合我市实际,制定合肥市自然科学基金项目经费使用负面清单,明确如下:\n\n一、不得列支基建费。\n\n二、不得编造虚假合同,以测试费、合作费等名义违规将项目经费转拨至利益相关单位或个人，不得虚报冒领项目绩效、劳务费和专家咨询费，专家咨询费不得支付给参与项目研究及管理相关的工作人员。\n\n三、不得通过虚构测试化验内容、提高测试化验支出标准等方式违规开支测试化验加工费。\n\n四、不得报销没有真实经济业务发生、从其他渠道获取的发票。如无明细清单的大额书费、打印费、办公用品费，大量连号出租车车票，发票内容和开票单位经营范围不符的发票等。\n\n五、不得虚构会议、培训，列支、转移项目经费。\n\n六、不得列支与项目无关的差旅费，如用项目经费开支因私出国或旅游等。\n\n七、不得用项目经费购买购物卡、礼品和各类有价消费券等；不得用项目经费开支娱乐场所消费费用、旅游费用，用于支付各种罚款、赔偿款、违约金、滞纳金、捐款、赞助、投资等支出。\n\n八、不得支出与项目无关的设备、材料、办公用品、个人用品、家庭消费等，如与项目无关的交通用车、服装、生活用品、健身、医疗、培训等。\n\n九、不得将同一笔业务进行拆分审批或财务报销，以规避审查监督。\n\n十、不得随意调账变动支出、随意修改记账凭证。\n\n对结题的合肥市自然科学基金项目，将按一定比例抽查，惩戒严重失信行为。\n\n本通知自发布之日起实施。\n\n合肥市科技局\n\n合肥市财政局\n\n2021年12月24日\n\n### 相关推荐\n\n-   ### [重点关注！2026十二月安徽省可申报项目精选汇总](<https://www.ichuanghui.org/11671.html>)\n    \n-   ### [关于组织申报重点新材料研发及应用国家科技重大专项2026年度第三批和2027年度第一批项目（非密类）的通知](<https://www.ichuanghui.org/11619.html>)\n    \n-   ### [关于征询社会公众对《安徽省科技厅科技赋能社会民生项目管理办法（征求意见稿）》意见的公告](<https://www.ichuanghui.org/11613.html>)\n    \n-   ### [合肥产业政策综合服务平台怎么用？企业查政策要看哪些入口](<https://www.ichuanghui.org/11262.html>)\n    \n-   ### [重点关注！2026七月安徽省可申报项目精选汇总](<https://www.ichuanghui.org/11258.html>)\n    \n-   ### [安徽惠企政策网上超市怎么用？企业找政策要看哪些信息](<https://www.ichuanghui.org/11239.html>)\n    \n-   ### [重点关注！2026六月安徽省可申报项目精选汇总](<https://www.ichuanghui.org/11148.html>)\n    \n-   ### [2026五月安徽省可申报项目精选汇总](<https://www.ichuanghui.org/10980.html>)\n    \n-   ### [2026专精特新小巨人新旧认定标准对比](<https://www.ichuanghui.org/10941.html>)\n    \n-   ### [2026年安徽省高企认定条件自查指南](<https://www.ichuanghui.org/10939.html>)\n    \n\n联系我们\n\n### 联系我们\n\n**0551-62586667**\n\n关注微信\n\n微信扫一扫关注我们\n\n### 微信扫一扫关注我们\n\n[返回顶部](<https://www.ichuanghui.org/7910.html#top>)"
+        }
+      ],
+      "unmapped_tool_markers": [],
+      "unmapped_numeric_citations": [],
+      "diagnostics": {
+        "tools": [
+          {
+            "tool": "query_faculty_and_org",
+            "outcome": "ok",
+            "scope": "public"
+          },
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "query_faculty_and_org",
+            "elapsed_ms": 57.81
+          },
+          {
+            "tool": "search_web",
+            "elapsed_ms": 11292.23
+          }
+        ],
+        "tool_rounds": 2,
+        "phase_timings_ms": {
+          "local_qa": 23292.0
+        },
+        "total_ms": 23703.34,
+        "cache_kind": null,
+        "generation_degraded": false,
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "source_count": 6
+      },
+      "identity": "authenticated demo",
+      "case": "4",
+      "conversation_group": "faculty"
+    },
+    {
+      "requested_mode": "auto",
+      "effective_mode": "auto",
+      "conversation_continued": false,
+      "question": "今天合肥天气怎么样",
+      "wall_ms": 15924,
+      "terminal": "answer.completed",
+      "run_id": "b-U_aIJrp54Ee1hjWGJkcKPg",
+      "deltas_after_reset": 205,
+      "delta_chars": 335,
+      "resets": 1,
+      "delta_sha256": "ba3bbd6b8a9ea06796693cc3e6af87f9b9c372dc373c946e359f2af4d86db2f2",
+      "truncated": false,
+      "limitations": [
+        "引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。"
+      ],
+      "public_continuation_available": false,
+      "error": null,
+      "continuation_trace": {
+        "continuation": false,
+        "carry": [],
+        "previous_tail_sha256": null,
+        "previous_length": 0
+      },
+      "history_roles": [],
+      "history_user_questions": [],
+      "model_rounds": [
+        {
+          "round": 1,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 1037,
+          "finish_reason": "tool_calls",
+          "max_tokens_override": null,
+          "model_message_chars": 3610,
+          "stream_finish": "tool_calls",
+          "usage": {
+            "input_tokens": 5756,
+            "output_tokens": 48,
+            "total_tokens": 5804,
+            "input_token_details": {
+              "cache_read": 5504
+            },
+            "output_token_details": {}
+          },
+          "last_chunk_position": "last",
+          "stream_chunks": 21,
+          "received_prior_tail": false,
+          "prior_urls_in_model": 0,
+          "tools": [
+            {
+              "name": "search_web",
+              "args": {
+                "query": "合肥今天天气 2026年12月2日"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "force_web": false,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 3299,
+          "finish_reason": "stop",
+          "max_tokens_override": null,
+          "model_message_chars": 46524,
+          "stream_finish": "stop",
+          "usage": {
+            "input_tokens": 26716,
+            "output_tokens": 221,
+            "total_tokens": 26937,
+            "input_token_details": {
+              "cache_read": 5760
+            },
+            "output_token_details": {}
+          },
+          "last_chunk_position": "last",
+          "stream_chunks": 224,
+          "received_prior_tail": false,
+          "prior_urls_in_model": 0,
+          "tools": []
+        }
+      ],
+      "web": [
+        {
+          "query": "合肥今天天气 2026年12月2日",
+          "elapsed_ms": 11416,
+          "limitations": [
+            "引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。"
+          ],
+          "outcome": "ok",
+          "sources": [
+            {
+              "title": "直冲30℃！中雨大雨、雨夹雪，将抵安徽",
+              "source_id": "web-b1d4d00873a685f9",
+              "citation": 1,
+              "display_url": "https://m.gmw.cn/2026-12/01/content_1304590919.htm",
+              "level": "reliable_independent",
+              "domain": "m.gmw.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-02T14:38:40.790495+00:00",
+              "ex_len": 4652,
+              "excerpt_truncated": false,
+              "excerpt": "直冲30℃！中雨大雨、雨夹雪，将抵安徽  \n\n  \n\n \n\n# 全部导航\n\n-   [时政](<https://politics.gmw.cn/>)\n-   [国内](<https://m.gmw.cn/node_13000028.htm>)\n-   [国际](<https://m.gmw.cn/node_103355.htm>)\n-   [财经](<https://m.gmw.cn/node_42675.htm>)\n-   [社会](<https://m.gmw.cn/node_13000026.htm>)\n-   [娱乐](<https://m.gmw.cn/node_13000032.htm>)\n-   [天气](<https://m.gmw.cn/node_13000024.htm>)\n-   [交通](<https://m.gmw.cn/node_13000023.htm>)\n-   [体育](<https://m.gmw.cn/node_13000022.htm>)\n-   [军事](<https://m.gmw.cn/node_13000021.htm>)\n-   [教育](<https://m.gmw.cn/node_13000018.htm>)\n-   [科普](<https://m.gmw.cn/node_75590.htm>)\n-   [文化](<https://m.gmw.cn/node_13000017.htm>)\n-   [健康](<https://m.gmw.cn/node_103343.htm>)\n-   [评论](<https://m.gmw.cn/node_103357.htm>)\n-   [ENGLISH](<https://en.gmw.cn/>)\n\n# 直冲30℃！中雨大雨、雨夹雪，将抵安徽\n\n2026-12-01 09:20来源： [合肥日报](<http://mp.weixin.qq.com/s?__biz=MjM5OTQ2NDE3Ng==&mid=2649716888&idx=1&sn=a5de2f4c2261f3157f2fa3d73dddefd4&chksm=be3fc6e165c8156f710f5ae9e3649042758632090ec37b66948cfeb98f7cd2bd675b3e7dadab&scene=0&xtrack=1#rd>)\n\n调查问题加载中，请稍候。  \n若长时间无响应，请刷新本页面\n\n　　本周我国大部气温“高调”开场\n\n　　从北到南多地气温陆续破纪录\n\n　　不少地方周末还将冲击\n\n　　当地12月最高气温纪录\n\n　　据合肥气象最新预报\n\n　　未来几天\n\n　　合肥气温回升明显\n\n　　5日最高气温26℃左右\n\n　　有望刷新12月的最高气温纪录\n\n　　（合肥站，2023年，24℃）\n\n　　但是！注意了！\n\n　　秋冬季的暖热并不会持久\n\n　　大幅偏暖之后往往有强降温\n\n　　本周末前后\n\n　　一股较强冷空气来袭\n\n　　受冷空气影响\n\n　　6日起合肥气温将有明显下降\n\n直冲30℃！中雨大雨、雨夹雪，将抵安徽\n\n　　据安徽省气象台最新预报\n\n　　受冷空气影响\n\n　　12月5日夜里起\n\n　　安徽平均气温将下降10℃左右\n\n　　局部超过12℃\n\n　　4日起我省多降水过程\n\n　　9日大别山区或迎雨夹雪\n\n　　全省具体预报\n\n　　降水预报：12月3日前我省北部以晴到多云天气为主，南部晴天转多云，其中2日有小雨。4日起我省多降水过程，其中5日沿淮淮河以北部分地区有大雨，6日淮河以南部分地区有大雨，9日大别山区部分地区有雨或雨夹雪。\n\n　　气温预报：11月30日-12月5日白天全省大部分地区最高气温超过20℃；其中5日淮河以北南部22～25℃，淮河以南26～28℃，局部29～30℃。5日夜里起将有冷空气自北向南影响我省，全省平均气温将下降10℃左右，局部超过12℃。8-9日早晨最低气温：淮河以北0℃左右，沿淮淮河以南3～6℃，同时偏北风力增大至3～4级，阵风7级左右。\n\n直冲30℃！中雨大雨、雨夹雪，将抵安徽\n\n直冲30℃！中雨大雨、雨夹雪，将抵安徽\n\n　　12月1-2日全省降水量预报\n\n　　全省逐日预报：\n\n　　12月1日（周二）：淮河以北晴天；淮河以南晴天转多云，大别山区南部和沿江江南西部有小雨。\n\n　　2日（周三）：淮河以北晴天转多云；淮河以南多云到阴天大部分地区有小雨，其中江南西部局部地区中雨。\n\n　　3日（周四）：全省多云到阴天，大别山区局部有小雨。\n\n　　4日（周五）：淮河以北阴天有小到中雨，局部大雨；江淮之间多云到阴天，大部分地区有小雨；江南多云。\n\n　　5日（周六）：江北阴天，沿淮淮河以北和大别山区有小到中雨，部分地区大雨，其他地区有小雨；江南多云。\n\n　　6日（周日）：全省阴天有小雨，淮河以南大部分地区中雨，部分地区大雨。\n\n　　7日（周一）：全省阴天，淮河以南大部分地区有小雨，部分地区中雨。\n\n　　8日（周二）：全省阴天，淮河以南大部分地区有小雨，局部中雨。\n\n　　9日（周三）：全省阴天，淮河以南大部分地区有小雨，局部中雨，其中大别山区有雨或雨夹雪。\n\n　　城市天气预报：\n\n直冲30℃！中雨大雨、雨夹雪，将抵安徽\n\n　　大回暖后又要大降温\n\n　　冷暖转换明显\n\n　　大家要关注临近预报信息\n\n　　根据天气变化适时调整着装\n\n　　谨防感冒\n\n　　（综合中国天气、合肥气象、安徽气象）\n\n\\[责任编辑: \\]\n\n阅读剩余全文（）\n\n \n\n \n\n  \n\n \n\n为你推荐\n\n[神舟二十三号：凌月归来](<https://m.gmw.cn/2026-12/01/content_39133607.htm>)\n\n这是11月30日凌晨拍摄的神舟二十三号载人飞船返回舱在归途中凌月时的壮观景色。11月30日5时21分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆，现场医监医保人员确认航天员张志远、黎家盈、穆罕默德·齐尚·阿里身体状态良好，神舟二十三号载人飞行任务取得圆满成功，首次中外航天员联合飞行顺利完成。\n\n01日\n\n[联合国教科文组织非遗大会首次在中国举办](<https://m.gmw.cn/2026-12/01/content_39133606.htm>)\n\n联合国教科文组织保护非物质文化遗产政府间委员会第21届常会11月30日在福建厦门开幕。\n\n01日\n\n[渝赤叙高速塘湾大桥顺利贯通](<https://m.gmw.cn/2026-12/01/content_39133605.htm>)\n\n项目通车后将打通重庆通往贵州赤水、四川叙永等地的高速通道，提升西部陆海新通道中线通道运输能力。\n\n01日\n\n[神舟二十三号载人飞船返回舱成功着陆 首次中外航天员联合飞行顺利完成](<https://m.gmw.cn/2026-11/30/content_39128651.htm>)\n\n11月30日5时21分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆，现场医监医保人员确认航天员张志远、黎家盈、穆罕默德·齐尚·阿里身体状态良好，神舟二十三号载人飞行任务取得圆满成功，首次中外航天员联合飞行顺利完成。\n\n30日\n\n[2027年度“国考”开考](<https://m.gmw.cn/2026-11/30/content_39128622.htm>)\n\n11月29日，中央机关及其直属机构2027年度考试录用公务员公共科目笔试在全国各考区举行。\n\n30日\n\n[北京再添一处滨水慢行空间](<https://m.gmw.cn/2026-11/30/content_39128621.htm>)\n\n近日，北京市朝阳区二道沟河（青年路至金台路段）沿线周边环境整治提升工程完工，3.7公里滨水慢行空间焕新亮相，正式对市民开放。近日，北京市朝阳区二道沟河（青年路至金台路段）沿线周边环境整治提升工程完工，3.7公里滨水慢行空间焕新亮相，正式对市民开放。\n\n30日\n\n[海太长江隧道首线成功穿越长江](<https://m.gmw.cn/2026-11/27/content_39125163.htm>)\n\n海太长江隧道工程由中国铁建铁四院设计、中铁十四局参建，全长39.07公里，北接南通海门、南连苏州太仓，采用双向六车道高速公路标准建设，设计时速100公里。海太长江隧道工程由中国铁建铁四院设计、中铁十四局参建，全长39.07公里，北接南通海门、南连苏州太仓，采用双向六车道高速公路标准建设，设计时速100公里。\n\n27日\n\n[雄安卫星AIT中心正式投入运行](<https://m.gmw.cn/2026-11/27/content_39125231.htm>)\n\n近日，雄安卫星AIT（总装、集成与测试）中心正式投入运行。近日，雄安卫星AIT（总装、集成与测试）中心正式投入运行。近日，雄安卫星AIT（总装、集成与测试）中心正式投入运行。\n\n27日\n\n[长春小学生滑雪体育课开课](<https://m.gmw.cn/2026-11/27/content_39125134.htm>)\n\n近日，吉林省长春市2026年城区六年级小学生滑雪体育课正式开课，将有四万余名学生陆续分批参与。近日，吉林省长春市2026年城区六年级小学生滑雪体育课正式开课，将有四万余名学生陆续分批参与。\n\n27日\n\n[巴基斯坦各界热议中巴航天员携手赴“天宫”](<https://m.gmw.cn/2026-11/26/content_39122363.htm>)\n\n题：“我们为同胞进入中国空间站而自豪”——巴基斯坦各界热议中巴航天员携手赴“天宫”新华社发（艾哈迈德·卡迈勒摄）　　从协议签署到首位巴基斯坦航天员进入太空，用时不到两年，这让巴基斯坦太空与高层大气研究委员会的科研人员深感振奋。\n\n26日\n\n载入更多资讯\n\n \n\n     \n\n-   [\n    \n    开心\n    \n    ](<https://m.gmw.cn/2026-12/01/content_1304590919.htm>)\n    \n-   [\n    \n    难过\n    \n    ](<https://m.gmw.cn/2026-12/01/content_1304590919.htm>)\n    \n-   [\n    \n    点赞\n    \n    ](<https://m.gmw.cn/2026-12/01/content_1304590919.htm>)\n    \n-   [\n    \n    飘过\n    \n    ](<https://m.gmw.cn/2026-12/01/content_1304590919.htm>)\n    \n\n[返回](<https://m.gmw.cn/2026-12/01/content_1304590919.htm>)\n\n \n\n \n\n[返回](<https://m.gmw.cn/2026-12/01/content_1304590919.htm>)\n\n点击右上角微信好友\n\n朋友圈\n\n点击浏览器下方“”分享微信好友Safari浏览器请点击“”按钮\n\n点击右上角QQ\n\n点击浏览器下方“”分享QQ好友Safari浏览器请点击“”按钮"
+            },
+            {
+              "title": "合肥天气预报,合肥7天天气预报,合肥15天天气预报,合肥天气查询",
+              "source_id": "web-d4ab0eeeeba6503e",
+              "citation": 2,
+              "display_url": "https://www.weather.com.cn/weather/101220101.shtml",
+              "level": "third_party",
+              "domain": "www.weather.com.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-02T14:38:39.914095+00:00",
+              "ex_len": 9997,
+              "excerpt_truncated": true,
+              "excerpt": "合肥天气预报,合肥7天天气预报,合肥15天天气预报,合肥天气查询          \n\n[首页](<http://www.weather.com.cn/>) [预报](<http://www.weather.com.cn/forecast/>) [预警](<http://www.weather.com.cn/alarm/>) [雷达](<http://www.weather.com.cn/radar/index2021.shtml>) [云图](<http://www.weather.com.cn/satellite/>) [天气地图](<http://www.weather.com.cn/radar/>) [专业产品](<http://products.weather.com.cn/yb.html?page=YB&type=YB_TQQS_3D>) [资讯](<http://news.weather.com.cn/>) [视频](<http://www.weather.com.cn/video/>) [节气](<http://www.weather.com.cn/life/>)\n\n更多\n\n[台风路径](<http://typhoon.weather.com.cn/>) [空间天气](<http://www.weather.com.cn/space/>) [图片](<http://p.weather.com.cn/>) [专题](<http://www.weather.com.cn/zt/>) [环境](<http://www.weather.com.cn/air/>) [旅游](<http://www.weather.com.cn/trip/>) [碳中和](<http://www.weather.com.cn/climate/>) [气象科普](<http://www.weather.com.cn/science/>) [一带一路](<http://www.weather.com.cn/beltroad/>) [产创平台](<http://www.weatherdt.com/>)\n\n国内 本地 国际\n\n热门城市\n\n[北京](<http://www.weather.com.cn/weather1d/101010100.shtml#search>) [上海](<http://www.weather.com.cn/weather1d/101020100.shtml#search>) [深圳](<http://www.weather.com.cn/weather1d/101280601.shtml#search>) [杭州](<http://www.weather.com.cn/weather1d/101210101.shtml#search>) [南京](<http://www.weather.com.cn/weather1d/101190101.shtml#search>) [天津](<http://www.weather.com.cn/weather1d/101030100.shtml#search>) [成都](<http://www.weather.com.cn/weather1d/101270101.shtml#search>) [重庆](<http://www.weather.com.cn/weather1d/101040100.shtml#search>) [西安](<http://www.weather.com.cn/weather1d/101110101.shtml#search>) [广州](<http://www.weather.com.cn/weather1d/101280101.shtml#search>) [青岛](<http://www.weather.com.cn/weather1d/101120201.shtml#search>) [武汉](<http://www.weather.com.cn/weather1d/101200101.shtml#search>)\n\n热门景点\n\n[故宫](<http://www.weather.com.cn/weather1d/10101010018A.shtml#search>) [阳朔漓江](<http://www.weather.com.cn/weather1d/10130051008A.shtml#search>) [龙门石窟](<http://www.weather.com.cn/weather1d/10118090107A.shtml#search>) [野三坡](<http://www.weather.com.cn/weather1d/10109022201A.shtml#search>) [颐和园](<http://www.weather.com.cn/weather1d/10101020015A.shtml#search>) [九寨沟](<http://www.weather.com.cn/weather1d/10127190601A.shtml#search>) [东方明珠](<http://www.weather.com.cn/weather1d/10102010007A.shtml#search>) [凤凰古城](<http://www.weather.com.cn/weather1d/10125150503A.shtml#search>) [秦始皇陵](<http://www.weather.com.cn/weather1d/10111010119A.shtml#search>) [桃花源](<http://www.weather.com.cn/weather1d/10125060301A.shtml#search>)\n\n选择省市\n\n<<返回 全国\n\n河北下辖区域\n\n周边城市\n\n周边景点\n\n本地乡镇\n\n热门城市\n\n[曼谷](<http://www.weather.com.cn/weather1d/106010100.shtml#search>) [东京](<http://www.weather.com.cn/weather1d/103010100.shtml#search>) [首尔](<http://www.weather.com.cn/weather1d/102010100.shtml#search>) [吉隆坡](<http://www.weather.com.cn/weather1d/105010100.shtml#search>) [新加坡](<http://www.weather.com.cn/weather1d/104010100.shtml#search>) [巴黎](<http://www.weather.com.cn/weather1d/202010100.shtml#search>) [罗马](<http://www.weather.com.cn/weather1d/401169100.shtml#search>) [伦敦](<http://www.weather.com.cn/weather1d/201010100.shtml#search>) [雅典](<http://www.weather.com.cn/weather1d/218010100.shtml#search>) [柏林](<http://www.weather.com.cn/weather1d/203010101.shtml#search>) [纽约](<http://www.weather.com.cn/weather1d/401110101.shtml#search>) [温哥华](<http://www.weather.com.cn/weather1d/404430100.shtml#search>) [墨西哥城](<http://www.weather.com.cn/weather1d/411010100.shtml#search>) [哈瓦那](<http://www.weath\n…\n    \n\n-   极易发 _感冒指数_\n    \n    强降温，湿度较大，极易感冒。\n    \n-   较不宜 _运动指数_\n    \n    有降水，推荐您在室内进行休闲运动。\n    \n-   不易发 _过敏指数_\n    \n    除特殊体质，无需担心过敏问题。\n    \n-   较舒适 _穿衣指数_\n    \n    建议穿薄外套或牛仔裤等服装。\n    \n-   不宜 _洗车指数_\n    \n    有雨，雨水和泥水会弄脏爱车。\n    \n-   最弱 _紫外线指数_\n    \n    辐射弱，涂擦SPF8-12防晒护肤品。\n    \n\n# [天气资讯](<http://news.weather.com.cn/>)\n\n[大雾黄色预警：江苏安徽湖北湖南重庆等部分地区有浓雾或强浓雾](<http://news.weather.com.cn/2026/12/4881841.shtml>) 中国天气网 2026-12-02 18:01\n\n[4日至8日我国中东部将出现大范围雨雪天气](<http://news.weather.com.cn/2026/12/4881827.shtml>) 中国天气网 2026-12-02 17:15\n\n[明天山东多地降温显著并伴有大风 后天大部迎降雨局地有大雨](<http://news.weather.com.cn/2026/12/4881765.shtml>) 中国天气网 2026-12-02 16:17\n\n[广西未来三天阴雨频繁 明起五天气温渐升桂南7日前后热意现](<http://news.weather.com.cn/2026/12/4881703.shtml>) 中国天气网 2026-12-02 15:45\n\n[今天江西大部迎降雨降温 明起气温再度走高南昌周日或升至30℃](<http://news.weather.com.cn/2026/12/4881114.shtml>) 中国天气网 2026-12-02 11:23\n\n# 周边地区 _|_ 周边景点 _2026-12-02 18:00更新_\n\n-   [马鞍山\n    \n    _/_\n    \n    _13/19°C_](<http://www.weather.com.cn/weather1d/101220501.shtml#around2>)\n-   [阜阳\n    \n    _/_\n    \n    _9/16°C_](<http://www.weather.com.cn/weather1d/101220801.shtml#around2>)\n-   [长丰\n    \n    _/_\n    \n    _9/19°C_](<http://www.weather.com.cn/weather1d/101220102.shtml#around2>)\n-   [铜陵\n    \n    _/_\n    \n    _12/19°C_](<http://www.weather.com.cn/weather1d/101221301.shtml#around2>)\n-   [蚌埠\n    \n    _/_\n    \n    _9/17°C_](<http://www.weather.com.cn/weather1d/101220201.shtml#around2>)\n-   [宣城\n    \n    _/_\n    \n    _12/21°C_](<http://www.weather.com.cn/weather1d/101221401.shtml#around2>)\n-   [芜湖\n    \n    _/_\n    \n    _13/20°C_](<http://www.weather.com.cn/weather1d/101220301.shtml#around2>)\n-   [肥西\n    \n    _/_\n    \n    _11/19°C_](<http://www.weather.com.cn/weather1d/101220104.shtml#around2>)\n-   [六安\n    \n    _/_\n    \n…\n\n# [重大天气事件](<http://www.weather.com.cn/index/jqzdtqsj/index.shtml>)\n\n-   [\n    \n    12月2日\n    \n    北方气温波动南方暖热持续 后天起中东部大范围雨雪来袭\n    \n    ## 北方气温波动南方暖热持续 后天起中东部大范围雨雪来袭\n    \n    受冷空气影响，北方气温多波动，而南方暖热持续，多地可能打破或追平12月最高气温纪录。后天起，中东部大范围雨雪天气过程上线。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/12/4880783.shtml>)\n-   [\n    \n    12月1日\n    \n    南方降雨有所增多气温持续偏高 弱冷空气将影响北方\n    \n    ## 南方降雨有所增多气温持续偏高 弱冷空气将影响北方\n    \n    今天（12月1日）起，南方降雨有所增多。冷空气实力较弱，主要会给北方地区带来降温和大风天气，南方大部将持续偏暖，江南等地本周末或开启夏日体验。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/12/4879726.shtml>)\n-   [\n    \n    11月30日\n    \n    全国大部天气晴朗干燥 南方多地将挑战12月最暖纪录\n    \n    ## 全国大部天气晴朗干燥 南方多地将挑战12月最暖纪录\n    \n    今天（11月30日），全国大部晴朗天气居多，空气干燥。未来一周冷空气实力不强，南方暖热突出，12月初不少地方最高气温将突破或挑战历史同期极值。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4878364.shtml>)\n-   [\n    \n    11月29日\n    \n    我国大部持续偏暖江南多地或暖到破纪录 新疆北部仍多降雪\n    \n    ## 我国大部持续偏暖江南多地或暖到破纪录 新疆北部仍多降雪\n    \n    冷空气频繁来袭，但总体不改我国大部偏暖格局，12月1日前后，江南多地最高气温或冲上25℃。未来三天，新疆北部多降雪天气，公众外出需谨防道路湿滑。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4877777.shtml>)\n-   [\n    \n    11月28日\n    \n    中东部晴朗干燥格局持续 本月底至下月初迎大回暖\n    \n    ## 中东部晴朗干燥格局持续 本月底至下月初迎大回暖\n    \n    今天，，冷空气继续影响我国，东北地区有明显降温。明后两天，长江中下游以北的气温将快速反弹，预计11月底到12月初中东部暖意突出。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4876654.shtml>)\n-   [\n    \n    11月27日\n    \n    北方短暂降温后快速反弹 中东部罕见暖意陆续上线\n    \n    ## 北方短暂降温后快速反弹 中东部罕见暖意陆续上线\n    \n    今明两天长江中下游以北将迎来降温，之后气温快速反弹，11月底至12月初中东部多地暖意突出，南京等地或打破同期最高气温纪录。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4875148.shtml>)\n-   [\n    \n    11月26日\n    \n    南方雨后转晴多地将暖如小阳春 北方大部气温波动中回升\n    \n…\n-   [\n    \n    11月25日\n    \n    ## 全国大部雨雪稀少迎回暖 最高气温20℃线将北抬至河北一带\n    \n    今明天，我国雨雪范围明显收缩，后天起大部地区将以晴朗干燥天气为主。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4872453.shtml>)\n-   [\n    \n    11月24日\n    \n    我国大部将迎回暖 云南等地需警惕较强雨雪 \n    \n    ## 我国大部将迎回暖 云南等地需警惕较强雨雪\n    \n    明天起我国大部将迎来一波大回暖，届时最高气温20℃线将向北推进至河北南部，石家庄、沈阳等地暖得同期少见。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4871259.shtml>)\n-   [\n    \n    11月22日\n    \n    江南华南降水发展 新一股冷空气明起携大风降温来袭\n    \n    ## 江南华南降水发展 新一股冷空气明起携大风降温来袭\n    \n    中国天气网讯今​天（11月21日），随着暖湿气流增强，南方降水发展，江南、华南局地有【大雨】。明天，新一股冷空气将登场，中东部将先后出现降温。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4869929.shtml>)\n-   [\n    \n    11月21日\n    \n    今天中东部大部气温回升 明起南方大范围阴雨发展\n    \n    ## 今天中东部大部气温回升 明起南方大范围阴雨发展\n    \n    今天（11月21日）白天，中东部多地气温回升，东北地区未来几天累计升温显著。预计未来10天，影响我国的冷空气活动较为频繁，但势力整体不强。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4868261.shtml>)\n-   [\n    \n    11月20日\n    \n    冷空气影响趋于结束 全国大部降水缩减22日后南方降水将发展增多\n    \n    ## 冷空气影响趋于结束 全国大部降水缩减22日后南方降水将发展增多\n    \n    虽然本轮冷空气的影响已逐渐收尾，但今天（11月20日），中东部地区气温仍将低迷，东北多地最高气温还将继续下探，这次降温也将推动北方地区全面入冬。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4866601.shtml>)\n-   [\n    \n    11月19日\n    \n    南北方多地气温将陆续触底创新低 明起中东部进入降水间歇期\n    \n    ## 南北方多地气温将陆续触底创新低 明起中东部进入降水间歇期\n    \n    今明天（11月19日至20日），冷空气影响将趋于结束，但中东部地区气温仍较低，多地气温将陆续降至近期低点，并大范围创下立秋后新低。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4865425.shtml>)\n\n[查看更多>>](<http://www.weather.com.cn/index/jqzdtqsj/index.shtml>)\n\n# [雷达图](<https://products.weather.com.cn/radar.shtml?code=AZ9551>)\n\n \n\n# [联播天气预报](<http://www.weather.com.cn/video/ylist.shtml>)\n\n \n\n# [更多>>](<http://p.weather.com.cn/>)[高清图集](<http://p.weather.com.cn/>)\n\n-   [初冬最后一抹秋色 藏着秋最热烈的告别](<http://p.weather.com.cn/2026/11/4864374.shtml>)\n-   [甘肃定西现雾凇 树木裹银霜](<http://p.weather.com.cn/2026/11/4863707.shtml>)\n-   [山东威海：一树红枫 燃透整片天空](<http://p.weather.com.cn/2026/11/4858196.shtml>)\n-   [河南平顶山气温低迷 植物裹霜如镶银边](<http://p.weather.com.cn/2026/11/4855927.shtml>)\n-   [山东青岛：“候鸟餐厅”上演冬日盛宴](<http://p.weather.com.cn/2026/11/4854382.shtml>)\n-   [河北保定地面结霜 冰晶细密如盐粒](<http://p.weather.com.cn/2026/11/4853933.shtml>)\n\n-   [留住多彩秋天 落叶玩出新花样](<http://p.weather.com.cn/2026/10/4840346.shtml>)\n-   [青海泽库雪后放晴 云海翻涌](<http://p.weather.com.cn/2026/11/4857698.shtml>)\n-   [昆明大哨森林降雪 一半青翠一半银白](<http://p.weather.com.cn/2026/11/4857683.shtml>)\n-   [雨后波斯菊：一片绿意中的鲜亮色彩](<http://p.weather.com.cn/2026/09/4786330.shtml>)\n\n# [天气视频](<http://video.weather.com.cn/>)\n\n[天气热点-暖和得不像12月？雨雪和强降温在路上了！](<https://www.weather.com.cn/video/2026/12/4881848.shtml>)\n\n[回溯节气限定的美好](<https://www.weather.com.cn/video/2026/12/4881744.shtml>)\n\n[北京天气-雨雪+降温 一波接一波](<https://www.weather.com.cn/video/2026/12/4881712.shtml>)\n\n# [\\>>](<http://www.weather.com.cn/life/>) [生活旅游](<http://www.weather.com.cn/life/>)\n\n-   [小雪节气：北方雪花渐至 南方开启入冬进程](<http://www.weather.com.cn/life/2026/11/4870956.shtml>)\n-   [小雪这样过：冬腊风腌酿新酒 存蓄粮物以御冬](<http://www.weather.com.cn/life/2026/11/4870955.shtml>)\n-   [小雪节气养生重在避寒润燥](<http://www.weather.com.cn/life/2026/11/4870959.shtml>)\n-   [雨后峨眉沟壑尽显 金顶显真容](<http://www.weather.com.cn/life/2020/07/3364520.shtml>)"
+            },
+            {
+              "title": "合肥-天气预报",
+              "source_id": "web-ad63c79a5d6181ae",
+              "citation": 3,
+              "display_url": "https://www.nmc.cn/publish/forecast/AAH/hefei.html",
+              "level": "third_party",
+              "domain": "www.nmc.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-02T14:38:40.442606+00:00",
+              "ex_len": 9959,
+              "excerpt_truncated": true,
+              "excerpt": "合肥-天气预报       \n\n|\n\n[\n\nEnglish\n\n](<http://www.wmc-bj.net/>)\n\n天气实况\n\n[天气图](<https://www.nmc.cn/publish/observations/china/dm/weatherchart-h000.htm>)\n\n[卫星云图](<https://www.nmc.cn/publish/satellite/fy4b-visible.htm>)\n\n[雷达图](<https://www.nmc.cn/publish/radar/chinaall.html>)\n\n[降水量](<https://www.nmc.cn/publish/observations/hourly-precipitation.html>)\n\n[气温](<https://www.nmc.cn/publish/observations/hourly-temperature.html>)\n\n[风](<https://www.nmc.cn/publish/observations/hourly-winds.html>)\n\n[能见度](<https://www.nmc.cn/publish/sea/seaplatform1.html>)\n\n[强对流](<https://www.nmc.cn/publish/observations/lighting.html>)\n\n[土壤水分](<https://www.nmc.cn/publish/soil-moisture/10cm.html>)\n\n天气预报\n\n[天气公报](<https://www.nmc.cn/publish/weather-bulletin/index.htm>)\n\n[每日天气提示](<https://www.nmc.cn/publish/weatherperday/index.htm>)\n\n[春运气象服务专报](<https://www.nmc.cn/publish/weather_forecast/swssr.htm>)\n\n[气象灾害预警](<https://www.nmc.cn/publish/country/warning/fog.html>)\n\n[重要天气提示](<https://www.nmc.cn/publish/news/weather_new.html>)\n\n[重要天气盘点](<https://www.nmc.cn/publish/tianqiyubao/zhongyaotianqipandian/index.html>)\n\n[降水量预报](<https://www.nmc.cn/publish/precipitation/1-day.html>)\n\n[气温预报](<https://www.nmc.cn/publish/temperature/hight/24hour.html>)\n\n[大风预报](<https://www.nmc.cn/publish/wind/24h.html>)\n\n[强对流天气预报](<https://www.nmc.cn/publish/bulletin/swpc.html>)\n\n[中期天气](<https://www.nmc.cn/publish/bulletin/mid-range.htm>)\n\n[全球天气预报](<https://www.nmc.cn/publish/bulletin/abroadweather.html>)\n\n[全球灾害性天气监测月报](<https://www.nmc.cn/publish/tianqiyubao/quanqiuzaihaixingtianqijianceyuebao/index.html>)\n\n[环境气象公报](<https://www.nmc.cn/publish/observations/environmental.html>)\n\n[山洪灾害气象预警](<https://www.nmc.cn/publish/mountainflood.html>)\n\n[地质灾害气象风险预警](<https://www.nmc.cn/publish/geohazard.html>)\n\n[中小河流洪水气象风险预警](<https://www.nmc.cn/publish/swdz/zxhlhsqxyj.html>)\n\n[渍涝风险气象预警](<https://www.nmc.cn/publish/waterlogging.html>)\n\n[交通气象预报](<https://www.nmc.cn/publish/traffic.html>)\n\n[森林火险预报](<https://www.nmc.cn/publish/environment/forestfire-doc.html>)\n\n[草原火险预报](<https://www.nmc.cn/publish/environment/glassland-fire.html>)\n\n台风海洋\n\n[台风快讯与报文](<https://www.nmc.cn/publish/typhoon/typhoon_new.html>)\n\n[台风路径预报](<https://www.nmc.cn/publish/typhoon/probability-img1.html>)\n\n[台风公报](<https://www.nmc.cn/publish/typhoon/warning.html>)\n\n[台风预警](<https://www.nmc.cn/publish/typhoon/warning_index.html>)\n\n[海区预报](<https://www.nmc.cn/publish/marine/newcoastal.html>)\n\n[海事公报](<https://www.nmc.cn/publish/marine/maritime.html>)\n\n[海洋天气预报](<https://www.nmc.cn/publish/marine/forecast.htm>)\n\n[近海海雾预报](<https://www.nmc.cn/publish/taifenghaiyang/jinhaihaiwuyubao/index.html>)\n\n[海区风力预报](<https://www.nmc.cn/publish/taifenghaiyang/haiqufengliyubao/index.html>)\n\n[北太平洋分析与预报](<https://www.nmc.cn/publish/marine/h000.html>)\n\n[全球热带气旋监测公报](<https://www.nmc.cn/publish/typhoon/totalcyclone.htm>)\n\n[台风命名](<https://www.nmc.cn/publish/typhoon/typhoon-name/index.html>)\n\n[台风综合信息](<http://typhoon.nmc.cn/>)\n\n全球预报\n\n[全球天气公报](<https://www.nmc.cn/publish/quanqiuyubao/quanqiutianqigongbao/index.html>)\n\n[全球热带气旋监测公报](<https://www.nmc.cn/publish/quanqiuyubao/quanqiuredaiqixuanjiancegongbao/index.html>)\n\n[WMO第XI海区海事天气公报](<https://www.nmc.cn/publish/quanqiuyubao/WMOdiXIhaiquhaishitianqigongbao/index.html>)\n\n[全球灾害性天气监测月报](<https://www.nmc.cn/publish/quanqiuyubao/quanqiuzaihaixingtianqijianceyuebao/index.html>)\n\n[全球雨雪落区预报](<https://www.nmc.cn/publish/quanqiuyubao/quanqiuyuxueluoquyubao/yazhou/24xiaoshi/index.html>)\n\n[世界气象中心（北京）门户网](<http://www.wmc-bj.net/>)\n\n[一带一路气象服务](<http://www.wmc-bj.net/publish/forecast.html>)\n\n[亚洲沙尘暴预报专业气象中心](<http://www.asdf-bj.net/>)\n\n[全球灾害性天气监测预报快讯](<https://www.nmc.cn/publish/APPshuju/quanqiuzaihaixingtianqijianceyubaokuaixun/index.html>)\n\n环境气象\n\n[雾预报](<https://www.nmc.cn/publish/fog.html>)\n\n[霾预报](<https://www.nmc.cn/publish/haze.html>)\n\n[沙尘天气预报](<https://www.nmc.cn/publish/severeweather/dust.html>)\n\n[空气污染气象条件预报](<https://www.nmc.cn/publish/environment/air_pollution-24.html>)\n\n[环境气象公报](<https://www.nmc.cn/publish/observations/environmental.html>)\n\n…\n\n[作物发育期监测](<https://www.nmc.cn/publish/agro/information/winter-wheat.html>)\n\n[农业气象灾害风险预警](<https://www.nmc.cn/publish/nongyeqixiang/quanguonongyeqixiangzaihaifengxianyujing/index.html>)\n\n[国外农业气象月报](<https://www.nmc.cn/publish/nongyeqixiang/guowainongyeqixiangyuebao/index.html>)\n\n数值预报\n\n[CMA全球天气模式](<https://www.nmc.cn/publish/nwpc/grapes_gfs/nh/500hPa-hgt.htm>)\n\n[CMA全球集合模式](<https://www.nmc.cn/publish/shuzhiyubao/GRAPESquanqiujiheyubao_new/24hleijijiangshui/gailvyubao/1mm/index.html>)\n\n[CMA区域模式](<https://www.nmc.cn/publish/area/china/hws.html>)\n\n[CMA区域集合模式](<https://www.nmc.cn/publish/shuzhiyubao/GRAPESquyujiheyubao_new/quanguo/24hleijijiangshui/0.1mm/gailvyubao/index.html>)\n\n[CMA台风模式](<https://www.nmc.cn/publish/shuzhiyubao/GRAPES_TYMquyutaifengmoshi/taifenglujing/index.html>)\n\n[海浪模式](<https://www.nmc.cn/publish/nwp/ww3/globe/index.html>)\n\n其他\n\n[关于我们](<https://www.nmc.cn/publish/cms/view/6cd4105faa764f8d9031c5b7adf9f129.html>)\n\n[联系方式](<https://www.nmc.cn/publish/cms/view/2fb508b6f68640f1bb659a0111a1ba4a.html>)\n\n[网站声明](<https://www.nmc.cn/publish/cms/view/722665831f0a4e98800c41e691444963.html>)\n\n[业务信息](<https://www.nmc.cn/publish/cms/f68446c834594d8da8f4a1cdf64378fb/index.html>)\n\n[网站动态](<https://www.nmc.cn/publish/cms/view/7e7c46cd5dcf4ca3a3efcd09e8e7412a.html>)\n\n[网站地图](<https://www.nmc.cn/publish/sitemap.html>)\n\n[天气访谈](<https://www.nmc.cn/publish/cms/e9ace383f7b144ceadbc9dc27f323066/index.html>)\n\n[预警信号](<https://www.nmc.cn/publish/alarm.html>)\n\n省份：北京北京北京城市：北京北京北京\n\n日出\n\n合肥\n\n日落\n\n降水量\n\n相对湿度\n\n体感温度\n\n雷达图\n\n[24小时预报](<https://www.nmc.cn/publish/forecast/AAH/hefei.html#>)[7天预报](<https://www.nmc.cn/publish/forecast/AAH/hefei.html#>)[10天预报](<https://www.nmc.cn/publish/forecast/AAH/hefei.html#>)[11-30天预报](<https://www.nmc.cn/publish/forecast/AAH/hefei.html#>)\n\n发布时间：12-02 20:00\n\n12/02  \n周三\n\n9℃\n\n晴\n\n西北风\n\n微风\n\n12/03  \n周四\n\n晴\n\n东风\n\n3~4级\n\n18℃\n\n10℃\n\n阴\n\n东风\n\n3~4级\n\n12/04  \n周五\n\n小雨\n\n东南风\n\n4~5级\n\n21℃\n\n15℃\n\n晴\n\n南风\n\n4~5级\n\n12/05  \n周六\n\n小雨\n\n南风\n\n4~5级\n\n26℃\n\n10℃\n\n小雨\n\n北风\n\n微风\n\n12/06  \n周日\n\n小雨\n\n东北风\n\n微风\n\n18℃\n\n9℃\n\n中雨\n\n西北风\n\n微风\n\n12/07  \n周一\n\n小雨\n\n北风\n\n微风\n\n14℃\n\n5℃\n\n小雨\n\n北风\n\n微风\n\n12/08  \n周二\n\n小雨\n\n北风\n\n微风\n\n9℃\n\n2℃\n\n小雨\n\n北风\n\n微风\n\n07/18 周四\n\n降水\n\n气温\n\n风速\n\n风向\n\n气压\n\n湿度\n\n云量\n\n23:00\n\n\\-\n\n10.8℃\n\n2.7m/s\n\n西风\n\n1014.9hPa\n\n96.1%\n\n10%\n\n03日02:00\n\n\\-\n\n9.8℃\n\n2.2m/s\n\n西北风\n\n1015.6hPa\n\n96.1%\n\n10%\n\n05:00\n\n\\-\n\n9.9℃\n\n2.5m/s\n\n西北风\n\n1016.7hPa\n\n96.1%\n\n10%\n\n08:00\n\n\\-\n\n10.9℃\n\n3.3m/s\n\n西北风\n\n1018.8hPa\n\n95.5%\n\n0%\n\n11:00\n\n\\-\n\n17.4℃\n\n7.9m/s\n\n北风\n\n1020hPa\n\n83.1%\n\n7.6%\n\n14:00\n\n\\-\n\n17.8℃\n\n6.7m/s\n\n北风\n\n1017.9hPa\n\n81.9%\n\n10%\n\n17:00\n\n\\-\n\n16.8℃\n\n5.3m/s\n\n东北风\n\n1017.5hPa\n\n85.3%\n\n10%\n\n20:00\n\n\\-\n\n12.5℃\n\n6m/s\n\n东风\n\n1017.7hPa\n\n92.7%\n\n10%\n\n11:00\n\n\\-\n\n17.4℃\n\n7.9m/s\n\n北风\n\n1020hPa\n\n83.1%\n\n7.6%\n\n14:00\n\n\\-\n\n17.8℃\n\n6.7m/s\n\n北风\n\n1017.9hPa\n\n81.9%\n\n10%\n\n17:00\n\n\\-\n\n16.8℃\n\n5.3m/s\n\n东北风\n\n1017.5hPa\n\n85.3%\n\n10%\n\n20:00\n\n\\-\n\n12.5℃\n\n6m/s\n\n东风\n\n1017.7hPa\n\n92.7%\n\n10%\n\n23:00\n\n\\-\n\n11.9℃\n\n7.2m/s\n\n东风\n\n1017.4hPa\n\n87.7%\n\n80%\n\n04日02:00\n\n\\-\n\n11℃\n\n7.5m/s\n\n东南风\n\n1016.1hPa\n\n87.9%\n\n80%\n\n05:00\n\n\\-\n\n10.2℃\n\n7.5m/s\n\n东南风\n\n1014.1hPa\n\n90.7%\n\n80%\n\n08:00\n\n\\-\n\n10.4℃\n\n7.9m/s\n\n东南风\n\n1013.4hPa\n\n84.5%\n\n80%\n\n11:00\n\n\\-\n\n17.6℃\n\n10.7m/s\n\n东南风\n\n1011.9hPa\n\n84%\n\n6.9%\n\n14:00\n\n\\-\n\n20.9℃\n\n9.9m/s\n\n东南风\n\n1007.2hPa\n\n78.7%\n\n9.2%\n\n17:00\n\n\\-\n\n19.6℃\n\n9.4m/s\n\n东南风\n\n1007.8hPa\n\n82%\n\n24.1%\n\n20:00\n\n0.2mm\n\n18.5℃\n\n10.7m/s\n\n东南风\n\n1007hPa\n\n73.8%\n\n50.1%\n\n23:00\n\n\\-\n\n17.2℃\n\n9.3m/s\n\n东南风\n\n1004.3hPa\n\n79.7%\n\n10%\n\n05日02:00\n\n\\-\n\n16.1℃\n\n8.9m/s\n\n东南风\n\n1004.7hPa\n\n86.5%\n\n10%\n\n05:00\n\n\\-\n\n16.6℃\n\n9.6m/s\n\n南风\n\n999.3hPa\n\n88.3%\n\n10%\n\n08:00\n\n\\-\n\n19.8℃\n\n10.7m/s\n\n南风\n\n1003.1hPa\n\n89.5%\n\n10%\n\n11:00\n\n0.3mm\n\n24.8℃\n\n10.7m/s\n\n南风\n\n998.7hPa\n\n79.3%\n\n65%\n\n14:00\n\n0.7mm\n\n25.4℃\n\n6.1m/s\n\n南风\n\n997.3hPa\n\n71.8%\n\n65%\n\n17:00\n\n3.2mm\n\n25.9℃\n\n4.5m/s\n\n西南风\n\n1000.8hPa\n\n76.7%\n\n70%\n\n20:00\n\n\\-\n\n25℃\n\n4.8m/s\n\n西北风\n\n1002.5hPa\n\n66.9%\n\n5.9%\n\n23:00\n\n\\-\n\n18.3℃\n\n3.3m/s\n\n西北风\n\n1001.8hPa\n\n98.3%\n\n13.8%\n\n06日02:00\n\n3.6mm\n\n12.8℃\n\n2.5m/s\n\n北风\n\n1002.5hPa\n\n98%\n\n70%\n\n05:00\n\n4mm\n\n11.8℃\n\n1.9m/s\n\n西北风\n\n1004hPa\n\n98%\n\n70%\n\n08:00\n\n1.9mm\n\n10.8℃\n\n0.3m/s\n\n西北风\n\n1003.1hPa\n\n97.9%\n\n70.1%\n\n11:00\n\n0.1mm\n\n11.2℃\n\n1.7m/s\n\n北风\n\n1004.1hPa\n\n97.8%\n\n63.1%\n\n14:00\n\n0.1mm\n\n11.2℃\n\n2m/s\n\n北风\n\n1004hPa\n\n97.3%\n\n71.1%\n\n17:00\n\n1.2mm\n\n13.2℃\n\n0.8m/s\n\n北风\n\n1005.6hPa\n\n92.9%\n\n70%\n\n20:00\n\n8.5mm\n\n14.9℃\n\n3.3m/s\n\n北风\n\n1006.1hPa\n\n91.4%\n\n70%\n\n23:00\n\n6.6mm\n\n13.5℃\n\n3m/s\n\n北风\n\n1004.5hPa\n\n100%\n\n70%\n\n07日02:00\n\n0.4mm\n\n14.5℃\n\n2.5m/s\n\n北风\n…\n\n3m/s\n\n北风\n\n1008.3hPa\n\n100%\n\n70%\n\n08:00\n\n2.2mm\n\n11.6℃\n\n3.3m/s\n\n北风\n\n1010.3hPa\n\n100%\n\n75.7%\n\n11:00\n\n4.9mm\n\n9.7℃\n\n2.6m/s\n\n北风\n\n1008.9hPa\n\n100%\n\n74.3%\n\n14:00\n\n0.1mm\n\n9.4℃\n\n2.7m/s\n\n北风\n\n1011.6hPa\n\n100%\n\n72.9%\n\n17:00\n\n4.9mm\n\n9.2℃\n\n1.8m/s\n\n北风\n\n1009.8hPa\n\n100%\n\n71.1%\n\n20:00\n\n0.1mm\n\n9.7℃\n\n3.3m/s\n\n北风\n\n1011.4hPa\n\n95.9%\n\n69.4%\n\n23:00\n\n4.9mm\n\n9.3℃\n\n3.3m/s\n\n北风\n\n1012.7hPa\n\n100%\n\n75%\n\n08日02:00\n\n0.1mm\n\n8.6℃\n\n2.5m/s\n\n北风\n\n1015.3hPa\n\n99.5%\n\n80.5%\n\n05:00\n\n4.9mm\n\n8.1℃\n\n2m/s\n\n北风\n\n1015.8hPa\n\n99.5%\n\n80.3%\n\n08:00\n\n0.1mm\n\n6.9℃\n\n2.9m/s\n\n北风\n\n1017.1hPa\n\n100%\n\n80.1%\n\n11:00\n\n4.9mm\n\n5.7℃\n\n3.3m/s\n\n北风\n\n1014.6hPa\n\n100%\n\n80.9%\n\n14:00\n\n0.1mm\n\n5.4℃\n\n1.9m/s\n\n北风\n\n1013.7hPa\n\n100%\n\n81.7%\n\n17:00\n\n4.9mm\n\n6.8℃\n\n1.9m/s\n\n北风\n\n1015.1hPa\n\n99.1%\n\n86.2%\n\n20:00\n\n0.1mm\n\n7.9℃\n\n2.3m/s\n\n北风\n\n1017.2hPa\n\n97.5%\n\n90.7%\n\n23:00\n\n4.9mm\n\n4.8℃\n\n2.8m/s\n\n北风\n\n1018.1hPa\n\n94.2%\n\n93.5%\n\n09日02:00\n\n0.1mm\n\n3.6℃\n\n2.7m/s\n\n北风\n\n1019.9hPa\n\n95%\n\n96.3%\n\n05:00\n\n4.9mm\n\n3.1℃\n\n3.3m/s\n\n北风\n\n1018.5hPa\n\n95%\n\n95.9%\n\n08:00\n\n0.1mm\n\n2.6℃\n\n3m/s\n\n北风\n\n1020.1hPa\n\n95.6%\n\n95.5%\n\n预报曲线24小时实况曲线\n\n推荐产品\n\n[\n\n每日天气提示\n\n\n\n](<https://www.nmc.cn/publish/weatherperday/index.htm>)\n\n[\n\n天气公报\n\n\n\n](<https://www.nmc.cn/publish/weather-bulletin/index.htm>)\n\n[\n\n环境气象公报\n\n\n\n](<https://www.nmc.cn/publish/observations/environmental.html>)\n\n[\n\n全球灾害性天气监测月报\n\n\n\n](<https://www.nmc.cn/publish/tianqiyubao/quanqiuzaihaixingtianqijianceyuebao/index.html>)\n\n[\n\nFY-4B\n\n\n\n](<https://www.nmc.cn/publish/satellite/fy4b-visible.htm>)\n\n[\n\n雷达拼图\n\n\n\n](<https://www.nmc.cn/publish/radar/chinaall.html>)\n\n \n\n推荐服务\n\n[\n\n“妈祖（MAZU）”早期预警云端公共版\n\n](<http://ew4all.wmc-bj.net/EW4ALL/monitor>)[\n\n世界气象中心(北京)\n\n](<http://www.wmc-bj.net/>)[\n\n台风网\n\n](<http://typhoon.nmc.cn/>)[\n\n气象期刊\n\n](<http://qxqk.nmc.cn/>)[\n\n航空气象\n\n](<http://avimet.nmc.cn/>)[\n\n沙尘网\n\n](<http://www.asdf-bj.net/>)[\n\n科技合作\n\n](<https://www.nmc.cn/tech>)"
+            },
+            {
+              "title": "【合肥市今天天气】_今天合肥市天气_今日天气预报",
+              "source_id": "web-0ce9c65df8ea6837",
+              "citation": 4,
+              "display_url": "https://tianqi.moji.com/today/china/anhui/hefei",
+              "level": "third_party",
+              "domain": "tianqi.moji.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 116,
+              "excerpt_truncated": false,
+              "excerpt": "合肥市， 安徽省， 中国\n2026年12月02日 丙午[马]年 十月廿四\n今日天气\n## 今天实况\n12  霾\n湿度 99% 南风 1级\n## 今天白天\n小雨 18° \n日出 06:54\n## 今天夜间\n雾 9° \n日落 17:07"
+            },
+            {
+              "title": "合肥天气\\_【合肥今天天气预报】合肥天气预报24小时详情\\_合肥天气预报一周\\_合肥一周天气预报\\_合肥15天天气\\_合肥30天天气\\_合肥40天天气\\_东方天气",
+              "source_id": "web-511f40aa4de79ba0",
+              "citation": 5,
+              "display_url": "https://tianqi.eastday.com/hefei/",
+              "level": "third_party",
+              "domain": "tianqi.eastday.com",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": "2026-12-02T14:38:42.842863+00:00",
+              "ex_len": 9997,
+              "excerpt_truncated": true,
+              "excerpt": "合肥天气\\_【合肥今天天气预报】合肥天气预报24小时详情\\_合肥天气预报一周\\_合肥一周天气预报\\_合肥15天天气\\_合肥30天天气\\_合肥40天天气\\_东方天气     \n\n \n\n2026年12月02日　星期三　丙午年十月廿四\n\n# 合肥天气\n\n 切换城市\n\n \n\n-   北京\n-   天津\n-   重庆\n-   上海\n-   浙江\n-   江苏\n-   福建\n-   江西\n-   安徽\n-   辽宁\n-   吉林\n-   黑龙江\n-   海南\n-   广东\n-   广西\n-   山东\n-   山西\n-   湖南\n-   湖北\n-   河南\n-   河北\n-   新疆\n-   西藏\n-   内蒙古\n-   四川\n-   云南\n-   贵州\n-   陕西\n-   青海\n-   宁夏\n-   甘肃\n-   香港\n-   澳门\n-   台湾\n\n \n\n-   合肥\n-   蚌埠\n-   芜湖\n-   淮南\n-   马鞍山\n-   安庆\n-   宿州\n-   阜阳\n-   亳州\n-   黄山\n-   滁州\n-   淮北\n-   铜陵\n-   宣城\n-   六安\n-   巢湖\n-   池州\n\n \n\n-   合肥\n-   长丰\n-   肥东\n-   肥西\n-   庐阳\n-   居巢\n-   瑶海\n-   包河\n-   蜀山\n-   巢湖\n-   庐江\n\n确定\n\n下辖地区\n\n[合肥](<https://tianqi.eastday.com/hefei/>) [长丰](<https://tianqi.eastday.com/changfeng/>) [肥东](<https://tianqi.eastday.com/feidong/>) [肥西](<https://tianqi.eastday.com/feixi/>) [庐阳](<https://tianqi.eastday.com/luyang/>) [居巢](<https://tianqi.eastday.com/juchaoqu/>) [瑶海](<https://tianqi.eastday.com/yaohai/>) [包河](<https://tianqi.eastday.com/baohequ/>) [蜀山](<https://tianqi.eastday.com/shushanqu/>) [巢湖](<https://tianqi.eastday.com/chaohu/>) [庐江](<https://tianqi.eastday.com/lujiang/>)\n\n热门城市\n\n[北京](<https://tianqi.eastday.com/beijing/>) [上海](<https://tianqi.eastday.com/shanghai/>) [天津](<https://tianqi.eastday.com/tianjin/>) [重庆](<https://tianqi.eastday.com/chongqing/>) [广州](<https://tianqi.eastday.com/guangzhou/>) [杭州](<https://tianqi.eastday.com/hangzhou/>)\n\n雾 10~22℃\n\n14\n\n℃ \n\n湿度\n\n99%\n\n风向\n\n西北风 1级\n\n紫外线\n\n无\n\n空气质量：中度污染\n\nPM：196\n\n日出：06:53\n\n日落：17:06\n\n[24小时天气](<https://tianqi.eastday.com/hefei/>) [一周天气](<https://tianqi.eastday.com/hefei/7/>) [15天天气](<https://tianqi.eastday.com/hefei/15/>) [30天天气](<https://tianqi.eastday.com/hefei/30/>) [40天天气](<https://tianqi.eastday.com/hefei/40/>)\n\n21点\n\n14℃\n\n雾\n\n西北风\n\n1级\n\n22点\n\n13℃\n\n中度雾霾\n\n西风\n\n1级\n\n23点\n\n12℃\n\n中度雾霾\n\n西风\n\n1级\n\n00点\n\n12℃\n\n中度雾霾\n\n西北风\n\n1级\n\n01点\n\n12℃\n\n中度雾霾\n\n西北风\n\n1级\n\n02点\n\n12℃\n\n中度雾霾\n\n西北风\n\n1级\n\n03点\n\n13℃\n\n中度雾霾\n\n西北风\n\n2级\n\n04点\n\n12℃\n\n中度雾霾\n\n西北风\n\n1级\n\n05点\n\n14℃\n\n中度雾霾\n\n西北风\n\n1级\n\n06点\n\n13℃\n\n中度雾霾\n\n西北风\n\n2级\n\n07点\n\n13℃\n\n中度雾霾\n\n西北风\n\n2级\n\n08点\n\n12℃\n\n中度雾霾\n\n西北风\n\n2级\n\n09点\n\n15℃\n\n中度雾霾\n\n西北风\n\n2级\n\n10点\n\n17℃\n\n中度雾霾\n\n北风\n\n3级\n\n11点\n\n18℃\n\n中度雾霾\n\n北风\n\n2级\n\n12点\n\n19℃\n\n中度雾霾\n\n北风\n\n2级\n\n13点\n\n20℃\n\n中度雾霾\n\n北风\n\n2级\n\n14点\n\n21℃\n\n轻度雾霾\n\n北风\n\n2级\n\n15点\n\n21℃\n\n轻度雾霾\n\n北风\n\n2级\n\n16点\n\n20℃\n\n轻度雾霾\n\n东北风\n\n2级\n\n17点\n\n20℃\n\n轻度雾霾\n\n东北风\n\n2级\n\n18点\n\n19℃\n\n轻度雾霾\n\n东北风\n\n2级\n\n19点\n\n17℃\n\n轻度雾霾\n\n东风\n\n2级\n\n20点\n\n15℃\n\n轻度雾霾\n\n东风\n\n2级\n\n当前位置：\n\n## 合肥主要地区天气预报\n\n[\n\n长丰\n\n轻度雾霾\n\n10~17℃\n\n\n\n](<https://tianqi.eastday.com/changfeng/>)[\n\n肥东\n\n小雨\n\n10~18℃\n\n\n\n](<https://tianqi.eastday.com/feidong/>)[\n\n肥西\n\n中度雾霾\n\n11~22℃\n\n\n\n](<https://tianqi.eastday.com/feixi/>)[\n\n庐阳\n\n中度雾霾\n\n9~18℃\n\n\n\n](<https://tianqi.eastday.com/luyang/>)[\n\n居巢\n\n轻度雾霾\n\n11~21℃\n\n\n\n](<https://tianqi.eastday.com/juchaoqu/>)[\n\n瑶海\n\n轻度雾霾\n\n11~18℃\n\n\n\n](<https://tianqi.eastday.com/yaohai/>)[\n\n包河\n\n轻度雾霾\n\n11~18℃\n\n\n\n](<https://tianqi.eastday.com/baohequ/>)[\n\n蜀山\n\n轻度雾霾\n\n11~17℃\n\n\n\n](<https://tianqi.eastday.com/shushanqu/>)[\n\n庐江\n\n轻度雾霾\n\n13~21℃\n\n\n\n](<https://tianqi.eastday.com/lujiang/>)\n\n## 最新天气资讯\n\n[更多](<https://tianqi.eastday.com/news/>) \n\n[\n\n中新网评：必胜客，别让消费者举着放大镜吃饭\n\n### 中新网评：必胜客，别让消费者举着放大镜吃饭\n\n据媒体报道，上海市场监管部门检查发现，必胜客菜单上的5款牛排产品，在产品类别上均属于调理牛排，配料表中除牛肉外，还包含大豆蛋白等其他原料及十多种食品添加剂。\n\n2025-12-24\n\n\n\n\n\n](<https://tianqi.eastday.com/news/ewujklrk.html>)[\n\n外卖小哥蹊跷失踪22天 凌晨前往水库现场找到电动车\n\n### 外卖小哥蹊跷失踪22天 凌晨前往水库现场找到电动车\n\n10月12日，浙江义乌23岁外卖小哥刘佳乐已蹊跷失联22天，家人仍在苦等消息。9月20日凌晨，他最后被拍到骑车前往一个水库，此后在水库附近只找到其电动车和鞋子。\n\n2025-10-13\n\n\n\n\n\n](<https://tianqi.eastday.com/news/ev2jklqq.html>)[\n\n网友新手机号意外登录已故歌手李玟账号 官方回应\n\n### 网友新手机号意外登录已故歌手李玟账号 官方回应\n\n10月11日，有网友发帖称，自己在使用新办的手机号注册网易云音乐时，收到验证码后直接登录了歌手李玟的账号。登录后，该网友还能在账号后台看到粉丝们发来的怀念私信。\n\n2025-10-13\n\n\n\n\n\n](<https://tianqi.eastday.com/news/eyvjklqp.html>)[\n\n靠漏洞骗过外卖平台 无业男子两年吃了超1000次霸王餐\n\n### 靠漏洞骗过外卖平台 无业男子两年吃了超1000次霸王餐\n\n日本名古屋市38岁男子东本拓也，虽然没有工作却不时享用美食，靠着是外送平台退款机制。2年内就吃了超过1000次“霸王餐”。\n\n2025-10-11\n\n\n\n\n\n](<https://tianqi.eastday.com/news/e1zjklqo.html>)[\n\n洛阳一饮用水源地水库漂浮大量垃圾 当地回应：正在处理\n\n### 洛阳一饮用水源地水库漂浮大量垃圾 当地回应：正在处理\n\n近日，博主渔猎齐哥发布视频称，河南洛河故县水库存在大量漂浮垃圾，作为下游洛宁县及洛阳市部分区域的饮用水源地，该情况引发公众对供水安全的强烈担忧。\n\n2025-10-11\n\n\n\n\n\n](<https://tianqi.eastday.com/news/ettjklqn.html>)[\n\n7岁女孩到同学家玩苦等爸爸接 两天后才发现父亲已离世\n\n### 7岁女孩到同学家玩苦等爸爸接 两天后才发现父亲已离世\n\n10月8日，有网友爆料称，重庆一名7岁女孩中秋节当天到同学家玩，原本答应会接她回家的父亲一直联系不上，女孩也无法回家。\n\n2025-10-10\n\n\n\n\n\n](<https://tianqi.eastday.com/news/es1jklqj.html>)[\n\n母亲回应网传女儿高反被搭子抛弃\n\n### 母亲回应网传女儿高反被搭子抛弃\n\n10月2日，在海拔4700米的四川甘孜丹巴县丹东镇的卓雍措湖垭口附近，一名女游客出现高反、失温等情况，路过游客和当地警方、镇政府工作人员、医务人员接力救援。\n\n2025-10-10\n\n\n\n\n\n](<https://tianqi.eastday.com/news/evujklqi.html>)[\n\n55小时徒手攀爬！00后高位截瘫女孩登顶泰山\n\n### 55小时徒手攀爬！00后高位截瘫女孩登顶泰山\n\n10月7日，青岛“00后”姑娘李子萱靠双手登顶泰山，成为国内首位登顶泰山的高位截瘫女孩。据了解，此次攀登共耗时55个小时。\n\n2025-10-09\n\n\n\n\n\n](<https://tianqi.eastday.com/news/eu1jklpo.html>)[\n\n年轻情侣自动扶梯上接吻 身体失衡险酿惨剧\n\n### 年轻情侣自动扶梯上接吻 身体失衡险酿惨剧\n\n10月7日上午10时左右，湖北襄阳市谷城北站发生惊险一幕。一对年轻情侣在乘坐进站自动扶梯时不顾安全当众接吻，导致行李滑落、身体失衡，险些从扶梯上重重摔下。\n\n2025-10-09\n\n\n\n\n\n](<https://tianqi.eastday.com/news/exujklpn.html>)[\n\n3600公里！27岁小伙骑马从新疆伊犁抵四川达州\n\n### 3600公里！27岁小伙骑马从新疆伊犁抵四川达州\n\n9月下旬的川东乡道上，马蹄声清脆叩响路面。27日下午4时许，27岁的达州开江县小伙子小廖终于卸下肩头行囊，回到了家乡。\n\n2025-09-30\n\n\n\n\n\n](<https://tianqi.eastday.com/news/ew1jklpj.html>)\n\n## 合肥天气预报资讯\n\n[更多](<https://tianqi.eastday.com/tianqi/hefei/>) \n\n[2026年12月02日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261202.html>) [2026年12月01日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261201.html>) [2026年11月30日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261130.html>) [2026年11月29日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261129.html>) [2026年11月28日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261128.html>) [2026年11月27日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261127.html>) [2026年11月26日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261126.html>) [2026年11月25日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261125.html>) [2026年11月24日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261124.html>) [2026年11月23日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261123.html>)\n\n## 天气分类\n\n[热门天气](<https://tianqi.eastday.com/hefei/>) [国内天气](<https://tianqi.eastday.com/hefei/>) [城市天气](<https://tianqi.eastday.com/hefei/>) [空气质量](<https://tianqi.eastday.com/hefei/>)\n\n[北京天气](<https://tianqi.eastday.com/beijing/>) [上海天气](<https://tianqi.eastday.com/shanghai/>) [重庆天气](<https://tianqi.eastday.com/chongqing/>) [天津天气](<https://tianqi.eastday.com/tianjin/>) [广州天气](<https://tianqi.eastday.com/guangzhou/>) [深圳天气](<https://tianqi.eastday.com/shenzhen/>) [杭州天气](<https://tianqi.eastday.com/hangzhou/>) [郑州天气](<https://tianqi.eastday.com/zhengzhou/>) [福州天气](<https://tianqi.eastday.com/fuzhou/>) [海口天气](<https://tianqi.eastday.com/haikou/>) [武汉天气](<https://tianqi.eastday.com/wuhan/>) [长沙天气](<https://tianqi.eastday.com/changsha/>) [南京天气](<https://tianqi.eastday.com/nanjing/>) [成都天气](<https://tianqi.eastday.com/chengdu/>) [贵阳天气](<https://tianqi.eastday.com/guiyang1/>) [昆明天气](<https://tianqi.eastday.com/kunming/>) [西安天气](<https://tianqi.eastday.com/xian/>) [太原天气](<https://tianqi.eastday.com/taiyuan/>) [济南天气](<https://tianqi.eastday.com/jinan/>) [合肥天气](<https://tianqi.eastday.com/hefei/>) [南昌天气](<https://tianqi.eastday.com/nanchang/>) [南宁天气](<https://tianqi.eastday.com/nanning/>) [拉萨天气](<https://tianqi.eastday.com/lasa/>) [西宁天气](<https://tianqi.eastday.com/xining/>) [兰州天气](<https://tianqi.eastday.com/lanzhou/>) [银川天气](<https://tianqi.eastday.com/yinchuan/>) [沈阳天气](<https://tianqi.eastday.com/shenyang/>) [长春天气](<https://tianqi.eastday.com/changchun/>) [哈尔滨天气](<https://tianqi.eastday.com/haerbin/>) [石家庄天气](<https://tianqi.eastday.com/shijiazhuang/>) [呼和浩特天气](<https://tianqi.eastday.com/huhehaote/>) [乌鲁木齐天气](<https://tianqi.eastday.com/wulumuqi/>)\n\n[南京天气](<https://tianqi.eastday.com/nanjing/>) [杭州天气](<https://tianqi.eastday.com/hangzhou/>) [长沙天气](<https://tianqi.eastday.com/changsha/>) [上海 天气](<https://tianqi.eastday.com/shanghai/>) [合肥天气](<https://tianqi.eastday.com/hefei/>) [郑州天气](<https://tianqi.eastday.com/zhengzhou/>) [深圳 天气](<https://tianqi.eastday.com/shenzhen/>) [漯河天气](<https://tianqi.eastday.com/luohe/>) [南昌 天气](<https://tianqi.eastday.com/nanchang/>) [驻马店天气](<https://tianqi.eastday.com/zhumadian/>) [哈尔滨天气](<https://tianqi.eastday.com/haerbin/>) [武汉天气](<https://tianqi.eastday.com/wuhan/>) [商丘天气](<https://tianqi.eastday.com/shangqiu/>) [长春天气](<https://tianqi.eastday.com/changchun/>) [南阳天气](<https://tianqi.eastday.com/nanyang/>) [宁波天气](<https://tianqi.eastday.com/ningbo/>) [苏州天气](<https://tianqi.eastday.com/suzhou/>) [沈阳 天气](<https://tianqi.eastday.com/shenyang/>) [平度天气](<https://tianq\n…\nl>) [南京空气质量](<https://tianqi.eastday.com/air/nanjing.html>) [成都空气质量](<https://tianqi.eastday.com/air/chengdu.html>) [济宁空气质量](<https://tianqi.eastday.com/air/jining.html>) [徐州空气质量](<https://tianqi.eastday.com/air/xuzhou.html>) [青岛空气质量](<https://tianqi.eastday.com/air/qingdao.html>) [广州空气质量](<https://tianqi.eastday.com/air/guangzhou.html>) [杭州空气质量](<https://tianqi.eastday.com/air/hangzhou.html>) [郑州空气质量](<https://tianqi.eastday.com/air/zhengzhou.html>) [武汉空气质量](<https://tianqi.eastday.com/air/wuhan.html>) [内蒙古空气质量](<https://tianqi.eastday.com/air/neimenggu.html>) [台湾空气质量](<https://tianqi.eastday.com/air/taiwan.html>) [澳门空气质量](<https://tianqi.eastday.com/air/aomen.html>) [香港空气质量](<https://tianqi.eastday.com/air/hongkong.html>) [海南空气质量](<https://tianqi.eastday.com/air/hainan.html>) [广东空气质量](<https://tianqi.eastday.com/air/guangdong.html>) [云南空气质量](<https://tianqi.eastday.com/air/yunnan.html>)\n\n## 合肥今日生活指数\n\n[更多](<https://tianqi.eastday.com/hefei/life.html>) \n\n[\n\n洗车 较适宜\n\n](<https://tianqi.eastday.com/hefei/life.html>)[\n\n紫外线 最弱\n\n](<https://tianqi.eastday.com/hefei/life.html>)[\n\n过敏 极易发\n\n](<https://tianqi.eastday.com/hefei/life.html>)[\n\n穿衣 凉爽\n\n](<https://tianqi.eastday.com/hefei/life.html>)\n\n## 最新天气资讯\n\n[更多](<https://tianqi.eastday.com/news/>) \n\n[\n\n### 中新网评：必胜客，别让消费者举着放大镜吃饭\n\n中新网评：必胜客，别让消费者举着放大镜吃饭\n\n### 中新网评：必胜客，别让消费者举着放大镜吃饭\n\n\n\n\n\n](<https://tianqi.eastday.com/news/ewujklrk.html>)[\n\n### 外卖小哥蹊跷失踪22天 凌晨前往水库现场找到电动车\n\n外卖小哥蹊跷失踪22天 凌晨前往水库现场找到电动车\n\n### 外卖小哥蹊跷失踪22天 凌晨前往水库现场找到电动车\n\n\n\n\n\n](<https://tianqi.eastday.com/news/ev2jklqq.html>)[\n\n### 网友新手机号意外登录已故歌手李玟账号 官方回应\n\n网友新手机号意外登录已故歌手李玟账号 官方回应\n\n### 网友新手机号意外登录已故歌手李玟账号 官方回应\n\n\n\n\n\n](<https://tianqi.eastday.com/news/eyvjklqp.html>)[\n\n### 靠漏洞骗过外卖平台 无业男子两年吃了超1000次霸王餐\n\n靠漏洞骗过外卖平台 无业男子两年吃了超1000次霸王餐\n\n### 靠漏洞骗过外卖平台 无业男子两年吃了超1000次霸王餐\n\n\n\n\n"
+            },
+            {
+              "title": "天气 - 合肥市 - 14天预报：气温、风和雷达",
+              "source_id": "web-d59025d66584cc32",
+              "citation": 6,
+              "display_url": "https://www.ventusky.com/zh/hefei",
+              "level": "third_party",
+              "domain": "www.ventusky.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 178,
+              "excerpt_truncated": false,
+              "excerpt": "# 合肥市\n31°49'北 / 117°13'东 / 高度 35 m / 09:54 2026-12-02, Asia/Shanghai (UTC+8)\n13 °C  \n风速 7 km/h  \n湿度  | 82 %  \n能见度  | 2 km  \n## 接下来24小时\n4 km/h\n更新 18:00 UTC (下一次更新: 00:00 UTC - 准备)"
+            },
+            {
+              "title": "合肥市天气 空气质量 降水 预警以及合肥市历史天气 | 和风天气",
+              "source_id": "web-b7e2c46b23348e25",
+              "citation": 7,
+              "display_url": "https://www.qweather.com/weather/hefei-101220101.html",
+              "level": "third_party",
+              "domain": "www.qweather.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 152,
+              "excerpt_truncated": false,
+              "excerpt": "2026-12-02 21:25\n12°\n霾\nAQI 中度 \n今晚晴。明天晴，温度和今天差不多（18°），空气很差。\n大雾 \n1级\n南风\n99%\n相对湿度\n弱\n紫外线\n### 24小时预报\n### 空气质量\n中度污染\n137\nPM2.5\n160\nPM10\n5\nO3\n1.1\nCO\n7\nSO2\n65\nNO2"
+            },
+            {
+              "title": "蜀山天气",
+              "source_id": "web-e7faa3043c0537ea",
+              "citation": 8,
+              "display_url": "https://tianqi.eastday.com/shushanqu/",
+              "level": "third_party",
+              "domain": "tianqi.eastday.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 148,
+              "excerpt_truncated": false,
+              "excerpt": "2026年12月02日 星期三 丙午年十月廿四\n# 蜀山天气\n中度雾霾 10~21℃\n15\n℃  \n湿度\n74%\n风向\n西北风 2级\n紫外线\n无\n空气质量：中度污染\nPM：180\n日出：06:53\n日落：17:06\n19点\n15℃\n1级\n北风\n3级\n13点\n温馨提示：数据来源中国气象局，仅供参考"
+            },
+            {
+              "title": "包河天气",
+              "source_id": "web-5f59263119519a47",
+              "citation": 9,
+              "display_url": "https://tianqi.eastday.com/baohequ/",
+              "level": "third_party",
+              "domain": "tianqi.eastday.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 149,
+              "excerpt_truncated": false,
+              "excerpt": "2026年12月02日 星期三 丙午年十月廿四\n# 包河天气\n中度雾霾 11~21℃\n15\n℃  \n湿度\n94%\n风向\n西北风 1级\n紫外线\n无\n空气质量：中度污染\nPM：189\n日出：06:53\n日落：17:06\n21点\n14℃\n13℃\n北风\n14点\n2级\n温馨提示：数据来源中国气象局，仅供参考"
+            },
+            {
+              "title": "合肥, 安徽省, 中国每小时天气 | AccuWeather",
+              "source_id": "web-fce79326117b76ff",
+              "citation": 10,
+              "display_url": "https://www.accuweather.com/zh/cn/hefei/101841/hourly-weather-forecast/101841?day=1",
+              "level": "third_party",
+              "domain": "www.accuweather.com",
+              "excerpt_kind": "search_snippet",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 184,
+              "excerpt_truncated": false,
+              "excerpt": "## 下午5时\n17°\nRealFeel® 17°\n天气宜人\n1%\n间歇性多云\nRealFeel Shade™17°\n风西南偏西 每小时9公里\n空气质量很不健康\n最高紫外线指数0.0 (低)\n阵风每小时11公里\n湿度78%\n露点温度13° C\nAccuLumen Brightness Index™0 (黑暗)\n云量57%\n可见度8公里\n凉爽\n风西南偏西 每小时7公里"
+            }
+          ]
+        }
+      ],
+      "search_calls": [
+        {
+          "event": "search",
+          "query": "合肥今天天气 2026年12月2日",
+          "elapsed_ms": 4227,
+          "partial": false,
+          "result_count": 10
+        }
+      ],
+      "requested_pdf_pages": [],
+      "requested_public_documents": [],
+      "fetches": [
+        {
+          "event": "fetch",
+          "url": "https://www.weather.com.cn/weather/101220101.shtml",
+          "elapsed_ms": 2270,
+          "body_len": 17802,
+          "target_offsets": {
+            "Py_TRASHCAN_BEGIN": -1,
+            "Py_mod_gil": -1,
+            "audioop": -1,
+            "曹晨红": -1,
+            "夜餐部": -1,
+            "coursebook": -1,
+            "体育馆面积": -1
+          },
+          "status": 200,
+          "truncated": false
+        },
+        {
+          "event": "fetch",
+          "url": "https://www.nmc.cn/publish/forecast/AAH/hefei.html",
+          "elapsed_ms": 2899,
+          "body_len": 10771,
+          "target_offsets": {
+            "Py_TRASHCAN_BEGIN": -1,
+            "Py_mod_gil": -1,
+            "audioop": -1,
+            "曹晨红": -1,
+            "夜餐部": -1,
+            "coursebook": -1,
+            "体育馆面积": -1
+          },
+          "status": 200,
+          "truncated": false
+        },
+        {
+          "event": "fetch",
+          "url": "https://m.gmw.cn/2026-12/01/content_1304590919.htm",
+          "elapsed_ms": 2849,
+          "body_len": 4669,
+          "target_offsets": {
+            "Py_TRASHCAN_BEGIN": -1,
+            "Py_mod_gil": -1,
+            "audioop": -1,
+            "曹晨红": -1,
+            "夜餐部": -1,
+            "coursebook": -1,
+            "体育馆面积": -1
+          },
+          "status": 200,
+          "truncated": false
+        },
+        {
+          "event": "fetch.error",
+          "url": "https://tianqi.moji.com/today/china/anhui/hefei",
+          "elapsed_ms": 3091,
+          "error": "SidecarContractError"
+        },
+        {
+          "event": "fetch",
+          "url": "https://tianqi.eastday.com/hefei/",
+          "elapsed_ms": 1339,
+          "body_len": 15374,
+          "target_offsets": {
+            "Py_TRASHCAN_BEGIN": -1,
+            "Py_mod_gil": -1,
+            "audioop": -1,
+            "曹晨红": -1,
+            "夜餐部": -1,
+            "coursebook": -1,
+            "体育馆面积": -1
+          },
+          "status": 200,
+          "truncated": false
+        }
+      ],
+      "pdfs": [],
+      "local_results": [],
+      "answer": "合肥今天（12月2日，周三）白天以多云到阴为主，南部有小雨，最高气温约18–21℃，夜间转晴或起雾，最低约9–10℃。空气质量不太好，属于中度污染，能见度偏低，出门可以戴口罩。\n\n各来源的统计方式略有差异：\n- 中央气象台合肥站：白天晴，夜间最低9℃，西北风微风[3]\n- 中国天气网：生活指数提示“有降水、湿度较大”，感冒指数为“极易发”[2]\n- 墨迹天气：白天小雨18℃，夜间雾9℃[4]\n- 东方天气：雾，10~22℃，中度污染，PM2.5约196[5]\n- 和风天气（21:25更新）：12℃，霾，AQI中度污染[6]\n\n另外提醒一句：5日夜里起有一股较强冷空气影响安徽，全省平均气温将下降10℃左右，6日起合肥明显转冷，周末出门记得加衣服[1]。\n\n各站预报与观测摘录\n- tianqi.moji.com（合肥，2026年12月02日）：今天白天 小雨 18°；今天夜间 雾 9°[4]\n- www.qweather.com（合肥，2026-12-02 21:25）：今晚晴[6]",
+      "sources": [
+        {
+          "title": "直冲30℃！中雨大雨、雨夹雪，将抵安徽",
+          "source_id": "web-b1d4d00873a685f9",
+          "citation": 1,
+          "citation_marker": "【W1】",
+          "display_url": "https://m.gmw.cn/2026-12/01/content_1304590919.htm",
+          "level": "reliable_independent",
+          "domain": "m.gmw.cn",
+          "excerpt_kind": "web_page",
+          "published_at": null,
+          "fetched_at": "2026-12-02T14:38:40.790495+00:00",
+          "ex_len": 4652,
+          "excerpt_truncated": false,
+          "excerpt": "直冲30℃！中雨大雨、雨夹雪，将抵安徽  \n\n  \n\n \n\n# 全部导航\n\n-   [时政](<https://politics.gmw.cn/>)\n-   [国内](<https://m.gmw.cn/node_13000028.htm>)\n-   [国际](<https://m.gmw.cn/node_103355.htm>)\n-   [财经](<https://m.gmw.cn/node_42675.htm>)\n-   [社会](<https://m.gmw.cn/node_13000026.htm>)\n-   [娱乐](<https://m.gmw.cn/node_13000032.htm>)\n-   [天气](<https://m.gmw.cn/node_13000024.htm>)\n-   [交通](<https://m.gmw.cn/node_13000023.htm>)\n-   [体育](<https://m.gmw.cn/node_13000022.htm>)\n-   [军事](<https://m.gmw.cn/node_13000021.htm>)\n-   [教育](<https://m.gmw.cn/node_13000018.htm>)\n-   [科普](<https://m.gmw.cn/node_75590.htm>)\n-   [文化](<https://m.gmw.cn/node_13000017.htm>)\n-   [健康](<https://m.gmw.cn/node_103343.htm>)\n-   [评论](<https://m.gmw.cn/node_103357.htm>)\n-   [ENGLISH](<https://en.gmw.cn/>)\n\n# 直冲30℃！中雨大雨、雨夹雪，将抵安徽\n\n2026-12-01 09:20来源： [合肥日报](<http://mp.weixin.qq.com/s?__biz=MjM5OTQ2NDE3Ng==&mid=2649716888&idx=1&sn=a5de2f4c2261f3157f2fa3d73dddefd4&chksm=be3fc6e165c8156f710f5ae9e3649042758632090ec37b66948cfeb98f7cd2bd675b3e7dadab&scene=0&xtrack=1#rd>)\n\n调查问题加载中，请稍候。  \n若长时间无响应，请刷新本页面\n\n　　本周我国大部气温“高调”开场\n\n　　从北到南多地气温陆续破纪录\n\n　　不少地方周末还将冲击\n\n　　当地12月最高气温纪录\n\n　　据合肥气象最新预报\n\n　　未来几天\n\n　　合肥气温回升明显\n\n　　5日最高气温26℃左右\n\n　　有望刷新12月的最高气温纪录\n\n　　（合肥站，2023年，24℃）\n\n　　但是！注意了！\n\n　　秋冬季的暖热并不会持久\n\n　　大幅偏暖之后往往有强降温\n\n　　本周末前后\n\n　　一股较强冷空气来袭\n\n　　受冷空气影响\n\n　　6日起合肥气温将有明显下降\n\n直冲30℃！中雨大雨、雨夹雪，将抵安徽\n\n　　据安徽省气象台最新预报\n\n　　受冷空气影响\n\n　　12月5日夜里起\n\n　　安徽平均气温将下降10℃左右\n\n　　局部超过12℃\n\n　　4日起我省多降水过程\n\n　　9日大别山区或迎雨夹雪\n\n　　全省具体预报\n\n　　降水预报：12月3日前我省北部以晴到多云天气为主，南部晴天转多云，其中2日有小雨。4日起我省多降水过程，其中5日沿淮淮河以北部分地区有大雨，6日淮河以南部分地区有大雨，9日大别山区部分地区有雨或雨夹雪。\n\n　　气温预报：11月30日-12月5日白天全省大部分地区最高气温超过20℃；其中5日淮河以北南部22～25℃，淮河以南26～28℃，局部29～30℃。5日夜里起将有冷空气自北向南影响我省，全省平均气温将下降10℃左右，局部超过12℃。8-9日早晨最低气温：淮河以北0℃左右，沿淮淮河以南3～6℃，同时偏北风力增大至3～4级，阵风7级左右。\n\n直冲30℃！中雨大雨、雨夹雪，将抵安徽\n\n直冲30℃！中雨大雨、雨夹雪，将抵安徽\n\n　　12月1-2日全省降水量预报\n\n　　全省逐日预报：\n\n　　12月1日（周二）：淮河以北晴天；淮河以南晴天转多云，大别山区南部和沿江江南西部有小雨。\n\n　　2日（周三）：淮河以北晴天转多云；淮河以南多云到阴天大部分地区有小雨，其中江南西部局部地区中雨。\n\n　　3日（周四）：全省多云到阴天，大别山区局部有小雨。\n\n　　4日（周五）：淮河以北阴天有小到中雨，局部大雨；江淮之间多云到阴天，大部分地区有小雨；江南多云。\n\n　　5日（周六）：江北阴天，沿淮淮河以北和大别山区有小到中雨，部分地区大雨，其他地区有小雨；江南多云。\n\n　　6日（周日）：全省阴天有小雨，淮河以南大部分地区中雨，部分地区大雨。\n\n　　7日（周一）：全省阴天，淮河以南大部分地区有小雨，部分地区中雨。\n\n　　8日（周二）：全省阴天，淮河以南大部分地区有小雨，局部中雨。\n\n　　9日（周三）：全省阴天，淮河以南大部分地区有小雨，局部中雨，其中大别山区有雨或雨夹雪。\n\n　　城市天气预报：\n\n直冲30℃！中雨大雨、雨夹雪，将抵安徽\n\n　　大回暖后又要大降温\n\n　　冷暖转换明显\n\n　　大家要关注临近预报信息\n\n　　根据天气变化适时调整着装\n\n　　谨防感冒\n\n　　（综合中国天气、合肥气象、安徽气象）\n\n\\[责任编辑: \\]\n\n阅读剩余全文（）\n\n \n\n \n\n  \n\n \n\n为你推荐\n\n[神舟二十三号：凌月归来](<https://m.gmw.cn/2026-12/01/content_39133607.htm>)\n\n这是11月30日凌晨拍摄的神舟二十三号载人飞船返回舱在归途中凌月时的壮观景色。11月30日5时21分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆，现场医监医保人员确认航天员张志远、黎家盈、穆罕默德·齐尚·阿里身体状态良好，神舟二十三号载人飞行任务取得圆满成功，首次中外航天员联合飞行顺利完成。\n\n01日\n\n[联合国教科文组织非遗大会首次在中国举办](<https://m.gmw.cn/2026-12/01/content_39133606.htm>)\n\n联合国教科文组织保护非物质文化遗产政府间委员会第21届常会11月30日在福建厦门开幕。\n\n01日\n\n[渝赤叙高速塘湾大桥顺利贯通](<https://m.gmw.cn/2026-12/01/content_39133605.htm>)\n\n项目通车后将打通重庆通往贵州赤水、四川叙永等地的高速通道，提升西部陆海新通道中线通道运输能力。\n\n01日\n\n[神舟二十三号载人飞船返回舱成功着陆 首次中外航天员联合飞行顺利完成](<https://m.gmw.cn/2026-11/30/content_39128651.htm>)\n\n11月30日5时21分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆，现场医监医保人员确认航天员张志远、黎家盈、穆罕默德·齐尚·阿里身体状态良好，神舟二十三号载人飞行任务取得圆满成功，首次中外航天员联合飞行顺利完成。\n\n30日\n\n[2027年度“国考”开考](<https://m.gmw.cn/2026-11/30/content_39128622.htm>)\n\n11月29日，中央机关及其直属机构2027年度考试录用公务员公共科目笔试在全国各考区举行。\n\n30日\n\n[北京再添一处滨水慢行空间](<https://m.gmw.cn/2026-11/30/content_39128621.htm>)\n\n近日，北京市朝阳区二道沟河（青年路至金台路段）沿线周边环境整治提升工程完工，3.7公里滨水慢行空间焕新亮相，正式对市民开放。近日，北京市朝阳区二道沟河（青年路至金台路段）沿线周边环境整治提升工程完工，3.7公里滨水慢行空间焕新亮相，正式对市民开放。\n\n30日\n\n[海太长江隧道首线成功穿越长江](<https://m.gmw.cn/2026-11/27/content_39125163.htm>)\n\n海太长江隧道工程由中国铁建铁四院设计、中铁十四局参建，全长39.07公里，北接南通海门、南连苏州太仓，采用双向六车道高速公路标准建设，设计时速100公里。海太长江隧道工程由中国铁建铁四院设计、中铁十四局参建，全长39.07公里，北接南通海门、南连苏州太仓，采用双向六车道高速公路标准建设，设计时速100公里。\n\n27日\n\n[雄安卫星AIT中心正式投入运行](<https://m.gmw.cn/2026-11/27/content_39125231.htm>)\n\n近日，雄安卫星AIT（总装、集成与测试）中心正式投入运行。近日，雄安卫星AIT（总装、集成与测试）中心正式投入运行。近日，雄安卫星AIT（总装、集成与测试）中心正式投入运行。\n\n27日\n\n[长春小学生滑雪体育课开课](<https://m.gmw.cn/2026-11/27/content_39125134.htm>)\n\n近日，吉林省长春市2026年城区六年级小学生滑雪体育课正式开课，将有四万余名学生陆续分批参与。近日，吉林省长春市2026年城区六年级小学生滑雪体育课正式开课，将有四万余名学生陆续分批参与。\n\n27日\n\n[巴基斯坦各界热议中巴航天员携手赴“天宫”](<https://m.gmw.cn/2026-11/26/content_39122363.htm>)\n\n题：“我们为同胞进入中国空间站而自豪”——巴基斯坦各界热议中巴航天员携手赴“天宫”新华社发（艾哈迈德·卡迈勒摄）　　从协议签署到首位巴基斯坦航天员进入太空，用时不到两年，这让巴基斯坦太空与高层大气研究委员会的科研人员深感振奋。\n\n26日\n\n载入更多资讯\n\n \n\n     \n\n-   [\n    \n    开心\n    \n    ](<https://m.gmw.cn/2026-12/01/content_1304590919.htm>)\n    \n-   [\n    \n    难过\n    \n    ](<https://m.gmw.cn/2026-12/01/content_1304590919.htm>)\n    \n-   [\n    \n    点赞\n    \n    ](<https://m.gmw.cn/2026-12/01/content_1304590919.htm>)\n    \n-   [\n    \n    飘过\n    \n    ](<https://m.gmw.cn/2026-12/01/content_1304590919.htm>)\n    \n\n[返回](<https://m.gmw.cn/2026-12/01/content_1304590919.htm>)\n\n \n\n \n\n[返回](<https://m.gmw.cn/2026-12/01/content_1304590919.htm>)\n\n点击右上角微信好友\n\n朋友圈\n\n点击浏览器下方“”分享微信好友Safari浏览器请点击“”按钮\n\n点击右上角QQ\n\n点击浏览器下方“”分享QQ好友Safari浏览器请点击“”按钮"
+        },
+        {
+          "title": "合肥天气预报,合肥7天天气预报,合肥15天天气预报,合肥天气查询",
+          "source_id": "web-d4ab0eeeeba6503e",
+          "citation": 2,
+          "citation_marker": "【W2】",
+          "display_url": "https://www.weather.com.cn/weather/101220101.shtml",
+          "level": "third_party",
+          "domain": "www.weather.com.cn",
+          "excerpt_kind": "web_page",
+          "published_at": null,
+          "fetched_at": "2026-12-02T14:38:39.914095+00:00",
+          "ex_len": 9997,
+          "excerpt_truncated": true,
+          "excerpt": "合肥天气预报,合肥7天天气预报,合肥15天天气预报,合肥天气查询          \n\n[首页](<http://www.weather.com.cn/>) [预报](<http://www.weather.com.cn/forecast/>) [预警](<http://www.weather.com.cn/alarm/>) [雷达](<http://www.weather.com.cn/radar/index2021.shtml>) [云图](<http://www.weather.com.cn/satellite/>) [天气地图](<http://www.weather.com.cn/radar/>) [专业产品](<http://products.weather.com.cn/yb.html?page=YB&type=YB_TQQS_3D>) [资讯](<http://news.weather.com.cn/>) [视频](<http://www.weather.com.cn/video/>) [节气](<http://www.weather.com.cn/life/>)\n\n更多\n\n[台风路径](<http://typhoon.weather.com.cn/>) [空间天气](<http://www.weather.com.cn/space/>) [图片](<http://p.weather.com.cn/>) [专题](<http://www.weather.com.cn/zt/>) [环境](<http://www.weather.com.cn/air/>) [旅游](<http://www.weather.com.cn/trip/>) [碳中和](<http://www.weather.com.cn/climate/>) [气象科普](<http://www.weather.com.cn/science/>) [一带一路](<http://www.weather.com.cn/beltroad/>) [产创平台](<http://www.weatherdt.com/>)\n\n国内 本地 国际\n\n热门城市\n\n[北京](<http://www.weather.com.cn/weather1d/101010100.shtml#search>) [上海](<http://www.weather.com.cn/weather1d/101020100.shtml#search>) [深圳](<http://www.weather.com.cn/weather1d/101280601.shtml#search>) [杭州](<http://www.weather.com.cn/weather1d/101210101.shtml#search>) [南京](<http://www.weather.com.cn/weather1d/101190101.shtml#search>) [天津](<http://www.weather.com.cn/weather1d/101030100.shtml#search>) [成都](<http://www.weather.com.cn/weather1d/101270101.shtml#search>) [重庆](<http://www.weather.com.cn/weather1d/101040100.shtml#search>) [西安](<http://www.weather.com.cn/weather1d/101110101.shtml#search>) [广州](<http://www.weather.com.cn/weather1d/101280101.shtml#search>) [青岛](<http://www.weather.com.cn/weather1d/101120201.shtml#search>) [武汉](<http://www.weather.com.cn/weather1d/101200101.shtml#search>)\n\n热门景点\n\n[故宫](<http://www.weather.com.cn/weather1d/10101010018A.shtml#search>) [阳朔漓江](<http://www.weather.com.cn/weather1d/10130051008A.shtml#search>) [龙门石窟](<http://www.weather.com.cn/weather1d/10118090107A.shtml#search>) [野三坡](<http://www.weather.com.cn/weather1d/10109022201A.shtml#search>) [颐和园](<http://www.weather.com.cn/weather1d/10101020015A.shtml#search>) [九寨沟](<http://www.weather.com.cn/weather1d/10127190601A.shtml#search>) [东方明珠](<http://www.weather.com.cn/weather1d/10102010007A.shtml#search>) [凤凰古城](<http://www.weather.com.cn/weather1d/10125150503A.shtml#search>) [秦始皇陵](<http://www.weather.com.cn/weather1d/10111010119A.shtml#search>) [桃花源](<http://www.weather.com.cn/weather1d/10125060301A.shtml#search>)\n\n选择省市\n\n<<返回 全国\n\n河北下辖区域\n\n周边城市\n\n周边景点\n\n本地乡镇\n\n热门城市\n\n[曼谷](<http://www.weather.com.cn/weather1d/106010100.shtml#search>) [东京](<http://www.weather.com.cn/weather1d/103010100.shtml#search>) [首尔](<http://www.weather.com.cn/weather1d/102010100.shtml#search>) [吉隆坡](<http://www.weather.com.cn/weather1d/105010100.shtml#search>) [新加坡](<http://www.weather.com.cn/weather1d/104010100.shtml#search>) [巴黎](<http://www.weather.com.cn/weather1d/202010100.shtml#search>) [罗马](<http://www.weather.com.cn/weather1d/401169100.shtml#search>) [伦敦](<http://www.weather.com.cn/weather1d/201010100.shtml#search>) [雅典](<http://www.weather.com.cn/weather1d/218010100.shtml#search>) [柏林](<http://www.weather.com.cn/weather1d/203010101.shtml#search>) [纽约](<http://www.weather.com.cn/weather1d/401110101.shtml#search>) [温哥华](<http://www.weather.com.cn/weather1d/404430100.shtml#search>) [墨西哥城](<http://www.weather.com.cn/weather1d/411010100.shtml#search>) [哈瓦那](<http://www.weath\n…\n    \n\n-   极易发 _感冒指数_\n    \n    强降温，湿度较大，极易感冒。\n    \n-   较不宜 _运动指数_\n    \n    有降水，推荐您在室内进行休闲运动。\n    \n-   不易发 _过敏指数_\n    \n    除特殊体质，无需担心过敏问题。\n    \n-   较舒适 _穿衣指数_\n    \n    建议穿薄外套或牛仔裤等服装。\n    \n-   不宜 _洗车指数_\n    \n    有雨，雨水和泥水会弄脏爱车。\n    \n-   最弱 _紫外线指数_\n    \n    辐射弱，涂擦SPF8-12防晒护肤品。\n    \n\n# [天气资讯](<http://news.weather.com.cn/>)\n\n[大雾黄色预警：江苏安徽湖北湖南重庆等部分地区有浓雾或强浓雾](<http://news.weather.com.cn/2026/12/4881841.shtml>) 中国天气网 2026-12-02 18:01\n\n[4日至8日我国中东部将出现大范围雨雪天气](<http://news.weather.com.cn/2026/12/4881827.shtml>) 中国天气网 2026-12-02 17:15\n\n[明天山东多地降温显著并伴有大风 后天大部迎降雨局地有大雨](<http://news.weather.com.cn/2026/12/4881765.shtml>) 中国天气网 2026-12-02 16:17\n\n[广西未来三天阴雨频繁 明起五天气温渐升桂南7日前后热意现](<http://news.weather.com.cn/2026/12/4881703.shtml>) 中国天气网 2026-12-02 15:45\n\n[今天江西大部迎降雨降温 明起气温再度走高南昌周日或升至30℃](<http://news.weather.com.cn/2026/12/4881114.shtml>) 中国天气网 2026-12-02 11:23\n\n# 周边地区 _|_ 周边景点 _2026-12-02 18:00更新_\n\n-   [马鞍山\n    \n    _/_\n    \n    _13/19°C_](<http://www.weather.com.cn/weather1d/101220501.shtml#around2>)\n-   [阜阳\n    \n    _/_\n    \n    _9/16°C_](<http://www.weather.com.cn/weather1d/101220801.shtml#around2>)\n-   [长丰\n    \n    _/_\n    \n    _9/19°C_](<http://www.weather.com.cn/weather1d/101220102.shtml#around2>)\n-   [铜陵\n    \n    _/_\n    \n    _12/19°C_](<http://www.weather.com.cn/weather1d/101221301.shtml#around2>)\n-   [蚌埠\n    \n    _/_\n    \n    _9/17°C_](<http://www.weather.com.cn/weather1d/101220201.shtml#around2>)\n-   [宣城\n    \n    _/_\n    \n    _12/21°C_](<http://www.weather.com.cn/weather1d/101221401.shtml#around2>)\n-   [芜湖\n    \n    _/_\n    \n    _13/20°C_](<http://www.weather.com.cn/weather1d/101220301.shtml#around2>)\n-   [肥西\n    \n    _/_\n    \n    _11/19°C_](<http://www.weather.com.cn/weather1d/101220104.shtml#around2>)\n-   [六安\n    \n    _/_\n    \n…\n\n# [重大天气事件](<http://www.weather.com.cn/index/jqzdtqsj/index.shtml>)\n\n-   [\n    \n    12月2日\n    \n    北方气温波动南方暖热持续 后天起中东部大范围雨雪来袭\n    \n    ## 北方气温波动南方暖热持续 后天起中东部大范围雨雪来袭\n    \n    受冷空气影响，北方气温多波动，而南方暖热持续，多地可能打破或追平12月最高气温纪录。后天起，中东部大范围雨雪天气过程上线。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/12/4880783.shtml>)\n-   [\n    \n    12月1日\n    \n    南方降雨有所增多气温持续偏高 弱冷空气将影响北方\n    \n    ## 南方降雨有所增多气温持续偏高 弱冷空气将影响北方\n    \n    今天（12月1日）起，南方降雨有所增多。冷空气实力较弱，主要会给北方地区带来降温和大风天气，南方大部将持续偏暖，江南等地本周末或开启夏日体验。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/12/4879726.shtml>)\n-   [\n    \n    11月30日\n    \n    全国大部天气晴朗干燥 南方多地将挑战12月最暖纪录\n    \n    ## 全国大部天气晴朗干燥 南方多地将挑战12月最暖纪录\n    \n    今天（11月30日），全国大部晴朗天气居多，空气干燥。未来一周冷空气实力不强，南方暖热突出，12月初不少地方最高气温将突破或挑战历史同期极值。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4878364.shtml>)\n-   [\n    \n    11月29日\n    \n    我国大部持续偏暖江南多地或暖到破纪录 新疆北部仍多降雪\n    \n    ## 我国大部持续偏暖江南多地或暖到破纪录 新疆北部仍多降雪\n    \n    冷空气频繁来袭，但总体不改我国大部偏暖格局，12月1日前后，江南多地最高气温或冲上25℃。未来三天，新疆北部多降雪天气，公众外出需谨防道路湿滑。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4877777.shtml>)\n-   [\n    \n    11月28日\n    \n    中东部晴朗干燥格局持续 本月底至下月初迎大回暖\n    \n    ## 中东部晴朗干燥格局持续 本月底至下月初迎大回暖\n    \n    今天，，冷空气继续影响我国，东北地区有明显降温。明后两天，长江中下游以北的气温将快速反弹，预计11月底到12月初中东部暖意突出。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4876654.shtml>)\n-   [\n    \n    11月27日\n    \n    北方短暂降温后快速反弹 中东部罕见暖意陆续上线\n    \n    ## 北方短暂降温后快速反弹 中东部罕见暖意陆续上线\n    \n    今明两天长江中下游以北将迎来降温，之后气温快速反弹，11月底至12月初中东部多地暖意突出，南京等地或打破同期最高气温纪录。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4875148.shtml>)\n-   [\n    \n    11月26日\n    \n    南方雨后转晴多地将暖如小阳春 北方大部气温波动中回升\n    \n…\n-   [\n    \n    11月25日\n    \n    ## 全国大部雨雪稀少迎回暖 最高气温20℃线将北抬至河北一带\n    \n    今明天，我国雨雪范围明显收缩，后天起大部地区将以晴朗干燥天气为主。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4872453.shtml>)\n-   [\n    \n    11月24日\n    \n    我国大部将迎回暖 云南等地需警惕较强雨雪 \n    \n    ## 我国大部将迎回暖 云南等地需警惕较强雨雪\n    \n    明天起我国大部将迎来一波大回暖，届时最高气温20℃线将向北推进至河北南部，石家庄、沈阳等地暖得同期少见。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4871259.shtml>)\n-   [\n    \n    11月22日\n    \n    江南华南降水发展 新一股冷空气明起携大风降温来袭\n    \n    ## 江南华南降水发展 新一股冷空气明起携大风降温来袭\n    \n    中国天气网讯今​天（11月21日），随着暖湿气流增强，南方降水发展，江南、华南局地有【大雨】。明天，新一股冷空气将登场，中东部将先后出现降温。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4869929.shtml>)\n-   [\n    \n    11月21日\n    \n    今天中东部大部气温回升 明起南方大范围阴雨发展\n    \n    ## 今天中东部大部气温回升 明起南方大范围阴雨发展\n    \n    今天（11月21日）白天，中东部多地气温回升，东北地区未来几天累计升温显著。预计未来10天，影响我国的冷空气活动较为频繁，但势力整体不强。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4868261.shtml>)\n-   [\n    \n    11月20日\n    \n    冷空气影响趋于结束 全国大部降水缩减22日后南方降水将发展增多\n    \n    ## 冷空气影响趋于结束 全国大部降水缩减22日后南方降水将发展增多\n    \n    虽然本轮冷空气的影响已逐渐收尾，但今天（11月20日），中东部地区气温仍将低迷，东北多地最高气温还将继续下探，这次降温也将推动北方地区全面入冬。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4866601.shtml>)\n-   [\n    \n    11月19日\n    \n    南北方多地气温将陆续触底创新低 明起中东部进入降水间歇期\n    \n    ## 南北方多地气温将陆续触底创新低 明起中东部进入降水间歇期\n    \n    今明天（11月19日至20日），冷空气影响将趋于结束，但中东部地区气温仍较低，多地气温将陆续降至近期低点，并大范围创下立秋后新低。\n    \n    \n    \n    \n    \n    ](<http://www.weather.com.cn/index/2026/11/4865425.shtml>)\n\n[查看更多>>](<http://www.weather.com.cn/index/jqzdtqsj/index.shtml>)\n\n# [雷达图](<https://products.weather.com.cn/radar.shtml?code=AZ9551>)\n\n \n\n# [联播天气预报](<http://www.weather.com.cn/video/ylist.shtml>)\n\n \n\n# [更多>>](<http://p.weather.com.cn/>)[高清图集](<http://p.weather.com.cn/>)\n\n-   [初冬最后一抹秋色 藏着秋最热烈的告别](<http://p.weather.com.cn/2026/11/4864374.shtml>)\n-   [甘肃定西现雾凇 树木裹银霜](<http://p.weather.com.cn/2026/11/4863707.shtml>)\n-   [山东威海：一树红枫 燃透整片天空](<http://p.weather.com.cn/2026/11/4858196.shtml>)\n-   [河南平顶山气温低迷 植物裹霜如镶银边](<http://p.weather.com.cn/2026/11/4855927.shtml>)\n-   [山东青岛：“候鸟餐厅”上演冬日盛宴](<http://p.weather.com.cn/2026/11/4854382.shtml>)\n-   [河北保定地面结霜 冰晶细密如盐粒](<http://p.weather.com.cn/2026/11/4853933.shtml>)\n\n-   [留住多彩秋天 落叶玩出新花样](<http://p.weather.com.cn/2026/10/4840346.shtml>)\n-   [青海泽库雪后放晴 云海翻涌](<http://p.weather.com.cn/2026/11/4857698.shtml>)\n-   [昆明大哨森林降雪 一半青翠一半银白](<http://p.weather.com.cn/2026/11/4857683.shtml>)\n-   [雨后波斯菊：一片绿意中的鲜亮色彩](<http://p.weather.com.cn/2026/09/4786330.shtml>)\n\n# [天气视频](<http://video.weather.com.cn/>)\n\n[天气热点-暖和得不像12月？雨雪和强降温在路上了！](<https://www.weather.com.cn/video/2026/12/4881848.shtml>)\n\n[回溯节气限定的美好](<https://www.weather.com.cn/video/2026/12/4881744.shtml>)\n\n[北京天气-雨雪+降温 一波接一波](<https://www.weather.com.cn/video/2026/12/4881712.shtml>)\n\n# [\\>>](<http://www.weather.com.cn/life/>) [生活旅游](<http://www.weather.com.cn/life/>)\n\n-   [小雪节气：北方雪花渐至 南方开启入冬进程](<http://www.weather.com.cn/life/2026/11/4870956.shtml>)\n-   [小雪这样过：冬腊风腌酿新酒 存蓄粮物以御冬](<http://www.weather.com.cn/life/2026/11/4870955.shtml>)\n-   [小雪节气养生重在避寒润燥](<http://www.weather.com.cn/life/2026/11/4870959.shtml>)\n-   [雨后峨眉沟壑尽显 金顶显真容](<http://www.weather.com.cn/life/2020/07/3364520.shtml>)"
+        },
+        {
+          "title": "合肥-天气预报",
+          "source_id": "web-ad63c79a5d6181ae",
+          "citation": 3,
+          "citation_marker": "【W3】",
+          "display_url": "https://www.nmc.cn/publish/forecast/AAH/hefei.html",
+          "level": "third_party",
+          "domain": "www.nmc.cn",
+          "excerpt_kind": "web_page",
+          "published_at": null,
+          "fetched_at": "2026-12-02T14:38:40.442606+00:00",
+          "ex_len": 9959,
+          "excerpt_truncated": true,
+          "excerpt": "合肥-天气预报       \n\n|\n\n[\n\nEnglish\n\n](<http://www.wmc-bj.net/>)\n\n天气实况\n\n[天气图](<https://www.nmc.cn/publish/observations/china/dm/weatherchart-h000.htm>)\n\n[卫星云图](<https://www.nmc.cn/publish/satellite/fy4b-visible.htm>)\n\n[雷达图](<https://www.nmc.cn/publish/radar/chinaall.html>)\n\n[降水量](<https://www.nmc.cn/publish/observations/hourly-precipitation.html>)\n\n[气温](<https://www.nmc.cn/publish/observations/hourly-temperature.html>)\n\n[风](<https://www.nmc.cn/publish/observations/hourly-winds.html>)\n\n[能见度](<https://www.nmc.cn/publish/sea/seaplatform1.html>)\n\n[强对流](<https://www.nmc.cn/publish/observations/lighting.html>)\n\n[土壤水分](<https://www.nmc.cn/publish/soil-moisture/10cm.html>)\n\n天气预报\n\n[天气公报](<https://www.nmc.cn/publish/weather-bulletin/index.htm>)\n\n[每日天气提示](<https://www.nmc.cn/publish/weatherperday/index.htm>)\n\n[春运气象服务专报](<https://www.nmc.cn/publish/weather_forecast/swssr.htm>)\n\n[气象灾害预警](<https://www.nmc.cn/publish/country/warning/fog.html>)\n\n[重要天气提示](<https://www.nmc.cn/publish/news/weather_new.html>)\n\n[重要天气盘点](<https://www.nmc.cn/publish/tianqiyubao/zhongyaotianqipandian/index.html>)\n\n[降水量预报](<https://www.nmc.cn/publish/precipitation/1-day.html>)\n\n[气温预报](<https://www.nmc.cn/publish/temperature/hight/24hour.html>)\n\n[大风预报](<https://www.nmc.cn/publish/wind/24h.html>)\n\n[强对流天气预报](<https://www.nmc.cn/publish/bulletin/swpc.html>)\n\n[中期天气](<https://www.nmc.cn/publish/bulletin/mid-range.htm>)\n\n[全球天气预报](<https://www.nmc.cn/publish/bulletin/abroadweather.html>)\n\n[全球灾害性天气监测月报](<https://www.nmc.cn/publish/tianqiyubao/quanqiuzaihaixingtianqijianceyuebao/index.html>)\n\n[环境气象公报](<https://www.nmc.cn/publish/observations/environmental.html>)\n\n[山洪灾害气象预警](<https://www.nmc.cn/publish/mountainflood.html>)\n\n[地质灾害气象风险预警](<https://www.nmc.cn/publish/geohazard.html>)\n\n[中小河流洪水气象风险预警](<https://www.nmc.cn/publish/swdz/zxhlhsqxyj.html>)\n\n[渍涝风险气象预警](<https://www.nmc.cn/publish/waterlogging.html>)\n\n[交通气象预报](<https://www.nmc.cn/publish/traffic.html>)\n\n[森林火险预报](<https://www.nmc.cn/publish/environment/forestfire-doc.html>)\n\n[草原火险预报](<https://www.nmc.cn/publish/environment/glassland-fire.html>)\n\n台风海洋\n\n[台风快讯与报文](<https://www.nmc.cn/publish/typhoon/typhoon_new.html>)\n\n[台风路径预报](<https://www.nmc.cn/publish/typhoon/probability-img1.html>)\n\n[台风公报](<https://www.nmc.cn/publish/typhoon/warning.html>)\n\n[台风预警](<https://www.nmc.cn/publish/typhoon/warning_index.html>)\n\n[海区预报](<https://www.nmc.cn/publish/marine/newcoastal.html>)\n\n[海事公报](<https://www.nmc.cn/publish/marine/maritime.html>)\n\n[海洋天气预报](<https://www.nmc.cn/publish/marine/forecast.htm>)\n\n[近海海雾预报](<https://www.nmc.cn/publish/taifenghaiyang/jinhaihaiwuyubao/index.html>)\n\n[海区风力预报](<https://www.nmc.cn/publish/taifenghaiyang/haiqufengliyubao/index.html>)\n\n[北太平洋分析与预报](<https://www.nmc.cn/publish/marine/h000.html>)\n\n[全球热带气旋监测公报](<https://www.nmc.cn/publish/typhoon/totalcyclone.htm>)\n\n[台风命名](<https://www.nmc.cn/publish/typhoon/typhoon-name/index.html>)\n\n[台风综合信息](<http://typhoon.nmc.cn/>)\n\n全球预报\n\n[全球天气公报](<https://www.nmc.cn/publish/quanqiuyubao/quanqiutianqigongbao/index.html>)\n\n[全球热带气旋监测公报](<https://www.nmc.cn/publish/quanqiuyubao/quanqiuredaiqixuanjiancegongbao/index.html>)\n\n[WMO第XI海区海事天气公报](<https://www.nmc.cn/publish/quanqiuyubao/WMOdiXIhaiquhaishitianqigongbao/index.html>)\n\n[全球灾害性天气监测月报](<https://www.nmc.cn/publish/quanqiuyubao/quanqiuzaihaixingtianqijianceyuebao/index.html>)\n\n[全球雨雪落区预报](<https://www.nmc.cn/publish/quanqiuyubao/quanqiuyuxueluoquyubao/yazhou/24xiaoshi/index.html>)\n\n[世界气象中心（北京）门户网](<http://www.wmc-bj.net/>)\n\n[一带一路气象服务](<http://www.wmc-bj.net/publish/forecast.html>)\n\n[亚洲沙尘暴预报专业气象中心](<http://www.asdf-bj.net/>)\n\n[全球灾害性天气监测预报快讯](<https://www.nmc.cn/publish/APPshuju/quanqiuzaihaixingtianqijianceyubaokuaixun/index.html>)\n\n环境气象\n\n[雾预报](<https://www.nmc.cn/publish/fog.html>)\n\n[霾预报](<https://www.nmc.cn/publish/haze.html>)\n\n[沙尘天气预报](<https://www.nmc.cn/publish/severeweather/dust.html>)\n\n[空气污染气象条件预报](<https://www.nmc.cn/publish/environment/air_pollution-24.html>)\n\n[环境气象公报](<https://www.nmc.cn/publish/observations/environmental.html>)\n\n…\n\n[作物发育期监测](<https://www.nmc.cn/publish/agro/information/winter-wheat.html>)\n\n[农业气象灾害风险预警](<https://www.nmc.cn/publish/nongyeqixiang/quanguonongyeqixiangzaihaifengxianyujing/index.html>)\n\n[国外农业气象月报](<https://www.nmc.cn/publish/nongyeqixiang/guowainongyeqixiangyuebao/index.html>)\n\n数值预报\n\n[CMA全球天气模式](<https://www.nmc.cn/publish/nwpc/grapes_gfs/nh/500hPa-hgt.htm>)\n\n[CMA全球集合模式](<https://www.nmc.cn/publish/shuzhiyubao/GRAPESquanqiujiheyubao_new/24hleijijiangshui/gailvyubao/1mm/index.html>)\n\n[CMA区域模式](<https://www.nmc.cn/publish/area/china/hws.html>)\n\n[CMA区域集合模式](<https://www.nmc.cn/publish/shuzhiyubao/GRAPESquyujiheyubao_new/quanguo/24hleijijiangshui/0.1mm/gailvyubao/index.html>)\n\n[CMA台风模式](<https://www.nmc.cn/publish/shuzhiyubao/GRAPES_TYMquyutaifengmoshi/taifenglujing/index.html>)\n\n[海浪模式](<https://www.nmc.cn/publish/nwp/ww3/globe/index.html>)\n\n其他\n\n[关于我们](<https://www.nmc.cn/publish/cms/view/6cd4105faa764f8d9031c5b7adf9f129.html>)\n\n[联系方式](<https://www.nmc.cn/publish/cms/view/2fb508b6f68640f1bb659a0111a1ba4a.html>)\n\n[网站声明](<https://www.nmc.cn/publish/cms/view/722665831f0a4e98800c41e691444963.html>)\n\n[业务信息](<https://www.nmc.cn/publish/cms/f68446c834594d8da8f4a1cdf64378fb/index.html>)\n\n[网站动态](<https://www.nmc.cn/publish/cms/view/7e7c46cd5dcf4ca3a3efcd09e8e7412a.html>)\n\n[网站地图](<https://www.nmc.cn/publish/sitemap.html>)\n\n[天气访谈](<https://www.nmc.cn/publish/cms/e9ace383f7b144ceadbc9dc27f323066/index.html>)\n\n[预警信号](<https://www.nmc.cn/publish/alarm.html>)\n\n省份：北京北京北京城市：北京北京北京\n\n日出\n\n合肥\n\n日落\n\n降水量\n\n相对湿度\n\n体感温度\n\n雷达图\n\n[24小时预报](<https://www.nmc.cn/publish/forecast/AAH/hefei.html#>)[7天预报](<https://www.nmc.cn/publish/forecast/AAH/hefei.html#>)[10天预报](<https://www.nmc.cn/publish/forecast/AAH/hefei.html#>)[11-30天预报](<https://www.nmc.cn/publish/forecast/AAH/hefei.html#>)\n\n发布时间：12-02 20:00\n\n12/02  \n周三\n\n9℃\n\n晴\n\n西北风\n\n微风\n\n12/03  \n周四\n\n晴\n\n东风\n\n3~4级\n\n18℃\n\n10℃\n\n阴\n\n东风\n\n3~4级\n\n12/04  \n周五\n\n小雨\n\n东南风\n\n4~5级\n\n21℃\n\n15℃\n\n晴\n\n南风\n\n4~5级\n\n12/05  \n周六\n\n小雨\n\n南风\n\n4~5级\n\n26℃\n\n10℃\n\n小雨\n\n北风\n\n微风\n\n12/06  \n周日\n\n小雨\n\n东北风\n\n微风\n\n18℃\n\n9℃\n\n中雨\n\n西北风\n\n微风\n\n12/07  \n周一\n\n小雨\n\n北风\n\n微风\n\n14℃\n\n5℃\n\n小雨\n\n北风\n\n微风\n\n12/08  \n周二\n\n小雨\n\n北风\n\n微风\n\n9℃\n\n2℃\n\n小雨\n\n北风\n\n微风\n\n07/18 周四\n\n降水\n\n气温\n\n风速\n\n风向\n\n气压\n\n湿度\n\n云量\n\n23:00\n\n\\-\n\n10.8℃\n\n2.7m/s\n\n西风\n\n1014.9hPa\n\n96.1%\n\n10%\n\n03日02:00\n\n\\-\n\n9.8℃\n\n2.2m/s\n\n西北风\n\n1015.6hPa\n\n96.1%\n\n10%\n\n05:00\n\n\\-\n\n9.9℃\n\n2.5m/s\n\n西北风\n\n1016.7hPa\n\n96.1%\n\n10%\n\n08:00\n\n\\-\n\n10.9℃\n\n3.3m/s\n\n西北风\n\n1018.8hPa\n\n95.5%\n\n0%\n\n11:00\n\n\\-\n\n17.4℃\n\n7.9m/s\n\n北风\n\n1020hPa\n\n83.1%\n\n7.6%\n\n14:00\n\n\\-\n\n17.8℃\n\n6.7m/s\n\n北风\n\n1017.9hPa\n\n81.9%\n\n10%\n\n17:00\n\n\\-\n\n16.8℃\n\n5.3m/s\n\n东北风\n\n1017.5hPa\n\n85.3%\n\n10%\n\n20:00\n\n\\-\n\n12.5℃\n\n6m/s\n\n东风\n\n1017.7hPa\n\n92.7%\n\n10%\n\n11:00\n\n\\-\n\n17.4℃\n\n7.9m/s\n\n北风\n\n1020hPa\n\n83.1%\n\n7.6%\n\n14:00\n\n\\-\n\n17.8℃\n\n6.7m/s\n\n北风\n\n1017.9hPa\n\n81.9%\n\n10%\n\n17:00\n\n\\-\n\n16.8℃\n\n5.3m/s\n\n东北风\n\n1017.5hPa\n\n85.3%\n\n10%\n\n20:00\n\n\\-\n\n12.5℃\n\n6m/s\n\n东风\n\n1017.7hPa\n\n92.7%\n\n10%\n\n23:00\n\n\\-\n\n11.9℃\n\n7.2m/s\n\n东风\n\n1017.4hPa\n\n87.7%\n\n80%\n\n04日02:00\n\n\\-\n\n11℃\n\n7.5m/s\n\n东南风\n\n1016.1hPa\n\n87.9%\n\n80%\n\n05:00\n\n\\-\n\n10.2℃\n\n7.5m/s\n\n东南风\n\n1014.1hPa\n\n90.7%\n\n80%\n\n08:00\n\n\\-\n\n10.4℃\n\n7.9m/s\n\n东南风\n\n1013.4hPa\n\n84.5%\n\n80%\n\n11:00\n\n\\-\n\n17.6℃\n\n10.7m/s\n\n东南风\n\n1011.9hPa\n\n84%\n\n6.9%\n\n14:00\n\n\\-\n\n20.9℃\n\n9.9m/s\n\n东南风\n\n1007.2hPa\n\n78.7%\n\n9.2%\n\n17:00\n\n\\-\n\n19.6℃\n\n9.4m/s\n\n东南风\n\n1007.8hPa\n\n82%\n\n24.1%\n\n20:00\n\n0.2mm\n\n18.5℃\n\n10.7m/s\n\n东南风\n\n1007hPa\n\n73.8%\n\n50.1%\n\n23:00\n\n\\-\n\n17.2℃\n\n9.3m/s\n\n东南风\n\n1004.3hPa\n\n79.7%\n\n10%\n\n05日02:00\n\n\\-\n\n16.1℃\n\n8.9m/s\n\n东南风\n\n1004.7hPa\n\n86.5%\n\n10%\n\n05:00\n\n\\-\n\n16.6℃\n\n9.6m/s\n\n南风\n\n999.3hPa\n\n88.3%\n\n10%\n\n08:00\n\n\\-\n\n19.8℃\n\n10.7m/s\n\n南风\n\n1003.1hPa\n\n89.5%\n\n10%\n\n11:00\n\n0.3mm\n\n24.8℃\n\n10.7m/s\n\n南风\n\n998.7hPa\n\n79.3%\n\n65%\n\n14:00\n\n0.7mm\n\n25.4℃\n\n6.1m/s\n\n南风\n\n997.3hPa\n\n71.8%\n\n65%\n\n17:00\n\n3.2mm\n\n25.9℃\n\n4.5m/s\n\n西南风\n\n1000.8hPa\n\n76.7%\n\n70%\n\n20:00\n\n\\-\n\n25℃\n\n4.8m/s\n\n西北风\n\n1002.5hPa\n\n66.9%\n\n5.9%\n\n23:00\n\n\\-\n\n18.3℃\n\n3.3m/s\n\n西北风\n\n1001.8hPa\n\n98.3%\n\n13.8%\n\n06日02:00\n\n3.6mm\n\n12.8℃\n\n2.5m/s\n\n北风\n\n1002.5hPa\n\n98%\n\n70%\n\n05:00\n\n4mm\n\n11.8℃\n\n1.9m/s\n\n西北风\n\n1004hPa\n\n98%\n\n70%\n\n08:00\n\n1.9mm\n\n10.8℃\n\n0.3m/s\n\n西北风\n\n1003.1hPa\n\n97.9%\n\n70.1%\n\n11:00\n\n0.1mm\n\n11.2℃\n\n1.7m/s\n\n北风\n\n1004.1hPa\n\n97.8%\n\n63.1%\n\n14:00\n\n0.1mm\n\n11.2℃\n\n2m/s\n\n北风\n\n1004hPa\n\n97.3%\n\n71.1%\n\n17:00\n\n1.2mm\n\n13.2℃\n\n0.8m/s\n\n北风\n\n1005.6hPa\n\n92.9%\n\n70%\n\n20:00\n\n8.5mm\n\n14.9℃\n\n3.3m/s\n\n北风\n\n1006.1hPa\n\n91.4%\n\n70%\n\n23:00\n\n6.6mm\n\n13.5℃\n\n3m/s\n\n北风\n\n1004.5hPa\n\n100%\n\n70%\n\n07日02:00\n\n0.4mm\n\n14.5℃\n\n2.5m/s\n\n北风\n…\n\n3m/s\n\n北风\n\n1008.3hPa\n\n100%\n\n70%\n\n08:00\n\n2.2mm\n\n11.6℃\n\n3.3m/s\n\n北风\n\n1010.3hPa\n\n100%\n\n75.7%\n\n11:00\n\n4.9mm\n\n9.7℃\n\n2.6m/s\n\n北风\n\n1008.9hPa\n\n100%\n\n74.3%\n\n14:00\n\n0.1mm\n\n9.4℃\n\n2.7m/s\n\n北风\n\n1011.6hPa\n\n100%\n\n72.9%\n\n17:00\n\n4.9mm\n\n9.2℃\n\n1.8m/s\n\n北风\n\n1009.8hPa\n\n100%\n\n71.1%\n\n20:00\n\n0.1mm\n\n9.7℃\n\n3.3m/s\n\n北风\n\n1011.4hPa\n\n95.9%\n\n69.4%\n\n23:00\n\n4.9mm\n\n9.3℃\n\n3.3m/s\n\n北风\n\n1012.7hPa\n\n100%\n\n75%\n\n08日02:00\n\n0.1mm\n\n8.6℃\n\n2.5m/s\n\n北风\n\n1015.3hPa\n\n99.5%\n\n80.5%\n\n05:00\n\n4.9mm\n\n8.1℃\n\n2m/s\n\n北风\n\n1015.8hPa\n\n99.5%\n\n80.3%\n\n08:00\n\n0.1mm\n\n6.9℃\n\n2.9m/s\n\n北风\n\n1017.1hPa\n\n100%\n\n80.1%\n\n11:00\n\n4.9mm\n\n5.7℃\n\n3.3m/s\n\n北风\n\n1014.6hPa\n\n100%\n\n80.9%\n\n14:00\n\n0.1mm\n\n5.4℃\n\n1.9m/s\n\n北风\n\n1013.7hPa\n\n100%\n\n81.7%\n\n17:00\n\n4.9mm\n\n6.8℃\n\n1.9m/s\n\n北风\n\n1015.1hPa\n\n99.1%\n\n86.2%\n\n20:00\n\n0.1mm\n\n7.9℃\n\n2.3m/s\n\n北风\n\n1017.2hPa\n\n97.5%\n\n90.7%\n\n23:00\n\n4.9mm\n\n4.8℃\n\n2.8m/s\n\n北风\n\n1018.1hPa\n\n94.2%\n\n93.5%\n\n09日02:00\n\n0.1mm\n\n3.6℃\n\n2.7m/s\n\n北风\n\n1019.9hPa\n\n95%\n\n96.3%\n\n05:00\n\n4.9mm\n\n3.1℃\n\n3.3m/s\n\n北风\n\n1018.5hPa\n\n95%\n\n95.9%\n\n08:00\n\n0.1mm\n\n2.6℃\n\n3m/s\n\n北风\n\n1020.1hPa\n\n95.6%\n\n95.5%\n\n预报曲线24小时实况曲线\n\n推荐产品\n\n[\n\n每日天气提示\n\n\n\n](<https://www.nmc.cn/publish/weatherperday/index.htm>)\n\n[\n\n天气公报\n\n\n\n](<https://www.nmc.cn/publish/weather-bulletin/index.htm>)\n\n[\n\n环境气象公报\n\n\n\n](<https://www.nmc.cn/publish/observations/environmental.html>)\n\n[\n\n全球灾害性天气监测月报\n\n\n\n](<https://www.nmc.cn/publish/tianqiyubao/quanqiuzaihaixingtianqijianceyuebao/index.html>)\n\n[\n\nFY-4B\n\n\n\n](<https://www.nmc.cn/publish/satellite/fy4b-visible.htm>)\n\n[\n\n雷达拼图\n\n\n\n](<https://www.nmc.cn/publish/radar/chinaall.html>)\n\n \n\n推荐服务\n\n[\n\n“妈祖（MAZU）”早期预警云端公共版\n\n](<http://ew4all.wmc-bj.net/EW4ALL/monitor>)[\n\n世界气象中心(北京)\n\n](<http://www.wmc-bj.net/>)[\n\n台风网\n\n](<http://typhoon.nmc.cn/>)[\n\n气象期刊\n\n](<http://qxqk.nmc.cn/>)[\n\n航空气象\n\n](<http://avimet.nmc.cn/>)[\n\n沙尘网\n\n](<http://www.asdf-bj.net/>)[\n\n科技合作\n\n](<https://www.nmc.cn/tech>)"
+        },
+        {
+          "title": "【合肥市今天天气】_今天合肥市天气_今日天气预报",
+          "source_id": "web-0ce9c65df8ea6837",
+          "citation": 4,
+          "citation_marker": "【W4】",
+          "display_url": "https://tianqi.moji.com/today/china/anhui/hefei",
+          "level": "third_party",
+          "domain": "tianqi.moji.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "ex_len": 116,
+          "excerpt_truncated": false,
+          "excerpt": "合肥市， 安徽省， 中国\n2026年12月02日 丙午[马]年 十月廿四\n今日天气\n## 今天实况\n12  霾\n湿度 99% 南风 1级\n## 今天白天\n小雨 18° \n日出 06:54\n## 今天夜间\n雾 9° \n日落 17:07"
+        },
+        {
+          "title": "合肥天气\\_【合肥今天天气预报】合肥天气预报24小时详情\\_合肥天气预报一周\\_合肥一周天气预报\\_合肥15天天气\\_合肥30天天气\\_合肥40天天气\\_东方天气",
+          "source_id": "web-511f40aa4de79ba0",
+          "citation": 5,
+          "citation_marker": "【W5】",
+          "display_url": "https://tianqi.eastday.com/hefei/",
+          "level": "third_party",
+          "domain": "tianqi.eastday.com",
+          "excerpt_kind": "web_page",
+          "published_at": null,
+          "fetched_at": "2026-12-02T14:38:42.842863+00:00",
+          "ex_len": 9997,
+          "excerpt_truncated": true,
+          "excerpt": "合肥天气\\_【合肥今天天气预报】合肥天气预报24小时详情\\_合肥天气预报一周\\_合肥一周天气预报\\_合肥15天天气\\_合肥30天天气\\_合肥40天天气\\_东方天气     \n\n \n\n2026年12月02日　星期三　丙午年十月廿四\n\n# 合肥天气\n\n 切换城市\n\n \n\n-   北京\n-   天津\n-   重庆\n-   上海\n-   浙江\n-   江苏\n-   福建\n-   江西\n-   安徽\n-   辽宁\n-   吉林\n-   黑龙江\n-   海南\n-   广东\n-   广西\n-   山东\n-   山西\n-   湖南\n-   湖北\n-   河南\n-   河北\n-   新疆\n-   西藏\n-   内蒙古\n-   四川\n-   云南\n-   贵州\n-   陕西\n-   青海\n-   宁夏\n-   甘肃\n-   香港\n-   澳门\n-   台湾\n\n \n\n-   合肥\n-   蚌埠\n-   芜湖\n-   淮南\n-   马鞍山\n-   安庆\n-   宿州\n-   阜阳\n-   亳州\n-   黄山\n-   滁州\n-   淮北\n-   铜陵\n-   宣城\n-   六安\n-   巢湖\n-   池州\n\n \n\n-   合肥\n-   长丰\n-   肥东\n-   肥西\n-   庐阳\n-   居巢\n-   瑶海\n-   包河\n-   蜀山\n-   巢湖\n-   庐江\n\n确定\n\n下辖地区\n\n[合肥](<https://tianqi.eastday.com/hefei/>) [长丰](<https://tianqi.eastday.com/changfeng/>) [肥东](<https://tianqi.eastday.com/feidong/>) [肥西](<https://tianqi.eastday.com/feixi/>) [庐阳](<https://tianqi.eastday.com/luyang/>) [居巢](<https://tianqi.eastday.com/juchaoqu/>) [瑶海](<https://tianqi.eastday.com/yaohai/>) [包河](<https://tianqi.eastday.com/baohequ/>) [蜀山](<https://tianqi.eastday.com/shushanqu/>) [巢湖](<https://tianqi.eastday.com/chaohu/>) [庐江](<https://tianqi.eastday.com/lujiang/>)\n\n热门城市\n\n[北京](<https://tianqi.eastday.com/beijing/>) [上海](<https://tianqi.eastday.com/shanghai/>) [天津](<https://tianqi.eastday.com/tianjin/>) [重庆](<https://tianqi.eastday.com/chongqing/>) [广州](<https://tianqi.eastday.com/guangzhou/>) [杭州](<https://tianqi.eastday.com/hangzhou/>)\n\n雾 10~22℃\n\n14\n\n℃ \n\n湿度\n\n99%\n\n风向\n\n西北风 1级\n\n紫外线\n\n无\n\n空气质量：中度污染\n\nPM：196\n\n日出：06:53\n\n日落：17:06\n\n[24小时天气](<https://tianqi.eastday.com/hefei/>) [一周天气](<https://tianqi.eastday.com/hefei/7/>) [15天天气](<https://tianqi.eastday.com/hefei/15/>) [30天天气](<https://tianqi.eastday.com/hefei/30/>) [40天天气](<https://tianqi.eastday.com/hefei/40/>)\n\n21点\n\n14℃\n\n雾\n\n西北风\n\n1级\n\n22点\n\n13℃\n\n中度雾霾\n\n西风\n\n1级\n\n23点\n\n12℃\n\n中度雾霾\n\n西风\n\n1级\n\n00点\n\n12℃\n\n中度雾霾\n\n西北风\n\n1级\n\n01点\n\n12℃\n\n中度雾霾\n\n西北风\n\n1级\n\n02点\n\n12℃\n\n中度雾霾\n\n西北风\n\n1级\n\n03点\n\n13℃\n\n中度雾霾\n\n西北风\n\n2级\n\n04点\n\n12℃\n\n中度雾霾\n\n西北风\n\n1级\n\n05点\n\n14℃\n\n中度雾霾\n\n西北风\n\n1级\n\n06点\n\n13℃\n\n中度雾霾\n\n西北风\n\n2级\n\n07点\n\n13℃\n\n中度雾霾\n\n西北风\n\n2级\n\n08点\n\n12℃\n\n中度雾霾\n\n西北风\n\n2级\n\n09点\n\n15℃\n\n中度雾霾\n\n西北风\n\n2级\n\n10点\n\n17℃\n\n中度雾霾\n\n北风\n\n3级\n\n11点\n\n18℃\n\n中度雾霾\n\n北风\n\n2级\n\n12点\n\n19℃\n\n中度雾霾\n\n北风\n\n2级\n\n13点\n\n20℃\n\n中度雾霾\n\n北风\n\n2级\n\n14点\n\n21℃\n\n轻度雾霾\n\n北风\n\n2级\n\n15点\n\n21℃\n\n轻度雾霾\n\n北风\n\n2级\n\n16点\n\n20℃\n\n轻度雾霾\n\n东北风\n\n2级\n\n17点\n\n20℃\n\n轻度雾霾\n\n东北风\n\n2级\n\n18点\n\n19℃\n\n轻度雾霾\n\n东北风\n\n2级\n\n19点\n\n17℃\n\n轻度雾霾\n\n东风\n\n2级\n\n20点\n\n15℃\n\n轻度雾霾\n\n东风\n\n2级\n\n当前位置：\n\n## 合肥主要地区天气预报\n\n[\n\n长丰\n\n轻度雾霾\n\n10~17℃\n\n\n\n](<https://tianqi.eastday.com/changfeng/>)[\n\n肥东\n\n小雨\n\n10~18℃\n\n\n\n](<https://tianqi.eastday.com/feidong/>)[\n\n肥西\n\n中度雾霾\n\n11~22℃\n\n\n\n](<https://tianqi.eastday.com/feixi/>)[\n\n庐阳\n\n中度雾霾\n\n9~18℃\n\n\n\n](<https://tianqi.eastday.com/luyang/>)[\n\n居巢\n\n轻度雾霾\n\n11~21℃\n\n\n\n](<https://tianqi.eastday.com/juchaoqu/>)[\n\n瑶海\n\n轻度雾霾\n\n11~18℃\n\n\n\n](<https://tianqi.eastday.com/yaohai/>)[\n\n包河\n\n轻度雾霾\n\n11~18℃\n\n\n\n](<https://tianqi.eastday.com/baohequ/>)[\n\n蜀山\n\n轻度雾霾\n\n11~17℃\n\n\n\n](<https://tianqi.eastday.com/shushanqu/>)[\n\n庐江\n\n轻度雾霾\n\n13~21℃\n\n\n\n](<https://tianqi.eastday.com/lujiang/>)\n\n## 最新天气资讯\n\n[更多](<https://tianqi.eastday.com/news/>) \n\n[\n\n中新网评：必胜客，别让消费者举着放大镜吃饭\n\n### 中新网评：必胜客，别让消费者举着放大镜吃饭\n\n据媒体报道，上海市场监管部门检查发现，必胜客菜单上的5款牛排产品，在产品类别上均属于调理牛排，配料表中除牛肉外，还包含大豆蛋白等其他原料及十多种食品添加剂。\n\n2025-12-24\n\n\n\n\n\n](<https://tianqi.eastday.com/news/ewujklrk.html>)[\n\n外卖小哥蹊跷失踪22天 凌晨前往水库现场找到电动车\n\n### 外卖小哥蹊跷失踪22天 凌晨前往水库现场找到电动车\n\n10月12日，浙江义乌23岁外卖小哥刘佳乐已蹊跷失联22天，家人仍在苦等消息。9月20日凌晨，他最后被拍到骑车前往一个水库，此后在水库附近只找到其电动车和鞋子。\n\n2025-10-13\n\n\n\n\n\n](<https://tianqi.eastday.com/news/ev2jklqq.html>)[\n\n网友新手机号意外登录已故歌手李玟账号 官方回应\n\n### 网友新手机号意外登录已故歌手李玟账号 官方回应\n\n10月11日，有网友发帖称，自己在使用新办的手机号注册网易云音乐时，收到验证码后直接登录了歌手李玟的账号。登录后，该网友还能在账号后台看到粉丝们发来的怀念私信。\n\n2025-10-13\n\n\n\n\n\n](<https://tianqi.eastday.com/news/eyvjklqp.html>)[\n\n靠漏洞骗过外卖平台 无业男子两年吃了超1000次霸王餐\n\n### 靠漏洞骗过外卖平台 无业男子两年吃了超1000次霸王餐\n\n日本名古屋市38岁男子东本拓也，虽然没有工作却不时享用美食，靠着是外送平台退款机制。2年内就吃了超过1000次“霸王餐”。\n\n2025-10-11\n\n\n\n\n\n](<https://tianqi.eastday.com/news/e1zjklqo.html>)[\n\n洛阳一饮用水源地水库漂浮大量垃圾 当地回应：正在处理\n\n### 洛阳一饮用水源地水库漂浮大量垃圾 当地回应：正在处理\n\n近日，博主渔猎齐哥发布视频称，河南洛河故县水库存在大量漂浮垃圾，作为下游洛宁县及洛阳市部分区域的饮用水源地，该情况引发公众对供水安全的强烈担忧。\n\n2025-10-11\n\n\n\n\n\n](<https://tianqi.eastday.com/news/ettjklqn.html>)[\n\n7岁女孩到同学家玩苦等爸爸接 两天后才发现父亲已离世\n\n### 7岁女孩到同学家玩苦等爸爸接 两天后才发现父亲已离世\n\n10月8日，有网友爆料称，重庆一名7岁女孩中秋节当天到同学家玩，原本答应会接她回家的父亲一直联系不上，女孩也无法回家。\n\n2025-10-10\n\n\n\n\n\n](<https://tianqi.eastday.com/news/es1jklqj.html>)[\n\n母亲回应网传女儿高反被搭子抛弃\n\n### 母亲回应网传女儿高反被搭子抛弃\n\n10月2日，在海拔4700米的四川甘孜丹巴县丹东镇的卓雍措湖垭口附近，一名女游客出现高反、失温等情况，路过游客和当地警方、镇政府工作人员、医务人员接力救援。\n\n2025-10-10\n\n\n\n\n\n](<https://tianqi.eastday.com/news/evujklqi.html>)[\n\n55小时徒手攀爬！00后高位截瘫女孩登顶泰山\n\n### 55小时徒手攀爬！00后高位截瘫女孩登顶泰山\n\n10月7日，青岛“00后”姑娘李子萱靠双手登顶泰山，成为国内首位登顶泰山的高位截瘫女孩。据了解，此次攀登共耗时55个小时。\n\n2025-10-09\n\n\n\n\n\n](<https://tianqi.eastday.com/news/eu1jklpo.html>)[\n\n年轻情侣自动扶梯上接吻 身体失衡险酿惨剧\n\n### 年轻情侣自动扶梯上接吻 身体失衡险酿惨剧\n\n10月7日上午10时左右，湖北襄阳市谷城北站发生惊险一幕。一对年轻情侣在乘坐进站自动扶梯时不顾安全当众接吻，导致行李滑落、身体失衡，险些从扶梯上重重摔下。\n\n2025-10-09\n\n\n\n\n\n](<https://tianqi.eastday.com/news/exujklpn.html>)[\n\n3600公里！27岁小伙骑马从新疆伊犁抵四川达州\n\n### 3600公里！27岁小伙骑马从新疆伊犁抵四川达州\n\n9月下旬的川东乡道上，马蹄声清脆叩响路面。27日下午4时许，27岁的达州开江县小伙子小廖终于卸下肩头行囊，回到了家乡。\n\n2025-09-30\n\n\n\n\n\n](<https://tianqi.eastday.com/news/ew1jklpj.html>)\n\n## 合肥天气预报资讯\n\n[更多](<https://tianqi.eastday.com/tianqi/hefei/>) \n\n[2026年12月02日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261202.html>) [2026年12月01日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261201.html>) [2026年11月30日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261130.html>) [2026年11月29日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261129.html>) [2026年11月28日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261128.html>) [2026年11月27日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261127.html>) [2026年11月26日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261126.html>) [2026年11月25日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261125.html>) [2026年11月24日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261124.html>) [2026年11月23日 合肥天气](<https://tianqi.eastday.com/tianqi/hefei/20261123.html>)\n\n## 天气分类\n\n[热门天气](<https://tianqi.eastday.com/hefei/>) [国内天气](<https://tianqi.eastday.com/hefei/>) [城市天气](<https://tianqi.eastday.com/hefei/>) [空气质量](<https://tianqi.eastday.com/hefei/>)\n\n[北京天气](<https://tianqi.eastday.com/beijing/>) [上海天气](<https://tianqi.eastday.com/shanghai/>) [重庆天气](<https://tianqi.eastday.com/chongqing/>) [天津天气](<https://tianqi.eastday.com/tianjin/>) [广州天气](<https://tianqi.eastday.com/guangzhou/>) [深圳天气](<https://tianqi.eastday.com/shenzhen/>) [杭州天气](<https://tianqi.eastday.com/hangzhou/>) [郑州天气](<https://tianqi.eastday.com/zhengzhou/>) [福州天气](<https://tianqi.eastday.com/fuzhou/>) [海口天气](<https://tianqi.eastday.com/haikou/>) [武汉天气](<https://tianqi.eastday.com/wuhan/>) [长沙天气](<https://tianqi.eastday.com/changsha/>) [南京天气](<https://tianqi.eastday.com/nanjing/>) [成都天气](<https://tianqi.eastday.com/chengdu/>) [贵阳天气](<https://tianqi.eastday.com/guiyang1/>) [昆明天气](<https://tianqi.eastday.com/kunming/>) [西安天气](<https://tianqi.eastday.com/xian/>) [太原天气](<https://tianqi.eastday.com/taiyuan/>) [济南天气](<https://tianqi.eastday.com/jinan/>) [合肥天气](<https://tianqi.eastday.com/hefei/>) [南昌天气](<https://tianqi.eastday.com/nanchang/>) [南宁天气](<https://tianqi.eastday.com/nanning/>) [拉萨天气](<https://tianqi.eastday.com/lasa/>) [西宁天气](<https://tianqi.eastday.com/xining/>) [兰州天气](<https://tianqi.eastday.com/lanzhou/>) [银川天气](<https://tianqi.eastday.com/yinchuan/>) [沈阳天气](<https://tianqi.eastday.com/shenyang/>) [长春天气](<https://tianqi.eastday.com/changchun/>) [哈尔滨天气](<https://tianqi.eastday.com/haerbin/>) [石家庄天气](<https://tianqi.eastday.com/shijiazhuang/>) [呼和浩特天气](<https://tianqi.eastday.com/huhehaote/>) [乌鲁木齐天气](<https://tianqi.eastday.com/wulumuqi/>)\n\n[南京天气](<https://tianqi.eastday.com/nanjing/>) [杭州天气](<https://tianqi.eastday.com/hangzhou/>) [长沙天气](<https://tianqi.eastday.com/changsha/>) [上海 天气](<https://tianqi.eastday.com/shanghai/>) [合肥天气](<https://tianqi.eastday.com/hefei/>) [郑州天气](<https://tianqi.eastday.com/zhengzhou/>) [深圳 天气](<https://tianqi.eastday.com/shenzhen/>) [漯河天气](<https://tianqi.eastday.com/luohe/>) [南昌 天气](<https://tianqi.eastday.com/nanchang/>) [驻马店天气](<https://tianqi.eastday.com/zhumadian/>) [哈尔滨天气](<https://tianqi.eastday.com/haerbin/>) [武汉天气](<https://tianqi.eastday.com/wuhan/>) [商丘天气](<https://tianqi.eastday.com/shangqiu/>) [长春天气](<https://tianqi.eastday.com/changchun/>) [南阳天气](<https://tianqi.eastday.com/nanyang/>) [宁波天气](<https://tianqi.eastday.com/ningbo/>) [苏州天气](<https://tianqi.eastday.com/suzhou/>) [沈阳 天气](<https://tianqi.eastday.com/shenyang/>) [平度天气](<https://tianq\n…\nl>) [南京空气质量](<https://tianqi.eastday.com/air/nanjing.html>) [成都空气质量](<https://tianqi.eastday.com/air/chengdu.html>) [济宁空气质量](<https://tianqi.eastday.com/air/jining.html>) [徐州空气质量](<https://tianqi.eastday.com/air/xuzhou.html>) [青岛空气质量](<https://tianqi.eastday.com/air/qingdao.html>) [广州空气质量](<https://tianqi.eastday.com/air/guangzhou.html>) [杭州空气质量](<https://tianqi.eastday.com/air/hangzhou.html>) [郑州空气质量](<https://tianqi.eastday.com/air/zhengzhou.html>) [武汉空气质量](<https://tianqi.eastday.com/air/wuhan.html>) [内蒙古空气质量](<https://tianqi.eastday.com/air/neimenggu.html>) [台湾空气质量](<https://tianqi.eastday.com/air/taiwan.html>) [澳门空气质量](<https://tianqi.eastday.com/air/aomen.html>) [香港空气质量](<https://tianqi.eastday.com/air/hongkong.html>) [海南空气质量](<https://tianqi.eastday.com/air/hainan.html>) [广东空气质量](<https://tianqi.eastday.com/air/guangdong.html>) [云南空气质量](<https://tianqi.eastday.com/air/yunnan.html>)\n\n## 合肥今日生活指数\n\n[更多](<https://tianqi.eastday.com/hefei/life.html>) \n\n[\n\n洗车 较适宜\n\n](<https://tianqi.eastday.com/hefei/life.html>)[\n\n紫外线 最弱\n\n](<https://tianqi.eastday.com/hefei/life.html>)[\n\n过敏 极易发\n\n](<https://tianqi.eastday.com/hefei/life.html>)[\n\n穿衣 凉爽\n\n](<https://tianqi.eastday.com/hefei/life.html>)\n\n## 最新天气资讯\n\n[更多](<https://tianqi.eastday.com/news/>) \n\n[\n\n### 中新网评：必胜客，别让消费者举着放大镜吃饭\n\n中新网评：必胜客，别让消费者举着放大镜吃饭\n\n### 中新网评：必胜客，别让消费者举着放大镜吃饭\n\n\n\n\n\n](<https://tianqi.eastday.com/news/ewujklrk.html>)[\n\n### 外卖小哥蹊跷失踪22天 凌晨前往水库现场找到电动车\n\n外卖小哥蹊跷失踪22天 凌晨前往水库现场找到电动车\n\n### 外卖小哥蹊跷失踪22天 凌晨前往水库现场找到电动车\n\n\n\n\n\n](<https://tianqi.eastday.com/news/ev2jklqq.html>)[\n\n### 网友新手机号意外登录已故歌手李玟账号 官方回应\n\n网友新手机号意外登录已故歌手李玟账号 官方回应\n\n### 网友新手机号意外登录已故歌手李玟账号 官方回应\n\n\n\n\n\n](<https://tianqi.eastday.com/news/eyvjklqp.html>)[\n\n### 靠漏洞骗过外卖平台 无业男子两年吃了超1000次霸王餐\n\n靠漏洞骗过外卖平台 无业男子两年吃了超1000次霸王餐\n\n### 靠漏洞骗过外卖平台 无业男子两年吃了超1000次霸王餐\n\n\n\n\n"
+        },
+        {
+          "title": "合肥市天气 空气质量 降水 预警以及合肥市历史天气 | 和风天气",
+          "source_id": "web-b7e2c46b23348e25",
+          "citation": 6,
+          "citation_marker": "【W7】",
+          "display_url": "https://www.qweather.com/weather/hefei-101220101.html",
+          "level": "third_party",
+          "domain": "www.qweather.com",
+          "excerpt_kind": "search_snippet",
+          "published_at": null,
+          "fetched_at": null,
+          "ex_len": 152,
+          "excerpt_truncated": false,
+          "excerpt": "2026-12-02 21:25\n12°\n霾\nAQI 中度 \n今晚晴。明天晴，温度和今天差不多（18°），空气很差。\n大雾 \n1级\n南风\n99%\n相对湿度\n弱\n紫外线\n### 24小时预报\n### 空气质量\n中度污染\n137\nPM2.5\n160\nPM10\n5\nO3\n1.1\nCO\n7\nSO2\n65\nNO2"
+        }
+      ],
+      "unmapped_tool_markers": [],
+      "unmapped_numeric_citations": [],
+      "diagnostics": {
+        "tools": [
+          {
+            "tool": "search_web",
+            "outcome": "ok",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_web",
+            "elapsed_ms": 11418.33
+          }
+        ],
+        "tool_rounds": 1,
+        "phase_timings_ms": {
+          "local_qa": 15853.0
+        },
+        "total_ms": 15891.25,
+        "cache_kind": null,
+        "generation_degraded": false,
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "source_count": 6
+      },
+      "identity": "authenticated demo",
+      "case": "6",
+      "conversation_group": "weather"
+    },
+    {
+      "requested_mode": "web",
+      "effective_mode": "web",
+      "conversation_continued": false,
+      "question": "请核对中国科学技术大学教务处《中国科学技术大学2023-2024学年本科教学质量报告》 https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/中国科学技术大学2023-2024学年本科教学质量报告.pdf 。第13页办学条件表的体育馆面积总量和生均量是多少？请带表头、单位与 PDF 原文来源。",
+      "wall_ms": 12369,
+      "terminal": "answer.completed",
+      "run_id": "uxI1yd0HCkogbZ366LS_q1Et",
+      "deltas_after_reset": 563,
+      "delta_chars": 942,
+      "resets": 1,
+      "delta_sha256": "0f4c524dd0d9cd2f52b2c4d04cf64019e6cb94f3d04c34cc4afcd387a6e9b5a6",
+      "truncated": false,
+      "limitations": [
+        "引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。",
+        "公开搜索暂不可用，已取得用户指定校内文档的公开正文。"
+      ],
+      "public_continuation_available": false,
+      "error": null,
+      "continuation_trace": {
+        "continuation": false,
+        "carry": [],
+        "previous_tail_sha256": null,
+        "previous_length": 0
+      },
+      "history_roles": [],
+      "history_user_questions": [],
+      "model_rounds": [
+        {
+          "round": 1,
+          "force_web": true,
+          "tool_choice": {
+            "type": "function",
+            "function": {
+              "name": "search_web"
+            }
+          },
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 1255,
+          "finish_reason": "tool_calls",
+          "max_tokens_override": null,
+          "model_message_chars": 3797,
+          "stream_finish": "tool_calls",
+          "usage": {
+            "input_tokens": 2617,
+            "output_tokens": 106,
+            "total_tokens": 2723,
+            "input_token_details": {
+              "cache_read": 1920
+            },
+            "output_token_details": {}
+          },
+          "last_chunk_position": "last",
+          "stream_chunks": 63,
+          "received_prior_tail": false,
+          "prior_urls_in_model": 0,
+          "tools": [
+            {
+              "name": "search_web",
+              "args": {
+                "query": "中国科学技术大学2023-2024学年本科教学质量报告 办学条件 体育馆面积 生均"
+              }
+            },
+            {
+              "name": "search_web",
+              "args": {
+                "query": "中国科学技术大学 本科教学质量报告 2023-2024 办学条件表 生均教学行政用房 体育馆"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "force_web": true,
+          "tool_choice": "auto",
+          "requested_model": "deepseek-v4-flash",
+          "model_name": "deepseek-flash",
+          "final_turn": false,
+          "elapsed_ms": 4079,
+          "finish_reason": "stop",
+          "max_tokens_override": null,
+          "model_message_chars": 26257,
+          "stream_finish": "stop",
+          "usage": {
+            "input_tokens": 17773,
+            "output_tokens": 575,
+            "total_tokens": 18348,
+            "input_token_details": {
+              "cache_read": 2176
+            },
+            "output_token_details": {}
+          },
+          "last_chunk_position": "last",
+          "stream_chunks": 578,
+          "received_prior_tail": false,
+          "prior_urls_in_model": 0,
+          "tools": []
+        }
+      ],
+      "web": [
+        {
+          "query": "中国科学技术大学 本科教学质量报告 2023-2024 办学条件表 生均教学行政用房 体育馆",
+          "elapsed_ms": 6330,
+          "limitations": [
+            "引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。",
+            "公开搜索暂不可用，已取得用户指定校内文档的公开正文。"
+          ],
+          "outcome": "partial",
+          "sources": [
+            {
+              "title": "中国科学技术大学2023-2024学年本科教学质量报告.pdf",
+              "source_id": "web-1e9c5ba92388e1c4",
+              "citation": 1,
+              "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf",
+              "level": "official_primary",
+              "domain": "www.teach.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 9860,
+              "excerpt_truncated": true,
+              "excerpt": "〔PDF 文件第 13 页〕\n类别       总面积（平方米）      生均面积（平方米）\n\n  体育馆面积               33355.16                       0.86\n\n  运动场面积               180022.37                       4.65\n\n\n2．教学科研仪器设备与实验室建设\n\n  学校现有教学、科研仪器设备资产总值78.68 亿元，生均教学科研仪器设备\n\n值12.28 万元。当年新增教学科研仪器设备值64654.17 万元，新增值达到教学\n\n科研仪器设备总值的8.95%。\n\n  本科教学实验仪器设备14677 台（套），合计总值3.436 亿元，其中单价\n\n10 万元以上的实验仪器设备733 台（套），总值20567.73 万元，按本科在校生\n\n8006 人计算，本科生均实验仪器设备值42923.87 元。\n\n  学校有国家级实验教学中心4 个，省部级实验教学中心3 个，国家级虚拟仿\n\n真实验教学中心2 个；国家级虚拟仿真实验教学项目6 个，省部级虚拟仿真实验\n\n教学项目39 个。\n\n\n3．图书文献资源\n\n   截至2024 年9 月，学校拥有图书馆7 个，图书馆总面积达到35392.67m 2，\n\n阅览室座位数7800 个。图书馆拥有纸质图书251.90 万册，当年新增30909 册，\n\n生均纸质图书39.33 册；拥有电子期刊417.01 万册，学位论文1577.51 万册，\n\n音视频586972 小时。2023 年图书流通量达到9.36 万本册，电子资源访问量\n\n2023.37 万次，当年电子资源下载量3864.96 万篇次。\n\n  图书馆有良好的网络环境和学习环境。设置有图书借阅区、自习室、学术报\n\n告厅、交流共享学习空间、预约研修室、英才书苑教学学习中心、语言学习与国\n\n际交流中心、主题体验区、文化展陈空间，还有网络课程录播室、编辑室、教师\n\n工坊等，是师生在校园最重要的文化学习、知识分享交流场所之一。图书馆还通\n\n过中国科学院文献情报体系、教育部CALIS 系统、国家科技图书文献中心NSTL、\n\n国家图书馆、上海图书馆、长三角图书馆联盟、安徽省高校数字图书馆等平台，\n\n为校内师生提供文献传递服务，更进一步提高文献保障水平。\n\n\n4．信息化建设\n\n  学校建成第五代100G 校园网主干，出口实际可使用带宽IPv4 达25.5Gbps，\n\nIPv6 达10Gbps，合肥、苏州、上海、北京四地十余园区wifi6 基本全覆盖，充\n\n                                           11\n…\n〔PDF 文件第 2 页〕\n中国科学技术大学\n\n\n\n  本科教学质量报告·2023-2024 学年\n\n\n\n\n前言 ............................................. 1\n\n一、本科教育基本情况 ............................. 3\n\n二、师资与教学条件 ............................... 7\n\n三、教学建设与改革 .............................. 13\n\n四、专业培养能力 ................................ 21\n\n五、质量保障体系 ................................ 24\n\n六、学生学习效果 ................................ 27\n\n七、特色与发展 .................................. 28\n\n八、需要解决的问题 .............................. 30\n〔PDF 文件第 3 页〕\n中国科学技术大学2023-2024 学年本科教学质量报告\n\n\n前言\n\n\n  “迎接着永恒的东风，把红旗高举起来，插上科学的高峰……”。1958 年9\n\n月，为满足国家对“两弹一星”事业的迫切需求，中国科学技术大学应运而生。\n\n她的创办被誉为“我国教育史和科学史上的一项重大事件”。服务国家战略需\n\n求、为党和国家培养尖端科技人才是中国科学技术大学与生俱来的价值追求。\n\n  自建校以来，学校始终坚守“红专并进、理实交融”的校训，传承发扬抗大\n\n精神、“两弹一星”精神和科学家精神。学校牢记“科教报国、追求卓越”的办\n\n学初心，将人才培养、科技创新与国家发展紧密结合。秉承英才教育理念，崇尚\n\n科学、追求真理，致力于培养国家和社会未来发展所需的科学研究、工程技术等\n\n领域的杰出人才。\n\n  科教融合，英才教育。建校之初，学校便将“全院办校，、所系结合”作为\n\n办学方针，倡导科学与技术、教育与科研、理论与实践相结合，强化科教结合和\n\n学科交叉，重视基础理论教学和创新能力培养，通过多元化教育模式探索培养科\n\n技英才。秉承“基础宽厚实，、专业精新活”的优良传统和“科教结合、协同育\n\n人”的核心理念培养特色，形成了具有中国科大特色的“两段式、三结合、长周\n\n期、个性化、国际化”的中国科大拔尖创新人才培养模式。\n\n  敢为人先，锐意进取。学校坚持内涵式发展，在教育改革与创新的浪潮中不\n\n断探索。1959 年被列为全国重点大学，1978 年创办少年班、首建研究生院，1983\n\n年建设我国第一个国家实验室，1985 年开设教改试点班，2000 年全面实施“大\n\n学生研究计划”，2009 年开办科技英才班，2010 年入选教育部首批基础学科拔\n\n尖学生培养试验计划，2013 年率先提出并完全实现本科生100%自主选择专业，\n\n2017 年入选全国首批世界一流大学和世界一流学科建设高校，2021 年入选教育\n\n部首批未来技术学院建设单位。\n\n  科教报国，追求卓越。校训“红专并进”彰显了中国科学技术大学的精神底\n\n蕴，激励着一代代科大人将奉献祖国作为毕生追求和荣耀。从“两弹一星”到探\n\n月工程；从南北两极到地球深处；从深空探测到微尺度的量子调控；从建设我国\n\n第一个国家级实验室——国家同步辐射实验室，到筹建合肥国家实验室；从发现\n\n突破麦克米兰极限温度的铁基高温超导材料，到主导或参与研制世界首颗量子科\n\n学实验卫星“墨子”、暗物质粒子探测卫星“悟空”；从开通国际上首条千公里\n\n                                           1\n〔PDF 文件第 4 页〕\n级量子保密通信骨干网“京沪干线”，到研制出世界首台超越早期经典计算机的\n\n光量子计算原型机……科大人矢志不渝，用举世瞩目的科技成就镌刻学校的声誉\n\n坐标，践行“把红旗插上科学的高峰”的誓言，把科教报国的使命担当薪火相传。\n\n  十年磨一剑，一朝展锋芒。六十六年来，学校始终坚持因材施教的理念，深\n\n耕创新人才沃土，奋楫笃行，锐意进取，培养了大批德才兼备的优秀人才，取得\n\n了一系列举世瞩目的科研成果，为党和国家事业发展做出了重要贡献。截至2024\n\n年9 月，培养的毕业生中共有98 人入选中国科学院、中国工程院院士，平均每\n\n千名本科生中就产生一名院士；涌现出33 名科技将军、大批前沿科技领军人才、\n\n科技型企业家；358 人获得国家杰出青年科学基金资助。近五年，主持或参与完\n\n成的探月探火、深海深地探测、量子信息等领域重大创新成果，获得党的二十大\n\n报告“点赞”；“微分几何学两大核心猜想被成功证明”入选2024 年习近平总\n\n书记在全国科技大会、国家科学技术奖励大会、两院院士大会上的重要讲话；10\n\n项成果入选“十三五”科技创新成就展，5 项成果亮相“奋进新时代”主题成就\n\n展；以第一完成单位获得国家科学技术奖5 项。积极融入国家重大区域发展战略，\n\n全力支持合肥国家实验室、深空探测实验室等大科学平台的建设；与安徽省14\n\n个地市建立产学研合作；定点帮扶和对口支援工作成效显著，荣获“全国脱贫攻\n\n坚先进集体”称号。\n\n  不忘初心育英才，勇毅前行攀高峰。立足新时代，中国科学技术大学牢记习\n\n近平总书记的殷殷嘱托，潜心立德树人、执着攻关创新，大力弘扬科学家精神和\n\n教育家精神，坚守为党育人、为国育才的初心，高质量建设中国特色、科大风格\n\n的世界一流大学，为我国加快建设教育强国、科技强国、人才强国，以中国式现\n\n代化全面推进中华民族伟大复兴做出新的更大贡献！\n\n\n\n\n\n                                           2\n〔PDF 文件第 5 页〕\n一、本科教育基本情况\n\n（一）培养目标及服务面向\n\n  中国科学技术大学终坚持立德树人根本任务和为党育人、为国育才核心目\n\n标，深入贯彻习近平总书记关于中国科大系列重要指示精神，以“科教报国、服\n\n务社会”为使命，坚持“全院办校、所系结合”的办学方针，秉承“红专并进、\n\n理实交融”的校训，坚守“精品办学、英才教育”的人才培养理念，弘扬“崇尚\n\n科学、追求卓越”的创新精神，落实“潜心立德树人、执着攻关创新”根本任务。\n\n瞄准培养具有国际一流水平的拔尖创新人才和科技英才的目标，逐步培养德智体\n\n美劳全面发展的一流人才，力争建设与科研机构深度融合、创新人才和创新成果\n\n不断涌现、具有中国特色的世界一流大学，为实现“创寰宇学府，育天下英才”\n\n的宏伟目标而努力奋斗。\n\n  学校坚持“基础宽厚实、专业精新活”的传统特色，进一步聚焦培养国际一\n\n流的基础研究、工程技术和其他领域高端人才，更新人才培养观念，改革教学方\n\n法和教育评价制度，努力突破“流水线式”人才培养的局限，进一步完善“三结\n\n合、两段式、长周期、个性化、国际化”的创新人才培养新模式，注重因材施教\n\n和个性化培养，强化科教结合，重视通过学科交叉培养人才，尊重学生兴趣，真\n\n正实现本科生100%自主选择专业，构建“注重基础、强化交叉、突出前沿”的\n\n本科课程体系，大力培养“有理想、 有追求，有担当、有作为，有品质、有修\n\n养”的“六有”大学生，大力培养德智体美劳全面发展的社会主义建设者和接班\n\n人。\n\n  新一轮科技革命和产业变革加速演进，主要学科领域呈现多点突破、群发性\n\n突破的态势，社会对科技人才的需求发生深刻变化。面对新的形势和挑战，中国\n\n科学技术大学以改革促发展，不断加强内涵建设，进一步探索人才培养的新理念、\n\n新规律、新技术和新方法，形成人才自主培养体系，致力于为国家培养具有国际\n\n视野，在科技、工程、 经济等领域起引领作用，具有创新精神、实践能力和家\n\n国情怀的国际一流科学家和拔尖创新科技英才。\n\n（二）专业设置\n\n  学校面向世界科技前沿、面向经济主战场、面向国家重大需求、面向人民生\n\n命健康，积极主动服务国家重大战略需求、适应经济社会发展需要。基于传统优\n\n势和已有特色，围绕基础学科、新工科、新医学、特色人文四大板块纵深发展，\n\n持续优化学科专业结构，深化学科专业供给侧改革，不断提升教育服务经济社会\n                                           3\n〔PDF 文件第 6 页〕\n高质量发展的能力。2023-2024 学年，学校获批新增“集成电路设计与集成系统”\n\n本科专业，获批撤销6 个本科专业，现有本科专业42 个，涵盖6 个学科门类，\n\n布局结构为：理学专业20 个占47.62%、工学专业16 个占38.10%、管理学专业\n\n3 个占7.14%、经济学专业1 个占2.38%、医学专业1 个占2.38%、文学专业1\n\n个占2.38%。学校29 个本科专业获国家级一流本科专业建设点认定，占符合申\n\n报要求（至少三届毕业生）的本科专业的97%。\n\n\n\n\n\n               图1 各学科专业占比情况（%）\n\n  学校现有一级学科（含交叉学科）博士学位授权点34 个，一级学科硕士学\n\n位授权点6 个，涵盖8 个学科门类；一级学科国家重点学科8 个，独立的二级学\n\n科国家重点学科4 个，国家重点（培育）学科2 个。\n\n（三）学生规模\n\n    2023-2024 学年，本科在校生7870 人，其中一年级1977 人，二年级1996\n\n人， 三年级1995 人，四年级1884 人，五年级（临床医学）18 人。\n\n   截至2024 年9 月30 日，学校全日制在校生总规模为38705 人，本科生数占\n\n全日制在校生总数的比例为20.68%。\n\n\n                    表1.1 各类学生人数一览表\n\n\n         普通本科生数                                8006\n\n  其中：与国（境）外大学联合培养的学生数                     0\n\n\n                                           4\n…\n〔PDF 文件第 11 页〕\n（三）教学经费投入\n\n  学校多渠道筹措办学经费，确保本科教育经费稳定与可持续投入。近年来，\n\n学校通过中央高校教育教学改革专项、本科教学建设专项、创新实践教学基地项\n\n                                           9\n〔PDF 文件第 12 页〕\n目、多媒体智慧教室建设等方面的专项经费全面保障本科教学各项工作的高效运\n\n行。2023 年教学日常运行支出为6278.73 万元，本科实验经费支出为1711.11\n\n万元，本科实习经费支出为382.45 万元。本科生生均教学日常运行支出为\n\n7842.53 元，生均本科实验经费为2137.28 元，生均实习经费为477.70 元。\n\n（四）教学设施及应用\n\n  中国科学技术大学坐落在安徽省合肥市，环境优美、交通便捷，让学生充分\n\n感受到自然和科技的交汇之美。校园环境优美、设施完善，校园内建有现代化的\n\n教学楼、图书馆、体育设施和休闲区域等，同时还建有一批高科技的科研平台和\n\n实验室，为学生和教师的科学研究提供了万无一失的创新环境。随着新一轮教学\n\n改革的推进，学校以国家基础学科拔尖学生培养试验计划和中国科学院英才培养\n\n计划的实施为契机，在本科教学硬件环境建设各个方面投入大量人力物力，围绕\n\n教学内容改革、教学设备更新、教学技能提升，集中重点建设，对技能训练的重\n\n要内容和薄弱环节加大投入，为提高本科人才培养质量提供高水平支持平台。\n\n\n1．校园基础设施\n\n  中国科学技术大学现有东、西、南、北、中、高新六个校区，学校总占地面\n\n积255.5 万m2，产权占地面积为194.28 万m2，学校总建筑面积为215.09 万m2。\n\n  学校现有教学行政用房面积（教学科研及辅助用房+行政办公用房）共\n\n940462.27m2，其中教室面积48659.61m2（含智慧教室面积24462m2），实验室及\n\n实习场所面积79613.45m 2。拥有体育馆面积33355.16m2，拥有室外运动场面积\n\n180022.37m2（含校本部102436.50m2，科教融合学院77585.87 m2）。\n\n  按全日制在校生38705 人算，生均学校占地面积为50.20（m2/生），生均建\n\n筑面积为55.57（m 2/生），生均教学行政用房面积为24.30（m2/生），生均实验、\n\n实习场所面积2.06（m2/生），生均体育馆面积0.86（m2/生），生均运动场面积\n\n4.65（m 2/生）。详见表2.2。\n\n\n                    表2.2 各生均面积详细情况\n\n    类别       总面积（平方米）      生均面积（平方米）\n\n   占地面积               1942829.80                      50.20\n\n   建筑面积               2150935.47                      55.57\n\n 教学行政用房面积            940462.27                      24.30\n\n实验、实习场所面积           79613.45                       2.06\n\n                                           10\n〔PDF 文件第 14 页〕\n分保障校内外科教资源畅通访问。超级计算平台为教学科研提供多元化算力资源\n…\n〔PDF 文件第 21 页〕\n创业学院入选教育部首批“国家级创新创业学院”，2022 年10 月，入选安徽省\n…\n〔PDF 文件第 26 页〕\n人才培养质量享誉海内外。2019 年3 月，学校第十二次党代会将“潜心立德树\n\n人”作为新时期学校发展的根本任务之一，具体包括：以立德树人为根本，系统\n\n构建“三全育人”格局；以学生全面发展为中心，深化教育教学改革；以人才培\n\n养成效为基准，完善教学质量评价与保障机制。5 月，将2019 年确定为“一流\n\n本科教育质量提升年”，并向全校发起总动员，希望全校教职员工深刻认识到\n\n“本科教育质量是中国科大的生命线”，在本科教育领域续写辉煌，再谱新篇。\n\n经过一年的讨论和调研，在总结建校六十多年办学成果和人才培养特色基础上，\n\n发布《中国科学技术大学“一流本科教育质量提升计划”行动纲领》。\n\n  学校主要领导高度重视并亲自领导本科教育教学工作。学校成立本科生院，\n\n校长包信和院士担任本科生院院长，校党委书记担任本科生院党工委第一书记，\n\n进一步整合全校教育资源，深化本科教育教学改革，健全本科人才培养体系，优\n\n化本科教育教学管理模式，保障本科教育全过程的高效协调发展。校党委书记担\n\n任“形势与政策”课程组组长，每年为本科新生上“第一堂思政课”、为毕业生\n\n上“毕业思政课”；校长担任校教学委员会主任，作为“科学与社会”课程组组\n\n长，每年为本科新生讲授“开学第一课”。制定《中国科学技术大学校院（系）\n\n领导听课制度管理规定（试行）》，所有校领导都深入本科教学课堂听课督导。\n\n（二）教学质量监控与评估\n\n1.组织开展学生评价\n\n  推进过程性评估和发展性评估，通过多种方式加强学生评价的利用和反馈，\n\n通过日常反馈、期中评价、期末评价、期中教学检查、应届毕业生问卷调查等多\n\n种形式，助力提升课堂教学质量。学生可通过教务处主页“意见反馈”和教学质\n\n量管理平台里的“日常反馈”功能随时反馈课堂教学质量。\n\n  春季学期第7 周、秋季学期第8 周开展期中评价，努力提升期中评价的参评\n\n率。结合常规线下期中教学检查，及时全面掌握当前学期教学过程中出现的各类\n\n问题，相关老师、单位根据实际情况，迅速应对，高效解决各类问题。学期末开\n\n展期末评价，2023 年秋季学期学生期末评价中，共计1089 个理论课堂、390 个\n\n实验课堂、156 个体育课课堂被进行了有效评价。1089 个理论课堂中，学生非常\n\n\n                                           24\n〔PDF 文件第 27 页〕\n满意的课堂(评估得分≥90)共564 个，占测评课堂总数的51.79%；学生满意的\n\n课堂(80 分≤得分＜90)共463 个，占测评课堂总数的42.52%；2024 年春季学期\n\n学生期末评价中，共有1045 个理论课堂、288 个实验课堂、147 个体育课课堂被\n\n进行了有效评价。1045 个理论课堂，学生非常满意的课堂(评估得分≥90)共524\n\n个，占测评课堂总数的50.14%；学生满意的课堂(80 分≤得分＜90)共452 个，\n\n占测评课堂总数的43.25%。\n\n2．强化期中教学检查的闭环管理\n\n  期中教学检查是保证教学质量的重要环节，其方式是领导、教学督导和同行听课，\n\n召开师生座谈会等。2023 年秋季学期的第9 周、2024 年春季学期第8 周，全校各学院\n\n均按时召开师生座谈会，根据各学院在师生座谈会结束后一周内提交的会议纪要，学校\n\n及时进行整理、汇总和反馈，同时又将开课院系的意见及时转达给学生所在院系，做到\n…\n〔PDF 文件第 27 页〕\n4．加强教学督导管理\n\n  校院教学督导委员会通过听课、调研、交流、座谈和参加教学研讨会等多种\n\n形式，对全校本科生教学工作开展督导，2023 秋督导工作重点是对首次担任本\n\n科课程主讲教师的授课课堂、“科学与社会”研讨课的教学开展情况进行专项督\n\n导。2024 春督导工作重点是对外、返聘教师课堂教学情况进行专项督导。通过\n\n督导，发现典型案例，提供有关建议。本学年校院督导听课学时总计达1481。\n\n\n5．加强助教管理\n\n  助教质量是本科教学质量的重要支撑。本学年进一步关注基础课程助教管理\n\n工作，依托助教管理系统，共计完成 1042 个本科生课堂的设岗，约1932 名助\n\n教的录用和周汇报、月汇报管理和酬金发放。与此同时，结合助教周汇报与月度\n\n工作汇报中的学生日常学业信息，与学工部学业追踪管理系统进行数据对接，继\n\n续发挥“教学管”联动机制的作用。\n\n\n                                           25\n〔PDF 文件第 28 页〕\n6.推进教学质量保障信息化建设\n\n  不断优化教学质量管理平台，本学年重点优化听课页面课程筛选、教师申请\n\n听课、教师个人报告中督导听课结果的个性化展示等功能。\n\n\n(三)教师教学能力建设\n\n  聚焦教师素养与教师教学能力，加强教师教学发展中心建设。作为首批国\n\n家级教师教学发展示范中心，学校教师教学发展中心秉持“传承优秀教学文化传\n\n统、传播先进教学理念、提升教与学能力、搭建轻松愉快的交流平台”使命，打\n\n造“师说堂”教学培训、“教与学”研讨沙龙、“教与研”论坛三大平台 ，本\n\n学年，累计组织700 余人次参加活动，有效提升了学校教师素养。2024 年9 月，\n\n举办“全国高校教师教学发展研讨会”，发挥学校国家级示范中心的区域示范引\n\n领作用。积极组织教师（团队）参加全国高校教师教学创新大赛，以赛促教，推\n\n动教学方法和技能的全面提升。\n\n  以保障课程教学质量为出发点，推动课程组进一步发挥教学改革创新作用。\n\n制定《中国科学技术大学课程组建设实施办法（试行）中国科学技术大学本科课\n\n程组建设实施办法》，分类构建基层教学组织，通过“老带新、传帮带”的模式\n\n培养青年教师，开展集体备课和教学研讨，组织督导与同行评议，推动教学研究\n\n与创新，保障课程教学质量的持续提升。本学年完成课程组换届，聘任新一届校\n\n定通修课课程组组长10 名、其他课程组组长132 名。\n\n\n\n\n\n                                           26\n〔PDF 文件第 29 页〕\n六、学生学习效果\n\n（一）学生学习满意度调查\n\n   在2024 届本科毕业生离校之前，学校对2024 届毕业班学生进行了网上本科\n\n教学情况问卷调查，旨在了解毕业生对本科教育教学的总体评价和自身收获。在\n\n全校本科毕业班学生中，共有1053 位学生（约占当届毕业生的55%）参与了问\n\n卷调查，并提出了宝贵的意见和建议。\n\n  调查结果表明，学生学习满意度较高，约82%的学生认为本科教学的课程设\n\n置和知识构建得好或较好；分类课程评价中，同学们认为基础理论课教学效果最\n\n好，毕业设计上的能力培养次之，实验实践课教学效果较去年有所提高。从学习\n\n收获评价上看，2024 届本科毕业生认为在科大的学习打牢了基础，很好地锻炼\n\n了自己的独立工作能力、自我认知与管理能力和批判性思维，但外语应用及表达\n\n能力、口头表达与书面表达能力的培养不足，实验及实践技能与计算机应用能力"
+            }
+          ]
+        },
+        {
+          "query": "中国科学技术大学2023-2024学年本科教学质量报告 办学条件 体育馆面积 生均",
+          "elapsed_ms": 6899,
+          "limitations": [
+            "引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。",
+            "公开搜索暂不可用，已取得用户指定校内文档的公开正文。"
+          ],
+          "outcome": "partial",
+          "sources": [
+            {
+              "title": "中国科学技术大学2023-2024学年本科教学质量报告.pdf",
+              "source_id": "web-1e9c5ba92388e1c4",
+              "citation": 1,
+              "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf",
+              "level": "official_primary",
+              "domain": "www.teach.ustc.edu.cn",
+              "excerpt_kind": "web_page",
+              "published_at": null,
+              "fetched_at": null,
+              "ex_len": 9892,
+              "excerpt_truncated": true,
+              "excerpt": "〔PDF 文件第 13 页〕\n类别       总面积（平方米）      生均面积（平方米）\n\n  体育馆面积               33355.16                       0.86\n\n  运动场面积               180022.37                       4.65\n\n\n2．教学科研仪器设备与实验室建设\n\n  学校现有教学、科研仪器设备资产总值78.68 亿元，生均教学科研仪器设备\n\n值12.28 万元。当年新增教学科研仪器设备值64654.17 万元，新增值达到教学\n\n科研仪器设备总值的8.95%。\n\n  本科教学实验仪器设备14677 台（套），合计总值3.436 亿元，其中单价\n\n10 万元以上的实验仪器设备733 台（套），总值20567.73 万元，按本科在校生\n\n8006 人计算，本科生均实验仪器设备值42923.87 元。\n\n  学校有国家级实验教学中心4 个，省部级实验教学中心3 个，国家级虚拟仿\n\n真实验教学中心2 个；国家级虚拟仿真实验教学项目6 个，省部级虚拟仿真实验\n\n教学项目39 个。\n\n\n3．图书文献资源\n\n   截至2024 年9 月，学校拥有图书馆7 个，图书馆总面积达到35392.67m 2，\n\n阅览室座位数7800 个。图书馆拥有纸质图书251.90 万册，当年新增30909 册，\n\n生均纸质图书39.33 册；拥有电子期刊417.01 万册，学位论文1577.51 万册，\n\n音视频586972 小时。2023 年图书流通量达到9.36 万本册，电子资源访问量\n\n2023.37 万次，当年电子资源下载量3864.96 万篇次。\n\n  图书馆有良好的网络环境和学习环境。设置有图书借阅区、自习室、学术报\n\n告厅、交流共享学习空间、预约研修室、英才书苑教学学习中心、语言学习与国\n\n际交流中心、主题体验区、文化展陈空间，还有网络课程录播室、编辑室、教师\n\n工坊等，是师生在校园最重要的文化学习、知识分享交流场所之一。图书馆还通\n\n过中国科学院文献情报体系、教育部CALIS 系统、国家科技图书文献中心NSTL、\n\n国家图书馆、上海图书馆、长三角图书馆联盟、安徽省高校数字图书馆等平台，\n\n为校内师生提供文献传递服务，更进一步提高文献保障水平。\n\n\n4．信息化建设\n\n  学校建成第五代100G 校园网主干，出口实际可使用带宽IPv4 达25.5Gbps，\n\nIPv6 达10Gbps，合肥、苏州、上海、北京四地十余园区wifi6 基本全覆盖，充\n\n                                           11\n…\n〔PDF 文件第 2 页〕\n中国科学技术大学\n\n\n\n  本科教学质量报告·2023-2024 学年\n\n\n\n\n前言 ............................................. 1\n\n一、本科教育基本情况 ............................. 3\n\n二、师资与教学条件 ............................... 7\n\n三、教学建设与改革 .............................. 13\n\n四、专业培养能力 ................................ 21\n\n五、质量保障体系 ................................ 24\n\n六、学生学习效果 ................................ 27\n\n七、特色与发展 .................................. 28\n\n八、需要解决的问题 .............................. 30\n〔PDF 文件第 3 页〕\n中国科学技术大学2023-2024 学年本科教学质量报告\n\n\n前言\n\n\n  “迎接着永恒的东风，把红旗高举起来，插上科学的高峰……”。1958 年9\n\n月，为满足国家对“两弹一星”事业的迫切需求，中国科学技术大学应运而生。\n\n她的创办被誉为“我国教育史和科学史上的一项重大事件”。服务国家战略需\n\n求、为党和国家培养尖端科技人才是中国科学技术大学与生俱来的价值追求。\n\n  自建校以来，学校始终坚守“红专并进、理实交融”的校训，传承发扬抗大\n\n精神、“两弹一星”精神和科学家精神。学校牢记“科教报国、追求卓越”的办\n\n学初心，将人才培养、科技创新与国家发展紧密结合。秉承英才教育理念，崇尚\n\n科学、追求真理，致力于培养国家和社会未来发展所需的科学研究、工程技术等\n\n领域的杰出人才。\n\n  科教融合，英才教育。建校之初，学校便将“全院办校，、所系结合”作为\n\n办学方针，倡导科学与技术、教育与科研、理论与实践相结合，强化科教结合和\n\n学科交叉，重视基础理论教学和创新能力培养，通过多元化教育模式探索培养科\n\n技英才。秉承“基础宽厚实，、专业精新活”的优良传统和“科教结合、协同育\n\n人”的核心理念培养特色，形成了具有中国科大特色的“两段式、三结合、长周\n\n期、个性化、国际化”的中国科大拔尖创新人才培养模式。\n\n  敢为人先，锐意进取。学校坚持内涵式发展，在教育改革与创新的浪潮中不\n\n断探索。1959 年被列为全国重点大学，1978 年创办少年班、首建研究生院，1983\n\n年建设我国第一个国家实验室，1985 年开设教改试点班，2000 年全面实施“大\n\n学生研究计划”，2009 年开办科技英才班，2010 年入选教育部首批基础学科拔\n\n尖学生培养试验计划，2013 年率先提出并完全实现本科生100%自主选择专业，\n\n2017 年入选全国首批世界一流大学和世界一流学科建设高校，2021 年入选教育\n\n部首批未来技术学院建设单位。\n\n  科教报国，追求卓越。校训“红专并进”彰显了中国科学技术大学的精神底\n\n蕴，激励着一代代科大人将奉献祖国作为毕生追求和荣耀。从“两弹一星”到探\n\n月工程；从南北两极到地球深处；从深空探测到微尺度的量子调控；从建设我国\n\n第一个国家级实验室——国家同步辐射实验室，到筹建合肥国家实验室；从发现\n\n突破麦克米兰极限温度的铁基高温超导材料，到主导或参与研制世界首颗量子科\n\n学实验卫星“墨子”、暗物质粒子探测卫星“悟空”；从开通国际上首条千公里\n\n                                           1\n〔PDF 文件第 4 页〕\n级量子保密通信骨干网“京沪干线”，到研制出世界首台超越早期经典计算机的\n\n光量子计算原型机……科大人矢志不渝，用举世瞩目的科技成就镌刻学校的声誉\n\n坐标，践行“把红旗插上科学的高峰”的誓言，把科教报国的使命担当薪火相传。\n\n  十年磨一剑，一朝展锋芒。六十六年来，学校始终坚持因材施教的理念，深\n\n耕创新人才沃土，奋楫笃行，锐意进取，培养了大批德才兼备的优秀人才，取得\n\n了一系列举世瞩目的科研成果，为党和国家事业发展做出了重要贡献。截至2024\n\n年9 月，培养的毕业生中共有98 人入选中国科学院、中国工程院院士，平均每\n\n千名本科生中就产生一名院士；涌现出33 名科技将军、大批前沿科技领军人才、\n\n科技型企业家；358 人获得国家杰出青年科学基金资助。近五年，主持或参与完\n\n成的探月探火、深海深地探测、量子信息等领域重大创新成果，获得党的二十大\n\n报告“点赞”；“微分几何学两大核心猜想被成功证明”入选2024 年习近平总\n\n书记在全国科技大会、国家科学技术奖励大会、两院院士大会上的重要讲话；10\n\n项成果入选“十三五”科技创新成就展，5 项成果亮相“奋进新时代”主题成就\n\n展；以第一完成单位获得国家科学技术奖5 项。积极融入国家重大区域发展战略，\n\n全力支持合肥国家实验室、深空探测实验室等大科学平台的建设；与安徽省14\n\n个地市建立产学研合作；定点帮扶和对口支援工作成效显著，荣获“全国脱贫攻\n\n坚先进集体”称号。\n\n  不忘初心育英才，勇毅前行攀高峰。立足新时代，中国科学技术大学牢记习\n\n近平总书记的殷殷嘱托，潜心立德树人、执着攻关创新，大力弘扬科学家精神和\n\n教育家精神，坚守为党育人、为国育才的初心，高质量建设中国特色、科大风格\n\n的世界一流大学，为我国加快建设教育强国、科技强国、人才强国，以中国式现\n\n代化全面推进中华民族伟大复兴做出新的更大贡献！\n\n\n\n\n\n                                           2\n〔PDF 文件第 5 页〕\n一、本科教育基本情况\n\n（一）培养目标及服务面向\n\n  中国科学技术大学终坚持立德树人根本任务和为党育人、为国育才核心目\n\n标，深入贯彻习近平总书记关于中国科大系列重要指示精神，以“科教报国、服\n\n务社会”为使命，坚持“全院办校、所系结合”的办学方针，秉承“红专并进、\n\n理实交融”的校训，坚守“精品办学、英才教育”的人才培养理念，弘扬“崇尚\n\n科学、追求卓越”的创新精神，落实“潜心立德树人、执着攻关创新”根本任务。\n\n瞄准培养具有国际一流水平的拔尖创新人才和科技英才的目标，逐步培养德智体\n\n美劳全面发展的一流人才，力争建设与科研机构深度融合、创新人才和创新成果\n\n不断涌现、具有中国特色的世界一流大学，为实现“创寰宇学府，育天下英才”\n\n的宏伟目标而努力奋斗。\n\n  学校坚持“基础宽厚实、专业精新活”的传统特色，进一步聚焦培养国际一\n\n流的基础研究、工程技术和其他领域高端人才，更新人才培养观念，改革教学方\n\n法和教育评价制度，努力突破“流水线式”人才培养的局限，进一步完善“三结\n\n合、两段式、长周期、个性化、国际化”的创新人才培养新模式，注重因材施教\n\n和个性化培养，强化科教结合，重视通过学科交叉培养人才，尊重学生兴趣，真\n\n正实现本科生100%自主选择专业，构建“注重基础、强化交叉、突出前沿”的\n\n本科课程体系，大力培养“有理想、 有追求，有担当、有作为，有品质、有修\n\n养”的“六有”大学生，大力培养德智体美劳全面发展的社会主义建设者和接班\n\n人。\n\n  新一轮科技革命和产业变革加速演进，主要学科领域呈现多点突破、群发性\n\n突破的态势，社会对科技人才的需求发生深刻变化。面对新的形势和挑战，中国\n\n科学技术大学以改革促发展，不断加强内涵建设，进一步探索人才培养的新理念、\n\n新规律、新技术和新方法，形成人才自主培养体系，致力于为国家培养具有国际\n\n视野，在科技、工程、 经济等领域起引领作用，具有创新精神、实践能力和家\n\n国情怀的国际一流科学家和拔尖创新科技英才。\n\n（二）专业设置\n\n  学校面向世界科技前沿、面向经济主战场、面向国家重大需求、面向人民生\n\n命健康，积极主动服务国家重大战略需求、适应经济社会发展需要。基于传统优\n\n势和已有特色，围绕基础学科、新工科、新医学、特色人文四大板块纵深发展，\n\n持续优化学科专业结构，深化学科专业供给侧改革，不断提升教育服务经济社会\n                                           3\n〔PDF 文件第 6 页〕\n高质量发展的能力。2023-2024 学年，学校获批新增“集成电路设计与集成系统”\n\n本科专业，获批撤销6 个本科专业，现有本科专业42 个，涵盖6 个学科门类，\n\n布局结构为：理学专业20 个占47.62%、工学专业16 个占38.10%、管理学专业\n\n3 个占7.14%、经济学专业1 个占2.38%、医学专业1 个占2.38%、文学专业1\n\n个占2.38%。学校29 个本科专业获国家级一流本科专业建设点认定，占符合申\n\n报要求（至少三届毕业生）的本科专业的97%。\n\n\n\n\n\n               图1 各学科专业占比情况（%）\n\n  学校现有一级学科（含交叉学科）博士学位授权点34 个，一级学科硕士学\n\n位授权点6 个，涵盖8 个学科门类；一级学科国家重点学科8 个，独立的二级学\n\n科国家重点学科4 个，国家重点（培育）学科2 个。\n\n（三）学生规模\n\n    2023-2024 学年，本科在校生7870 人，其中一年级1977 人，二年级1996\n\n人， 三年级1995 人，四年级1884 人，五年级（临床医学）18 人。\n\n   截至2024 年9 月30 日，学校全日制在校生总规模为38705 人，本科生数占\n\n全日制在校生总数的比例为20.68%。\n\n\n                    表1.1 各类学生人数一览表\n\n\n         普通本科生数                                8006\n\n  其中：与国（境）外大学联合培养的学生数                     0\n\n\n                                           4\n…\n〔PDF 文件第 11 页〕\n（三）教学经费投入\n\n  学校多渠道筹措办学经费，确保本科教育经费稳定与可持续投入。近年来，\n\n学校通过中央高校教育教学改革专项、本科教学建设专项、创新实践教学基地项\n\n                                           9\n〔PDF 文件第 12 页〕\n目、多媒体智慧教室建设等方面的专项经费全面保障本科教学各项工作的高效运\n\n行。2023 年教学日常运行支出为6278.73 万元，本科实验经费支出为1711.11\n\n万元，本科实习经费支出为382.45 万元。本科生生均教学日常运行支出为\n\n7842.53 元，生均本科实验经费为2137.28 元，生均实习经费为477.70 元。\n\n（四）教学设施及应用\n\n  中国科学技术大学坐落在安徽省合肥市，环境优美、交通便捷，让学生充分\n\n感受到自然和科技的交汇之美。校园环境优美、设施完善，校园内建有现代化的\n\n教学楼、图书馆、体育设施和休闲区域等，同时还建有一批高科技的科研平台和\n\n实验室，为学生和教师的科学研究提供了万无一失的创新环境。随着新一轮教学\n\n改革的推进，学校以国家基础学科拔尖学生培养试验计划和中国科学院英才培养\n\n计划的实施为契机，在本科教学硬件环境建设各个方面投入大量人力物力，围绕\n\n教学内容改革、教学设备更新、教学技能提升，集中重点建设，对技能训练的重\n\n要内容和薄弱环节加大投入，为提高本科人才培养质量提供高水平支持平台。\n\n\n1．校园基础设施\n\n  中国科学技术大学现有东、西、南、北、中、高新六个校区，学校总占地面\n\n积255.5 万m2，产权占地面积为194.28 万m2，学校总建筑面积为215.09 万m2。\n\n  学校现有教学行政用房面积（教学科研及辅助用房+行政办公用房）共\n\n940462.27m2，其中教室面积48659.61m2（含智慧教室面积24462m2），实验室及\n\n实习场所面积79613.45m 2。拥有体育馆面积33355.16m2，拥有室外运动场面积\n\n180022.37m2（含校本部102436.50m2，科教融合学院77585.87 m2）。\n\n  按全日制在校生38705 人算，生均学校占地面积为50.20（m2/生），生均建\n\n筑面积为55.57（m 2/生），生均教学行政用房面积为24.30（m2/生），生均实验、\n\n实习场所面积2.06（m2/生），生均体育馆面积0.86（m2/生），生均运动场面积\n\n4.65（m 2/生）。详见表2.2。\n\n\n                    表2.2 各生均面积详细情况\n\n    类别       总面积（平方米）      生均面积（平方米）\n\n   占地面积               1942829.80                      50.20\n\n   建筑面积               2150935.47                      55.57\n\n 教学行政用房面积            940462.27                      24.30\n\n实验、实习场所面积           79613.45                       2.06\n\n                                           10\n〔PDF 文件第 14 页〕\n分保障校内外科教资源畅通访问。超级计算平台为教学科研提供多元化算力资源\n…\n〔PDF 文件第 21 页〕\n创业学院入选教育部首批“国家级创新创业学院”，2022 年10 月，入选安徽省\n…\n〔PDF 文件第 26 页〕\n人才培养质量享誉海内外。2019 年3 月，学校第十二次党代会将“潜心立德树\n\n人”作为新时期学校发展的根本任务之一，具体包括：以立德树人为根本，系统\n\n构建“三全育人”格局；以学生全面发展为中心，深化教育教学改革；以人才培\n\n养成效为基准，完善教学质量评价与保障机制。5 月，将2019 年确定为“一流\n\n本科教育质量提升年”，并向全校发起总动员，希望全校教职员工深刻认识到\n\n“本科教育质量是中国科大的生命线”，在本科教育领域续写辉煌，再谱新篇。\n\n经过一年的讨论和调研，在总结建校六十多年办学成果和人才培养特色基础上，\n\n发布《中国科学技术大学“一流本科教育质量提升计划”行动纲领》。\n\n  学校主要领导高度重视并亲自领导本科教育教学工作。学校成立本科生院，\n\n校长包信和院士担任本科生院院长，校党委书记担任本科生院党工委第一书记，\n\n进一步整合全校教育资源，深化本科教育教学改革，健全本科人才培养体系，优\n\n化本科教育教学管理模式，保障本科教育全过程的高效协调发展。校党委书记担\n\n任“形势与政策”课程组组长，每年为本科新生上“第一堂思政课”、为毕业生\n\n上“毕业思政课”；校长担任校教学委员会主任，作为“科学与社会”课程组组\n\n长，每年为本科新生讲授“开学第一课”。制定《中国科学技术大学校院（系）\n\n领导听课制度管理规定（试行）》，所有校领导都深入本科教学课堂听课督导。\n\n（二）教学质量监控与评估\n\n1.组织开展学生评价\n\n  推进过程性评估和发展性评估，通过多种方式加强学生评价的利用和反馈，\n\n通过日常反馈、期中评价、期末评价、期中教学检查、应届毕业生问卷调查等多\n\n种形式，助力提升课堂教学质量。学生可通过教务处主页“意见反馈”和教学质\n\n量管理平台里的“日常反馈”功能随时反馈课堂教学质量。\n\n  春季学期第7 周、秋季学期第8 周开展期中评价，努力提升期中评价的参评\n\n率。结合常规线下期中教学检查，及时全面掌握当前学期教学过程中出现的各类\n\n问题，相关老师、单位根据实际情况，迅速应对，高效解决各类问题。学期末开\n\n展期末评价，2023 年秋季学期学生期末评价中，共计1089 个理论课堂、390 个\n\n实验课堂、156 个体育课课堂被进行了有效评价。1089 个理论课堂中，学生非常\n\n\n                                           24\n〔PDF 文件第 27 页〕\n满意的课堂(评估得分≥90)共564 个，占测评课堂总数的51.79%；学生满意的\n\n课堂(80 分≤得分＜90)共463 个，占测评课堂总数的42.52%；2024 年春季学期\n\n学生期末评价中，共有1045 个理论课堂、288 个实验课堂、147 个体育课课堂被\n\n进行了有效评价。1045 个理论课堂，学生非常满意的课堂(评估得分≥90)共524\n\n个，占测评课堂总数的50.14%；学生满意的课堂(80 分≤得分＜90)共452 个，\n\n占测评课堂总数的43.25%。\n\n2．强化期中教学检查的闭环管理\n\n  期中教学检查是保证教学质量的重要环节，其方式是领导、教学督导和同行听课，\n\n召开师生座谈会等。2023 年秋季学期的第9 周、2024 年春季学期第8 周，全校各学院\n\n均按时召开师生座谈会，根据各学院在师生座谈会结束后一周内提交的会议纪要，学校\n\n及时进行整理、汇总和反馈，同时又将开课院系的意见及时转达给学生所在院系，做到\n\n有检查，有反馈，形成管理闭环。本学年共汇总意见约240 条。\n…\n〔PDF 文件第 27 页〕\n4．加强教学督导管理\n\n  校院教学督导委员会通过听课、调研、交流、座谈和参加教学研讨会等多种\n\n形式，对全校本科生教学工作开展督导，2023 秋督导工作重点是对首次担任本\n\n科课程主讲教师的授课课堂、“科学与社会”研讨课的教学开展情况进行专项督\n\n导。2024 春督导工作重点是对外、返聘教师课堂教学情况进行专项督导。通过\n\n督导，发现典型案例，提供有关建议。本学年校院督导听课学时总计达1481。\n\n\n5．加强助教管理\n\n  助教质量是本科教学质量的重要支撑。本学年进一步关注基础课程助教管理\n\n工作，依托助教管理系统，共计完成 1042 个本科生课堂的设岗，约1932 名助\n\n教的录用和周汇报、月汇报管理和酬金发放。与此同时，结合助教周汇报与月度\n\n工作汇报中的学生日常学业信息，与学工部学业追踪管理系统进行数据对接，继\n\n续发挥“教学管”联动机制的作用。\n\n\n                                           25\n〔PDF 文件第 28 页〕\n6.推进教学质量保障信息化建设\n\n  不断优化教学质量管理平台，本学年重点优化听课页面课程筛选、教师申请\n\n听课、教师个人报告中督导听课结果的个性化展示等功能。\n\n\n(三)教师教学能力建设\n\n  聚焦教师素养与教师教学能力，加强教师教学发展中心建设。作为首批国\n\n家级教师教学发展示范中心，学校教师教学发展中心秉持“传承优秀教学文化传\n\n统、传播先进教学理念、提升教与学能力、搭建轻松愉快的交流平台”使命，打\n\n造“师说堂”教学培训、“教与学”研讨沙龙、“教与研”论坛三大平台 ，本\n\n学年，累计组织700 余人次参加活动，有效提升了学校教师素养。2024 年9 月，\n\n举办“全国高校教师教学发展研讨会”，发挥学校国家级示范中心的区域示范引\n\n领作用。积极组织教师（团队）参加全国高校教师教学创新大赛，以赛促教，推\n\n动教学方法和技能的全面提升。\n\n  以保障课程教学质量为出发点，推动课程组进一步发挥教学改革创新作用。\n\n制定《中国科学技术大学课程组建设实施办法（试行）中国科学技术大学本科课\n\n程组建设实施办法》，分类构建基层教学组织，通过“老带新、传帮带”的模式\n\n培养青年教师，开展集体备课和教学研讨，组织督导与同行评议，推动教学研究\n\n与创新，保障课程教学质量的持续提升。本学年完成课程组换届，聘任新一届校\n\n定通修课课程组组长10 名、其他课程组组长132 名。\n\n\n\n\n\n                                           26\n〔PDF 文件第 29 页〕\n六、学生学习效果\n\n（一）学生学习满意度调查\n\n   在2024 届本科毕业生离校之前，学校对2024 届毕业班学生进行了网上本科\n\n教学情况问卷调查，旨在了解毕业生对本科教育教学的总体评价和自身收获。在\n\n全校本科毕业班学生中，共有1053 位学生（约占当届毕业生的55%）参与了问\n\n卷调查，并提出了宝贵的意见和建议。\n\n  调查结果表明，学生学习满意度较高，约82%的学生认为本科教学的课程设\n\n置和知识构建得好或较好；分类课程评价中，同学们认为基础理论课教学效果最\n\n好，毕业设计上的能力培养次之，实验实践课教学效果较去年有所提高。从学习\n\n收获评价上看，2024 届本科毕业生认为在科大的学习打牢了基础，很好地锻炼\n\n了自己的独立工作能力、自我认知与管理能力和批判性思维，但外语应用及表达\n\n能力、口头表达与书面表达能力的培养不足，实验及实践技能与计算机应用能力"
+            }
+          ]
+        }
+      ],
+      "search_calls": [
+        {
+          "event": "search.error",
+          "query": "中国科学技术大学2023-2024学年本科教学质量报告 办学条件 体育馆面积 生均",
+          "elapsed_ms": 4951,
+          "error": "SidecarContractError",
+          "result_count": 0
+        },
+        {
+          "event": "search.error",
+          "query": "中国科学技术大学 本科教学质量报告 2023-2024 办学条件表 生均教学行政用房 体育馆",
+          "elapsed_ms": 5207,
+          "error": "SidecarContractError",
+          "result_count": 0
+        }
+      ],
+      "requested_pdf_pages": [
+        13,
+        13
+      ],
+      "requested_public_documents": [
+        "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf",
+        "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf"
+      ],
+      "fetches": [],
+      "pdfs": [
+        {
+          "url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf",
+          "elapsed_ms": 575,
+          "error": null,
+          "ex_len": 9860
+        },
+        {
+          "url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf",
+          "elapsed_ms": 561,
+          "error": null,
+          "ex_len": 9892
+        }
+      ],
+      "local_results": [],
+      "answer": "已核对原文：体育馆面积总量为 **33355.16 平方米**，生均面积为 **0.86 平方米**。\n\n**表头与所在位置**\n- 表名：**表2.2 各生均面积详细情况**（位于“二、师资与教学条件”下的“（四）教学设施及应用—1．校园基础设施”）\n- 表头三列：**类别｜总面积（平方米）｜生均面积（平方米）**\n- 对应行：**体育馆面积｜33355.16｜0.86**\n\n**原文表述（PDF 文件第 13 页，印刷页码 10）**\n> “拥有体育馆面积33355.16m²，拥有室外运动场面积180022.37m²（含校本部102436.50m²，科教融合学院77585.87 m²）。”\n> “按全日制在校生38705 人算……生均体育馆面积0.86（m²/生）……”\n\n**口径说明**\n- 生均面积的分母是**全日制在校生 38705 人**，不是本科在校生 7870 人或普通本科生 8006 人；因此，0.86 是全校口径的生均体育馆面积。\n- 同一张表里，运动场面积为 180022.37 平方米，生均面积为 4.65 平方米，可与体育馆面积对照。\n- 页码口径：工具摘录标注为“PDF 文件第 13 页”，按封面起算，属于物理页序；该页页脚印刷页码为 10，两者不同。\n\n**来源**\n- 中国科学技术大学教务处《中国科学技术大学2023-2024学年本科教学质量报告》PDF，表2.2，PDF 第 13 页（印刷第 10 页）：https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf [1]\n\n说明：以上数值取自该 PDF 的正文节选，工具未对整份文件做逐页独立校验；如需引用到正式材料，建议再打开原 PDF 第 13 页核对表格排版。",
+      "sources": [
+        {
+          "title": "中国科学技术大学2023-2024学年本科教学质量报告.pdf",
+          "source_id": "web-1e9c5ba92388e1c4",
+          "citation": 1,
+          "citation_marker": "【W1】",
+          "display_url": "https://www.teach.ustc.edu.cn/wp-content/uploads/2024/12/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%9C%AC%E7%A7%91%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E6%8A%A5%E5%91%8A.pdf",
+          "level": "official_primary",
+          "domain": "www.teach.ustc.edu.cn",
+          "excerpt_kind": "web_page",
+          "published_at": null,
+          "fetched_at": null,
+          "ex_len": 9892,
+          "excerpt_truncated": true,
+          "excerpt": "〔PDF 文件第 13 页〕\n类别       总面积（平方米）      生均面积（平方米）\n\n  体育馆面积               33355.16                       0.86\n\n  运动场面积               180022.37                       4.65\n\n\n2．教学科研仪器设备与实验室建设\n\n  学校现有教学、科研仪器设备资产总值78.68 亿元，生均教学科研仪器设备\n\n值12.28 万元。当年新增教学科研仪器设备值64654.17 万元，新增值达到教学\n\n科研仪器设备总值的8.95%。\n\n  本科教学实验仪器设备14677 台（套），合计总值3.436 亿元，其中单价\n\n10 万元以上的实验仪器设备733 台（套），总值20567.73 万元，按本科在校生\n\n8006 人计算，本科生均实验仪器设备值42923.87 元。\n\n  学校有国家级实验教学中心4 个，省部级实验教学中心3 个，国家级虚拟仿\n\n真实验教学中心2 个；国家级虚拟仿真实验教学项目6 个，省部级虚拟仿真实验\n\n教学项目39 个。\n\n\n3．图书文献资源\n\n   截至2024 年9 月，学校拥有图书馆7 个，图书馆总面积达到35392.67m 2，\n\n阅览室座位数7800 个。图书馆拥有纸质图书251.90 万册，当年新增30909 册，\n\n生均纸质图书39.33 册；拥有电子期刊417.01 万册，学位论文1577.51 万册，\n\n音视频586972 小时。2023 年图书流通量达到9.36 万本册，电子资源访问量\n\n2023.37 万次，当年电子资源下载量3864.96 万篇次。\n\n  图书馆有良好的网络环境和学习环境。设置有图书借阅区、自习室、学术报\n\n告厅、交流共享学习空间、预约研修室、英才书苑教学学习中心、语言学习与国\n\n际交流中心、主题体验区、文化展陈空间，还有网络课程录播室、编辑室、教师\n\n工坊等，是师生在校园最重要的文化学习、知识分享交流场所之一。图书馆还通\n\n过中国科学院文献情报体系、教育部CALIS 系统、国家科技图书文献中心NSTL、\n\n国家图书馆、上海图书馆、长三角图书馆联盟、安徽省高校数字图书馆等平台，\n\n为校内师生提供文献传递服务，更进一步提高文献保障水平。\n\n\n4．信息化建设\n\n  学校建成第五代100G 校园网主干，出口实际可使用带宽IPv4 达25.5Gbps，\n\nIPv6 达10Gbps，合肥、苏州、上海、北京四地十余园区wifi6 基本全覆盖，充\n\n                                           11\n…\n〔PDF 文件第 2 页〕\n中国科学技术大学\n\n\n\n  本科教学质量报告·2023-2024 学年\n\n\n\n\n前言 ............................................. 1\n\n一、本科教育基本情况 ............................. 3\n\n二、师资与教学条件 ............................... 7\n\n三、教学建设与改革 .............................. 13\n\n四、专业培养能力 ................................ 21\n\n五、质量保障体系 ................................ 24\n\n六、学生学习效果 ................................ 27\n\n七、特色与发展 .................................. 28\n\n八、需要解决的问题 .............................. 30\n〔PDF 文件第 3 页〕\n中国科学技术大学2023-2024 学年本科教学质量报告\n\n\n前言\n\n\n  “迎接着永恒的东风，把红旗高举起来，插上科学的高峰……”。1958 年9\n\n月，为满足国家对“两弹一星”事业的迫切需求，中国科学技术大学应运而生。\n\n她的创办被誉为“我国教育史和科学史上的一项重大事件”。服务国家战略需\n\n求、为党和国家培养尖端科技人才是中国科学技术大学与生俱来的价值追求。\n\n  自建校以来，学校始终坚守“红专并进、理实交融”的校训，传承发扬抗大\n\n精神、“两弹一星”精神和科学家精神。学校牢记“科教报国、追求卓越”的办\n\n学初心，将人才培养、科技创新与国家发展紧密结合。秉承英才教育理念，崇尚\n\n科学、追求真理，致力于培养国家和社会未来发展所需的科学研究、工程技术等\n\n领域的杰出人才。\n\n  科教融合，英才教育。建校之初，学校便将“全院办校，、所系结合”作为\n\n办学方针，倡导科学与技术、教育与科研、理论与实践相结合，强化科教结合和\n\n学科交叉，重视基础理论教学和创新能力培养，通过多元化教育模式探索培养科\n\n技英才。秉承“基础宽厚实，、专业精新活”的优良传统和“科教结合、协同育\n\n人”的核心理念培养特色，形成了具有中国科大特色的“两段式、三结合、长周\n\n期、个性化、国际化”的中国科大拔尖创新人才培养模式。\n\n  敢为人先，锐意进取。学校坚持内涵式发展，在教育改革与创新的浪潮中不\n\n断探索。1959 年被列为全国重点大学，1978 年创办少年班、首建研究生院，1983\n\n年建设我国第一个国家实验室，1985 年开设教改试点班，2000 年全面实施“大\n\n学生研究计划”，2009 年开办科技英才班，2010 年入选教育部首批基础学科拔\n\n尖学生培养试验计划，2013 年率先提出并完全实现本科生100%自主选择专业，\n\n2017 年入选全国首批世界一流大学和世界一流学科建设高校，2021 年入选教育\n\n部首批未来技术学院建设单位。\n\n  科教报国，追求卓越。校训“红专并进”彰显了中国科学技术大学的精神底\n\n蕴，激励着一代代科大人将奉献祖国作为毕生追求和荣耀。从“两弹一星”到探\n\n月工程；从南北两极到地球深处；从深空探测到微尺度的量子调控；从建设我国\n\n第一个国家级实验室——国家同步辐射实验室，到筹建合肥国家实验室；从发现\n\n突破麦克米兰极限温度的铁基高温超导材料，到主导或参与研制世界首颗量子科\n\n学实验卫星“墨子”、暗物质粒子探测卫星“悟空”；从开通国际上首条千公里\n\n                                           1\n〔PDF 文件第 4 页〕\n级量子保密通信骨干网“京沪干线”，到研制出世界首台超越早期经典计算机的\n\n光量子计算原型机……科大人矢志不渝，用举世瞩目的科技成就镌刻学校的声誉\n\n坐标，践行“把红旗插上科学的高峰”的誓言，把科教报国的使命担当薪火相传。\n\n  十年磨一剑，一朝展锋芒。六十六年来，学校始终坚持因材施教的理念，深\n\n耕创新人才沃土，奋楫笃行，锐意进取，培养了大批德才兼备的优秀人才，取得\n\n了一系列举世瞩目的科研成果，为党和国家事业发展做出了重要贡献。截至2024\n\n年9 月，培养的毕业生中共有98 人入选中国科学院、中国工程院院士，平均每\n\n千名本科生中就产生一名院士；涌现出33 名科技将军、大批前沿科技领军人才、\n\n科技型企业家；358 人获得国家杰出青年科学基金资助。近五年，主持或参与完\n\n成的探月探火、深海深地探测、量子信息等领域重大创新成果，获得党的二十大\n\n报告“点赞”；“微分几何学两大核心猜想被成功证明”入选2024 年习近平总\n\n书记在全国科技大会、国家科学技术奖励大会、两院院士大会上的重要讲话；10\n\n项成果入选“十三五”科技创新成就展，5 项成果亮相“奋进新时代”主题成就\n\n展；以第一完成单位获得国家科学技术奖5 项。积极融入国家重大区域发展战略，\n\n全力支持合肥国家实验室、深空探测实验室等大科学平台的建设；与安徽省14\n\n个地市建立产学研合作；定点帮扶和对口支援工作成效显著，荣获“全国脱贫攻\n\n坚先进集体”称号。\n\n  不忘初心育英才，勇毅前行攀高峰。立足新时代，中国科学技术大学牢记习\n\n近平总书记的殷殷嘱托，潜心立德树人、执着攻关创新，大力弘扬科学家精神和\n\n教育家精神，坚守为党育人、为国育才的初心，高质量建设中国特色、科大风格\n\n的世界一流大学，为我国加快建设教育强国、科技强国、人才强国，以中国式现\n\n代化全面推进中华民族伟大复兴做出新的更大贡献！\n\n\n\n\n\n                                           2\n〔PDF 文件第 5 页〕\n一、本科教育基本情况\n\n（一）培养目标及服务面向\n\n  中国科学技术大学终坚持立德树人根本任务和为党育人、为国育才核心目\n\n标，深入贯彻习近平总书记关于中国科大系列重要指示精神，以“科教报国、服\n\n务社会”为使命，坚持“全院办校、所系结合”的办学方针，秉承“红专并进、\n\n理实交融”的校训，坚守“精品办学、英才教育”的人才培养理念，弘扬“崇尚\n\n科学、追求卓越”的创新精神，落实“潜心立德树人、执着攻关创新”根本任务。\n\n瞄准培养具有国际一流水平的拔尖创新人才和科技英才的目标，逐步培养德智体\n\n美劳全面发展的一流人才，力争建设与科研机构深度融合、创新人才和创新成果\n\n不断涌现、具有中国特色的世界一流大学，为实现“创寰宇学府，育天下英才”\n\n的宏伟目标而努力奋斗。\n\n  学校坚持“基础宽厚实、专业精新活”的传统特色，进一步聚焦培养国际一\n\n流的基础研究、工程技术和其他领域高端人才，更新人才培养观念，改革教学方\n\n法和教育评价制度，努力突破“流水线式”人才培养的局限，进一步完善“三结\n\n合、两段式、长周期、个性化、国际化”的创新人才培养新模式，注重因材施教\n\n和个性化培养，强化科教结合，重视通过学科交叉培养人才，尊重学生兴趣，真\n\n正实现本科生100%自主选择专业，构建“注重基础、强化交叉、突出前沿”的\n\n本科课程体系，大力培养“有理想、 有追求，有担当、有作为，有品质、有修\n\n养”的“六有”大学生，大力培养德智体美劳全面发展的社会主义建设者和接班\n\n人。\n\n  新一轮科技革命和产业变革加速演进，主要学科领域呈现多点突破、群发性\n\n突破的态势，社会对科技人才的需求发生深刻变化。面对新的形势和挑战，中国\n\n科学技术大学以改革促发展，不断加强内涵建设，进一步探索人才培养的新理念、\n\n新规律、新技术和新方法，形成人才自主培养体系，致力于为国家培养具有国际\n\n视野，在科技、工程、 经济等领域起引领作用，具有创新精神、实践能力和家\n\n国情怀的国际一流科学家和拔尖创新科技英才。\n\n（二）专业设置\n\n  学校面向世界科技前沿、面向经济主战场、面向国家重大需求、面向人民生\n\n命健康，积极主动服务国家重大战略需求、适应经济社会发展需要。基于传统优\n\n势和已有特色，围绕基础学科、新工科、新医学、特色人文四大板块纵深发展，\n\n持续优化学科专业结构，深化学科专业供给侧改革，不断提升教育服务经济社会\n                                           3\n〔PDF 文件第 6 页〕\n高质量发展的能力。2023-2024 学年，学校获批新增“集成电路设计与集成系统”\n\n本科专业，获批撤销6 个本科专业，现有本科专业42 个，涵盖6 个学科门类，\n\n布局结构为：理学专业20 个占47.62%、工学专业16 个占38.10%、管理学专业\n\n3 个占7.14%、经济学专业1 个占2.38%、医学专业1 个占2.38%、文学专业1\n\n个占2.38%。学校29 个本科专业获国家级一流本科专业建设点认定，占符合申\n\n报要求（至少三届毕业生）的本科专业的97%。\n\n\n\n\n\n               图1 各学科专业占比情况（%）\n\n  学校现有一级学科（含交叉学科）博士学位授权点34 个，一级学科硕士学\n\n位授权点6 个，涵盖8 个学科门类；一级学科国家重点学科8 个，独立的二级学\n\n科国家重点学科4 个，国家重点（培育）学科2 个。\n\n（三）学生规模\n\n    2023-2024 学年，本科在校生7870 人，其中一年级1977 人，二年级1996\n\n人， 三年级1995 人，四年级1884 人，五年级（临床医学）18 人。\n\n   截至2024 年9 月30 日，学校全日制在校生总规模为38705 人，本科生数占\n\n全日制在校生总数的比例为20.68%。\n\n\n                    表1.1 各类学生人数一览表\n\n\n         普通本科生数                                8006\n\n  其中：与国（境）外大学联合培养的学生数                     0\n\n\n                                           4\n…\n〔PDF 文件第 11 页〕\n（三）教学经费投入\n\n  学校多渠道筹措办学经费，确保本科教育经费稳定与可持续投入。近年来，\n\n学校通过中央高校教育教学改革专项、本科教学建设专项、创新实践教学基地项\n\n                                           9\n〔PDF 文件第 12 页〕\n目、多媒体智慧教室建设等方面的专项经费全面保障本科教学各项工作的高效运\n\n行。2023 年教学日常运行支出为6278.73 万元，本科实验经费支出为1711.11\n\n万元，本科实习经费支出为382.45 万元。本科生生均教学日常运行支出为\n\n7842.53 元，生均本科实验经费为2137.28 元，生均实习经费为477.70 元。\n\n（四）教学设施及应用\n\n  中国科学技术大学坐落在安徽省合肥市，环境优美、交通便捷，让学生充分\n\n感受到自然和科技的交汇之美。校园环境优美、设施完善，校园内建有现代化的\n\n教学楼、图书馆、体育设施和休闲区域等，同时还建有一批高科技的科研平台和\n\n实验室，为学生和教师的科学研究提供了万无一失的创新环境。随着新一轮教学\n\n改革的推进，学校以国家基础学科拔尖学生培养试验计划和中国科学院英才培养\n\n计划的实施为契机，在本科教学硬件环境建设各个方面投入大量人力物力，围绕\n\n教学内容改革、教学设备更新、教学技能提升，集中重点建设，对技能训练的重\n\n要内容和薄弱环节加大投入，为提高本科人才培养质量提供高水平支持平台。\n\n\n1．校园基础设施\n\n  中国科学技术大学现有东、西、南、北、中、高新六个校区，学校总占地面\n\n积255.5 万m2，产权占地面积为194.28 万m2，学校总建筑面积为215.09 万m2。\n\n  学校现有教学行政用房面积（教学科研及辅助用房+行政办公用房）共\n\n940462.27m2，其中教室面积48659.61m2（含智慧教室面积24462m2），实验室及\n\n实习场所面积79613.45m 2。拥有体育馆面积33355.16m2，拥有室外运动场面积\n\n180022.37m2（含校本部102436.50m2，科教融合学院77585.87 m2）。\n\n  按全日制在校生38705 人算，生均学校占地面积为50.20（m2/生），生均建\n\n筑面积为55.57（m 2/生），生均教学行政用房面积为24.30（m2/生），生均实验、\n\n实习场所面积2.06（m2/生），生均体育馆面积0.86（m2/生），生均运动场面积\n\n4.65（m 2/生）。详见表2.2。\n\n\n                    表2.2 各生均面积详细情况\n\n    类别       总面积（平方米）      生均面积（平方米）\n\n   占地面积               1942829.80                      50.20\n\n   建筑面积               2150935.47                      55.57\n\n 教学行政用房面积            940462.27                      24.30\n\n实验、实习场所面积           79613.45                       2.06\n\n                                           10\n〔PDF 文件第 14 页〕\n分保障校内外科教资源畅通访问。超级计算平台为教学科研提供多元化算力资源\n…\n〔PDF 文件第 21 页〕\n创业学院入选教育部首批“国家级创新创业学院”，2022 年10 月，入选安徽省\n…\n〔PDF 文件第 26 页〕\n人才培养质量享誉海内外。2019 年3 月，学校第十二次党代会将“潜心立德树\n\n人”作为新时期学校发展的根本任务之一，具体包括：以立德树人为根本，系统\n\n构建“三全育人”格局；以学生全面发展为中心，深化教育教学改革；以人才培\n\n养成效为基准，完善教学质量评价与保障机制。5 月，将2019 年确定为“一流\n\n本科教育质量提升年”，并向全校发起总动员，希望全校教职员工深刻认识到\n\n“本科教育质量是中国科大的生命线”，在本科教育领域续写辉煌，再谱新篇。\n\n经过一年的讨论和调研，在总结建校六十多年办学成果和人才培养特色基础上，\n\n发布《中国科学技术大学“一流本科教育质量提升计划”行动纲领》。\n\n  学校主要领导高度重视并亲自领导本科教育教学工作。学校成立本科生院，\n\n校长包信和院士担任本科生院院长，校党委书记担任本科生院党工委第一书记，\n\n进一步整合全校教育资源，深化本科教育教学改革，健全本科人才培养体系，优\n\n化本科教育教学管理模式，保障本科教育全过程的高效协调发展。校党委书记担\n\n任“形势与政策”课程组组长，每年为本科新生上“第一堂思政课”、为毕业生\n\n上“毕业思政课”；校长担任校教学委员会主任，作为“科学与社会”课程组组\n\n长，每年为本科新生讲授“开学第一课”。制定《中国科学技术大学校院（系）\n\n领导听课制度管理规定（试行）》，所有校领导都深入本科教学课堂听课督导。\n\n（二）教学质量监控与评估\n\n1.组织开展学生评价\n\n  推进过程性评估和发展性评估，通过多种方式加强学生评价的利用和反馈，\n\n通过日常反馈、期中评价、期末评价、期中教学检查、应届毕业生问卷调查等多\n\n种形式，助力提升课堂教学质量。学生可通过教务处主页“意见反馈”和教学质\n\n量管理平台里的“日常反馈”功能随时反馈课堂教学质量。\n\n  春季学期第7 周、秋季学期第8 周开展期中评价，努力提升期中评价的参评\n\n率。结合常规线下期中教学检查，及时全面掌握当前学期教学过程中出现的各类\n\n问题，相关老师、单位根据实际情况，迅速应对，高效解决各类问题。学期末开\n\n展期末评价，2023 年秋季学期学生期末评价中，共计1089 个理论课堂、390 个\n\n实验课堂、156 个体育课课堂被进行了有效评价。1089 个理论课堂中，学生非常\n\n\n                                           24\n〔PDF 文件第 27 页〕\n满意的课堂(评估得分≥90)共564 个，占测评课堂总数的51.79%；学生满意的\n\n课堂(80 分≤得分＜90)共463 个，占测评课堂总数的42.52%；2024 年春季学期\n\n学生期末评价中，共有1045 个理论课堂、288 个实验课堂、147 个体育课课堂被\n\n进行了有效评价。1045 个理论课堂，学生非常满意的课堂(评估得分≥90)共524\n\n个，占测评课堂总数的50.14%；学生满意的课堂(80 分≤得分＜90)共452 个，\n\n占测评课堂总数的43.25%。\n\n2．强化期中教学检查的闭环管理\n\n  期中教学检查是保证教学质量的重要环节，其方式是领导、教学督导和同行听课，\n\n召开师生座谈会等。2023 年秋季学期的第9 周、2024 年春季学期第8 周，全校各学院\n\n均按时召开师生座谈会，根据各学院在师生座谈会结束后一周内提交的会议纪要，学校\n\n及时进行整理、汇总和反馈，同时又将开课院系的意见及时转达给学生所在院系，做到\n\n有检查，有反馈，形成管理闭环。本学年共汇总意见约240 条。\n…\n〔PDF 文件第 27 页〕\n4．加强教学督导管理\n\n  校院教学督导委员会通过听课、调研、交流、座谈和参加教学研讨会等多种\n\n形式，对全校本科生教学工作开展督导，2023 秋督导工作重点是对首次担任本\n\n科课程主讲教师的授课课堂、“科学与社会”研讨课的教学开展情况进行专项督\n\n导。2024 春督导工作重点是对外、返聘教师课堂教学情况进行专项督导。通过\n\n督导，发现典型案例，提供有关建议。本学年校院督导听课学时总计达1481。\n\n\n5．加强助教管理\n\n  助教质量是本科教学质量的重要支撑。本学年进一步关注基础课程助教管理\n\n工作，依托助教管理系统，共计完成 1042 个本科生课堂的设岗，约1932 名助\n\n教的录用和周汇报、月汇报管理和酬金发放。与此同时，结合助教周汇报与月度\n\n工作汇报中的学生日常学业信息，与学工部学业追踪管理系统进行数据对接，继\n\n续发挥“教学管”联动机制的作用。\n\n\n                                           25\n〔PDF 文件第 28 页〕\n6.推进教学质量保障信息化建设\n\n  不断优化教学质量管理平台，本学年重点优化听课页面课程筛选、教师申请\n\n听课、教师个人报告中督导听课结果的个性化展示等功能。\n\n\n(三)教师教学能力建设\n\n  聚焦教师素养与教师教学能力，加强教师教学发展中心建设。作为首批国\n\n家级教师教学发展示范中心，学校教师教学发展中心秉持“传承优秀教学文化传\n\n统、传播先进教学理念、提升教与学能力、搭建轻松愉快的交流平台”使命，打\n\n造“师说堂”教学培训、“教与学”研讨沙龙、“教与研”论坛三大平台 ，本\n\n学年，累计组织700 余人次参加活动，有效提升了学校教师素养。2024 年9 月，\n\n举办“全国高校教师教学发展研讨会”，发挥学校国家级示范中心的区域示范引\n\n领作用。积极组织教师（团队）参加全国高校教师教学创新大赛，以赛促教，推\n\n动教学方法和技能的全面提升。\n\n  以保障课程教学质量为出发点，推动课程组进一步发挥教学改革创新作用。\n\n制定《中国科学技术大学课程组建设实施办法（试行）中国科学技术大学本科课\n\n程组建设实施办法》，分类构建基层教学组织，通过“老带新、传帮带”的模式\n\n培养青年教师，开展集体备课和教学研讨，组织督导与同行评议，推动教学研究\n\n与创新，保障课程教学质量的持续提升。本学年完成课程组换届，聘任新一届校\n\n定通修课课程组组长10 名、其他课程组组长132 名。\n\n\n\n\n\n                                           26\n〔PDF 文件第 29 页〕\n六、学生学习效果\n\n（一）学生学习满意度调查\n\n   在2024 届本科毕业生离校之前，学校对2024 届毕业班学生进行了网上本科\n\n教学情况问卷调查，旨在了解毕业生对本科教育教学的总体评价和自身收获。在\n\n全校本科毕业班学生中，共有1053 位学生（约占当届毕业生的55%）参与了问\n\n卷调查，并提出了宝贵的意见和建议。\n\n  调查结果表明，学生学习满意度较高，约82%的学生认为本科教学的课程设\n\n置和知识构建得好或较好；分类课程评价中，同学们认为基础理论课教学效果最\n\n好，毕业设计上的能力培养次之，实验实践课教学效果较去年有所提高。从学习\n\n收获评价上看，2024 届本科毕业生认为在科大的学习打牢了基础，很好地锻炼\n\n了自己的独立工作能力、自我认知与管理能力和批判性思维，但外语应用及表达\n\n能力、口头表达与书面表达能力的培养不足，实验及实践技能与计算机应用能力"
+        }
+      ],
+      "unmapped_tool_markers": [],
+      "unmapped_numeric_citations": [],
+      "diagnostics": {
+        "tools": [
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          },
+          {
+            "tool": "search_web",
+            "outcome": "partial",
+            "scope": "public"
+          }
+        ],
+        "tool_timings_ms": [
+          {
+            "tool": "search_web",
+            "elapsed_ms": 6901.3
+          },
+          {
+            "tool": "search_web",
+            "elapsed_ms": 6333.72
+          }
+        ],
+        "tool_rounds": 1,
+        "phase_timings_ms": {
+          "local_qa": 12312.0
+        },
+        "total_ms": 12345.09,
+        "cache_kind": null,
+        "generation_degraded": false,
+        "terminal_reason": "local_answer",
+        "completion_reason": "unified_answer",
+        "source_count": 1
+      },
+      "identity": "authenticated demo",
+      "case": "9b",
+      "conversation_group": "quality_pdf"
+    }
+  ],
+  "sidecar": {
+    "status": 200,
+    "data": {
+      "status": "ok",
+      "ready": true,
+      "search": {
+        "ready": true,
+        "lastSuccessAt": "2026-12-02T14:38:00.929Z",
+        "lastFailureAt": null,
+        "lastError": null,
+        "provider": "deepseek"
+      },
+      "fetch": {
+        "ready": true,
+        "lastSuccessAt": "2026-12-02T14:37:58.055Z",
+        "lastFailureAt": null,
+        "lastError": null,
+        "egress_protection": true,
+        "robots": true,
+        "allow_internal_urls": false,
+        "peer_ip_verification": true
+      }
+    }
+  },
+  "ready": {
+    "status": 200,
+    "data": {
+      "status": "ready",
+      "checks": {
+        "database": true,
+        "review_database": true,
+        "approved_index": false,
+        "search_quality": true,
+        "web_evidence": true,
+        "evidence_extractor": true
+      },
+      "intent_embedding": {
+        "initialized": false,
+        "example_count": 0,
+        "dimensions": null,
+        "last_failure_type": null,
+        "last_failure_status": null
+      }
+    }
+  },
+  "finished": "2026-12-02T22:38:59.895400+08:00"
+}

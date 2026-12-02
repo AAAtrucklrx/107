@@ -1,0 +1,863 @@
+{
+  "embedding_model": "text-embedding-v4",
+  "method": "api",
+  "threshold": 0.42,
+  "reranker": "bge-reranker-base INT8",
+  "before": {
+    "count": 1001,
+    "dim": 1024,
+    "missing": {
+      "category": 0,
+      "subcategory": 1001,
+      "source": 30,
+      "keywords": 1001,
+      "title": 143,
+      "is_official": 0,
+      "last_updated": 153,
+      "chunk_index": 0,
+      "chunk_count": 0
+    },
+    "probes": [
+      {
+        "query": "学生证丢了怎么办",
+        "found": true,
+        "score": 0.709,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0030_chunk5",
+            "title": "学生证补办流程",
+            "score": 0.51,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0030_chunk0",
+            "title": "学生证补办流程",
+            "score": 0.709,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0058_chunk2",
+            "title": "学生优惠火车票与资质核验",
+            "score": 0.4539,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-01-09"
+          },
+          {
+            "id": "faq_0023_chunk9",
+            "title": "本科毕业生离校指南",
+            "score": 0.2061,
+            "lexical_recovery_rank": null,
+            "last_updated": "2025-05-20"
+          },
+          {
+            "id": "faq_0030_chunk1",
+            "title": "学生证补办流程",
+            "score": 0.5055,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          }
+        ]
+      },
+      {
+        "query": "图书馆几点关门",
+        "found": false,
+        "score": 0.2086,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0013_chunk6",
+            "title": "成绩单、证明办理与教学服务（本科学习指南）",
+            "score": 0.0829,
+            "lexical_recovery_rank": null,
+            "last_updated": "2025-07-01"
+          },
+          {
+            "id": "faq_0068_chunk2",
+            "title": "",
+            "score": 0.0876,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0057_chunk4",
+            "title": "",
+            "score": 0.2086,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0011_chunk4",
+            "title": "教务处常见事务办理时间与地点",
+            "score": 0.123,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-07-31"
+          },
+          {
+            "id": "faq_0011_chunk7",
+            "title": "教务处常见事务办理时间与地点",
+            "score": -0.0018,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-07-31"
+          }
+        ]
+      },
+      {
+        "query": "校车时刻表",
+        "found": false,
+        "score": 0.3484,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0056_chunk4",
+            "title": "",
+            "score": 0.041,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0066_chunk0",
+            "title": "",
+            "score": 0.3484,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0066_chunk1",
+            "title": "",
+            "score": 0.2277,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0070_chunk2",
+            "title": "",
+            "score": -0.0331,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0070_chunk4",
+            "title": "",
+            "score": -0.02,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          }
+        ]
+      },
+      {
+        "query": "大研计划什么时候申请",
+        "found": false,
+        "score": 0.2919,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0073_chunk5",
+            "title": "大学生研究计划（大研计划）",
+            "score": 0.1751,
+            "lexical_recovery_rank": null,
+            "last_updated": "2025-07-01"
+          },
+          {
+            "id": "faq_0076_chunk5",
+            "title": "大学生研究计划、创新训练与学科竞赛（本科学习指南）",
+            "score": 0.2919,
+            "lexical_recovery_rank": null,
+            "last_updated": "2025-07-01"
+          },
+          {
+            "id": "faq_0076_chunk1",
+            "title": "大学生研究计划、创新训练与学科竞赛（本科学习指南）",
+            "score": 0.291,
+            "lexical_recovery_rank": null,
+            "last_updated": "2025-07-01"
+          },
+          {
+            "id": "faq_0073_chunk4",
+            "title": "大学生研究计划（大研计划）",
+            "score": 0.2905,
+            "lexical_recovery_rank": null,
+            "last_updated": "2025-07-01"
+          },
+          {
+            "id": "faq_0003_chunk7",
+            "title": "国家助学贷款",
+            "score": 0.2238,
+            "lexical_recovery_rank": null,
+            "last_updated": "2017-10-25"
+          }
+        ]
+      },
+      {
+        "query": "GPA怎么计算",
+        "found": true,
+        "score": 0.8268,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0039_chunk10",
+            "title": "成绩记载与 GPA（本科学习指南）",
+            "score": 0.7096,
+            "lexical_recovery_rank": null,
+            "last_updated": "2025-07-01"
+          },
+          {
+            "id": "faq_0025_chunk1",
+            "title": "GPA 计算方法（科大4.3制）",
+            "score": 0.8268,
+            "lexical_recovery_rank": null,
+            "last_updated": "2025-07-01"
+          },
+          {
+            "id": "faq_0073_chunk8",
+            "title": "大学生研究计划（大研计划）",
+            "score": 0.3664,
+            "lexical_recovery_rank": null,
+            "last_updated": "2025-07-01"
+          },
+          {
+            "id": "faq_0076_chunk6",
+            "title": "大学生研究计划、创新训练与学科竞赛（本科学习指南）",
+            "score": 0.112,
+            "lexical_recovery_rank": null,
+            "last_updated": "2025-07-01"
+          },
+          {
+            "id": "faq_0025_chunk10",
+            "title": "GPA 计算方法（科大4.3制）",
+            "score": 0.564,
+            "lexical_recovery_rank": null,
+            "last_updated": "2025-07-01"
+          }
+        ]
+      },
+      {
+        "query": "食堂",
+        "found": false,
+        "score": 0.1124,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0070_chunk3",
+            "title": "",
+            "score": 0.1048,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0070_chunk4",
+            "title": "",
+            "score": 0.0429,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0014_chunk2",
+            "title": "",
+            "score": -0.2076,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0070_chunk0",
+            "title": "",
+            "score": 0.1124,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0062_chunk1",
+            "title": "",
+            "score": 0.0,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          }
+        ]
+      },
+      {
+        "query": "我饿了，东区有哪些食堂",
+        "found": false,
+        "score": 0.4157,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0070_chunk0",
+            "title": "",
+            "score": 0.4157,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0014_chunk1",
+            "title": "",
+            "score": 0.0012,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0062_chunk1",
+            "title": "",
+            "score": 0.0816,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0014_chunk2",
+            "title": "",
+            "score": 0.0,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0094_chunk19",
+            "title": "教学秘书联系方式",
+            "score": 0.0,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-07-31"
+          }
+        ]
+      },
+      {
+        "query": "西区有哪些食堂",
+        "found": true,
+        "score": 0.3305,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0070_chunk0",
+            "title": "",
+            "score": 0.3305,
+            "lexical_recovery_rank": 1,
+            "last_updated": ""
+          }
+        ]
+      },
+      {
+        "query": "中区有哪些食堂",
+        "found": false,
+        "score": 0.3279,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0070_chunk0",
+            "title": "",
+            "score": 0.3279,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0014_chunk1",
+            "title": "",
+            "score": -0.0462,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          },
+          {
+            "id": "faq_0094_chunk9",
+            "title": "教学秘书联系方式",
+            "score": 0.0,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-07-31"
+          },
+          {
+            "id": "faq_0094_chunk23",
+            "title": "教学秘书联系方式",
+            "score": 0.0,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-07-31"
+          },
+          {
+            "id": "faq_0070_chunk3",
+            "title": "",
+            "score": 0.2211,
+            "lexical_recovery_rank": null,
+            "last_updated": ""
+          }
+        ]
+      }
+    ],
+    "embedding": "api",
+    "title_count_nonempty": 63,
+    "probe_found": 2,
+    "probe_found_and_expected_first": 2
+  },
+  "after": {
+    "count": 319,
+    "dim": 1024,
+    "missing": {
+      "category": 0,
+      "subcategory": 0,
+      "source": 0,
+      "keywords": 0,
+      "title": 0,
+      "is_official": 0,
+      "last_updated": 0,
+      "chunk_index": 0,
+      "chunk_count": 0
+    },
+    "probes": [
+      {
+        "query": "学生证丢了怎么办",
+        "found": true,
+        "score": 0.7359,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0006_chunk2",
+            "title": "本科生学生证与研究生证补办",
+            "score": 0.7359,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0006_chunk0",
+            "title": "本科生学生证与研究生证补办",
+            "score": 0.7079,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0006_chunk1",
+            "title": "本科生学生证与研究生证补办",
+            "score": 0.6894,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0043_chunk2",
+            "title": "学生火车优惠票与资质核验",
+            "score": 0.5531,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0043_chunk0",
+            "title": "学生火车优惠票与资质核验",
+            "score": 0.5729,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          }
+        ]
+      },
+      {
+        "query": "图书馆几点关门",
+        "found": true,
+        "score": 0.7837,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0042_chunk0",
+            "title": "图书馆各校区闭馆与自习时间",
+            "score": 0.7837,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-02"
+          },
+          {
+            "id": "faq_0042_chunk1",
+            "title": "图书馆各校区闭馆与自习时间",
+            "score": 0.7519,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-02"
+          },
+          {
+            "id": "faq_0049_chunk4",
+            "title": "校园报修指南",
+            "score": 0.442,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0053_chunk1",
+            "title": "运动场馆查询与预约",
+            "score": 0.4948,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk5",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.47,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          }
+        ]
+      },
+      {
+        "query": "校车时刻表",
+        "found": true,
+        "score": 0.8017,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0050_chunk1",
+            "title": "校车时刻表与班次查询",
+            "score": 0.7661,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0050_chunk0",
+            "title": "校车时刻表与班次查询",
+            "score": 0.8017,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0042_chunk0",
+            "title": "图书馆各校区闭馆与自习时间",
+            "score": 0.0,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-02"
+          },
+          {
+            "id": "faq_0041_chunk0",
+            "title": "到校交通与校门定位",
+            "score": 0.4481,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0041_chunk1",
+            "title": "到校交通与校门定位",
+            "score": 0.4961,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          }
+        ]
+      },
+      {
+        "query": "大研计划什么时候申请",
+        "found": true,
+        "score": 0.6495,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0057_chunk0",
+            "title": "大学生研究计划如何找导师和申报",
+            "score": 0.6408,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0057_chunk1",
+            "title": "大学生研究计划如何找导师和申报",
+            "score": 0.631,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0057_chunk3",
+            "title": "大学生研究计划如何找导师和申报",
+            "score": 0.6495,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0057_chunk2",
+            "title": "大学生研究计划如何找导师和申报",
+            "score": 0.6212,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0014_chunk0",
+            "title": "本科生如何申请创业训练或创业实践项目",
+            "score": 0.5023,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          }
+        ]
+      },
+      {
+        "query": "GPA怎么计算",
+        "found": true,
+        "score": 0.8712,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0019_chunk1",
+            "title": "GPA 计算方法（科大4.3制）",
+            "score": 0.8712,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0019_chunk10",
+            "title": "GPA 计算方法（科大4.3制）",
+            "score": 0.7843,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0019_chunk9",
+            "title": "GPA 计算方法（科大4.3制）",
+            "score": 0.8449,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0019_chunk8",
+            "title": "GPA 计算方法（科大4.3制）",
+            "score": 0.7416,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0019_chunk11",
+            "title": "GPA 计算方法（科大4.3制）",
+            "score": 0.7734,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          }
+        ]
+      },
+      {
+        "query": "食堂",
+        "found": true,
+        "score": 0.6049,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0054_chunk2",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.58,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk4",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.5721,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk5",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.6049,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk0",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.5932,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk1",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.5814,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          }
+        ]
+      },
+      {
+        "query": "我饿了，东区有哪些食堂",
+        "found": true,
+        "score": 0.8468,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0054_chunk0",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.8468,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk2",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.7891,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk1",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.785,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk5",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.7541,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk3",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.7539,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          }
+        ]
+      },
+      {
+        "query": "西区有哪些食堂",
+        "found": true,
+        "score": 0.8215,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0054_chunk2",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.8215,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk0",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.7336,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk4",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.7157,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk5",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.6732,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk3",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.6923,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          }
+        ]
+      },
+      {
+        "query": "中区有哪些食堂",
+        "found": true,
+        "score": 0.7967,
+        "mode": "hybrid",
+        "rows": [
+          {
+            "id": "faq_0054_chunk2",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.7486,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk1",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.7967,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk4",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.7608,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk0",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.7703,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          },
+          {
+            "id": "faq_0054_chunk5",
+            "title": "各校区食堂与供餐时段",
+            "score": 0.6968,
+            "lexical_recovery_rank": null,
+            "last_updated": "2026-12-01"
+          }
+        ]
+      }
+    ],
+    "embedding": "api",
+    "title_count_nonempty": 75,
+    "probe_found": 6,
+    "probe_found_and_expected_first": 6
+  },
+  "nested_approved_files_verified": 186,
+  "first_build_library_probe": {
+    "query": "图书馆几点关门",
+    "found": true,
+    "score": 0.4947,
+    "mode": "hybrid",
+    "rows": [
+      {
+        "id": "faq_0053_chunk5",
+        "title": "各校区食堂与供餐时段",
+        "score": 0.4701,
+        "lexical_recovery_rank": null,
+        "last_updated": "2026-12-01"
+      },
+      {
+        "id": "faq_0052_chunk0",
+        "title": "运动场馆查询与预约",
+        "score": 0.4854,
+        "lexical_recovery_rank": null,
+        "last_updated": "2026-12-01"
+      },
+      {
+        "id": "faq_0017_chunk1",
+        "title": "本科毕业生离校手续如何逐项核对",
+        "score": 0.4415,
+        "lexical_recovery_rank": null,
+        "last_updated": "2026-12-01"
+      },
+      {
+        "id": "faq_0048_chunk4",
+        "title": "校园报修指南",
+        "score": 0.442,
+        "lexical_recovery_rank": null,
+        "last_updated": "2026-12-01"
+      },
+      {
+        "id": "faq_0052_chunk1",
+        "title": "运动场馆查询与预约",
+        "score": 0.4947,
+        "lexical_recovery_rank": null,
+        "last_updated": "2026-12-01"
+      }
+    ]
+  },
+  "rebuilt_files_sha256": {
+    "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/data_level0.bin": "41b1d6558680207762d59e507f9dcba0cb9fbbd4c23c79e14025206d3742e17f",
+    "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/header.bin": "bf12d4486518c7addf488cb4854526902c78e91951990e1e2f4e055cec814e5d",
+    "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/length.bin": "bd20cef91bba4237d8bd002263817e85309ded27d892b3bf3827f569216e0752",
+    "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/link_lists.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "chroma.sqlite3": "299d9548810a96737d8816b515c19b3c046dce0c1bcbea11e4389beeeced6609"
+  },
+  "deployment_snapshot": {
+    "path": "/home/aaatrucklrx/.local/share/xiaowo/acceptance/wave1-01a23252/faq-release",
+    "sha256": {
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/data_level0.bin": "cbcff98f63080e398930f0b737f703819133e56e8042b535a45c614eb56d96ed",
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/header.bin": "bf12d4486518c7addf488cb4854526902c78e91951990e1e2f4e055cec814e5d",
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/length.bin": "266ef3e214e1582dbe3ce789286153e9f4354eb4da62a3a65283eb60d48f0617",
+      "5f8be3e5-2a5a-4af6-b976-b6993d0cf39a/link_lists.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chroma.sqlite3": "4ab596cc187dedc4e1ff43211e863bdf0a898e8a9b33fb9f47f0103b2b676d97"
+    },
+    "semantic_verification": {
+      "expected_chunks": 319,
+      "exact_id_content_metadata_matches": 319,
+      "dimensions": 1024,
+      "sqlite_integrity": "ok",
+      "nested_approved_files_unchanged": true
+    },
+    "note": "发布采用此快照的哈希。Chroma 在新进程读取时可以写入检查点，原始重建哈希另保留。"
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 评课库月度全量重爬调度循环（独立 setsid nohup 进程；随 start_all/stop_all 联动）
+# 历史调度循环。生产环境已迁移至 systemd timer：xiaowa-icourse-refresh.timer。
 # 语义：每月 ICOURSE_DAY 日 ICOURSE_HOUR 时执行 refresh_course_db.py 全量 SOP
 # 防护：月度 state（run/icourse_last_run.txt）防月内重跑；失败重试 1 次（1h 后）；磁盘 <3G 拦截。
 set -uo pipefail
@@ -28,7 +28,7 @@ run_refresh() {
     fi
     if "$PY" "$ROOT/scripts/refresh_course_db.py" >> "$LOG" 2>&1; then
       log "=== 全量重爬完成 ==="
-      date '+%Y-%m-%d %H:%M:%S' > "$STATE"
+      month_key > "$STATE"
       return 0
     fi
     log "[失败] 第 ${attempts} 次尝试退出非零；重试间隔 1h"
@@ -42,7 +42,8 @@ log "月度调度循环启动（每月 ${DAY} 日 ${HOUR} 时）"
 while true; do
   now_day=$(date +%-d)
   now_hour=$(date +%-H)
-  already=$(cat "$STATE" 2>/dev/null || echo "none")
+  # 旧版状态含完整时间戳，取年月以免升级当月重复执行。
+  already=$(cut -c 1-7 "$STATE" 2>/dev/null || true)
   if [ "$now_day" = "$DAY" ] && [ "$now_hour" -ge "$HOUR" ] && [ "$already" != "$(month_key)" ]; then
     run_refresh || true
   fi

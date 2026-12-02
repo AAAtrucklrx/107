@@ -4,7 +4,7 @@
 输入: scripts/data/icourse_list.json + scripts/data/raw/*.json + scripts/data/programs_jw/*.json
 输出: data/course_data.db（8 表, schema 见 database/schema_course.sql）
 
-用法: python scripts/build_course_db.py [--db data/course_data.db]
+用法: python scripts/build_course_db.py --db <新的临时文件>（正式库使用 refresh_course_db.py 发布）
 """
 from __future__ import annotations
 
@@ -42,14 +42,32 @@ def term_to_yyyyn(term_text: str) -> int | None:
     return (2000 + int(m.group(1))) * 10 + TERM_CN[m.group(2)]
 
 
-def load_raw() -> list[dict]:
-    """加载全部课程详情 JSON。"""
+def load_raw(current_list: bool = False, cached_list: bool = False) -> list[dict]:
+    """发布时以本轮已完成的课程列表为准，排除陈旧的 raw 文件。"""
+    if not (current_list or cached_list):
+        return [json.loads(path.read_text(encoding="utf-8"))
+                for path in sorted(RAW_DIR.glob("*.json"))]
+    listing = DATA_DIR / "icourse_list.json"
+    generation = listing.stat().st_mtime_ns
+    rows = json.loads(listing.read_text(encoding="utf-8"))
+    require_generation = current_list or any("snapshot_version" in row for row in rows)
+    targets = {row["id"] for row in rows if row["review_count"] > 0}
+    if not targets:
+        raise ValueError("本轮列表没有可构建的课程")
     out = []
-    for f in sorted(RAW_DIR.glob("*.json")):
-        try:
-            out.append(json.loads(f.read_text(encoding="utf-8")))
-        except (json.JSONDecodeError, OSError) as e:
-            print(f"跳过损坏文件 {f.name}: {e}")
+    stamped = 0
+    for cid in sorted(targets, key=str):  # 沿用历史文件名排序，尽量保持本地课程 ID 顺序。
+        data = json.loads((RAW_DIR / f"{cid}.json").read_text(encoding="utf-8"))
+        if "list_mtime_ns" in data:
+            stamped += 1
+        if data.get("id") != cid or ((require_generation or "list_mtime_ns" in data)
+                                     and data.get("list_mtime_ns") != generation):
+            raise ValueError(f"课程 {cid} 缺少本轮缓存，请 --from-stage detail 续跑")
+        if not data.get("course_name") or not isinstance(data.get("reviews"), list):
+            raise ValueError(f"课程 {cid} 缓存损坏")
+        out.append(data)
+    if 0 < stamped < len(out):
+        raise ValueError("缓存同时包含新旧批次，请 --from-stage detail 续跑")
     return out
 
 
@@ -132,11 +150,7 @@ def load_programs() -> list[dict]:
     """
     out = []
     for f in sorted(PROG_DIR.glob("*.json")):
-        try:
-            p = json.loads(f.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError) as e:
-            print(f"跳过损坏文件 {f.name}: {e}")
-            continue
+        p = json.loads(f.read_text(encoding="utf-8"))
         # jw 权威字段映射: college <- department
         p.setdefault("college", p.get("department", ""))
         out.append(p)
@@ -148,15 +162,16 @@ def load_programs() -> list[dict]:
     return out
 
 
-def build(db_path: Path) -> None:
+def build(db_path: Path, *, current_list: bool = False, cached_list: bool = False) -> None:
+    if db_path.resolve() == (PROJECT_ROOT / "data" / "course_data.db").resolve():
+        raise ValueError("请用 refresh_course_db.py 发布正式库，build 只接受新的临时文件")
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    if db_path.exists():
-        db_path.unlink()
+    db_path.touch(exist_ok=False)
     conn = sqlite3.connect(str(db_path))
     conn.executescript(SCHEMA_FILE.read_text(encoding="utf-8"))
     cur = conn.cursor()
 
-    raw = load_raw()
+    raw = load_raw(current_list, cached_list)
     print(f"加载课程详情: {len(raw)} 门")
 
     # ── 1. courses: 每 icourse 课程页一行（不合并同课多师，完整镜像）──
@@ -255,6 +270,13 @@ def build(db_path: Path) -> None:
 
     # ── 4. course_terms: YYYYN 编码 ──
     term_rows: set[tuple[int, int]] = set()
+    for d in raw:
+        if d["id"] not in course_id_map:
+            continue
+        for term in d.get("terms", []):
+            y = term_to_yyyyn(term)
+            if y:
+                term_rows.add((course_id_map[d["id"]], y))
     for row in cur.execute("SELECT DISTINCT course_id, term FROM reviews WHERE term != ''").fetchall():
         y = term_to_yyyyn(row[1])
         if y:
@@ -349,9 +371,11 @@ def build(db_path: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="构建选课推荐数据库")
-    ap.add_argument("--db", default=str(PROJECT_ROOT / "data" / "course_data.db"))
+    ap.add_argument("--db", required=True, help="必须为尚不存在的新文件")
+    ap.add_argument("--current-list", action="store_true", help="严格验证完整列表及本轮缓存")
+    ap.add_argument("--cached-list", action="store_true", help="校验完整缓存并兼容旧版列表")
     args = ap.parse_args()
-    build(Path(args.db))
+    build(Path(args.db), current_list=args.current_list, cached_list=args.cached_list)
 
 
 if __name__ == "__main__":

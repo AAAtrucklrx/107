@@ -1,0 +1,30 @@
+{
+  "mode": "读取已保存的第三批真模型输出，离线重放引用收尾，不调用模型或搜索服务",
+  "case": "6",
+  "input_sha256": "16b56fc86e4622706c56e689295f8d0bbb1e977a5cad89b0821b8c04a58e7fe2",
+  "input": "live-03.json",
+  "question": "今天合肥天气怎么样",
+  "appended": "各站预报与观测摘录\n- tianqi.moji.com（合肥，2026年12月02日）：今天白天 小雨 18°；今天夜间 雾 9°【W4】\n- www.qweather.com（合肥，2026-12-02 21:25）：今晚晴【W7】",
+  "cited_cards": [
+    [
+      "【W1】",
+      "https://m.gmw.cn/2026-12/01/content_1304590919.htm"
+    ],
+    [
+      "【W3】",
+      "https://www.nmc.cn/publish/forecast/AAH/hefei.html"
+    ],
+    [
+      "【W4】",
+      "https://tianqi.moji.com/today/china/anhui/hefei"
+    ],
+    [
+      "【W5】",
+      "https://tianqi.eastday.com/hefei/"
+    ],
+    [
+      "【W7】",
+      "https://www.qweather.com/weather/hefei-101220101.html"
+    ]
+  ]
+}

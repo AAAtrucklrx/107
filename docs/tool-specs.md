@@ -27,7 +27,7 @@
 
 **功能**：问答中的 `search_faq` 融合既有 FAQ、校园权威知识库和已批准公开资料，按来源链接或标题去重，优先采用高权威来源及新版政策。校园向量索引不可用或嵌入维度不匹配时，校园检索降级到 SQLite 政策和通知全文索引。
 
-校内政策、办事流程、生活服务、菜单入口与联系方式优先调用此工具核实。
+校内政策、办事流程、生活服务、菜单入口与联系方式优先调用此工具核实。本地或自动模式下，识别到本校或具体校区的食堂名录、位置或营业时间查询，且工具可用时，首轮指定 `search_faq`。“西区呢”这类纯地点追问从最近 20 条消息中的用户提问回溯，在同一食堂话题下沿用该规则。切换话题后按新问题处理。显式联网模式首轮指定可用的 `search_web`，下一轮由模型按需补查。历史回答的引用编号仅在原轮有效。
 
 **参数**：
 ```python
@@ -99,6 +99,8 @@ query: str  # 用户自然语言问题，如 "学生证怎么补办"
 公开只读工具。接受 `query`、`org_unit` 和 `limit=8`。支持带称谓的姓名、院系和实验室简称及招生代码。研究词按 OR 查询，按命中词数、精确度排序。未限定院系的研究主题同时匹配科研平台的规范名和别名。院系筛选可用能唯一定位的名称子串。指定院系且无师资匹配时返回该院系部分活跃学者，并标记 `match_mode=org_fallback`。按“国家实验室”“全国重点实验室”“科研平台”等类别列清单时，默认上限放宽至 50，显式小上限照常生效。返回 `org_units`、`scholars`、`labs` 及逐条官方来源。师资记录保留课程库教师名关联，社区评课观点由 `analyze_teacher` 提供。
 
 通知与师资工具各投影至多五张来源卡，先保留正文提及的条目，再以工具顺序补齐。师资和科研平台同时出现在正文时，为提及的科研平台保留至少一张来源卡。本科科研入门、毕业离校和医保报销等公开流程先查 `search_faq`。旧政策需注明已知的适用年度或版本，医保数字需有当前适用范围的证据。
+
+通知预览卡包含标题、发布部门、发布日期和摘要。师资预览卡包含姓名或名称、院系或上级单位、职称或类型、研究方向。两种卡片的 `row_questions` 与 `rows` 逐行对应。符合共享条件的匿名问答可随答案缓存公开卡片，命中时恢复来源和追问。缓存按 `kb_release_id` 匹配，生成期间切换发布代次时跳过该次写入。
 
 ---
 
@@ -378,8 +380,8 @@ fallback: SELECT * FROM courses WHERE name LIKE ? OR teacher LIKE ?
 | 项目 | 内容 |
 |------|------|
 | **所属模块** | `tools/advisor_tools.py` |
-| **当前状态** | ✅ 可用（icourse.club 快照：5667 个课程页 / 44418 条评论 / 632 套培养方案） |
-| **升级计划** | 按 `scripts/refresh_course_db.py` 定期刷新评课快照 |
+| **当前状态** | 读取 `data/course_data.db` 中的课程、公开评课和培养方案。每个 icourse 课程页单独入库。 |
+| **数据更新** | 生产定时器 `xiaowa-icourse-refresh.timer` 每月刷新。完整性检查、行数门禁及旧库备份全部成功后原子发布。 |
 
 **功能（2026-11-01）**：先区分公开课程发现与个人方案规划。自然语言入口统一传 `request`；“推荐几门课”等缺少需求时先反问一次，已有轻松/给分/艺术/文化/通识等偏好直接推荐。“全校随便都行”也是有效选择，不反复收集画像。
 
@@ -1066,7 +1068,9 @@ TOOL_REGISTRY = {
 | 反馈 | `POST /answers/{id}/feedback` |
 | 管理 | `/admin` 下的校园工具申请/目录/审计，以及知识审核条目、版本、逐块批准、拒绝、撤回、复抓、发布重试、generation、来源规则建议 |
 
-SSE 只发送 `run.created`、固定枚举的 `stage.changed`、`source.found`、compose 阶段的增量正文 `answer.delta`（小段拼接，约 16 字一批）、完整句子/结构块形式的 `answer.segment`、`answer.completed`、`run.cancelled` 或稳定错误码。禁止发送思维链、提示词、工具选择理由、堆栈或凭证。`answer.segment`/`answer.completed` 为替换语义（最终段覆盖 `answer.delta` 已拼出的内容）；生成超时但已有流式正文时以 `answer.completed`（`terminal_reason=GENERATION_TIMEOUT_PARTIAL`、`truncated=true`）部分收尾，不整体失败。事件 ID 在单个 run 内单调递增，并按创建它的 principal 隔离。最终正文、结构卡及部分超时标记保存到既有加密历史；追问仅附最多 4000 字的有界条目引用，账户数据不进入公网查询。事件提交 SQLite 后通过进程内通知立即唤醒 SSE；每 1 秒读取 SQLite 作为多进程和漏通知兜底，不再以 0.1 秒固定轮询。
+匿名 `POST /chat/runs` 在当前问句通过公开主题检查时返回 `public_question_eligible: true`。同一会话的联网短追问（如“错误”“再查一次”）可通过 `previous_public_question` 携带上一条合格的用户问句，最多 300 字。服务端复核文本和追问类型，仅为本次模型调用附上一条用户消息。匿名会话历史由客户端保存。
+
+SSE 通过 `run.created`、`stage.changed` 报告运行进度，通过 `source.found` 和 `data.table` 传递来源与卡片。`answer.delta` 追加正文，`answer.segment` 替换正文或清回等待态。终态事件为 `answer.completed`、`run.cancelled` 或带稳定错误码的 `run.failed`。禁止发送思维链、提示词、工具选择理由、堆栈或凭证。`answer.segment`/`answer.completed` 为替换语义（最终段覆盖 `answer.delta` 已拼出的内容）；生成超时但已有流式正文时以 `answer.completed`（`terminal_reason=GENERATION_TIMEOUT_PARTIAL`、`truncated=true`）部分收尾，不整体失败。事件 ID 在单个 run 内单调递增，并按创建它的 principal 隔离。最终正文、结构卡及部分超时标记保存到既有加密历史；追问仅附最多 4000 字的有界条目引用，账户数据不进入公网查询。事件提交 SQLite 后通过进程内通知立即唤醒 SSE；每 1 秒读取 SQLite 作为多进程和漏通知兜底，不再以 0.1 秒固定轮询。
 
 ### 本地 QA 适配
 
@@ -1074,9 +1078,9 @@ SSE 只发送 `run.created`、固定枚举的 `stage.changed`、`source.found`�
 - 工具结果、来源、限制和已有课程卡片转换为公开 SSE 事件；转换不得篡改数值或伪造来源。
 
 **2026-09-05 增补（事件面扩展）**：
-- **`data.table`**：结构化数据卡（成绩/课表/考试/选课/活动/空教室/培养方案/日周视图/课程搜索/课程推荐/评课对比/课程对比 **15 类**工具结果）——**工具完成即推**（先于正文，前端先行渲染）；内容 `{title, columns, rows, source_tool}`；服务端对同一张卡按**内容指纹**（sha256）抑制重复推送（2026-09-15），前端按 `title|tool|JSON(rows)` 覆盖去重。
+- **`data.table`** 在工具完成后推送成绩、课表、课程、活动、培养方案、校园通知、师资等预览卡。卡片包含 `title`、`columns`、`rows`、`source_tool`，支持逐行追问的卡片另带 `row_questions`。服务端按内容指纹抑制重复推送，前端按标题、工具和行内容更新已有卡片。
 - **`stage.changed(action=…)`**：动作播报（"已理解问题：意图「X」/已确定并行查询：A+B/✅ A 已获取结果/信息已齐"）——匿名（不含学号/成绩/规则）；per-run 经 QaState 传递，并发 run 不串线。
-- **占位段**：run 开始即推 `answer.segment`（"小蜗正在为你整理答案…"），`answer.completed` 时前端以显式 `markdown` 替换，`claims` 仅为证据元数据，不能覆盖最终正文。完成事件同时返回 `structured`；手机先显示正文，数据卡默认两条轻量预览，完整明细在详情面板中筛选、逐条展开；原始Markdown长表也默认收纳。选课卡包含时间、地点，正文不重复完整列表，明确要求的详细点评仍充分回答。模型失败时仍保留完整卡，不输出其内部大摘要。
+- **占位段**：run 开始时发送 `answer.segment`（`placeholder=true`）。任一可调用工具的轮次先输出正文再改调工具时，服务端再次发送此段，并清空超时收尾用的正文。前端清除当前正文，保留数据卡并显示等待提示。下一条 `answer.delta` 从空正文开始累积；`answer.completed.markdown` 与历史存储的最终正文一致，`claims` 保存证据元数据。完成事件同时返回 `structured`；手机先显示正文，数据卡默认两条轻量预览，完整明细在详情面板中筛选、逐条展开；原始Markdown长表也默认收纳。选课卡包含时间、地点，正文不重复完整列表，明确要求的详细点评仍充分回答。模型失败时仍保留完整卡，不输出其内部大摘要。
 - **`/api/v1/campus/activities`**：新增 `time_window`（含 **今日**——北京时区锚定）与登录态注入 `student_id`（推荐引擎个性化）；活动条目含 `reason`（推荐理由）。
 - `ApprovedKnowledgeRetriever` 只读取当前 principal 命名空间在 `review.db` 标记为 active 且完整性有效的 generation；demo、anonymous/CAS 索引严格隔离。
 - 推荐侧永久不接收 `schedule_constraints`、`force_calls` 或 `pending_force_calls`；复合“推荐且不冲突”仍只推荐并提示未查课表，独立 `check_course_conflict` 保留。
@@ -1088,6 +1092,7 @@ SSE 只发送 `run.created`、固定枚举的 `stage.changed`、`source.found`�
 1. `SearchPrivacyGuard` 先确定性清除或拒绝外发学号、姓名、成绩、课表、培养方案、画像、CAS 信息和私密上下文。
 2. `SearxngClient` 在 4 秒预算内搜索；科大问题同时走审核白名单通道和全网通道。（搜索源按 `XIAOWO_SEARCH_PROVIDER` 选择：**baidu**（百度千帆，自带 authority_score 权威分，2026-09-05 定稿）/ 博查（bocha）/ SearXNG；校内事务问题自动注入 `site:ustc.edu.cn` 业务词查询，命中后按"信任级主序 + 权威分副序"重排取 Top 3——详见部署记录 §7/§9。）
 3. `Crawl4AiClient` 只调用私有 adapter，Top 3 并行抓取；URL、DNS 和每跳重定向均执行 SSRF 防护与 robots/限速约束。
+   统一问答的 `search_web` 最多检查 10 个搜索候选，抓取阶段共享时限和 8 次正文请求额度。HTML 顺延补抓至最多 4 个可用正文，校内官方 PDF 独立验证 robots、DNS 和固定连接，最多下载 3 份，每份限 10,000,000 字节、整份最多 80 页。页数或文本量超出全篇隐私检查能力时拒绝正文。搜索摘要最多 4,000 字，网页与 PDF 正文摘录最多 10,000 字，长文保留导语、表头和问题命中窗口。
 4. `SourceTrustStore` 按精确 host/path 白名单分级。未知 `*.ustc.edu.cn` 只能获得 `ustc_domain` 标签，不能自动成为 `official_primary`。
 5. 一个有效官方一手来源，或一个可靠来源加一个相互独立的佐证（任意信任级），才能支撑确定结论。证据冲突时单列“信息存在分歧”；不足时固定说明“暂未找到足够可靠的联网证据”并展示不足来源。
 6. `StructuredClaimExtractor` 默认复用 `LLM_MODEL`，也可由 `XIAOWO_EVIDENCE_EXTRACTOR_MODEL` 独立指定。联网 readiness 必须先通过合成公开文本的结构化输出与逐字引用探针；未配置、超时或格式不合格时保持 fail-closed，并返回可诊断的证据不足原因。

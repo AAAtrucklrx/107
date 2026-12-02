@@ -1,0 +1,18 @@
+[Unit]
+Description=Refresh Xiaowa course reviews and publish the validated SQLite snapshot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/xiaowo
+ExecStart=/opt/xiaowo/.venv/bin/python /opt/xiaowo/scripts/refresh_course_db.py --shards 4 --backup-dir /var/backups/xiaowa-course-db
+TimeoutStartSec=8h
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/xiaowo/data /opt/xiaowo/scripts/data /var/backups/xiaowa-course-db
