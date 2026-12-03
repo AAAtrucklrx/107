@@ -70,6 +70,8 @@ def test_system_prompt_requires_faq_for_broad_campus_procedures_and_dates_old_po
     ("食堂", "校车", "快递", "场馆", "教学楼位置", "优先调用 search_faq", "不得凭通用记忆"),
     ("search_faq", "query_faculty_and_org", "search_campus_notices", "部分字段",
      "实验室", "科研项目", "校区", "下一轮", "必须", "search_web", "如实说明"),
+    ("search_faq", "入口链接", "具体人名", "电话", "邮箱", "办公地点", "下一轮", "search_web",
+     "直接给我联系方式", "不可直接拒答"),
 ])
 def test_system_prompt_requires_facility_lookup_and_web_followup_for_partial_hits(required):
     from agents.qa.unified import PROMPT
