@@ -138,15 +138,18 @@ _SQL_NORM_NAME = (
 
 
 def _match_courses(conn: sqlite3.Connection, name: str) -> list[dict]:
-    """按课程名模糊查（含评分信息）。名称端与 SQL 端都归一化括号/空格/大小写,
-    使 '数学分析B1' 能匹配到 '数学分析(B1)'。按样本量降序返回 list[dict]。"""
-    like = f"%{_norm_course_name(name)}%"
+    """归一化后先列精确同名的页面，再列包含查询词的页面；同组按样本量和评分降序。"""
+    key = _norm_course_name(name)
+    if not key:
+        return []
+    conn.create_function("norm_course_name", 1, _norm_course_name, deterministic=True)
     rows = conn.execute(
-        "SELECT c.id, c.name, c.code, c.credit, c.dept, r.rating_avg, r.rating_count "
+        "SELECT c.id, c.name, c.code, c.credit, c.dept, c.icourse_ids, r.rating_avg, "
+        "r.rating_count, norm_course_name(c.name) = :key AS exact_name "
         "FROM courses c JOIN course_rates r ON r.course_id = c.id "
-        f"WHERE {_SQL_NORM_NAME} LIKE ? "
-        "ORDER BY r.rating_count DESC",
-        (like,),
+        "WHERE instr(norm_course_name(c.name), :key) > 0 "
+        "ORDER BY exact_name DESC, r.rating_count DESC, r.rating_avg DESC, c.id",
+        {"key": key},
     ).fetchall()
     return [dict(r) for r in rows]
 
@@ -2067,7 +2070,7 @@ def compare_courses(course_a: str, course_b: str) -> dict:
         rows = _match_courses(conn, name)
         if not rows:
             return None
-        r = rows[0]  # 已按 rating_count 降序, 取样本量最大者
+        r = rows[0]  # 优先精确同名页，再取样本量最大者
         cid = r["id"]
         return {
             "id": cid, "name": r["name"], "code": r["code"], "credit": r["credit"],
@@ -2152,8 +2155,9 @@ def _split_teacher_names(raw: str | None) -> list[str]:
     所以**不能**用 `LIKE '%龚伟%'` 找人 —— 那会把"龚伟峰"一起匹配进来
     （2026-09-18 实测：龚伟峰的四门英语课被算到龚伟头上）。
     """
-    text = str(raw or "").replace("，", ",").replace("、", ",")
-    return [part.strip() for part in text.split(",") if part.strip()]
+    # 中文姓名之间的空白也可分隔合教教师，外籍教师名（如 David Garcia）保留空格。
+    parts = re.split(r"[,，、/／;；|]+|(?<=[\u3400-\u9fff])\s+(?=[\u3400-\u9fff])", raw or "")
+    return [part.strip() for part in parts if part.strip()]
 
 
 def _normalize_teacher_query(name: str | None) -> str:
@@ -2377,12 +2381,15 @@ def analyze_teacher(teacher_name: str | None = None, course: str | None = None) 
         c_key = _norm_course_name(course)
         for k, v in _alias.items():
             c_key = c_key.replace(k, v)
-        matched = []
+        exact = []
+        related = []
         for r in rows:
             n_key = _norm_course_name(r["name"] or "")
-            if c_key and (c_key in n_key or n_key in c_key):
-                matched.append(r)
-        rows = matched
+            if n_key == c_key:
+                exact.append(r)
+            elif c_key and (c_key in n_key or n_key in c_key):
+                related.append(r)
+        rows = exact or related
         if not rows:
             conn.close()
             return {"error": f"未找到教师 {teacher_name} 在课程「{course}」的评价记录"}
@@ -2428,16 +2435,31 @@ def analyze_teacher(teacher_name: str | None = None, course: str | None = None) 
     return payload
 
 
+def _review_page_teachers(conn: sqlite3.Connection, pages: list[dict]) -> dict[int, list[str]]:
+    """课程页的教师以关联表为准；早期缺少关联的页面从本页评论补齐。"""
+    ids = [page["id"] for page in pages]
+    placeholders = ",".join("?" for _ in ids)
+    rows = conn.execute(
+        "SELECT c.id, COALESCE("
+        " (SELECT GROUP_CONCAT(NULLIF(TRIM(t.name), ''), ', ') FROM course_teachers ct "
+        "  JOIN teachers t ON t.id = ct.teacher_id WHERE ct.course_id = c.id),"
+        " (SELECT GROUP_CONCAT(DISTINCT r.teacher) FROM reviews r WHERE r.course_id = c.id)"
+        f") AS names FROM courses c WHERE c.id IN ({placeholders})",
+        ids,
+    )
+    return {r["id"]: list(dict.fromkeys(_split_teacher_names(r["names"]))) for r in rows}
+
+
 @tool
 def get_course_reviews(course_name: str, teacher: str | None = None, limit: int = 6) -> dict:
     """
-    获取某门课程的更多学生评课（用户追问"多一点评论/更多评论"时调用本工具）。
-    返回按点赞代表性排序的评论列表（默认 6 条，最多 20 条），含作者/教师/星级/
-    学期/难度/作业/给分/收获维度与正文；同课多师时可用 teacher 过滤指定教师。
+    查询某门课程、指定教师或合教班的评课社区评分与学生评论，也适用于追问更多评论。
+    查询合教班时请传入全部教师姓名。返回实际命中班次的教师、评分、评分人数和评论正文；
+    仅部分教师匹配时会说明实际班次，无教师匹配时返回空评论与可查教师。
 
     Args:
         course_name: 课程名（如 "数学分析(B1)"、"英语交流进阶I"）
-        teacher: 教师名（可选，模糊匹配合教名）
+        teacher: 教师姓名（可选）；可用顿号、逗号、空格或斜杠分隔合教教师
         limit: 返回条数（默认 6，最大 20）
 
     Returns:
@@ -2447,26 +2469,56 @@ def get_course_reviews(course_name: str, teacher: str | None = None, limit: int 
     conn = _cdb()
     try:
         matches = _match_courses(conn, course_name)
-        if not matches:
-            return {"course_name": course_name, "reviews": [], "count": 0,
-                    "message": f"未在评课库中找到课程「{course_name}」"}
-        row = matches[0]
+        teacher_query = (teacher or "").strip()
+        wanted = set(_split_teacher_names(teacher_query))
+        candidates = matches if teacher_query else matches[:1]
+        teachers = _review_page_teachers(conn, candidates) if candidates else {}
+        if teacher_query:
+            candidates = [p for p in candidates if wanted.intersection(teachers[p["id"]])]
+
+            def page_priority(page: dict) -> tuple:
+                actual = set(teachers[page["id"]])
+                # _match_courses 已按样本量、评分排序，同优先级保留原顺序。
+                return (not page["exact_name"], actual != wanted, not wanted.issubset(actual))
+
+            candidates.sort(key=page_priority)
+        if not candidates:
+            exact_pages = [p for p in matches if p["exact_name"]]
+            available = sorted({name for p in (exact_pages or matches) for name in teachers[p["id"]]})
+            message = f"未在评课库中找到课程「{course_name}」"
+            if teacher_query:
+                message = f"未找到「{course_name}」中教师「{teacher_query}」的评课页。"
+                message += "可查教师：" + ("、".join(available) or "暂无") + "。"
+            return {"course_name": course_name, "teacher": "", "rating_avg": 0, "rating_label": "",
+                    "rate_count": 0, "community_url": "", "reviews": [], "count": 0,
+                    "available_teachers": available, "message": message}
+
+        row = candidates[0]
+        cid = row["id"]
         safe_limit = max(1, min(int(limit or 6), 20))
-        reviews = _top_reviews(conn, row["id"], teacher, limit=safe_limit, content_limit=1200)
-        community_url = ""
-        for rv in reviews:
-            if rv.get("url"):
-                community_url = rv["url"]
-                break
-        return {
+        # 一行 courses 就是一个评课页，页内评论可能没有重复标注任课教师。
+        reviews = _top_reviews(conn, cid, limit=safe_limit, content_limit=1200)
+        community_url = _icourse_url(_parse_first_icourse_id(row["icourse_ids"]))
+        result = {
+            "course_id": cid,
             "course_name": row["name"],
-            "teacher": teacher or "",
+            "teacher": ", ".join(teachers[cid]),
             "rating_avg": round(row.get("rating_avg") or 0, 1),
             "rating_label": _rating_label(row.get("rating_avg")),
             "rate_count": row.get("rating_count") or 0,
-            "community_url": community_url,
+            "community_url": community_url or next((r["url"] for r in reviews if r["url"]), ""),
             "reviews": reviews,
             "count": len(reviews),
         }
+        if wanted - set(teachers[cid]):
+            result["message"] = f"仅匹配到部分目标教师，本页实际任课教师为「{result['teacher']}」。"
+        other_classes = [
+            {"teacher": ", ".join(teachers[p["id"]]), "rating_avg": round(p["rating_avg"] or 0, 1),
+             "rate_count": p["rating_count"], "url": _icourse_url(_parse_first_icourse_id(p["icourse_ids"]))}
+            for p in candidates[1:] if _norm_course_name(p["name"]) == _norm_course_name(row["name"])
+        ]
+        if other_classes:
+            result["other_matching_classes"] = other_classes
+        return result
     finally:
         conn.close()

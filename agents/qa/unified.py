@@ -21,6 +21,7 @@ from services.session_ctx import QaCancelled
 MAX_TOOL_ROUNDS = 2
 MAX_BATCH_SIZE = 3
 STREAM_PREFIX_CHARS = 24
+_HISTORY_LABEL = "【历史答复，文中的引用仅属于当时的回答】"
 _TOOL_MESSAGE_CHAR_LIMIT = 80_000
 # Character budget for predominantly Chinese text, with headroom for tokenization,
 # message framing and an 8K completion in a 128K window.
@@ -146,6 +147,7 @@ PROMPT = f"""你是小蛙助手，中国科学技术大学校园助手。直接�
 已有结构卡承载完整数据，正文解释用户所问的实际结果，不重复整表，不猜成绩、课程、日期或政策数值。
 个人培养方案不可用时，专业/年级只能用已核验身份；通用参考必须标注“专业通用参考，不是个人培养方案”。
 工具数据 source/limitations、是否缓存、是否完整、已修是否已知必须如实保留；学生评课是社区观点，非官方结论。
+用户问某门课指定教师或合教班的评价时，调用 get_course_reviews，传入课名和所问的全部教师姓名。用实际命中页的评分、评价数和正文回答。若只匹配部分教师或未找到该页，说明查询结果；其他班次只作单独标注的参考。
 历史答复可用于理解指代；普通新问题和追问中，上轮的来源编号和链接不能作为本轮查证。只有明确续写上一轮未完成回答时，才可沿用本轮随历史附带的“上一轮已核验公开来源摘要”，按其中的编号引用。接着末句写，不重复前文。
 凡使用 search_web 或 search_faq 的信息，必须在相应分句或句末附上工具返回的【W数字】或【K数字】，不能只写机构名或网站名，也不自行编写 [1] 等编号。天气、赛事、日程等来源有分歧时，在正文分别列明各来源的数值、口径或更新时间，并各自加注来源。
 正文需要链接时，逐字使用工具给出的完整 URL。来源只有主页时说明是入口；没有链接时省略，不能从姓名或标题猜测路径。
@@ -272,6 +274,16 @@ class _InterruptedAnswer(Exception):
         self.answer = answer
 
 
+def _without_history_label(text: str, *, streaming: bool = False) -> str:
+    start = text.lstrip()
+    if streaming and _HISTORY_LABEL.startswith(start):
+        # A possible label can span chunks. Keep buffering until it is disambiguated.
+        return ""
+    if start.startswith(_HISTORY_LABEL):
+        return start[len(_HISTORY_LABEL):].lstrip()
+    return text
+
+
 def _stream_turn(model, messages, state: dict, *, final_turn: bool):
     response = None
     pending = ""
@@ -293,12 +305,13 @@ def _stream_turn(model, messages, state: dict, *, final_turn: bool):
                 if saw_tool_call or not chunk.text:
                     continue
                 pending += chunk.text
-                if not final_turn and not emitted and len("".join(pending.split())) < STREAM_PREFIX_CHARS:
+                visible = pending if emitted else _without_history_label(pending, streaming=True)
+                if not visible or (not final_turn and not emitted and len("".join(visible.split())) < STREAM_PREFIX_CHARS):
                     continue
-                if _unclosed_tool_marker(pending) is not None:
+                if _unclosed_tool_marker(visible) is not None:
                     continue
-                nodes._emit_action(state, "answer_delta", {"delta": pending})
-                emitted.append(pending)
+                nodes._emit_action(state, "answer_delta", {"delta": visible})
+                emitted.append(visible)
                 pending = ""
         check_cancelled(state)
         if response is None:
@@ -316,6 +329,8 @@ def _stream_turn(model, messages, state: dict, *, final_turn: bool):
             raise ValueError("invalid tool call protocol")
         if final_turn and response.tool_calls:
             raise ValueError("tool call after round limit")
+        if not emitted:
+            pending = _without_history_label(pending)
         if pending and response.text.strip():
             nodes._emit_action(state, "answer_delta", {"delta": pending})
         return response
@@ -567,7 +582,7 @@ def run_agent(initial: dict) -> dict:
         if item.get("role") == "user":
             messages.append(HumanMessage(content=content))
         else:
-            messages.append(AIMessage(content="【历史答复，文中的引用仅属于当时的回答】\n" + content))
+            messages.append(AIMessage(content=_HISTORY_LABEL + "\n" + content))
     messages.append(HumanMessage(content=state["query"]))
     seen: set[str] = set()
     unavailable: set[str] = set()
@@ -609,7 +624,7 @@ def run_agent(initial: dict) -> dict:
             response = _stream_turn(model, prepared, state, final_turn=final_turn)
             calls = response.tool_calls
             if not calls:
-                answer = response.text.strip()
+                answer = _without_history_label(response.text).strip()
                 if not answer:
                     raise ValueError("empty model answer")
                 state["answer"] = answer

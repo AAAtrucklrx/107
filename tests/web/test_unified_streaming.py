@@ -103,6 +103,23 @@ def test_streaming_preserves_short_tail_and_ignores_reasoning_blocks(monkeypatch
     assert "".join(deltas(events)) == result["answer"] == "第一行\n第二行。"
 
 
+@pytest.mark.parametrize("final_turn", [False, True])
+def test_echoed_history_label_removed_from_stream_and_final_answer(monkeypatch, final_turn):
+    label = "【历史答复，文中的引用仅属于当时的回答】"
+    body = PREFIX + "正文引用的标记应保留：" + label
+    events = []
+
+    def answer():
+        for part in (" \n", label[:4], label[4:], "\n\n"):
+            yield AIMessageChunk(content=part)
+            assert not deltas(events)
+        yield AIMessageChunk(content=body)
+
+    lookups = [[tool_call(query="甲")], [tool_call(query="乙")]] if final_turn else []
+    result = run(monkeypatch, iter([*lookups, answer()]), events)
+    assert "".join(deltas(events)) == result["answer"] == body
+
+
 def test_complete_tool_message_never_streams_its_accompanying_text(monkeypatch):
     events = []
     call = AIMessage(content=PREFIX, tool_calls=[{"name": "search_faq", "args": {"query": "测试"}, "id": "only"}])

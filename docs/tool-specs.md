@@ -505,6 +505,12 @@ personal_tree: dict | list | None = None
 
 ---
 
+### get_course_reviews
+
+`get_course_reviews(course_name, teacher=None, limit=6)` 从一个评课社区页面取评论，默认返回 6 条，最多 20 条，每条正文最多 1,200 字。评分、评价总数、教师和链接均属于该页。`rate_count` 为页面评价总数，`count` 为本次返回的正文条数。
+
+先匹配归一化后的完整课名，再考虑近似课名。指定教师时，每组课名内依次优先选择教师集合相同、覆盖全部所查教师、只覆盖部分教师的页。部分匹配时返回实际授课教师并说明差异。同一优先级按评价数和均分降序选页。教师零命中时返回空评论、空链接和零分零条，并在 `available_teachers` 给出可查教师。
+
 ### 12. compare_courses
 
 | 项目 | 内容 |
@@ -534,14 +540,10 @@ course_b: str  # 第二门课名称
 }
 ```
 
-**实现**：
-```sql
-SELECT * FROM course_reviews WHERE course_name LIKE '%{course_a}%'
-SELECT * FROM course_reviews WHERE course_name LIKE '%{course_b}%'
-```
+两个课名分别匹配。归一化后同名的页优先，同级候选按评价数和均分降序排列。
 
 **已知问题**：
-- 模糊匹配可能匹配到错误的课
+
 - `suggestion` 是硬编码的一句话，不够个性化
 
 ---

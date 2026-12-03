@@ -16,6 +16,7 @@
 - 最新同签名 APK 为 **1.3.17 / versionCode 26**。Android 在启动后查询[官网版本清单](https://xn--fiqy8y78zk5k.com/downloads/latest.json)，也可在「我的 → 版本与更新」手动检查。该页底部提供 App 备案链接。安装流程见[移动端说明](mobile/README.md)。1.3.16 的学校恢复实测见[学校恢复发布记录](docs/school-recovery-release-2026-11-29/README.md)。
 - 2026-11-16 核对：服务器与本地 **167 个核心源码、配置和依赖声明文件 SHA-256 一致**；FastAPI、onnxruntime、Node 的实际版本存在差异。数据、密钥、知识索引与 APK 内嵌代码不在该一致性结论内。
 - 生产目录 `/opt/xiaowo`，侧车 `/opt/xiaowo-web-sidecar`；systemd 管理，公网 HTTPS 由 nginx 反代。部署以文件覆盖进行，服务器不是 Git 仓库。
+- 查询评课时可指定单个教师或合教组合。评分、评价数和学生评论来自同一个班级页面。
 - 评课库由 `xiaowa-icourse-refresh.timer` 每月 1 日北京时间 02:30 起刷新。查看进度用 `journalctl -u xiaowa-icourse-refresh.service -f`。发布前的数据库及 SHA-256 保存在 `/var/backups/xiaowa-course-db/`，保留最近三份。
 - 完整整理、验证、恢复和待办见 [本次整理记录](docs/项目整理记录-2026-11-16.md)。
 

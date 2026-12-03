@@ -17,8 +17,11 @@ from __future__ import annotations
 
 import asyncio
 import sqlite3
+from contextlib import closing
+from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
 from langchain_core.runnables import Runnable
 
 import tools.advisor_tools as advisor_tools
@@ -100,6 +103,128 @@ def test_split_teacher_names_handles_combos() -> None:
     assert _split_teacher_names("张曼君，龚伟峰") == ["张曼君", "龚伟峰"]
     assert _split_teacher_names("") == []
     assert _split_teacher_names(None) == []
+
+
+@pytest.fixture
+def review_snapshot(monkeypatch):
+    path = advisor_tools.COURSE_DB
+    if not path.is_file():
+        pytest.skip("需要部署数据 data/course_data.db")
+
+    def connect():
+        conn = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)
+        conn.row_factory = sqlite3.Row
+        return conn
+
+    monkeypatch.setattr(advisor_tools, "_cdb", connect)
+    return connect
+
+
+@pytest.mark.parametrize("query,teachers,cid,icourse_id,avg,total", [
+    ("马建辉、龚伟", {"马建辉", "龚伟"}, 2096, 20657, 9.5, 10),
+    ("马建辉", {"马建辉"}, 4772, 2916, 8.5, 45),
+    ("李金龙", {"李金龙"}, 4771, 2915, 9.4, 46),
+])
+def test_data_structure_review_page(review_snapshot, query, teachers, cid, icourse_id, avg, total):
+    out = advisor_tools.get_course_reviews.invoke({"course_name": "数据结构", "teacher": query})
+    assert (out["rating_avg"], out["rate_count"]) == (avg, total)
+    assert out["course_id"] == cid
+    assert out["rating_label"] == "好评"
+    assert set(_split_teacher_names(out["teacher"])) == teachers
+    assert out["community_url"] == f"https://icourse.club/course/{icourse_id}"
+    assert out["count"] == len(out["reviews"]) == 6
+    if cid == 4772:
+        related = [c for c in out["other_matching_classes"] if c["url"].endswith("/course/20657")]
+        assert len(related) == 1
+        assert set(_split_teacher_names(related[0]["teacher"])) == {"马建辉", "龚伟"}
+        assert (related[0]["rating_avg"], related[0]["rate_count"]) == (9.5, 10)
+    with closing(review_snapshot()) as conn:
+        originals = [r[0].strip() for r in conn.execute(
+            "SELECT content FROM reviews WHERE course_id=? AND icourse_id=?", (cid, icourse_id)
+        )]
+    for review in out["reviews"]:
+        assert review["url"] == out["community_url"]
+        body = review["content"]
+        assert len(body) >= 10
+        if cid == 2096:
+            assert body in originals  # 合教页样本均在长度上限内，逐字核对全文
+        else:
+            assert any(text.startswith(body) for text in originals)
+
+
+def test_unknown_review_teacher_has_no_borrowed_score(review_snapshot):
+    out = advisor_tools.get_course_reviews.invoke({"course_name": "数据结构", "teacher": "不存在老师"})
+    assert (out["rating_avg"], out["rate_count"], out["count"]) == (0, 0, 0)
+    assert out["reviews"] == [] and out["community_url"] == ""
+    assert "不存在老师" in out["message"]
+    assert {"李金龙", "马建辉", "龚伟"} <= set(out["available_teachers"])
+
+
+@pytest.fixture
+def review_catalog(tmp_path, monkeypatch):
+    db = tmp_path / "courses.db"
+    schema = Path(__file__).resolve().parents[2] / "database" / "schema_course.sql"
+    # id, course, teacher, average, rating count. The longer name has the most votes.
+    pages = [
+        (1, "图论（A）进阶", "朱一, 段四", 9.8, 100),
+        (2, "图论（A）", "朱一", 7.0, 50),
+        (3, "图论（A）", "朱一, 王二, 赵三", 6.1, 10),
+        (4, "图论（A）", "赵三, 王二, 朱一", 6.7, 10),
+        (5, "图\t“论”（A）进阶", "段四", 9.0, 12),
+    ]
+    with closing(sqlite3.connect(db)) as conn:
+        conn.executescript(schema.read_text(encoding="utf-8"))
+        for cid, name, teacher, avg, total in pages:
+            conn.execute("INSERT INTO courses(id,name,icourse_ids,rating_avg,rate_count) VALUES(?,?,?,?,?)",
+                         (cid, name, f"[{cid}]", avg, total))
+            conn.execute("INSERT INTO course_rates(course_id,rating_count,rating_avg) VALUES(?,?,?)",
+                         (cid, total, avg))
+            if cid != 5:
+                conn.execute("INSERT INTO teachers(id,name) VALUES(?,?)", (cid, teacher))
+                conn.execute("INSERT INTO course_teachers(course_id,teacher_id,rating_avg,rating_count) "
+                             "VALUES(?,?,?,?)", (cid, cid, avg, total))
+            # Page 5 has only a review label. Other pages have only teacher metadata.
+            conn.execute("INSERT INTO reviews(course_id,icourse_id,review_iid,teacher,content) VALUES(?,?,1,?,?)",
+                         (cid, cid, teacher if cid == 5 else "", f"第 {cid} 页学生的完整评课正文。"))
+        conn.commit()
+    monkeypatch.setattr(advisor_tools, "COURSE_DB", db)
+
+
+@pytest.mark.parametrize("teacher,cid,expected_teachers,avg,total", [
+    (None, 2, {"朱一"}, 7.0, 50),
+    ("朱一 王二", 4, {"朱一", "王二", "赵三"}, 6.7, 10),  # 完全覆盖 > 部分；同票看评分
+    ("王二/朱一/赵三", 4, {"朱一", "王二", "赵三"}, 6.7, 10),
+    ("段四", 5, {"段四"}, 9.0, 12),  # 精确课名教师零交集，允许降级到模糊课名
+])
+def test_review_course_and_teacher_priority(review_catalog, teacher, cid, expected_teachers, avg, total):
+    out = advisor_tools.get_course_reviews.invoke({"course_name": "图论a", "teacher": teacher})
+    assert (out["rating_avg"], out["rate_count"]) == (avg, total)
+    assert set(_split_teacher_names(out["teacher"])) == expected_teachers
+    assert out["community_url"] == f"https://icourse.club/course/{cid}"
+    assert [r["content"] for r in out["reviews"]] == [f"第 {cid} 页学生的完整评课正文。"]
+
+
+def test_partial_exact_course_match_discloses_actual_teacher(review_catalog):
+    # The longer course has precisely the requested team. The exact course has only 朱一.
+    out = advisor_tools.get_course_reviews.invoke({"course_name": "图论a", "teacher": "朱一, 段四"})
+    assert out["teacher"] == "朱一" and out["course_id"] == 2
+    assert "朱一" in out["message"]
+
+
+def test_available_teachers_belong_to_exact_course(review_catalog):
+    out = advisor_tools.get_course_reviews.invoke({"course_name": "图论a", "teacher": "未收录"})
+    assert set(out["available_teachers"]) == {"朱一", "王二", "赵三"}
+
+
+def test_compare_courses_prefers_normalized_exact_name(review_catalog):
+    out = advisor_tools.compare_courses.invoke({"course_a": "图论a", "course_b": "图论a进阶"})
+    assert (out["course_a"]["id"], out["course_b"]["id"]) == (2, 1)
+
+
+def test_analyze_teacher_does_not_mix_similarly_named_courses(review_catalog):
+    out = advisor_tools.analyze_teacher.invoke({"teacher_name": "朱一", "course": "图论a"})
+    assert {c["name"] for c in out["courses"]} == {"图论（A）"}
+    assert out["review_count"] == 70
 
 
 def test_exact_name_does_not_merge_similar_teacher(tmp_path, monkeypatch) -> None:
