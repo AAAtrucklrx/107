@@ -5,7 +5,9 @@
 
 from __future__ import annotations
 
+import re
 import time
+import unicodedata
 from collections.abc import Callable
 from datetime import date
 import json
@@ -18,6 +20,7 @@ from utils.semester_time import semester_today
 from services.catalog_session import APPLICATION_USER_AGENT, CatalogAuthError
 
 log = get_logger("xiaowo.api.catalog")
+CLASSROOM_SOURCE_URL = "https://catalog.ustc.edu.cn/query/classroom"
 
 # ── 教学楼代码映射 ──────────────────────────────────
 
@@ -46,38 +49,117 @@ BUILDING_ALIAS: dict[str, int] = {
     "二教": 2, "第二教学楼": 2, "2教": 2,
     "三教": 3, "第三教学楼": 3, "3教": 3,
     "五教": 5, "第五教学楼": 5, "5教": 5,
-    "高新A": 11, "高新A楼": 11, "图教A": 11,
-    "高新B": 12, "高新B楼": 12, "图教B": 12,
-    "高新C": 13, "高新C楼": 13, "图教C": 13,
+    "高新A": 11, "高新A楼": 11, "图教A": 11, "GT-A": 11,
+    "高新B": 12, "高新B楼": 12, "图教B": 12, "GT-B": 12,
+    "高新C": 13, "高新C楼": 13, "图教C": 13, "GT-C": 13,
+    "高新活动中心": 14, "高新师生活动中心": 14,
+    "高新2号学科楼": 15, "2号学科楼": 15,
+    "高新3号学科楼": 16, "3号学科楼": 16,
     "信智楼": 22,
+    "太湖路A": 41, "太湖路B": 42, "太湖路C": 43,
     "太湖路校区教学楼1": 41, "太湖路校区教学楼2": 42, "太湖路校区教学楼3": 43,
 }
 
+_CAMPUS_BUILDINGS = {
+    name: codes
+    for names, codes in (
+        (("东区", "东校区"), (1, 2, 5)),
+        (("西区", "西校区"), (3,)),
+        (("中区", "中校区"), (9, 8)),
+        (("高新", "高新校区", "高新区"), (11, 12, 13, 22, 15, 16, 14)),
+        (("太湖路", "太湖路园区", "太湖路校区"), (41, 42, 43)),
+    )
+    for name in names
+}
 
-def resolve_building(name: str) -> int | None:
+
+def normalize_classroom_name(name: str) -> str:
+    return re.sub(r"[\s\-‐‑‒–—−]+", "", unicodedata.normalize("NFKC", name)).casefold()
+
+
+_BUILDING_NAMES = {
+    normalize_classroom_name(name): code
+    for name, code in {**BUILDING_ALIAS, **{name: code for code, name in BUILDING_CODE_MAP.items()}}.items()
+}
+
+
+def resolve_building(name: str, *, exact: bool = False) -> int | None:
     """
     将用户输入的教学楼名称转换为 buildingCode。
     支持 "三教"、"第三教学楼"、"3"、3 等多种输入。
     """
-    import re
-    import unicodedata
     # 直接数字，未知编号也不能当作有效教学楼。
     if type(name) is int:
         return name if name in BUILDING_CODE_MAP else None
     if not isinstance(name, str):
         return None
-    name = re.sub(r"\s+", "", unicodedata.normalize("NFKC", name)).casefold()
-    try:
-        code = int(name)
+    raw = re.sub(r"\s+", "", unicodedata.normalize("NFKC", name)).lstrip("0")
+    if raw.isdecimal():
+        code = int(raw) if len(raw) <= 2 else None
         if code in BUILDING_CODE_MAP:
             return code
-    except (ValueError, TypeError):
-        pass
+    name = normalize_classroom_name(name)
+    if exact or name in _BUILDING_NAMES:
+        return _BUILDING_NAMES.get(name)
     # Official names and aliases share normalization. Ambiguous multiple
     # buildings require a choice rather than silently taking the first alias.
-    aliases = {**BUILDING_ALIAS, **{value: key for key, value in BUILDING_CODE_MAP.items()}}
-    matches = {code for alias, code in aliases.items() if alias.casefold() in name}
+    matches = {code for alias, code in _BUILDING_NAMES.items() if alias in name}
     return next(iter(matches)) if len(matches) == 1 else None
+
+
+def resolve_campus_buildings(name: str) -> list[int]:
+    """Return the official directory's buildings for a named campus."""
+    return list(_CAMPUS_BUILDINGS.get(normalize_classroom_name(name), ()))
+
+
+class ClassroomTargetError(ValueError):
+    def __init__(self, code: str, message: str):
+        super().__init__(message)
+        self.code = code
+
+
+def resolve_room_target(text: str, inventory: dict,
+                        building_codes: list[int] | None = None) -> tuple[int, str] | None:
+    """Match a complete room identifier, optionally prefixed by its building."""
+    target = normalize_classroom_name(text).removesuffix("教室")
+    direct, prefixed, mismatched = set(), set(), set()
+    for item in inventory["rooms"]:
+        name = item.get("cn")
+        raw_code = str(item.get("buildingCode"))
+        if not isinstance(name, str) or not name.strip() or not raw_code.isdecimal():
+            continue
+        code = int(raw_code)
+        if code not in BUILDING_CODE_MAP:
+            continue
+        for key in ("cn", "code"):
+            value = item.get(key)
+            if not isinstance(value, str):
+                continue
+            identifier = normalize_classroom_name(value)
+            if not identifier or not target.endswith(identifier):
+                continue
+            match = (code, name.strip())
+            if target == identifier:
+                direct.add(match)
+                continue
+            prefix = target[:-len(identifier)]
+            if prefix not in _BUILDING_NAMES:
+                continue
+            if _BUILDING_NAMES[prefix] == code:
+                prefixed.add(match)
+            else:
+                mismatched.add(match)
+    candidates = direct or prefixed or mismatched
+    if not candidates:
+        return None
+    matches = sorted(match for match in (direct or prefixed) if not building_codes or match[0] in building_codes)
+    if not matches:
+        locations = "、".join(dict.fromkeys(building_short_name(code) + name for code, name in sorted(candidates)))
+        raise ClassroomTargetError("ROOM_BUILDING_MISMATCH", f"官方目录将该教室列为{locations}，与指定的教学楼或校区不一致。")
+    if len(matches) > 1:
+        locations = "、".join(building_short_name(code) + name for code, name in matches)
+        raise ClassroomTargetError("AMBIGUOUS_ROOM", f"目录中有重名教室（{locations}），请指明教学楼。")
+    return matches[0]
 
 
 def building_name(code: int) -> str:

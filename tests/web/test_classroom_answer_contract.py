@@ -122,3 +122,37 @@ def test_school_network_restriction_does_not_become_personal_login_requirement()
     answer = nodes.compose(s)['answer']
     assert '校外' in answer and '公开查询' in answer
     assert '请先登录' not in answer and '0 间' not in answer
+
+
+@pytest.mark.parametrize("scene", ["给我公共查询的网站", "空闲教室查询", "教室查询"])
+def test_classroom_link_resolves_the_public_query_page(scene):
+    from tools.link_tools import render_link
+    result = render_link.invoke({"scene": scene})
+    assert result["found"] and result["source"] == "官方"
+    assert result["url"] == "https://catalog.ustc.edu.cn/query/classroom"
+
+
+def test_partial_availability_has_its_own_answer_and_card():
+    s = state("三教下午有哪些教室空着")
+    s["tool_results"] = [entry(count=0, fully_free_count=0, empty_rooms=[], partial_rooms=[
+        {"room": "3A102", "free_slots": "15:00-18:00", "longest_free_minutes": 180, "fully_free": False},
+    ])]
+    result = nodes.compose(s)
+    assert "未找到该时段整段无占用" in result["answer"]
+    assert "部分时段" in result["answer"]
+    assert "部分" in result["structured"][0]["title"]
+    assert result["structured"][0]["rows"] == [["3A102", "15:00-18:00", "180 分钟"]]
+
+
+def test_campus_card_labels_counts_and_representative_rooms_by_building():
+    s = state("东区今天下午空教室")
+    s["tool_results"] = [entry(mode="campus_overview", building="东区", count=2, fully_free_count=2,
+                               building_summaries=[
+        {"building": "一教", "outcome": "ok", "total_rooms": 5, "fully_free_count": 2,
+         "empty_rooms": [{"room": "1101"}, {"room": "1102"}]},
+        {"building": "二教", "outcome": "unavailable", "total_rooms": 7, "fully_free_count": None,
+         "empty_rooms": []},
+    ], empty_rooms=[])]
+    result = nodes.compose(s)
+    assert "一教" in result["answer"] and "二教" in result["answer"] and "无法确认" in result["answer"]
+    assert result["structured"][0]["rows"] == [["一教", "2", "5", "1101、1102"], ["二教", "无法确认", "7", "—"]]

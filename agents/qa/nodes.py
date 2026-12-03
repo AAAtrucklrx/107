@@ -2782,34 +2782,97 @@ def compose(state: QaState) -> dict:
 
 def _classroom_result_text(entry: dict) -> str:
     """Keep occupancy counts, gaps and access failures grounded in tool data."""
+    from tools.api_client import CLASSROOM_SOURCE_URL
+
     result = entry.get("result") or {}
     building = str(result.get("building") or "该教学楼")
     source_url = result.get("source_url")
-    link = (f"[学校公开查询]({source_url})" if source_url == "https://catalog.ustc.edu.cn/query/classroom"
+    link = (f"[学校公开教室查询]({source_url})" if source_url == CLASSROOM_SOURCE_URL
             else "学校公开查询页面")
     code = result.get("error_code")
     if code in {"CATALOG_AUTH_REQUIRED", "CLASSROOM_NETWORK_RESTRICTED"}:
         return f"{building}：学校公开查询接口限制了当前服务器的校外访问，本次未取得占用数据。可在校园网络打开{link}查询；不能据此判断没有空教室。"
     if entry.get("status") == "error" or result.get("error") or result.get("source") != "real":
         messages = {
-            "INVALID_TIME_RANGE": "请说明同一天的起止时间、节次或上午/下午/晚上；查询一天的空档可说‘全天’。",
-            "UNKNOWN_BUILDING": "请说明教学楼名称，如二教、三教、五教或高新B。",
+            "UNKNOWN_BUILDING": "请提供教学楼、校区或教室号，例如二教、东区或 2502。",
             "CLASSROOM_INVALID_RESPONSE": "学校返回的占用数据不完整，暂时无法确认空闲情况。",
+            "CLASSROOM_INVENTORY_UNAVAILABLE": "本次未取得完整教室清单，暂时无法确认空闲情况。",
             "CLASSROOM_DATA_UNAVAILABLE": "本次未取得完整教室清单，暂时无法确认空闲情况。",
         }
+        if code in {"INVALID_TIME_RANGE", "UNKNOWN_ROOM", "AMBIGUOUS_ROOM",
+                    "ROOM_BUILDING_MISMATCH", "ROOM_TARGET_CONFLICT"} and result.get("message"):
+            messages[code] = result["message"]
         return f"{building}：{messages.get(code, '学校教室查询暂不可用，请稍后重试；不能据此判断没有空教室。')} {link}"
     count = result.get("count", 0)
     heading = f"{building} · {result.get('date', '')} · {result.get('time', '')}"
-    if result.get("mode") == "day_overview":
+    mode = result.get("mode")
+    if mode == "room_schedule":
+        target = result["target_room"]
+        heading = f"{target['room']} 教室 · {heading}"
+        info = []
+        if target.get("floor") is not None:
+            info.append(f"{target['floor']} 层")
+        if target.get("seats") is not None:
+            info.append(f"{target['seats']} 个座位")
+        if info:
+            heading += f"（{'，'.join(info)}）"
+        occupancies = result.get("occupancies") or []
+        if occupancies:
+            lines = ["本时段的已确认占用"]
+            for item in occupancies:
+                title = f" · {item['title']}" if item.get("title") else ""
+                teachers = _classroom_teachers(item)
+                lines.append(f"- {item['start']}-{item['end']} · {item['kind']}{title}"
+                             + (f" · {teachers}" if teachers else ""))
+            text = "\n".join([lines[0], "", *lines[1:]])
+        else:
+            text = "本时段整段无占用。" if result.get("fully_free") is True else "本时段的占用情况无法确认。"
+        if result.get("fully_free") is None:
+            gaps = "该教室的占用记录异常，无法确认自身空档。"
+        elif slots := result.get("room_free_slots"):
+            gaps = f"该教室的空档为 {slots}。"
+        else:
+            gaps = "该教室在所查时段内没有空档。"
+        text += "\n\n" + gaps
+        if alternatives := result.get("empty_rooms"):
+            names = "、".join(row["room"] for row in alternatives[:5])
+            more = f"，共 {len(alternatives)} 间，完整名单见下方列表" if len(alternatives) > 5 else ""
+            text += f"\n\n同楼整段无占用的备选教室有 {names}{more}。"
+    elif mode == "campus_overview":
+        text = f"该校区已确认 {result.get('fully_free_count', 0)} 间教室在此时段整段无占用。"
+        lines = []
+        for summary in result.get("building_summaries") or []:
+            name = summary["building"]
+            if summary.get("outcome") == "unavailable":
+                lines.append(f"- {name}的空闲情况无法确认。")
+                continue
+            rooms = "、".join(row["room"] for row in summary.get("empty_rooms") or [])
+            sample = f"，如 {rooms}" if rooms else ""
+            lines.append(f"- {name}有 {summary['fully_free_count']} 间整段无占用，目录共 {summary['total_rooms']} 间{sample}。")
+        if lines:
+            text += "\n\n" + "\n".join(lines)
+    elif mode == "day_overview":
         text = f"有 {count} 间教室存在空档，其中 {result.get('fully_free_count', 0)} 间在所列日间范围内整段无占用。各教室的具体空档见下方列表。"
     elif count:
         text = f"有 {count} 间教室在该时段整段无占用，完整名单见下方列表。"
     else:
         text = "未找到该时段整段无占用的教室；这不表示每间教室在一天中都没有空档。"
+    if partial := result.get("partial_rooms"):
+        examples = "，".join(f"{row['room']}（{row['free_slots']}）" for row in partial[:3])
+        text += f"\n\n部分时段有空档的备选按最长连续空档排序，例如 {examples}。"
     unknown = result.get("unknown_count", 0)
     if unknown:
-        text += f"另有 {unknown} 间因占用记录异常无法确认，未列为空闲。"
-    return f"{heading}\n\n{text}\n\n排课无占用不等于教室已开放，实际开放与借用以学校现场安排为准。{link}"
+        text += f"\n\n另有 {unknown} 间因占用记录异常无法确认，未列为空闲。"
+    if unlisted := result.get("unlisted_rooms"):
+        text += f"\n\n另有 {len(unlisted)} 间出现在占用记录中，但未收录于教室目录。"
+    return f"{heading}\n\n{text}\n\n排课无占用不等于教室已开放或允许自习。{link}"
+
+
+def _classroom_teachers(item: dict) -> str:
+    teachers = item.get("teachers")
+    if isinstance(teachers, str):
+        return teachers
+    return "、".join(teachers or [])
 
 
 def _young_result_text(entry: dict) -> str:
@@ -3337,9 +3400,35 @@ def _structured_provenance(tool: str, payload: dict) -> dict:
 _CARD_FIELD_ERRORS = (AttributeError, LookupError, TypeError, ValueError)
 
 
-def _tool_to_structured(results: list[dict]) -> list[dict]:
-    """工具结果 → 结构化数据卡（表格）。结果非空且 spec 匹配时输出。"""
-    tables: list[dict] = []
+def _classroom_structure_specs(spec: dict, payload: dict):
+    if payload.get("error") or payload.get("source") == "fallback":
+        return
+    mode = payload.get("mode")
+    if mode == "room_schedule":
+        name = (payload.get("target_room") or {}).get("room", "")
+        yield {"title": f"{name} · 占用明细", "items_key": "occupancies",
+               "columns": ["占用时间", "类型", "安排", "教师"],
+               "row": lambda row: [f"{row['start']}-{row['end']}", row["kind"],
+                                   row.get("title") or "", _classroom_teachers(row)]}
+        yield {"title": f"{name} · 自身空档", "items_key": "room_free_intervals", "columns": ["空闲时段"],
+               "row": lambda row: [f"{row['start']}-{row['end']}"]}
+        yield {**spec, "title": f"{payload.get('building', '')} · 同楼备选教室"}
+    elif mode == "campus_overview":
+        yield {"title": f"{payload.get('building', '')} · 分楼空闲汇总", "items_key": "building_summaries",
+               "columns": ["教学楼", "整段无占用", "目录教室数", "代表教室"],
+               "row": lambda row: [
+                   row["building"], "无法确认" if row.get("fully_free_count") is None else str(row["fully_free_count"]),
+                   "未知" if row.get("total_rooms") is None else str(row["total_rooms"]),
+                   "、".join(room["room"] for room in row.get("empty_rooms") or []) or "—",
+               ]}
+    else:
+        yield spec
+        yield {**spec, "title": f"{payload.get('building', '')} · 部分时段有空档", "items_key": "partial_rooms",
+               "columns": ["教室", "空闲时段", "最长连续空档"],
+               "row": lambda row: [row["room"], row["free_slots"], f"{row['longest_free_minutes']} 分钟"]}
+
+
+def _structure_specs_for(results: list[dict]):
     for item in results:
         if not isinstance(item, dict) or item.get("status") != "done":
             continue
@@ -3347,9 +3436,20 @@ def _tool_to_structured(results: list[dict]) -> list[dict]:
         if spec is None:
             continue
         payload = item.get("result") or {}
+        if item.get("tool") == "find_empty_room":
+            for classroom_spec in _classroom_structure_specs(spec, payload):
+                yield item, classroom_spec, payload
+            continue
         if item.get("tool") == "recommend_courses" and payload.get("mode") == "discovery" and payload.get("source") != "exact_course":
             from agents.qa.recommendation_view import DISCOVERY_COLUMNS, discovery_row
             spec = {**spec, "title": "发现适合你的课", "columns": DISCOVERY_COLUMNS, "row": discovery_row}
+        yield item, spec, payload
+
+
+def _tool_to_structured(results: list[dict]) -> list[dict]:
+    """工具结果 → 结构化数据卡（表格）。结果非空且 spec 匹配时输出。"""
+    tables: list[dict] = []
+    for item, spec, payload in _structure_specs_for(results):
         items_fn = spec.get("items")
         try:
             rows_raw = items_fn(payload) if items_fn else payload.get(spec["items_key"])

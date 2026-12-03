@@ -52,6 +52,29 @@ def test_direct_answer_uses_original_question_history_and_one_model(monkeypatch)
     assert any(m.content == "今晚还没吃饭" for m in model.seen[0])
 
 
+def test_room_schedule_is_delivered_with_details_and_official_link(monkeypatch):
+    from types import SimpleNamespace
+    from tools import course_tools
+
+    timetable = {key: [] for key in ("lessons", "tmpLessons", "roomOccupies", "exams", "makeupExams", "tmpExams")}
+    timetable["lessons"] = [{"buildingCode": 2, "classroomName": "2502", "courseName": "近代物理",
+                             "teachers": "张老师", "start": "14:00", "end": "15:35"}]
+    monkeypatch.setattr(course_tools, "_catalog", lambda: SimpleNamespace(
+        get_timetable=lambda day: {"timetable": timetable},
+        get_classrooms=lambda: {"rooms": [{"buildingCode": 2, "cn": name} for name in ["2502", "2503"]]},
+    ))
+    model = Model([reply("", ("find_empty_room", {"building": "2502", "time_desc": "今天"})),
+                   reply("查询已完成。")])
+    result = run(monkeypatch, model, {"find_empty_room": course_tools.find_empty_room}, query="今天2502教室的安排")
+    text = result["answer"]
+    assert "近代物理" in text and "张老师" in text and "14:00" in text and "15:35" in text
+    assert "07:50-14:00" in text and "15:35-21:55" in text and "2503" in text
+    assert "[学校公开教室查询](https://catalog.ustc.edu.cn/query/classroom)" in text
+    assert "排课无占用不等于教室已开放" in text
+    assert result["structured"][0]["rows"] == [["14:00-15:35", "课程", "近代物理", "张老师"]]
+    assert result["structured"][1]["rows"] == [["07:50-14:00"], ["15:35-21:55"]]
+
+
 def test_system_prompt_requires_faq_for_broad_campus_procedures_and_dates_old_policy(monkeypatch):
     model = Model([reply("以查到的校内资料为准。")])
     run(monkeypatch, model, {}, query="毕业前有哪些必须注意的事？")

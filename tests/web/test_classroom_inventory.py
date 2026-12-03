@@ -1,5 +1,7 @@
 """Public room inventory + real occupancy intervals; synthetic records only."""
+from datetime import date
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 
@@ -186,3 +188,135 @@ def test_unavailable_outcome_preserves_failure_without_web_replacement(monkeypat
 def test_unsupported_outcome_requests_clarification_without_web_replacement(monkeypatch, text, building):
     result = query(monkeypatch, [room("3A101")], time=text, building=building)
     assert result["outcome"] == "unsupported"
+
+
+@pytest.fixture
+def campus_catalog(monkeypatch):
+    from utils import time_parser
+    monkeypatch.setattr(time_parser, "semester_today", lambda: date(2026, 11, 1))
+    timetable = {key: [] for key in ("lessons", "tmpLessons", "roomOccupies", "exams", "makeupExams", "tmpExams")}
+    catalog = SimpleNamespace(get_timetable=Mock(return_value={"timetable": timetable}),
+                              get_classrooms=Mock(return_value={"rooms": []}))
+    monkeypatch.setattr(course_tools, "_catalog", lambda: catalog)
+    return catalog, catalog.get_classrooms.return_value["rooms"], timetable
+
+
+def test_room_number_infers_building_and_returns_complete_schedule(campus_catalog):
+    catalog, rooms, timetable = campus_catalog
+    rooms.extend([room("2502", 2), room("2503", 2), room("2504", 2), room("5101", 5)])
+    for index, (key, title_field) in enumerate([
+        ("lessons", "courseName"), ("tmpLessons", "courseName"), ("roomOccupies", "reason"),
+        ("exams", "examName"), ("makeupExams", "courseName"), ("tmpExams", "examName"),
+    ]):
+        start, end = f"{9 + index:02}:00", f"{9 + index:02}:30"
+        timetable[key].append({**occupancy("2502", start, end, 2), title_field: f"安排{index}",
+                               "teachers": ["张老师", "李老师"]})
+    timetable["lessons"].extend([occupancy("2504", "10:00", "11:00", 2),
+                                 occupancy("2502", "22:00", "23:00", 2)])
+    result = course_tools.find_empty_room.invoke({"building": "2502"})
+    catalog.get_timetable.assert_called_once_with("2026-11-01")
+    assert result["mode"] == "room_schedule" and result["outcome"] == "ok"
+    assert result["target_room"] == {"room": "2502", "building": "二教", "building_code": 2,
+                                     "seats": 80, "floor": 1, "room_type_code": "2"}
+    assert result["fully_free"] is False
+    assert [(row["kind"], row["title"], row["start"], row["end"]) for row in result["occupancies"]] == [
+        (kind, f"安排{index}", f"{9 + index:02}:00", f"{9 + index:02}:30")
+        for index, kind in enumerate(["课程", "临时排课", "借用", "考试", "补考", "临时考试"])
+    ]
+    assert result["occupancies"][0]["teachers"] == ["张老师", "李老师"]
+    assert len(result["room_free_intervals"]) == 7
+    assert result["room_free_intervals"][0] == {"start": "07:50", "end": "09:00"}
+    assert result["room_free_intervals"][-1] == {"start": "14:30", "end": "21:55"}
+    assert [row["room"] for row in result["empty_rooms"]] == ["2503"]
+
+
+@pytest.mark.parametrize(("building", "target", "expected"), [
+    ("2教 2502", "", "2502"), ("3教3A313", "", "3A313"),
+    ("gt – a101", "", "GT-A101"), ("GT-A", "gt a101", "GT-A101"),
+    ("太湖路A", "th a101", "TH-A101"), ("", "5101", "5101"),
+    ("东区", "2502", "2502"),
+])
+def test_room_targets_match_exact_directory_identifiers(campus_catalog, building, target, expected):
+    _, rooms, _ = campus_catalog
+    rooms.extend([room("2502", 2), room("3A313"), room("GT-A101", 11),
+                  room("TH-A101", 41), room("5101", 5)])
+    result = course_tools.find_empty_room.invoke({"building": building, "room": target, "time_desc": "今天"})
+    assert result["mode"] == "room_schedule"
+    assert result["target_room"]["room"] == expected
+    assert result["fully_free"] is True and result["empty_rooms"] == []
+
+
+@pytest.mark.parametrize(("building", "target", "code"), [
+    ("三教2502", "", "ROOM_BUILDING_MISMATCH"), ("三教", "2502", "ROOM_BUILDING_MISMATCH"),
+    ("高新", "2502", "ROOM_BUILDING_MISMATCH"), ("GT-A1019", "", "UNKNOWN_ROOM"),
+    ("101", "", "AMBIGUOUS_ROOM"), ("二教", "9999", "UNKNOWN_ROOM"),
+])
+def test_room_lookup_never_queries_wrong_or_ambiguous_target(campus_catalog, building, target, code):
+    catalog, rooms, _ = campus_catalog
+    rooms.extend([room("2502", 2), room("101", 2), room("101", 3), room("GT-A101", 11)])
+    result = course_tools.find_empty_room.invoke({"building": building, "room": target})
+    assert result["error_code"] == code and result["outcome"] == "unsupported"
+    assert result["empty_rooms"] == []
+    catalog.get_timetable.assert_not_called()
+
+
+@pytest.mark.parametrize(("campus", "codes"), [
+    ("东区", [1, 2, 5]), ("高新", [11, 12, 13, 22, 15, 16, 14]),
+])
+def test_campus_reads_each_source_once_and_summarizes_buildings(campus_catalog, campus, codes):
+    catalog, rooms, timetable = campus_catalog
+    for code in [*codes, 3]:
+        rooms.extend(room(f"{code}R{index}", code) for index in range(7))
+    timetable["lessons"].append(occupancy(f"{codes[0]}R0", "14:00", "16:00", codes[0]))
+    result = course_tools.find_empty_room.invoke({"building": campus, "time_desc": "今天下午"})
+    catalog.get_timetable.assert_called_once_with("2026-11-01")
+    catalog.get_classrooms.assert_called_once()
+    assert result["mode"] == "campus_overview"
+    assert [(row["building_code"], row["total_rooms"], row["fully_free_count"])
+            for row in result["building_summaries"]] == [(code, 7, 6 if index == 0 else 7)
+                                                        for index, code in enumerate(codes)]
+    assert result["count"] == 7 * len(codes) - 1
+    assert result["displayed_count"] == len(result["empty_rooms"]) == 5 * len(codes)
+    assert all(row["building"] and row["fully_free"] for row in result["empty_rooms"])
+
+
+def test_partial_rooms_are_ranked_and_never_counted_as_fully_free(monkeypatch):
+    result = query(monkeypatch, [room("3A101"), room("3A102"), room("3A103")], [
+        occupancy("3A101", "15:00", "16:00"), occupancy("3A102", "14:00", "15:00"),
+        occupancy("3A103", "14:40", "17:10"),
+    ])
+    assert result["count"] == result["fully_free_count"] == 0 and result["empty_rooms"] == []
+    assert result["outcome"] == "empty"
+    assert [(row["room"], row["longest_free_minutes"], row["fully_free"], row["free_slots"])
+            for row in result["partial_rooms"]] == [
+        ("3A102", 180, False, "15:00-18:00"), ("3A101", 120, False, "14:00-15:00、16:00-18:00"),
+    ]
+
+
+def test_incomplete_target_room_does_not_claim_free_intervals(campus_catalog):
+    _, rooms, timetable = campus_catalog
+    rooms.extend([room("2502", 2), room("2503", 2)])
+    timetable["lessons"].append(occupancy("2502", "invalid", "16:00", 2))
+    result = course_tools.find_empty_room.invoke({"building": "2502", "time_desc": "今天"})
+    assert result["outcome"] == "partial" and result["fully_free"] is None
+    assert result["room_free_intervals"] == []
+    assert [row["room"] for row in result["empty_rooms"]] == ["2503"]
+
+
+def test_campus_excludes_building_with_unlocatable_occupancy(campus_catalog):
+    _, rooms, timetable = campus_catalog
+    rooms.extend([room("1101", 1), room("2502", 2), room("5101", 5)])
+    timetable["lessons"].append(occupancy(None, "14:00", "15:00", 2))
+    result = course_tools.find_empty_room.invoke({"building": "东区", "time_desc": "今天下午"})
+    assert result["outcome"] == "partial" and result["warnings"]
+    assert [row["room"] for row in result["empty_rooms"]] == ["1101", "5101"]
+    assert result["building_summaries"][1]["fully_free_count"] is None
+
+
+def test_campus_never_claims_free_rooms_when_occupancy_collection_is_missing(campus_catalog):
+    _, rooms, timetable = campus_catalog
+    rooms.extend([room("1101", 1), room("2502", 2), room("5101", 5)])
+    del timetable["tmpExams"]
+    result = course_tools.find_empty_room.invoke({"building": "东区", "time_desc": "今天下午"})
+    assert result["error_code"] == "CLASSROOM_INVALID_RESPONSE"
+    assert result["outcome"] == "unavailable" and result["empty_rooms"] == []

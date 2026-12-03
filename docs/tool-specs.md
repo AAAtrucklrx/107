@@ -169,13 +169,16 @@ day: str = None         # 星期几，如 "周一"（可选）
 
 公开教室查询，无小蛙账号登录门槛。通过官方独立教室目录与当天六类占用记录计算，不依赖学生个人课表，不生成模拟教室。
 
-- 参数：`building` 指定教学楼，`time_desc` 指定日期和时段。支持中文钟点、官方节次、月日、本/上/下周；不明确的起止时段先补充条件。
-- `mode=range`：只有请求时窗整段无占用的房间进入 `empty_rooms`，半开区间判断相邻边界。明确“全天都空”仍按00:00–24:00判断。
-- `mode=day_overview`：普通“今天全天/一整天”列出07:50–21:55内每间教室的真实空档，整段空闲优先、其次最长连续空档。该时间轴不是开放时间。
-- `count` 是满足该查询口径的完整教室数，`displayed_count` 是返回行数；不截成10间。`fully_free_count` 是整段无占用数量，`total_rooms` 来自有来源版本的独立目录，`occupied_rooms` 是窗口内有占用的房间数。
+- `building` 接受教学楼、具体教室号或校区。`room` 可选，用来指定同楼或同校区的具体教室。`time_desc` 默认“今天”，支持“现在”“现在到晚上10点”“接下来2小时”“下午到晚上”，以及中文时刻、官方节次、月日和本/上/下周。
+- `mode=range` 的 `empty_rooms` 列出整段无占用的房间。少于 3 间时，`partial_rooms` 另列最多 8 间有至少 60 分钟连续空档的房间，按最长连续空档降序排列。明确“全天都空”仍按 00:00–24:00 判断。
+- `mode=day_overview` 在输入裸日期或普通“全天/一整天”时，列出 07:50–21:55 内每间教室的空档，依次按整段无占用、最长连续空档排序。
+- `mode=room_schedule` 提供 `target_room`、六类占用明细 `occupancies` 和教室自身的 `room_free_intervals`、`room_free_slots`。教室在窗口内有占用时，`empty_rooms` 附同楼整段无占用的备选。
+- `mode=campus_overview` 对当天课表和目录各读取一次，`building_summaries` 提供每栋楼的确认数量，并在 `empty_rooms` 中每楼最多展示 5 间代表教室。
+- `count` 是满足查询口径的完整数量，`displayed_count` 是返回行数。单教室模式下这两个字段统计同楼备选。`fully_free_count` 统计整段无占用的教室，`total_rooms` 来自独立目录，`occupied_rooms` 统计窗口内已确认有占用的房间。`partial_rooms` 的记录独立于这些整段无占用计数。
 - 每行保留官方 `room`、`free_slots`、结构化 `free_intervals`、`fully_free`；座位/楼层只使用目录原值，不推测。
 - 可定位的异常占用只使该房间进入 `unknown_rooms`，无法确定房号则该楼无法判断。目录外房间、目录版本和警告均显式返回；仅官方页面明确忽略的三间教室行政说明不计占用。
 - 结果提供 `outcome=ok/empty/partial/unavailable/unsupported`，无结果或上游故障不会改走普通联网检索。纯空教室回答直接由计算结果生成，详情保留在可展开的数据卡。
+- “现在”从当前时刻起最多查询两小时，默认窗口与日间教学时段 07:50–21:55 取交集。明确指定同日结束时刻时使用所给终点。排课无占用不等于教室已开放或允许自习。
 - 当前学校访问政策：校内网络匿名可查；云服务器校外出口返回401，已登录用户可使用自己的正常SSO连接；匿名时给出官方公开入口与校外限制说明，绝不复用其他用户Cookie。
 
 来源：`https://catalog.ustc.edu.cn/query/classroom`；目录 `config/catalog_classrooms.json` 标注官方脚本版本、SHA-256与获取日期。占用来自 `GET /api/teach/timetable-public-all/YYYY-MM-DD`。学校更新目录时需重新核对快照，不能用占用记录替代完整教室清单。
@@ -1192,7 +1195,7 @@ Android 1.3.17 起，应用更新由原生桥访问官网静态版本清单与�
 已验证学号绑定请求级教务客户端，经过问答执行线程与并行工具线程分别克隆，ServiceContainer 优先采用当前请求客户端，避免串号。系统 WebView 临时 Cookie 落盘由用户明确接受，成功/取消/退出/下次启动执行清理；Android 设备残留检查属于发布验收，不以模拟测试替代。详见 `mobile/README.md` 与 `mobile/PRIVACY.md`。
 # 2026-10-27 工具数据来源修订
 
-- `find_empty_room`：上游故障、未知楼名、缺少占用数据、格式异常均返回明确 `error_code`，不把无法读取解释为教室空闲。检查六类占用记录（含考试），目标楼时间无效的旧整楼拒绝策略已由2026-11-01按房间隔离替代。2026-10-29 起使用独立 `parse_classroom_time_range`：精确时钟必须提供同一天完整起止时间，单时钟、跨天、多段或无效日期返回 `INVALID_TIME_RANGE` 并提示补齐，不沿用事件创建的一小时默认；上午/下午/晚上及明确全天仍支持。全角冒号、时段后空格、24 小时制和“晚上8到10点”正确归一化；楼名接受大小写、空格、全角字母和官方全称，明确并列多个楼名会逐栋查询；“或/还是”先澄清，可选择一栋或回答“都查”。
+- `find_empty_room` 为上游故障、未知位置、缺少占用数据和格式异常返回明确的 `error_code`。六类占用中可定位到房间的时间异常按房间隔离。独立的 `parse_classroom_time_range` 支持裸日期总览和相对时段，精确时钟需要同一天的完整起止时间。单时钟、跨天、多段或无效日期返回 `INVALID_TIME_RANGE`。楼名及教室号可按官方目录归一化匹配，显式楼名与教室号冲突时提示所属楼栋。
 - `get_semester_list`：上游失败返回空学期列表和空 `current_semester`；`configured_semester` 仅为本地配置参考，不是学校确认的当前学期。
 - `query_activities`：缓存命中仍保留原快照时间和降级原因，不标为实时。
 - `search_all_lessons`：按布尔属性读取 `CASClient.is_logged_in`，避免有效会话分支出现类型错误。

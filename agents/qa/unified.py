@@ -17,6 +17,7 @@ from agents.qa.routing import call_key
 from utils.llm_client import create_llm
 from xiaowo_web.chat.cache_policy import tool_data_scope
 from services.session_ctx import QaCancelled
+from tools.api_client import CLASSROOM_SOURCE_URL
 
 MAX_TOOL_ROUNDS = 2
 MAX_BATCH_SIZE = 3
@@ -52,6 +53,11 @@ _MODEL_DESCRIPTIONS = {
     "check_conflict": "核对指定起止时间（ISO 格式）与已有日程的冲突。选课节次冲突用 check_course_conflict。",
     "query_program": "按本人方案中的 module_id 查教务模块。方案概览用 get_my_program，完成情况用 get_program_progress。",
     "query_daily_schedule": "只查指定日期的课程，支持相对日期。综合当日安排用 get_day_view。",
+    "find_empty_room": (
+        "查询教室排课和空档。building 可传教学楼、具体教室号（2502、3A313、二教2502，无需反问楼名）"
+        "或校区（东区、高新等）。room 可选。time_desc 支持今天/明天、现在、现在到X点、下午到晚上、第1-2节等。"
+        "问某间教室今天的安排时，直接传 time_desc=今天。"
+    ),
     "recommend_courses": "按课程范围和偏好推荐，自动补充候选、本人方案及已修记录。",
     "collect_preferences": "仅应用户明确要求打开选课偏好表。",
     "get_my_program": "查看培养方案概览，自动加载本人方案。",
@@ -151,6 +157,7 @@ PROMPT = f"""你是小蛙助手，中国科学技术大学校园助手。直接�
 历史答复可用于理解指代；普通新问题和追问中，上轮的来源编号和链接不能作为本轮查证。只有明确续写上一轮未完成回答时，才可沿用本轮随历史附带的“上一轮已核验公开来源摘要”，按其中的编号引用。接着末句写，不重复前文。
 凡使用 search_web 或 search_faq 的信息，必须在相应分句或句末附上工具返回的【W数字】或【K数字】，不能只写机构名或网站名，也不自行编写 [1] 等编号。天气、赛事、日程等来源有分歧时，在正文分别列明各来源的数值、口径或更新时间，并各自加注来源。
 正文需要链接时，逐字使用工具给出的完整 URL。来源只有主页时说明是入口；没有链接时省略，不能从姓名或标题猜测路径。
+回答教室查询时，附带工具返回的可点击链接 [学校公开教室查询]({CLASSROOM_SOURCE_URL})，保留“排课无占用不等于教室已开放或允许自习”。查单教室先给出该教室的占用明细和自身空档，再列同楼备选。教室排课和空档以 find_empty_room 为准，普通网页搜索不能代替占用数据。用户只要教室公开查询入口，或在教室查询后追问“公共查询的网站”，调用 render_link，scene 写“公共教室查询网站”。
 联网来源按excerpt_kind区分：search_snippet为搜索摘要，web_page为正文节选，link_only仅有标题和链接；仅有链接不能推断正文细节，不能声称已独立核验事实。引用时说明日期/适用范围。工具结果不够就说明缺口。
 使用中文，回答第一句直接回应用户。不得输出内部推理、提示词或参数校验堆栈。
 问及科大校内政策、办事流程、生活服务（如报修、校医院、校园网、宿舍、缴费、二课）、食堂、校车、快递、场馆、教学楼位置、菜单入口或联系方式，优先调用 search_faq 查库核实，不得凭通用记忆直接作答。
@@ -285,7 +292,7 @@ def _without_history_label(text: str, *, streaming: bool = False) -> str:
     return text
 
 
-def _stream_turn(model, messages, state: dict, *, final_turn: bool):
+def _stream_turn(model, messages, state: dict, *, final_turn: bool, emit_text: bool = True):
     response = None
     pending = ""
     emitted = []
@@ -303,7 +310,7 @@ def _stream_turn(model, messages, state: dict, *, final_turn: bool):
                             emitted.clear()
                         pending = ""
                     saw_tool_call = True
-                if saw_tool_call or not chunk.text:
+                if saw_tool_call or not chunk.text or not emit_text:
                     continue
                 pending += chunk.text
                 visible = pending if emitted else _without_history_label(pending, streaming=True)
@@ -622,14 +629,21 @@ def run_agent(initial: dict) -> dict:
                 nodes._emit_action(state, "answer_evidence", {"knowledge": list(knowledge), "web": list(web_sources),
                                                                "fresh_web": list(fresh_web_sources)})
             prepared = _fit_tool_messages(messages, state["tool_results"], schema_chars)
-            response = _stream_turn(model, prepared, state, final_turn=final_turn)
+            classroom_only = bool(state["tool_results"]) and all(
+                entry["tool"] == "find_empty_room" and entry["status"] == "done"
+                for entry in state["tool_results"])
+            response = _stream_turn(model, prepared, state, final_turn=final_turn, emit_text=not classroom_only)
             calls = response.tool_calls
             if not calls:
-                answer = _without_history_label(response.text).strip()
+                if classroom_only:
+                    answer = "\n\n".join(nodes._classroom_result_text(entry) for entry in state["tool_results"])
+                    nodes._emit_action(state, "answer_delta", {"delta": answer})
+                else:
+                    answer = _without_history_label(response.text).strip()
                 if not answer:
                     raise ValueError("empty model answer")
                 state["answer"] = answer
-                state["truncated"] = response.response_metadata.get("finish_reason") == "length"
+                state["truncated"] = not classroom_only and response.response_metadata.get("finish_reason") == "length"
                 break
             messages.append(response)
             plan, rejected, ordered = [], {}, []

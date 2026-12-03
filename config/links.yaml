@@ -26,7 +26,13 @@ links:
     category: 教务学习
     featured: true
     priority: 2
-    scene: [课程目录, 开课查询, 教室查询, 课头号]
+    scene: [课程目录, 开课查询, 课头号]
+
+  - name: 中科大公共教室与空闲教室查询
+    url: https://catalog.ustc.edu.cn/query/classroom
+    description: 按日期、教学楼和教室查询官方排课占用及空档
+    category: 教务学习
+    scene: [空教室, 空闲教室, 教室查询, 公共教室, 教室安排, 自习教室, 教室占用, 公共查询网站, 公共查询的网站]
 
   - name: 教务处官网
     url: https://www.teach.ustc.edu.cn

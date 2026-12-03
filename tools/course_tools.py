@@ -835,9 +835,7 @@ def _classroom_free_intervals(start: int, end: int, occupied: list[tuple[int, in
         cursor = max(cursor, right)
     if cursor < end:
         free.append((cursor, end))
-    def clock(minutes):
-        return f"{minutes // 60:02}:{minutes % 60:02}"
-    return [{"start": clock(left), "end": clock(right)} for left, right in free]
+    return [{"start": _classroom_clock(left), "end": _classroom_clock(right)} for left, right in free]
 
 
 def _catalog_administrative_notice(kind: str, item: dict) -> bool:
@@ -849,152 +847,328 @@ def _catalog_administrative_notice(kind: str, item: dict) -> bool:
             and re.search(r"shaomy|63606483|登记|申请|确认", item["courseName"]) is not None)
 
 
+_OCCUPANCY_KINDS = {
+    "lessons": "课程", "tmpLessons": "临时排课", "roomOccupies": "借用",
+    "exams": "考试", "makeupExams": "补考", "tmpExams": "临时考试",
+}
+_CLASSROOM_INVALID = "学校教室接口返回的数据不完整，无法判断空闲情况，请稍后重试。"
+_CLASSROOM_UPSTREAM = ("当前未能连接学校教室查询服务（catalog.ustc.edu.cn），未能取得实时占用数据；"
+                       "请稍后重试，当前不能判断哪些教室空闲。")
+
+
+def _classroom_timetable(api, date_str: str) -> tuple[dict | None, tuple[str, str] | None]:
+    payload = api.get_timetable(date_str)
+    if isinstance(payload, dict) and "error" in payload:
+        if payload.get("code") == "CATALOG_AUTH_REQUIRED":
+            return None, ("CATALOG_AUTH_REQUIRED", "学校公开查询接口限制了当前服务器的校外访问。"
+                          "可在校园网络打开官方页面，或使用学校提供的登录方式访问。")
+        return None, ("CLASSROOM_UPSTREAM_UNAVAILABLE", _CLASSROOM_UPSTREAM)
+    timetable = payload.get("timetable") if isinstance(payload, dict) else None
+    if (not isinstance(timetable, dict)
+            or any(not isinstance(timetable.get(kind), list) for kind in _OCCUPANCY_KINDS)
+            or any(not isinstance(item, dict) or not str(item.get("buildingCode")).isdecimal()
+                   for kind in _OCCUPANCY_KINDS for item in timetable[kind])):
+        return None, ("CLASSROOM_INVALID_RESPONSE", _CLASSROOM_INVALID)
+    return timetable, None
+
+
+def _classroom_clock(minutes: int) -> str:
+    return f"{minutes // 60:02}:{minutes % 60:02}"
+
+
+def _classroom_slots(intervals: list[dict]) -> str:
+    return "、".join(f"{item['start']}-{item['end']}" for item in intervals)
+
+
+def _classroom_longest_gap(room: dict) -> int:
+    return max((_time_str_to_minutes(item["end"]) - _time_str_to_minutes(item["start"])
+                for item in room["free_intervals"]), default=0)
+
+
+def _classroom_room_row(item: dict, building_code: int) -> dict:
+    from tools.api_client import building_short_name
+
+    return {"room": item["cn"].strip(), "building": building_short_name(building_code),
+            "building_code": building_code, "seats": item.get("seats"), "floor": item.get("floor"),
+            "room_type_code": item.get("roomTypeCode")}
+
+
+def _classroom_occupancy_detail(kind: str, item: dict, start: int, end: int) -> dict:
+    title = next((item[key].strip() for key in ("courseName", "examName", "occupyName", "roomOccupyName",
+                                               "activityName", "eventName", "title", "name", "reason")
+                  if isinstance(item.get(key), str) and item[key].strip()), "")
+    teachers = item.get("teachers") or item.get("teacherNames") or item.get("teacherName") or []
+    if isinstance(teachers, (str, dict)):
+        teachers = [teachers]
+    names = []
+    for teacher in teachers if isinstance(teachers, list) else []:
+        if isinstance(teacher, dict):
+            teacher = teacher.get("name") or teacher.get("teacherName") or teacher.get("cn")
+        if isinstance(teacher, str) and teacher.strip():
+            names.append(teacher.strip())
+    return {"kind": _OCCUPANCY_KINDS[kind], "title": title, "teachers": names,
+            "start": _classroom_clock(start), "end": _classroom_clock(end)}
+
+
+def _classroom_building_rooms(rooms: dict, records: list, building_code: int,
+                              start: int, end: int, target_key: str = "") -> dict:
+    from tools.api_client import normalize_classroom_name
+
+    occupied = {key: [] for key in rooms}
+    unknown, unlisted = set(), set()
+    details = []
+    ignored = 0
+    for kind, item in records:
+        name = item.get("classroomName")
+        if not isinstance(name, str) or not name.strip():
+            # A record without a room could affect any room in this building.
+            return {"error_code": "CLASSROOM_INVALID_RESPONSE"}
+        key = normalize_classroom_name(name)
+        if key not in rooms:
+            unlisted.add(name.strip())
+            continue
+        if _catalog_administrative_notice(kind, item):
+            ignored += 1
+            continue
+        left = _classroom_occupancy_minutes(item.get("start"))
+        right = _classroom_occupancy_minutes(item.get("end"))
+        if left is None or right is None or left >= right:
+            unknown.add(key)
+            continue
+        if left < end and right > start:
+            occupied[key].append((left, right))
+            if key == target_key:
+                details.append(_classroom_occupancy_detail(kind, item, left, right))
+
+    rows = {}
+    for key, item in sorted(rooms.items(), key=lambda pair: pair[1]["cn"].strip()):
+        if key in unknown:
+            continue
+        intervals = _classroom_free_intervals(start, end, occupied[key])
+        rows[key] = {**_classroom_room_row(item, building_code), "free_intervals": intervals,
+                     "free_slots": _classroom_slots(intervals), "fully_free": not occupied[key]}
+    fully_free = [row for row in rows.values() if row["fully_free"]]
+    return {"rows": rows, "fully_free": fully_free, "total_rooms": len(rooms),
+            "occupied_rooms": len(rows) - len(fully_free), "fully_free_count": len(fully_free),
+            "unknown_count": len(unknown), "unknown_rooms": sorted(rooms[key]["cn"].strip() for key in unknown),
+            "unlisted_rooms": sorted(unlisted), "ignored_notice_count": ignored,
+            "occupancies": sorted(details, key=lambda item: (item["start"], item["end"]))}
+
+
 @tool
-def find_empty_room(building: str, time_desc: str) -> dict:
-    """查询官方教室目录与实时占用。指定时段仅返回整段无占用的教室；
-    “全天/整天”返回当日各教室空档总览，不解释为连续24小时空闲。
+def find_empty_room(building: str, time_desc: str = "今天", room: str = "") -> dict:
+    """从官方教室目录和当天排课查询教室安排、空档或校区整段空闲教室。
 
     Args:
-        building: 教学楼名称，如“三教”“五教”“高新A”。
-        time_desc: 同日时段，如“今天下午”“今天10:00到12:00”；“今天全天”列出空档。
+        building: 教学楼、教室号或校区，如“三教”“2502”“二教2502”“东区”。
+        time_desc: 同一天的日期、节次或时段，如“今天”“现在到晚上10点”“下午到晚上”。
+        room: 可选教室号，填写时查看该教室的占用明细和自身空档。
     """
-    from tools.api_client import resolve_building, building_short_name
-    from utils.time_parser import parse_classroom_time_range
+    import re
 
-    source_url = "https://catalog.ustc.edu.cn/query/classroom"
-    period, period_start, period_end = "", "", ""
-    mode = "range"
+    from tools.api_client import (
+        CLASSROOM_SOURCE_URL, ClassroomTargetError, building_short_name, normalize_classroom_name,
+        resolve_building, resolve_campus_buildings, resolve_room_target,
+    )
+    from utils.time_parser import (
+        CLASSROOM_DAY_END, CLASSROOM_DAY_START, ClassroomTeachingWindowError, parse_classroom_time_range,
+    )
+
+    label = building or room
+    mode = "room_schedule" if room else "range"
+    base = {"date": "", "time": time_desc, "source_url": CLASSROOM_SOURCE_URL, "warnings": []}
 
     def unavailable(code: str, message: str, **extra) -> dict:
-        return {"building": building,
-                "time": f"{period}({period_start}-{period_end})" if period_start else time_desc,
-                "mode": mode, "empty_rooms": [], "count": 0, "displayed_count": 0,
-                "source": "fallback", "source_url": source_url,
-                "outcome": "unsupported" if code in {"INVALID_TIME_RANGE", "UNKNOWN_BUILDING"} else "unavailable",
+        unsupported = code in {"INVALID_TIME_RANGE", "UNKNOWN_BUILDING", "UNKNOWN_ROOM", "AMBIGUOUS_ROOM",
+                               "ROOM_BUILDING_MISMATCH", "ROOM_TARGET_CONFLICT"}
+        room_fields = ({"fully_free": None, "occupancies": [], "room_free_intervals": [], "room_free_slots": ""}
+                       if mode == "room_schedule" else {})
+        return {**base, "building": label, "mode": mode, **room_fields, "empty_rooms": [],
+                "count": 0, "displayed_count": 0, "source": "fallback",
+                "outcome": "unsupported" if unsupported else "unavailable",
                 "error_code": code, "error": message, "message": message, **extra}
 
     try:
         window = parse_classroom_time_range(time_desc)
+    except ClassroomTeachingWindowError as exc:
+        return unavailable("INVALID_TIME_RANGE", str(exc))
     except (ValueError, OverflowError):
-        return unavailable("INVALID_TIME_RANGE", "请提供同一天的完整起止时间（如今天10:00到12:00），或说明上午、下午、晚上；跨天请分两天查询。")
-    target_date, period = window["date"], window["period"]
-    period_start, period_end = window["period_start"], window["period_end"]
-    mode = window.get("mode", "day_overview" if period == "全天" else "range")
-    if mode == "day_overview":
-        # Official page's first/last class channels, not a promise of opening hours.
-        period_start, period_end = "07:50", "21:55"
-    req_start, req_end = _time_str_to_minutes(period_start), _time_str_to_minutes(period_end)
-    building_code = resolve_building(building)
-    if building_code is None:
-        return unavailable("UNKNOWN_BUILDING", "暂未识别该教学楼，请使用一教、二教、三教、五教、高新A/B/C或信智楼等名称。")
+        message = "请提供同一天的日期、完整起止时间、节次或上午/下午/晚上；跨天请分两天查询。"
+        return unavailable("INVALID_TIME_RANGE", message)
 
-    invalid_message = "学校教室接口返回的数据不完整，无法判断空闲情况，请稍后重试。"
+    period, window_mode = window["period"], window["mode"]
+    period_start, period_end = window["period_start"], window["period_end"]
+    if window_mode == "day_overview":
+        period_start, period_end = CLASSROOM_DAY_START, CLASSROOM_DAY_END
+    date_str = window["date"].isoformat()
+    base.update(date=date_str, period_start=period_start, period_end=period_end,
+                time=f"{'全天空档' if window_mode == 'day_overview' else period}({period_start}-{period_end})")
+    if window.get("resolved_from_now"):
+        base["resolved_from_now"] = True
+    req_start, req_end = _time_str_to_minutes(period_start), _time_str_to_minutes(period_end)
+
+    building_code = resolve_building(building, exact=True)
+    campus_codes = resolve_campus_buildings(building)
+    embedded_room = bool(not (building_code or campus_codes)
+                         and re.search(r"[0-9][a-z0-9]*(?:教室)?$", normalize_classroom_name(building)))
+    if not (building_code or campus_codes or embedded_room):
+        building_code = resolve_building(building)
+    if building and not (building_code or campus_codes or embedded_room):
+        return unavailable("UNKNOWN_BUILDING", "暂未识别该教学楼或校区。请提供楼名、校区名或具体教室号。")
+    if not building and not room:
+        return unavailable("UNKNOWN_BUILDING", "请提供楼名、校区名或具体教室号。")
+
+    mode = ("room_schedule" if room or embedded_room else "campus_overview" if campus_codes else window_mode)
+    directory_error = "官方教室目录缺失或格式异常，无法核实教室。"
+    target_fields = {}
     try:
         api = _catalog()
-        date_str = target_date.isoformat() if isinstance(target_date, Date) else str(target_date)
-        payload = api.get_timetable(date_str)
-        if isinstance(payload, dict) and "error" in payload:
-            if payload.get("code") == "CATALOG_AUTH_REQUIRED":
-                return unavailable("CATALOG_AUTH_REQUIRED", "学校课程目录限制了当前服务器的校外访问。可打开官方页面查询，或登录学校账号后重试。")
-            return unavailable("CLASSROOM_UPSTREAM_UNAVAILABLE", "当前未能连接学校教室查询服务（catalog.ustc.edu.cn），未能取得实时占用数据；请稍后重试，当前不能判断哪些教室空闲。")
-        keys = ("lessons", "tmpLessons", "roomOccupies", "exams", "makeupExams", "tmpExams")
-        timetable = payload.get("timetable") if isinstance(payload, dict) else None
-        if (not isinstance(timetable, dict)
-                or any(not isinstance(timetable.get(key), list) for key in keys)
-                or any(not isinstance(item, dict) for key in keys for item in timetable[key])):
-            return unavailable("CLASSROOM_INVALID_RESPONSE", invalid_message)
-
+        if mode != "room_schedule":
+            timetable, failure = _classroom_timetable(api, date_str)
+            if failure:
+                return unavailable(*failure)
         inventory = api.get_classrooms()
-        if (not isinstance(inventory, dict) or "error" in inventory
-                or not isinstance(inventory.get("rooms"), list)):
-            return unavailable("CLASSROOM_INVENTORY_UNAVAILABLE", "暂时无法读取官方教室目录，不能用当日占用记录推测全部教室。")
-        rooms = {}
+        if (not isinstance(inventory, dict) or "error" in inventory or not isinstance(inventory.get("rooms"), list)
+                or not inventory["rooms"] or any(not isinstance(item, dict) for item in inventory["rooms"])):
+            return unavailable("CLASSROOM_INVENTORY_UNAVAILABLE", directory_error)
+        base.update(inventory_version=inventory.get("version"), inventory_source_url=inventory.get("source_url"),
+                    inventory_retrieved_on=inventory.get("retrieved_on"))
+
+        target_key = ""
+        if mode == "room_schedule":
+            scope = [building_code] if building_code else campus_codes
+            target = resolve_room_target(building, inventory) if embedded_room else None
+            if embedded_room and not target:
+                return unavailable("UNKNOWN_ROOM", f"官方目录未找到教室 {building}，请核对教室号。")
+            if room:
+                explicit_target = resolve_room_target(room, inventory, [target[0]] if target else scope)
+                if not explicit_target:
+                    return unavailable("UNKNOWN_ROOM", f"官方目录未找到教室 {room}，请核对教室号。")
+                if target and target != explicit_target:
+                    return unavailable("ROOM_TARGET_CONFLICT", "提供了两个不同的教室号，请确认要查哪一间。")
+                target = explicit_target
+            building_code, target_name = target
+            target_key = normalize_classroom_name(target_name)
+
+        codes = campus_codes if mode == "campus_overview" else [building_code]
+        if building_code and mode != "campus_overview":
+            label = building_short_name(building_code)
+        rooms_by_building = {code: {} for code in codes}
+        broken_directories = set()
         for item in inventory["rooms"]:
-            if not isinstance(item, dict):
-                return unavailable("CLASSROOM_INVENTORY_UNAVAILABLE", "官方教室目录格式异常。")
-            if str(item.get("buildingCode")) != str(building_code):
+            raw_code = str(item.get("buildingCode"))
+            if not raw_code.isdecimal():
+                return unavailable("CLASSROOM_INVENTORY_UNAVAILABLE", directory_error)
+            code = int(raw_code)
+            if code not in rooms_by_building:
                 continue
             name = item.get("cn")
-            if not isinstance(name, str) or not name.strip() or name.strip() in rooms:
-                return unavailable("CLASSROOM_INVENTORY_UNAVAILABLE", "官方教室目录格式异常。")
-            rooms[name.strip()] = item
-        if not rooms:
-            return unavailable("CLASSROOM_INVENTORY_UNAVAILABLE", "官方教室目录暂未包含该教学楼，无法核实全部教室。")
-
-        occupied = {name: [] for name in rooms}
-        unknown, unlisted = set(), set()
-        ignored_notice_count = 0
-        for key in keys:
-            for item in timetable[key]:
-                if str(item.get("buildingCode")) != str(building_code):
-                    continue
-                name = item.get("classroomName")
-                if not isinstance(name, str) or not name.strip():
-                    # Cannot localize this occupancy to a room; no room is proven free.
-                    return unavailable("CLASSROOM_INVALID_RESPONSE", invalid_message)
-                name = name.strip()
-                if name not in rooms:
-                    unlisted.add(name)
-                    continue
-                if _catalog_administrative_notice(key, item):
-                    ignored_notice_count += 1
-                    continue
-                start = _classroom_occupancy_minutes(item.get("start"))
-                end = _classroom_occupancy_minutes(item.get("end"))
-                if start is None or end is None or start >= end:
-                    unknown.add(name)
-                    continue
-                occupied[name].append((start, end))
-
-        empty_rooms = []
-        occupied_count = fully_free_count = 0
-        for name in sorted(rooms):
-            if name in unknown:
+            key = normalize_classroom_name(name) if isinstance(name, str) else ""
+            if not key or key in rooms_by_building[code]:
+                broken_directories.add(code)
                 continue
-            intervals = _classroom_free_intervals(req_start, req_end, occupied[name])
-            fully_free = intervals == [{"start": period_start, "end": period_end}]
-            if fully_free:
-                fully_free_count += 1
-            else:
-                occupied_count += 1
-            if not intervals or (mode == "range" and not fully_free):
-                continue
-            empty_rooms.append({"room": name,
-                                "free_slots": "、".join(f"{entry['start']}-{entry['end']}" for entry in intervals),
-                                "free_intervals": intervals, "fully_free": fully_free,
-                                "seats": rooms[name].get("seats"), "floor": rooms[name].get("floor"),
-                                "room_type_code": rooms[name].get("roomTypeCode")})
+            rooms_by_building[code][key] = item
+        if all(code in broken_directories or not rooms_by_building[code] for code in codes):
+            return unavailable("CLASSROOM_INVENTORY_UNAVAILABLE", directory_error)
+        if target_key:
+            target_fields["target_room"] = _classroom_room_row(rooms_by_building[building_code][target_key], building_code)
 
-        if mode == "day_overview":
-            def longest_gap(room):
-                return max(_time_str_to_minutes(entry["end"]) - _time_str_to_minutes(entry["start"])
-                           for entry in room["free_intervals"])
-            empty_rooms.sort(key=lambda room: (not room["fully_free"], -longest_gap(room), room["room"]))
+        if mode == "room_schedule":
+            timetable, failure = _classroom_timetable(api, date_str)
+            if failure:
+                return unavailable(*failure, **target_fields)
+        records_by_building = {code: [] for code in codes}
+        for kind in _OCCUPANCY_KINDS:
+            for item in timetable[kind]:
+                code = int(item["buildingCode"])
+                if code in records_by_building:
+                    records_by_building[code].append((kind, item))
+
+        def result_for(code: int) -> dict:
+            rooms = rooms_by_building[code]
+            if code in broken_directories or not rooms:
+                return {"error_code": "CLASSROOM_INVENTORY_UNAVAILABLE"}
+            result = _classroom_building_rooms(rooms, records_by_building[code], code, req_start, req_end, target_key)
+            if result.get("unknown_count") == len(rooms):
+                result["error_code"] = "CLASSROOM_INVALID_RESPONSE"
+            return result
+
+        by_building = {code: result_for(code) for code in codes}
+        if mode == "campus_overview":
+            summaries = []
+            for code, result in by_building.items():
+                failed = "error_code" in result
+                examples = result.get("fully_free", [])[:5]
+                summaries.append({"building": building_short_name(code), "building_code": code,
+                                  "total_rooms": result.get("total_rooms", len(rooms_by_building[code])) or None,
+                                  "fully_free_count": None if failed else result["fully_free_count"],
+                                  "empty_rooms": examples,
+                                  "outcome": ("unavailable" if failed else
+                                              "partial" if result["unknown_rooms"] or result["unlisted_rooms"] else
+                                              "ok" if examples else "empty")})
+            if all(summary["outcome"] == "unavailable" for summary in summaries):
+                return unavailable("CLASSROOM_INVALID_RESPONSE", _CLASSROOM_INVALID, building_summaries=summaries)
+            empty_rooms = [row for summary in summaries for row in summary["empty_rooms"]]
+            fully_free_count = sum(summary["fully_free_count"] or 0 for summary in summaries)
+            extra = {"building_summaries": summaries}
+        else:
+            result = by_building[building_code]
+            if result.get("error_code"):
+                return unavailable(result["error_code"], _CLASSROOM_INVALID, **target_fields, **{
+                    key: result[key] for key in ("total_rooms", "occupied_rooms", "fully_free_count",
+                                                 "unknown_count", "unknown_rooms", "unlisted_rooms",
+                                                 "ignored_notice_count") if key in result
+                })
+            rows = result["rows"]
+            empty_rooms = result["fully_free"]
+            fully_free_count = result["fully_free_count"]
+            extra = {}
+            if mode == "room_schedule":
+                target_row = rows.get(target_key)
+                extra.update(target_fields, occupancies=result["occupancies"],
+                             fully_free=target_row["fully_free"] if target_row is not None else None,
+                             room_free_intervals=target_row["free_intervals"] if target_row else [],
+                             room_free_slots=target_row["free_slots"] if target_row else "")
+                if extra["fully_free"]:
+                    empty_rooms = []
+            elif mode == "day_overview":
+                empty_rooms = sorted((row for row in rows.values() if row["free_intervals"]),
+                                     key=lambda row: (not row["fully_free"], -_classroom_longest_gap(row), row["room"]))
+            elif len(empty_rooms) < 3:
+                partial_rooms = []
+                for row in rows.values():
+                    if not row["fully_free"] and (longest := _classroom_longest_gap(row)) >= 60:
+                        partial_rooms.append({**row, "longest_free_minutes": longest})
+                partial_rooms.sort(key=lambda row: (-row["longest_free_minutes"], row["room"]))
+                extra["partial_rooms"] = partial_rooms[:8]
 
         warnings = []
-        if unknown:
-            warnings.append(f"{len(unknown)}间教室的占用时间异常，已排除，未计为空闲。")
-        if unlisted:
-            warnings.append(f"占用数据含{len(unlisted)}间目录外教室，未计入可用教室；目录可能需要更新。")
-        meta = {"date": date_str, "period_start": period_start, "period_end": period_end,
-                "total_rooms": len(rooms), "occupied_rooms": occupied_count,
-                "fully_free_count": fully_free_count, "unknown_count": len(unknown),
-                "unknown_rooms": sorted(unknown), "unlisted_rooms": sorted(unlisted),
-                "warnings": warnings, "ignored_notice_count": ignored_notice_count,
-                "inventory_version": inventory.get("version"),
-                "inventory_source_url": inventory.get("source_url"),
-                "inventory_retrieved_on": inventory.get("retrieved_on")}
-        if len(unknown) == len(rooms):
-            return unavailable("CLASSROOM_INVALID_RESPONSE", invalid_message, **meta)
-        return {"building": building_short_name(building_code),
-                "time": f"{'全天空档' if mode == 'day_overview' else period}({period_start}-{period_end})",
-                "mode": mode, "empty_rooms": empty_rooms, "count": len(empty_rooms),
-                "displayed_count": len(empty_rooms), "source": "real", "source_url": source_url,
-                "outcome": "partial" if unknown or unlisted else ("ok" if empty_rooms else "empty"),
-                "message": "结果表示官方时间表无占用，不代表教室已开放或允许自习。", **meta}
+        if mode == "campus_overview":
+            unconfirmed = [summary["building"] for summary in summaries if summary["outcome"] == "unavailable"]
+            if unconfirmed:
+                warnings.append(f"{'、'.join(unconfirmed)}的数据无法确认，未计入整段无占用的数量。")
+        unknown_rooms = sorted(name for value in by_building.values() for name in value.get("unknown_rooms", []))
+        unlisted_rooms = sorted(name for value in by_building.values() for name in value.get("unlisted_rooms", []))
+        if unknown_rooms:
+            warnings.append(f"{len(unknown_rooms)}间教室的占用时间异常，已排除，未计为空闲。")
+        if unlisted_rooms:
+            warnings.append(f"占用数据含{len(unlisted_rooms)}间目录外教室，未计入可用教室；目录可能需要更新。")
+        count = fully_free_count if mode == "campus_overview" else len(empty_rooms)
+        found = count or mode == "room_schedule"
+        return {**base, **extra, "building": label, "mode": mode, "empty_rooms": empty_rooms,
+                "count": count, "displayed_count": len(empty_rooms), "source": "real",
+                "outcome": "partial" if warnings else "ok" if found else "empty",
+                "total_rooms": sum(len(rooms) for rooms in rooms_by_building.values()),
+                "occupied_rooms": sum(value.get("occupied_rooms", 0) for value in by_building.values()),
+                "fully_free_count": fully_free_count, "unknown_count": len(unknown_rooms),
+                "unknown_rooms": unknown_rooms, "unlisted_rooms": unlisted_rooms, "warnings": warnings,
+                "ignored_notice_count": sum(value.get("ignored_notice_count", 0) for value in by_building.values()),
+                "message": "结果表示官方时间表中的占用与空档。排课无占用不等于教室已开放或允许自习。"}
+    except ClassroomTargetError as exc:
+        return unavailable(exc.code, str(exc))
     except Exception as exc:
         log.warning("空教室 API 请求失败，暂不返回空闲结论: %s", type(exc).__name__)
-        return unavailable("CLASSROOM_UPSTREAM_UNAVAILABLE", "当前未能连接学校教室查询服务（catalog.ustc.edu.cn），未能取得实时占用数据；请稍后重试，当前不能判断哪些教室空闲。")
+        return unavailable("CLASSROOM_UPSTREAM_UNAVAILABLE", _CLASSROOM_UPSTREAM, **target_fields)
 
 
 def _official_grade_result(sid: str, semester: str | None = None) -> dict:

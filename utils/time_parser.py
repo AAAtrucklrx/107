@@ -4,8 +4,8 @@
 """
 
 import re
-from datetime import date, datetime, time, timedelta
-from utils.semester_time import semester_today
+from datetime import date, datetime, time, timedelta, timezone
+from utils.semester_time import semester_now, semester_today, tz_offset_hours
 
 
 # 星期的中文映射
@@ -193,6 +193,16 @@ _CLASSROOM_DATE_RE = re.compile(
 _CLASSROOM_RELATIVE_DAY = re.compile(r"今天|今日|今晚|明天|明日|后天|昨天")
 _CLASSROOM_WEEKDAY = re.compile(r"(上|下|本|这)?(?:周|星期)([一二三四五六日天])")
 _CLASSROOM_NUMBER = r"[0-9零〇一二两三四五六七八九十]+"
+_CLASSROOM_SEPARATOR = r"\s*(?:到|至|[-~～—–])\s*"
+_CLASSROOM_NOW = r"现在|此刻|这会儿|当前|马上"
+CLASSROOM_DAY_START = "07:50"
+CLASSROOM_DAY_END = "21:55"
+_CLASSROOM_TEACHING_START = 7 * 60 + 50
+_CLASSROOM_TEACHING_END = 21 * 60 + 55
+
+
+class ClassroomTeachingWindowError(ValueError):
+    """A relative query has no overlap with the current teaching window."""
 
 
 def _classroom_date(text: str, ref: date) -> date:
@@ -247,15 +257,72 @@ def _classroom_clock_text(text: str) -> str:
                   lambda match: str(_classroom_number(match[0])), text)
 
 
-def parse_classroom_time_range(text: str, reference_date: date = None) -> dict:
+def _classroom_clock_minutes(match: re.Match, inherited_period=None, *, is_end: bool = False) -> int:
+    hour = int(match.group("hour"))
+    minute = 30 if match.group("half") else int(match.group("colon_minute") or match.group("cn_minute") or 0)
+    explicit_period = match.group("period")
+    if hour == 24 and minute == 0 and is_end and not explicit_period:
+        return 24 * 60
+    if hour > 23 or minute > 59:
+        raise ValueError("Invalid classroom clock")
+    period = explicit_period or inherited_period
+    if hour == 0 and period in ("下午", "傍晚", "晚上", "今晚", "夜里"):
+        raise ValueError("Midnight needs an explicit date and morning period")
+    if hour == 12 and period in ("晚上", "今晚", "夜里"):
+        if is_end and minute == 0:
+            return 24 * 60
+        raise ValueError("Classroom range crosses midnight")
+    if hour > 12 and explicit_period in ("凌晨", "早上", "上午"):
+        raise ValueError("Clock contradicts its period")
+    if hour <= 12:
+        if period == "凌晨":
+            hour = 0 if hour == 12 else hour
+        elif period == "中午" and hour < 11:
+            hour += 12
+        elif period in ("下午", "傍晚", "晚上", "今晚", "夜里") and hour < 12:
+            hour += 12
+    return hour * 60 + minute
+
+
+def _classroom_range(parsed: dict, period: str, start: int, end: int) -> dict:
+    if end <= start or end > 24 * 60:
+        raise ValueError("Classroom range must end later on the same day")
+    return {**parsed, "period": period, "period_start": f"{start // 60:02}:{start % 60:02}",
+            "period_end": f"{end // 60:02}:{end % 60:02}"}
+
+
+def _classroom_relative_range(text: str, parsed: dict, now: datetime) -> dict:
+    if parsed["date"] != now.date():
+        raise ValueError("Classroom queries require one calendar day")
+    start = now.hour * 60 + now.minute
+    if re.fullmatch(_CLASSROOM_NOW, text):
+        if start >= _CLASSROOM_TEACHING_END:
+            raise ClassroomTeachingWindowError(
+                f"当前已到或超过当日日间教学时段结束时间（{CLASSROOM_DAY_END}），请指定其他时段或日期查询。")
+        period, end = "当前起2小时", min(start + 120, _CLASSROOM_TEACHING_END)
+        start = max(start, _CLASSROOM_TEACHING_START)
+        if end <= start:
+            raise ClassroomTeachingWindowError(
+                f"当前查询时段在当日日间教学开始时间（{CLASSROOM_DAY_START}）之前，请指定更晚的时段。")
+    elif duration := re.fullmatch(rf"(?:接下来|未来)\s*({_CLASSROOM_NUMBER})\s*(?:个\s*)?小时", text):
+        hours = _classroom_number(duration[1])
+        period, end = f"当前起{hours}小时", start + hours * 60
+    elif endpoint := re.fullmatch(rf"(?:{_CLASSROOM_NOW}){_CLASSROOM_SEPARATOR}{_CLOCK_RE.pattern}", text):
+        period, end = "当前到指定时刻", _classroom_clock_minutes(endpoint, is_end=True)
+    else:
+        raise ValueError("Invalid relative classroom window")
+    return _classroom_range({**parsed, "resolved_from_now": True}, period, start, end)
+
+
+def parse_classroom_time_range(text: str, reference_date: date | None = None,
+                               reference_now: datetime | None = None) -> dict:
     """A complete same-day classroom window; never invent a single-clock end.
 
     Returns date/period/period_start/period_end like parse_natural_time, plus mode.
-    Bare 全天 requests a day_overview; an explicit continuously-free requirement
-    remains a range. Sections use official class times, clocks need both ends.
+    A bare date or 全天 requests a day_overview. An explicit continuously-free
+    requirement remains a range. Relative windows use the campus time clock.
     Event creation keeps its separate one-hour default in parse_event_time_range.
     """
-    ref = reference_date or semester_today()
     text = _classroom_clock_text((text or "").replace("：", ":"))
     period_words = "凌晨|早上|上午|中午|下午|傍晚|晚上|今晚|夜里"
     text = re.sub(rf"({period_words})\s+(?=\d)", r"\1", text)
@@ -263,9 +330,18 @@ def parse_classroom_time_range(text: str, reference_date: date = None) -> dict:
     text = re.sub(
         rf"(?<![\d:点时])(\d{{1,2}})(?=\s*(?:到|至|[-~～—–])\s*(?:(?:{period_words})\s*)?\d{{1,2}}[:点时])",
         r"\1点", text)
+    relative = re.search(rf"{_CLASSROOM_NOW}|接下来|未来", text)
+    now = reference_now or (semester_now() if relative else None)
+    if now is not None and now.utcoffset() is not None:
+        now = now.astimezone(timezone(timedelta(hours=tz_offset_hours())))
+    ref = reference_date or (now.date() if now is not None else semester_today())
     target_date = _classroom_date(text, ref)
     parsed = parse_natural_time(text, ref)
     parsed.update(date=target_date, day_of_week=_weekday_to_chinese(target_date.weekday()), mode="range")
+    without_date = _CLASSROOM_WEEKDAY.sub("", _CLASSROOM_DATE_RE.sub("", text))
+    without_date = re.sub(r"第\d+周|今天|今日|明天|明日|后天|昨天", "", without_date).strip()
+    if relative:
+        return _classroom_relative_range(without_date, parsed, now)
     clocks = list(re.finditer(r"(?<!\d)" + _CLOCK_RE.pattern, text))
     sections = list(re.finditer(
         rf"第?\s*({_CLASSROOM_NUMBER})\s*(?:(?:到|至|[-~～—–])\s*第?\s*({_CLASSROOM_NUMBER}))?\s*节", text))
@@ -292,9 +368,25 @@ def parse_classroom_time_range(text: str, reference_date: date = None) -> dict:
                 r"(?:连续|全程|整段)(?:一整天|全天|整天)", text)
             return {**parsed, "period": "全天", "period_start": "00:00", "period_end": "24:00",
                     "mode": "range" if continuous else "day_overview"}
-        if len(re.findall(period_words, text)) > 1:
-            raise ValueError("Use explicit clocks for a window spanning multiple periods")
+        periods = list(re.finditer(period_words, text))
+        if len(periods) > 1:
+            bounds = {
+                name: (
+                    CLASSROOM_DAY_START if name in {"早上", "上午"} else start,
+                    CLASSROOM_DAY_END if name in {"傍晚", "晚上", "今晚", "夜里"} else end,
+                )
+                for names, start, end in _PERIOD_RANGES for name in names
+            }
+            first, last = periods[0][0], periods[-1][0]
+            if (len(periods) != 2 or bounds[first][0] >= bounds[last][0]
+                    or not re.fullmatch(_CLASSROOM_SEPARATOR, text[periods[0].end():periods[-1].start()])):
+                raise ValueError("Classroom queries require one forward time range")
+            return {**parsed, "period": f"{first}到{last}", "period_start": bounds[first][0],
+                    "period_end": bounds[last][1]}
         if parsed["period"] is None:
+            if text.strip() and not without_date:
+                return {**parsed, "period": "全天", "period_start": "00:00", "period_end": "24:00",
+                        "mode": "day_overview"}
             raise ValueError("Classroom end time is required")
         return parsed
     if len(clocks) != 2:
@@ -304,40 +396,11 @@ def parse_classroom_time_range(text: str, reference_date: date = None) -> dict:
     # same date. A date attached only to the end must not move the start too.
     if _CLASSROOM_DATE_RE.search(text[:clocks[0].start()]):
         between = _CLASSROOM_DATE_RE.sub("", between)
-    if not re.fullmatch(r"\s*(?:到|至|[-~～—–])\s*", between):
+    if not re.fullmatch(_CLASSROOM_SEPARATOR, between):
         raise ValueError("Classroom queries require exactly one complete time range")
-
-    def clock_minutes(match, inherited_period=None):
-        hour = int(match.group("hour"))
-        minute = 30 if match.group("half") else int(match.group("colon_minute") or match.group("cn_minute") or 0)
-        if hour == 24 and minute == 0 and match is clocks[1] and not match.group("period"):
-            return 24 * 60
-        if hour > 23 or minute > 59:
-            raise ValueError("Invalid classroom clock")
-        period = match.group("period") or inherited_period
-        if hour == 0 and period in ("下午", "傍晚", "晚上", "今晚", "夜里"):
-            raise ValueError("Midnight needs an explicit date and morning period")
-        if hour == 12 and period in ("晚上", "今晚", "夜里"):
-            if match is clocks[1] and minute == 0:
-                return 24 * 60
-            raise ValueError("Classroom range crosses midnight")
-        if hour > 12 and match.group("period") in ("凌晨", "早上", "上午"):
-            raise ValueError("Clock contradicts its period")
-        if hour <= 12:
-            if period == "凌晨":
-                hour = 0 if hour == 12 else hour
-            elif period == "中午" and hour < 11:
-                hour += 12
-            elif period in ("下午", "傍晚", "晚上", "今晚", "夜里") and hour < 12:
-                hour += 12
-        return hour * 60 + minute
-
-    start = clock_minutes(clocks[0])
-    end = clock_minutes(clocks[1], clocks[0].group("period"))
-    if end <= start:
-        raise ValueError("Classroom range must end later on the same day")
-    return {**parsed, "period": "指定时段", "period_start": f"{start // 60:02}:{start % 60:02}",
-            "period_end": f"{end // 60:02}:{end % 60:02}"}
+    start = _classroom_clock_minutes(clocks[0])
+    end = _classroom_clock_minutes(clocks[1], clocks[0].group("period"), is_end=True)
+    return _classroom_range(parsed, "指定时段", start, end)
 
 
 def is_iso_datetime(value) -> bool:

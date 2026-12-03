@@ -1,5 +1,5 @@
 """User classroom windows must not silently widen or move to another date."""
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 import pytest
 
@@ -74,3 +74,65 @@ def test_continuously_free_request_keeps_whole_range_semantics(text):
 def test_evening_zero_hour_does_not_turn_into_noon(text):
     with pytest.raises(ValueError):
         parse_classroom_time_range(text, date(2026, 11, 1))
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    ("今天", TODAY), ("明天", date(2026, 11, 2)), ("后天", date(2026, 11, 3)),
+    ("周四", date(2026, 11, 5)), ("12月5日", date(2026, 12, 5)),
+])
+def test_bare_date_is_a_day_overview(text, expected):
+    result = parse_classroom_time_range(text, TODAY)
+    assert (result["date"], result["mode"], result["period"]) == (expected, "day_overview", "全天")
+
+
+@pytest.mark.parametrize(("text", "hour", "minute", "start", "end"), [
+    ("现在", 15, 25, "15:25", "17:25"),
+    ("这会儿", 6, 0, "07:50", "08:00"),
+    ("此刻", 20, 45, "20:45", "21:55"),
+    ("当前", 20, 45, "20:45", "21:55"),
+    ("马上", 20, 45, "20:45", "21:55"),
+    ("现在到晚上10点", 19, 30, "19:30", "22:00"),
+    ("现在到晚上11点", 22, 0, "22:00", "23:00"),
+    ("现在到17点", 15, 25, "15:25", "17:00"),
+    ("接下来2小时", 15, 25, "15:25", "17:25"),
+    ("未来两小时", 15, 25, "15:25", "17:25"),
+])
+def test_relative_classroom_windows(text, hour, minute, start, end):
+    result = parse_classroom_time_range(text, reference_now=datetime(2026, 11, 1, hour, minute))
+    assert (result["date"], result["period_start"], result["period_end"]) == (TODAY, start, end)
+    assert result["resolved_from_now"] is True
+
+
+@pytest.mark.parametrize("text", ["现在到刚才", "现在到上午9点", "明天现在",
+                                  "现在到明天1点", "未来-2小时", "未来10小时", "未来0小时"])
+def test_invalid_relative_windows_are_rejected(text):
+    with pytest.raises(ValueError):
+        parse_classroom_time_range(text, reference_now=datetime(2026, 11, 1, 15))
+
+
+def test_current_window_entirely_before_teaching_time_is_empty():
+    with pytest.raises(ValueError, match="07:50"):
+        parse_classroom_time_range("现在", reference_now=datetime(2026, 11, 1, 5))
+
+
+def test_aware_reference_uses_campus_local_date_and_time(monkeypatch):
+    from utils import time_parser
+    monkeypatch.setattr(time_parser, "tz_offset_hours", lambda: 8)
+    result = parse_classroom_time_range("现在", reference_now=datetime(2026, 10, 31, 23, 50, tzinfo=timezone.utc))
+    assert (result["date"], result["period_start"], result["period_end"]) == (TODAY, "07:50", "09:50")
+
+
+@pytest.mark.parametrize(("text", "start", "end"), [
+    ("上午到下午", "07:50", "18:00"), ("今天下午到晚上", "14:00", "21:55"),
+    ("中午到晚上", "11:00", "21:55"),
+])
+def test_contiguous_periods_use_first_start_and_last_end(text, start, end):
+    result = parse_classroom_time_range(text, TODAY)
+    assert result["mode"] == "range"
+    assert (result["period_start"], result["period_end"]) == (start, end)
+
+
+@pytest.mark.parametrize("text", ["晚上到下午", "上午和下午", "上午15点到16点"])
+def test_ambiguous_or_contradictory_periods_are_rejected(text):
+    with pytest.raises(ValueError):
+        parse_classroom_time_range(text, TODAY)

@@ -35,9 +35,8 @@ def _catalog(monkeypatch, start="14:00", end="16:00"):
 @pytest.mark.parametrize("text", [
     "今天10:00到明天12:00", "2026-10-29 10:00到2026-10-30 12:00",
     "今天23:00到01:00", "今天下午到明天上午", "今天10:00", "今天下午3点",
-    "今天", "2026-02-30 10:00到12:00", "今天25:00到26:00",
+    "2026-02-30 10:00到12:00", "今天25:00到26:00",
     "今天10:00到10:00", "今天10:00到11:00以及14:00到15:00",
-    "今天下午到晚上",
 ])
 def test_ambiguous_missing_or_cross_day_window_never_queries_school(monkeypatch, reference_day, text):
     monkeypatch.setattr(course_tools, "_catalog", lambda: pytest.fail("invalid window must not reach school"))
@@ -92,3 +91,13 @@ def test_explicit_all_day_includes_night_occupancy(monkeypatch, reference_day):
     assert result["time"] == "全天(00:00-24:00)"
     assert result["count"] == 0
     assert result["occupied_rooms"] == 2
+
+
+@pytest.mark.parametrize("minute", [55, 56])
+def test_current_time_after_teaching_hours_explains_cutoff_without_querying(monkeypatch, minute):
+    monkeypatch.setattr(time_parser, "semester_now", lambda: datetime(2026, 10, 29, 21, minute))
+    monkeypatch.setattr(course_tools, "_catalog", lambda: pytest.fail("expired window must not reach school"))
+    result = course_tools.find_empty_room.invoke({"building": "高新B", "time_desc": "现在"})
+    assert result["error_code"] == "INVALID_TIME_RANGE"
+    assert "21:55" in result["message"]
+    assert result["empty_rooms"] == []
