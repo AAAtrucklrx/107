@@ -186,6 +186,9 @@ test("sanitized answers keep GFM tables and safe links while rejecting executabl
   const { container } = render(<RenderedAnswer content={content} sources={[]} />);
   expect(container.querySelector("table td")?.textContent).toBe("测试课程");
   expect(screen.getByRole("link", { name: "教务" }).getAttribute("href")).toBe("https://jw.ustc.edu.cn/");
+  expect(screen.getByRole("link", { name: "教务" })).toHaveClass("answer-link");
+  expect(screen.getByRole("link", { name: "教务" })).toHaveAttribute("target", "_blank");
+  expect(screen.getByRole("link", { name: "教务" })).toHaveAttribute("rel", "noopener noreferrer");
   expect([...container.querySelectorAll("a[href]")].map((node) => node.getAttribute("href"))).toEqual(["https://jw.ustc.edu.cn/"]);
 });
 

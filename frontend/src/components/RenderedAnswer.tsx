@@ -4,6 +4,7 @@ import ReactMarkdown, { type Components, type ExtraProps } from "react-markdown"
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
+import { ExternalLink } from "lucide-react";
 import { useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import type { Claim, Source } from "../types";
 import { realSources, SourcePreview } from "./SourceList";
@@ -36,8 +37,25 @@ function MarkdownPre({ node, children, ...props }: ComponentProps<"pre"> & Extra
   </div>;
 }
 
+function AnswerLink({ href, children, className, ...props }: ComponentProps<"a"> & ExtraProps) {
+  const external = typeof href === "string" && /^https?:\/\//i.test(href);
+  const mergedClass = className ? `${className} answer-link` : "answer-link";
+  return (
+    <a
+      {...props}
+      href={href}
+      className={mergedClass}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+    >
+      {children}
+      {external && <ExternalLink className="answer-link__icon" size={12} aria-hidden="true" />}
+    </a>
+  );
+}
+
 // Keep component identity stable while streamed Markdown adds code and table rows.
-const answerComponents: Components = { pre: MarkdownPre, table: MarkdownResultTable };
+const answerComponents: Components = { pre: MarkdownPre, table: MarkdownResultTable, a: AnswerLink };
 
 const literalTags = new Set(["a", "pre", "code", "sup", "kbd", "samp", "script", "style", "textarea"]);
 

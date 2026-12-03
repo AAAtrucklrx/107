@@ -7,5 +7,6 @@
 .brand__descriptor { font-size: 12px; }
 .composer .send-button, .profile-primary, .login-page .login-page__primary { background: var(--accent); color: var(--on-accent); }
 .composer .send-button--stop { background: var(--ink); color: var(--surface); }
-.message--user .message__body, .message--user .markdown-body, .message--user .message-action { color: var(--ink); }
+.message--user .message__body, .message--user .markdown-body { color: var(--on-user-bubble); }
+.message--user .message-edit-button { color: var(--on-user-bubble); }
 :root[data-style="frog"] .scaffold-rail-links button[aria-current="page"] { background: var(--primary-soft); color: var(--primary); }

@@ -1,3 +1,9 @@
+## 2026-12-03 · 1.3.18 对话气泡区分与长流式续写
+
+[同签名 release APK](artifacts/xiaowa-1.3.18-release.apk) · [SHA-256](artifacts/xiaowa-1.3.18-release.apk.sha256) · [官网版本清单](https://xn--fiqy8y78zk5k.com/downloads/latest.json)。版本号 27，包名 `cn.xiaowo.app`，48,211,673 字节。沿用 `1.3.17` 同签名证书，支持旧版应用内自动更新与直接覆盖升级。
+
+包含对话区用户/助手双色气泡区分、正文跳转链接显眼配色与下划线、问答 Markdown 排版层级优化，以及配套服务端长上下文与流式断点「继续生成」。
+
 ## 2026-11-29 · 1.3.17 应用内更新与备案
 
 [同签名 release APK](artifacts/xiaowa-1.3.17-release.apk) · [SHA-256](artifacts/xiaowa-1.3.17-release.apk.sha256) · [官网版本清单](https://xn--fiqy8y78zk5k.com/downloads/latest.json)。版本号 26，包名 `cn.xiaowo.app`。

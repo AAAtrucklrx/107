@@ -18,6 +18,13 @@
   --accent: var(--primary);
   --on-accent: var(--on-primary);
   --on-user-bubble: #ffffff;
+  --assistant-bubble: color-mix(in srgb, var(--surface) 92%, transparent);
+  --link: #1a54d8;
+  --link-hover: #0f3ca8;
+  --link-bg: rgb(35 89 223 / 8%);
+  --answer-heading: #10203a;
+  --answer-strong: #132c58;
+  --answer-strong-bg: rgb(35 89 223 / 7%);
   --retrieval: #087477;
   --retrieval-soft: #e2f3f0;
   --success: #24724d;
@@ -107,7 +114,15 @@
   --danger-soft: #492c38;
   --shadow-low: 0 4px 20px rgb(0 0 0 / 12%);
   --shadow: 0 16px 48px rgb(0 0 0 / 35%);
-  --user-bubble: #385c8a;
+  --user-bubble: #355f98;
+  --on-user-bubble: #f7faff;
+  --assistant-bubble: color-mix(in srgb, var(--surface) 88%, transparent);
+  --link: #7dc4ff;
+  --link-hover: #b4dcff;
+  --link-bg: rgb(125 196 255 / 14%);
+  --answer-heading: #ffffff;
+  --answer-strong: #cde3ff;
+  --answer-strong-bg: rgb(155 188 255 / 12%);
   --scrim: rgb(10 19 29 / 36%);
   --on-danger: #3c1822;
   color-scheme: dark;
@@ -140,7 +155,14 @@
   --accent: #ffdf4f;
   --on-accent: #34331f;
   --user-bubble: #ffdf4f;
-  --on-user-bubble: #34331f;
+  --on-user-bubble: #302709;
+  --assistant-bubble: color-mix(in srgb, var(--surface) 90%, transparent);
+  --link: #0b6669;
+  --link-hover: #064c4f;
+  --link-bg: rgb(8 116 119 / 9%);
+  --answer-heading: #3b3006;
+  --answer-strong: #4a3a04;
+  --answer-strong-bg: rgb(255 223 79 / 28%);
   --shadow-low: 0 4px 20px rgb(83 65 15 / 4%);
   --shadow: 0 16px 48px rgb(83 65 15 / 12%);
 }
@@ -160,8 +182,15 @@
   --on-primary: #302709;
   --accent: #f1cf58;
   --on-accent: #302709;
-  --user-bubble: #f1cf58;
-  --on-user-bubble: #302709;
+  --user-bubble: #e6c24a;
+  --on-user-bubble: #261e04;
+  --assistant-bubble: color-mix(in srgb, var(--surface) 88%, transparent);
+  --link: #7ce2d8;
+  --link-hover: #b0f2eb;
+  --link-bg: rgb(124 226 216 / 14%);
+  --answer-heading: #fff4c8;
+  --answer-strong: #f6dc84;
+  --answer-strong-bg: rgb(241 212 119 / 12%);
   --shadow-low: 0 4px 20px rgb(0 0 0 / 12%);
   --shadow: 0 16px 48px rgb(0 0 0 / 30%);
 }

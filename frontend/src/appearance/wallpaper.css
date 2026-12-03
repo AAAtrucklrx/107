@@ -68,7 +68,12 @@
 .app-scaffold[data-form] .campus-content :is(.campus-quick-services, .campus-service-list, .campus-module-list, .campus-activity-group, .campus-tool-grid, .young-card) { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; background: transparent; }
 /* Empty and error states already sit on the campus panel's blurred surface. */
 .app-scaffold[data-form] .campus-content .workspace-state { -webkit-backdrop-filter: none; backdrop-filter: none; }
-.app-scaffold[data-form] .message--assistant .message__body { padding: 12px 14px; border-radius: 16px; background: var(--glass); }
+.app-scaffold[data-form] .message--assistant .message__body {
+  padding: 15px 17px; border: 1px solid var(--gborder-soft); border-radius: 18px 18px 18px 6px;
+  background: var(--assistant-bubble, var(--glass-strong));
+  -webkit-backdrop-filter: var(--gblur); backdrop-filter: var(--gblur);
+  box-shadow: var(--shadow-low);
+}
 .admin-sidebar, .admin-tool-review-grid { -webkit-backdrop-filter: var(--gblur); backdrop-filter: var(--gblur); }
 .admin-main :is(.review-workspace, .admin-tools-workspace) { background: var(--glass); }
 
