@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { AndroidLogo, ArrowUpRight, BookOpen, CaretDown, Check, ClockCounterClockwise, Copy, DownloadSimple, ShieldCheck } from '@phosphor-icons/react';
-import QRCode from 'qrcode';
 import resources from '../content/resources.json';
 import { resolveDownload } from './download.js';
 
@@ -26,7 +25,8 @@ export function DownloadPanel({ onGuide, onPrivacy, onChangelog, onModal }) {
   useEffect(() => {
     let current = true;
     if (download.isPublic && download.available) {
-      QRCode.toDataURL(download.href, { margin: 4, width: 300, color: { dark: '#073b50', light: '#ffffff' } })
+      import('qrcode')
+        .then(({ default: QRCode }) => QRCode.toDataURL(download.href, { margin: 4, width: 300, color: { dark: '#073b50', light: '#ffffff' } }))
         .then((result) => { if (current) setQr(result); })
         .catch(() => { if (current) setQr(null); });
     } else {

@@ -80,7 +80,7 @@ if apk['localPreview']['repositoryRelativePath'] != 'mobile/artifacts/' + latest
 names = ['index.html','privacy.html','robots.txt','sitemap.xml', LATEST_PATH]
 names += ['assets/' + name for name in ('campus-1600.webp','campus-960.webp','campus-640.webp','naiwa-idle.png','NAIWA-LICENCE.txt')]
 names += ['assets/' + item['image'] for item in catalog['items']]
-names += [str(path.relative_to(client)) for path in (client / 'assets').glob('index-*') if path.suffix in {'.js','.css'}]
+names += [str(path.relative_to(client)) for path in (client / 'assets').iterdir() if path.is_file() and path.suffix in {'.js', '.css'}]
 names += [str(path.relative_to(client)) for path in (client / 'assets/fonts').iterdir() if path.suffix == '.woff2' or path.name in {'misans.css','LICENSE.txt'}]
 files = {name: client / name for name in sorted(set(names))}
 files['downloads/' + apk['fileName']] = root.parent / apk['localPreview']['repositoryRelativePath']

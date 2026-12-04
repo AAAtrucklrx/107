@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, CaretDown, CaretLeft, CaretRight, DownloadSimple, MagnifyingGlassPlus, List, X, BookOpen } from '@phosphor-icons/react';
 import filing from '../content/filing.json';
-import privacy from '../content/privacy-summary.json';
 import support from '../content/support.json';
-import guide from '../content/guide.md?raw';
-import changelog from '../content/changelog.md?raw';
 import { DownloadPanel } from './DownloadPanel.jsx';
 import { ComparisonSection } from './ComparisonSection.jsx';
 import { FeatureBento } from './FeatureBento.jsx';
@@ -116,8 +113,20 @@ export function App() {
     document.addEventListener('keydown', handleKey); document.addEventListener('pointerdown', outside);
     return () => { document.removeEventListener('keydown', handleKey); document.removeEventListener('pointerdown', outside); };
   }, [menu]);
-  const openGuide = () => { if (menu) menuButtonRef.current?.focus(); setMenu(false); setModal({ title: '使用指南', content: <RichText text={guide} /> }); };
-  const showPrivacy = () => setModal({ title: '隐私说明', content: <div className="document-prose"><p>{privacy.intro}</p><p className="document-notice">{privacy.notice}</p>{privacy.sections.map((section) => <section key={section.id}><h3>{section.title}</h3><p>{section.body}</p>{section.links?.map((link) => <p key={link.url}><a href={link.url} target="_blank" rel="noreferrer">{link.label}</a></p>)}</section>)}{privacy.formalPolicyUrl && <p><a href={privacy.formalPolicyUrl}>打开完整隐私说明页面</a></p>}</div> });
+  const openGuide = async () => {
+    if (menu) menuButtonRef.current?.focus();
+    setMenu(false);
+    const { default: guide } = await import('../content/guide.md?raw');
+    setModal({ title: '使用指南', content: <RichText text={guide} /> });
+  };
+  const openChangelog = async () => {
+    const { default: changelog } = await import('../content/changelog.md?raw');
+    setModal({ title: '更新说明', content: <RichText text={changelog} /> });
+  };
+  const showPrivacy = async () => {
+    const { default: privacy } = await import('../content/privacy-summary.json');
+    setModal({ title: '隐私说明', content: <div className="document-prose"><p>{privacy.intro}</p><p className="document-notice">{privacy.notice}</p>{privacy.sections.map((section) => <section key={section.id}><h3>{section.title}</h3><p>{section.body}</p>{section.links?.map((link) => <p key={link.url}><a href={link.url} target="_blank" rel="noreferrer">{link.label}</a></p>)}</section>)}{privacy.formalPolicyUrl && <p><a href={privacy.formalPolicyUrl}>打开完整隐私说明页面</a></p>}</div> });
+  };
   return <>
     <a className="skip-link" href="#comparison">跳到场景对比</a>
     <main id="top">
@@ -142,7 +151,7 @@ export function App() {
         <CompanionSection onExplain={setModal} />
 
         <DownloadPanel onGuide={openGuide} onPrivacy={showPrivacy} onModal={setModal}
-          onChangelog={() => setModal({ title: '更新说明', content: <RichText text={changelog} /> })} />
+          onChangelog={openChangelog} />
 
         <section className="faq section-width surface" aria-labelledby="faq-title"><div><h2 className="section-title" id="faq-title">常见问题</h2></div><div className="faq-list">{[
           ['不用登录学校账号也能用吗？', '可以。匿名模式直接开放校园问答，能查食堂、图书馆、校车、评课、导师实验室与官方通知；查个人课表、成绩、培养方案和五育进度时再登录本人学校账号。'],
