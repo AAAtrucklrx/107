@@ -7,3 +7,6 @@ export function constrain(point: Point, bounds: Bounds): Point;
 export function restoredPoint(saved: { rx?: unknown; ry?: unknown }, bounds: Bounds): Point;
 export function relativePoint(point: Point, bounds: Bounds): { rx: number; ry: number };
 export function gestureIntent(dx: number, dy: number, isHead: boolean): "pending" | "head" | "drag";
+export type DockSide = "left" | "right";
+export function dockSideAt(x: number, width: number, petWidth: number): DockSide | null;
+export function dockedX(side: DockSide, width: number, petWidth: number): number;

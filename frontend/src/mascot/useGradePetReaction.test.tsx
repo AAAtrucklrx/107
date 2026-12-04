@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { petLines } from "./lines";
 import { PET_FEEDBACK_EVENT } from "./events";
 import { defaultPreferences, savePetPreferences } from "./preferences";
 import { useGradePetReaction, type GradePetReactionInput } from "./useGradePetReaction";
@@ -19,7 +20,8 @@ afterEach(() => { cleanup(); window.removeEventListener(PET_FEEDBACK_EVENT, rece
 
 test("a current user's valid low GPA triggers the exact presentation once without leaking academic data", () => {
   const view = renderHook(useGradePetReaction, { initialProps: valid }); flush();
-  expect(received).toEqual([{ kind: "grade", id: expect.any(String), action: "laugh", message: "少废话你GPA多少" }]);
+  expect(received).toEqual([{ kind: "grade", id: expect.any(String), action: "laugh", message: expect.any(String) }]);
+  expect(petLines.grade).toContain(received[0].message);
   expect(JSON.stringify(received)).not.toContain("student-a");
   expect(JSON.stringify(received)).not.toContain("3.699");
   view.rerender({ ...valid, gpa: 3.2 }); flush();
@@ -63,6 +65,7 @@ test("leaving and re-entering grades creates one fresh presentation", () => {
   view.rerender(valid); flush();
   expect(received).toHaveLength(2);
   expect(received[0].id).not.toBe(received[1].id);
+  expect(received[0].message).not.toBe(received[1].message);
 });
 
 test("account changes cancel pending feedback and wait for verified account-owned results", () => {

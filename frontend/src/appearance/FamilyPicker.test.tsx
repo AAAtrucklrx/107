@@ -41,7 +41,7 @@ test("pet preferences and recall keep the selected campus visual style", async (
   await user.click(screen.getByRole("button", { name: /^召回奶蛙/ }));
   expect(screen.getByRole("switch", { name: /^互动声效/ })).toHaveAttribute("aria-checked", "true");
   expect(screen.getByRole("switch", { name: /^减少动画/ })).toHaveAttribute("aria-checked", "true");
-  expect(readPetPreferences()).toEqual({ sound: true, reducedMotion: true, hidden: false, gradeReaction: true });
+  expect(readPetPreferences()).toEqual({ sound: true, reducedMotion: true, hidden: false, gradeReaction: true, skin: "classic" });
   expect(document.documentElement.dataset.style).toBe("ustc");
   expect(localStorage.getItem("xiaowa-family-character")).toBe("frog");
 });

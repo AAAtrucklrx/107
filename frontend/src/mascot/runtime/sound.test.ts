@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import manifest from '../../../public/naiwa/asset-manifest.json';
 let gesture = false, visible = true;
 const nodes: TestNode[] = [], contexts: TestContext[] = [], html: TestAudio[] = [];
 class TestNode {
@@ -167,5 +168,152 @@ describe('pet sound consent and lifecycle', () => {
   it('drops automatic requests when the app is unavailable', async () => {
     sound.setEnabled(true); gesture = true; sound.unlock(); await flush(); gesture = false; visible = false;
     sound.play('audio/hello.mp3', { automatic: true }); await flush(); expect(nodes).toHaveLength(0); expect(html).toHaveLength(0);
+  });
+});
+
+describe('local per-action pools', () => {
+  it('binds every cue to its packaged voice and reaches every manifest entry', async () => {
+    const { soundPools } = await import('./sound.js');
+    const clips = Object.fromEntries(Object.entries(soundPools).map(([cue, paths]) =>
+      [cue, paths.map(path => path.replace('audio/', ''))]));
+    expect(clips).toEqual({
+      blink: ['frog-dupu.mp3'],
+      poke: ['frog-andi.mp3', 'andy-v3.mp3', 'frog-dupu.mp3'],
+      headpress: ['frog-gajiaosai.mp3', 'kakatte.mp3', 'clip-05.mp3'],
+      laugh: ['frog-original-laugh.wav'],
+      celebrate: ['naiwa-complete-laugh.mp3', 'desktop-laugh.wav', 'frog-gagadilashui.mp3', 'clip-02.mp3', 'clip-03.mp3'],
+      look: ['frog-hello.mp3', 'kakatte.mp3'], wake: ['frog-hello.mp3', 'kakatte.mp3'],
+      hop: ['clip-04.mp3'], sway: ['clip-13.mp3', 'frog-gagadilashui.mp3'],
+      drag: ['naiwa-send-crawl.mp3'], dock: ['naiwa-send-crawl.mp3'],
+      undock: ['frog-dupu.mp3'], land: ['frog-dupu.mp3'], recall: ['frog-dupu.mp3'], skin: ['frog-dupu.mp3'],
+      eat: ['frog-gagadilashui.mp3'], confused: ['frog-gajiaosai.mp3'], think: ['clip-05.mp3'], sleep: ['clip-03.mp3'],
+      egg: ['frog-andi.mp3', 'andy-v3.mp3'], mouse: ['mouse.ogg'],
+    });
+    expect([...new Set(Object.values(soundPools).flat())].sort()).toEqual(manifest.audio.map(record => record.output).sort());
+  });
+
+  it('excludes the last clip from every pool with alternatives', async () => {
+    const { soundPools } = await import('./sound.js');
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    gesture = true;
+    sound.play(soundPools.hop);
+    expect(html).toHaveLength(0);
+    sound.setEnabled(true);
+    for (const pool of Object.values(soundPools).filter(paths => paths.length > 1)) {
+      let previous = '';
+      for (let i = 0; i < 4; i++) {
+        sound.play(pool);
+        const clip = html.at(-1)!;
+        expect(pool.some(source => clip.src.endsWith(source))).toBe(true);
+        expect(clip.src).not.toBe(previous);
+        previous = clip.src;
+        clip.onended?.();
+      }
+    }
+  });
+
+  it('shares a 1.2 second cooldown between drag and dock without interrupting the playing cue', async () => {
+    const { soundPools } = await import('./sound.js');
+    const clock = vi.spyOn(performance, 'now').mockReturnValue(0);
+    gesture = true; sound.setEnabled(true);
+    sound.play(soundPools.drag);
+    clock.mockReturnValue(400); sound.play(soundPools.dock);
+    clock.mockReturnValue(1199); sound.play(soundPools.drag);
+    expect(html).toHaveLength(1);
+    expect(html[0].pause).not.toHaveBeenCalled();
+    clock.mockReturnValue(1200); sound.play(soundPools.dock);
+    expect(html).toHaveLength(2);
+    expect(html[0].pause).toHaveBeenCalledOnce();
+    sound.play(soundPools.land);
+    expect(html[2]?.src).toContain('/frog-dupu.mp3');
+    expect(html[1].pause).toHaveBeenCalledOnce();
+  });
+
+  it.each(['think', 'sleep', 'confused'] as const)('only plays the quiet %s voice on a manual request', async cue => {
+    const { soundPools } = await import('./sound.js');
+    gesture = true; sound.setEnabled(true); await sound.unlock();
+    sound.play(soundPools[cue], { automatic: true }); await flush();
+    expect(nodes).toHaveLength(0); expect(html).toHaveLength(0);
+    sound.play(soundPools[cue]);
+    expect(html).toHaveLength(1);
+    expect(html[0].volume).toBe(.3);
+  });
+
+  it('keeps a voiced egg on the single channel until a trailing poke can play again', async () => {
+    const { soundPools } = await import('./sound.js');
+    gesture = true; sound.setEnabled(true);
+    sound.play(soundPools.poke); sound.play(soundPools.egg);
+    expect(html[0].pause).toHaveBeenCalledOnce();
+    sound.play(soundPools.poke); sound.play(soundPools.headpress);
+    expect(html).toHaveLength(2);
+    expect(html[1].pause).not.toHaveBeenCalled();
+    html[1].onended?.(); sound.play(soundPools.poke);
+    expect(html).toHaveLength(3);
+  });
+
+  it('lets a quick completion replace the pending question greeting', async () => {
+    const { soundPools } = await import('./sound.js');
+    gesture = true; sound.setEnabled(true); await sound.unlock(); gesture = false;
+    sound.play(soundPools.look, { automatic: true }); await flush();
+    const greeting = nodes.find(node => node.start.mock.calls.length)!;
+    sound.play(soundPools.celebrate, { automatic: true }); await flush();
+    expect(greeting.stop).toHaveBeenCalledOnce();
+    const src = vi.mocked(fetch).mock.lastCall![0] as string;
+    expect(soundPools.celebrate.some(path => src.endsWith(path))).toBe(true);
+  });
+
+  it('lets a classroom mouse enter over a leftover short voice, then guards it from completion', async () => {
+    const { soundPools } = await import('./sound.js');
+    gesture = true; sound.setEnabled(true); sound.play(soundPools.poke); await flush(); gesture = false;
+    sound.play(soundPools.mouse, { automatic: true, replaceAutomatic: true }); await flush();
+    expect(html[0].pause).toHaveBeenCalledOnce();
+    expect(fetch).toHaveBeenLastCalledWith(expect.stringContaining('mouse.ogg'), expect.anything());
+    const mouse = nodes.find(node => node.start.mock.calls.length)!;
+    sound.play(soundPools.celebrate, { automatic: true }); await flush();
+    expect(mouse.stop).not.toHaveBeenCalled();
+  });
+
+  it.each([false, true])('protects the original laugh from completion and cameos (automatic=%s)', async automatic => {
+    const { soundPools } = await import('./sound.js');
+    gesture = true; sound.setEnabled(true); await sound.unlock();
+    await sound.play(soundPools.laugh, { automatic }); gesture = false;
+    const count = vi.mocked(fetch).mock.calls.length;
+    sound.play(soundPools.celebrate, { automatic: true });
+    sound.play(soundPools.mouse, { automatic: true, replaceAutomatic: true }); await flush();
+    expect(fetch).toHaveBeenCalledTimes(count);
+    if (automatic) expect(nodes.find(node => node.start.mock.calls.length)?.stop).not.toHaveBeenCalled();
+    else expect(html[0].pause).not.toHaveBeenCalled();
+  });
+
+  it.each(['interrupt', 'timeout'])('settles a buffering laugh on %s and discards its late decode', async reason => {
+    const { soundPools } = await import('./sound.js');
+    vi.useFakeTimers();
+    try {
+      gesture = true; sound.setEnabled(true); await sound.unlock(); gesture = false;
+      let finishDecode!: (value: unknown) => void;
+      contexts[0].decodeAudioData.mockImplementationOnce(() => new Promise(resolve => { finishDecode = resolve; }));
+      const started = sound.play(soundPools.laugh, { automatic: true }); await flush();
+      if (reason === 'interrupt') sound.interrupt();
+      else await vi.advanceTimersByTimeAsync(5000);
+      await started;
+      sound.play(soundPools.skin); await flush();
+      finishDecode({ duration: 14 }); await flush();
+      expect(nodes.filter(node => node.start.mock.calls.length)).toHaveLength(1);
+      expect(fetch).toHaveBeenLastCalledWith(expect.stringContaining('frog-dupu.mp3'), expect.anything());
+      expect(contexts[0].resume).toHaveBeenCalledOnce();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('plays an inertial landing after transient activation expires, then preempts it for a new gesture', async () => {
+    const { soundPools } = await import('./sound.js');
+    gesture = true; sound.setEnabled(true); await sound.unlock(); gesture = false;
+    sound.play(soundPools.land); await flush();
+    const landing = nodes.find(node => node.start.mock.calls.length)!;
+    expect(landing).toBeDefined();
+    gesture = true; sound.play(soundPools.undock);
+    expect(landing.stop).toHaveBeenCalledOnce();
+    expect(html[0]?.src).toContain('/frog-dupu.mp3');
   });
 });

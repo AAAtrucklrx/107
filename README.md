@@ -11,6 +11,8 @@
 
 ## 当前状态
 
+- 浏览器和 Android 共用应用内奶蛙。拖到左右边缘可贴边，点一下弹出；互动菜单可换常驻造型。互动声效默认关闭。手动开启后，戳肚子、按头回弹、拖放、换装及召回会播放随包原声，后台思考、自动打盹与时段提示保持静音。[素材与许可说明](frontend/public/naiwa/THIRD-PARTY-NOTICES.md)
+
 - 2026-11-18 官网已上线 [中科奶蛙.com](https://xn--fiqy8y78zk5k.com/)，提供1.3.15下载、App界面图集、7类95篇知识库介绍及完整隐私说明。用户随后撤回个人数据截图的公开展示，22个视图已改为独立虚构数据，并于13:16:33 CST以`website-20261118T051602Z`上线；旧`/assets/phone/`整体返回410，同类横滑结构保留，手机首屏下载栏已移至群像下方。静态文件由nginx提供，原App API代理保持不变且未重启；[本次更新、验收与回滚限制](website/docs/deployment-2026-11-18/demo-update.md)、[首次官网发布记录](website/docs/deployment-2026-11-18/README.md)、[现行素材策略](website/docs/assets.md)。
 - 2026-11-29 官网静态发布 `website-20261129T143346Z` 提供 1.3.17 与 [Android 更新清单](https://xn--fiqy8y78zk5k.com/downloads/latest.json)。发布回执和公网校验保存在 `website/dist/releases/website-20261129T143346Z/`。
 - 最新同签名 APK 为 **1.3.17 / versionCode 26**。Android 在启动后查询[官网版本清单](https://xn--fiqy8y78zk5k.com/downloads/latest.json)，也可在「我的 → 版本与更新」手动检查。该页底部提供 App 备案链接。安装流程见[移动端说明](mobile/README.md)。1.3.16 的学校恢复实测见[学校恢复发布记录](docs/school-recovery-release-2026-11-29/README.md)。

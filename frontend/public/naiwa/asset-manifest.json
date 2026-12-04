@@ -1,10 +1,10 @@
 {
-  "version": 1,
-  "format": "original-png",
-  "verification": "Every copied file matches its original bytes and SHA-256; no image/audio re-encoding, frame removal, or resolution change.",
+  "version": 2,
+  "format": "Original PNG, static WebP, MP3, WAV and Ogg Vorbis",
+  "verification": "The 449 classic PNG frames, metadata and five existing audio files remain byte-identical. Converted assets have separate source and output digests.",
   "frameCount": 449,
   "frameBytes": 25013314,
-  "audioBytes": 685862,
+  "audioBytes": 949280,
   "metadata": {
     "source": "frog/metadata.json",
     "output": "frog/metadata.json",
@@ -4512,7 +4512,12 @@
       "sourceSha256": "e808f6f932abfb81e7104eb1c586fe6c828bda5db4ef62e52e0638a64a01fdfa",
       "outputSha256": "e808f6f932abfb81e7104eb1c586fe6c828bda5db4ef62e52e0638a64a01fdfa",
       "bytes": 622482,
-      "byteIdentical": true
+      "byteIdentical": true,
+      "repository": "yugh6/Naiwa",
+      "revision": "553afb87508d3b05cda3af935616ed00e94dd3e4",
+      "upstreamFile": "原版笑声.wav",
+      "credit": "握石竹 (yugh6)",
+      "license": "PolyForm Noncommercial 1.0.0 (see NAIWA-LICENCE.txt)"
     },
     {
       "source": "audio/egg-andi.mp3",
@@ -4520,7 +4525,12 @@
       "sourceSha256": "99a144f7d0fdc5a747c4dc326272c6185b7bd095ed1688aba3cccb7900434858",
       "outputSha256": "99a144f7d0fdc5a747c4dc326272c6185b7bd095ed1688aba3cccb7900434858",
       "bytes": 13112,
-      "byteIdentical": true
+      "byteIdentical": true,
+      "repository": "lin-alg/NaiLoong",
+      "revision": "3365e2775bd75ef4c2eb31296ef39097dbab01de",
+      "upstreamFile": "assets/audio/andi.mp3",
+      "credit": "奶-hub / linalg",
+      "license": "Existing community voice; no separate audio redistribution license identified. See THIRD-PARTY-NOTICES.md."
     },
     {
       "source": "audio/frog-hello.mp3",
@@ -4528,7 +4538,12 @@
       "sourceSha256": "45a94b77be6302d0f271461028f3ba48158e7662db585349aa21767a11525c6a",
       "outputSha256": "45a94b77be6302d0f271461028f3ba48158e7662db585349aa21767a11525c6a",
       "bytes": 27600,
-      "byteIdentical": true
+      "byteIdentical": true,
+      "repository": "lin-alg/NaiLoong",
+      "revision": "3365e2775bd75ef4c2eb31296ef39097dbab01de",
+      "upstreamFile": "assets/audio/hola_ganbadie.mp3",
+      "credit": "奶-hub / linalg",
+      "license": "Existing community voice; no separate audio redistribution license identified. See THIRD-PARTY-NOTICES.md."
     },
     {
       "source": "audio/frog-gajiaosai.mp3",
@@ -4536,7 +4551,12 @@
       "sourceSha256": "e227e71610d8525f4c0706cb08ef50a18b1d3757374e47a17ed33cd1836e1162",
       "outputSha256": "e227e71610d8525f4c0706cb08ef50a18b1d3757374e47a17ed33cd1836e1162",
       "bytes": 10265,
-      "byteIdentical": true
+      "byteIdentical": true,
+      "repository": "lin-alg/NaiLoong",
+      "revision": "3365e2775bd75ef4c2eb31296ef39097dbab01de",
+      "upstreamFile": "assets/audio/gajiaosai.mp3",
+      "credit": "奶-hub / linalg",
+      "license": "Existing community voice; no separate audio redistribution license identified. See THIRD-PARTY-NOTICES.md."
     },
     {
       "source": "audio/frog-gagadilashui.mp3",
@@ -4544,7 +4564,503 @@
       "sourceSha256": "e4266f466e352659e3bb705383a0a73cd1740ac679849a037be5219457103d9e",
       "outputSha256": "e4266f466e352659e3bb705383a0a73cd1740ac679849a037be5219457103d9e",
       "bytes": 12403,
+      "byteIdentical": true,
+      "repository": "lin-alg/NaiLoong",
+      "revision": "3365e2775bd75ef4c2eb31296ef39097dbab01de",
+      "upstreamFile": "assets/audio/gagadilashui.mp3",
+      "credit": "奶-hub / linalg",
+      "license": "Existing community voice; no separate audio redistribution license identified. See THIRD-PARTY-NOTICES.md."
+    },
+    {
+      "sourceSha256": "43cde183b4bd419965aca6a09b5de9dd2dab2be40625bd7baac5f82bfe386a27",
+      "byteIdentical": false,
+      "conversion": "Ogg Vorbis, mono, 22050 Hz, q3, gain 0.55",
+      "output": "audio/mouse.ogg",
+      "bytes": 4397,
+      "outputSha256": "8be92c2a74266ee0954a3dce3bd1c70f7bae798e84e765b188fac8ad3d52fcdb",
+      "source": "addons/kenney_interface_sounds/scratch_002.wav",
+      "repository": "Calinou/kenney-interface-sounds",
+      "revision": "4596a49eaf5a533948d49a47467f606bcdea70ff",
+      "license": "CC0-1.0",
+      "licenseRecord": "addons/kenney_interface_sounds/LICENSE.txt",
+      "credit": "Kenney"
+    },
+    {
+      "repository": "sdjasj/naiwa-arcade",
+      "revision": "07399da4f9360ce6cf816c3c69dad3fdb4261ad1",
+      "source": "assets/voices/andy-v3.mp3",
+      "credit": "sdjasj",
+      "license": "Third-party video excerpt; upstream documents no open redistribution license for the recording.",
+      "licenseRecord": "docs/voice-sources.md",
+      "sourceSha256": "1eeae1e06df4a73d441baccbaf06d4820705e555d3aac6a6e27039c63b5372b1",
+      "output": "audio/andy-v3.mp3",
+      "outputSha256": "1eeae1e06df4a73d441baccbaf06d4820705e555d3aac6a6e27039c63b5372b1",
+      "bytes": 13836,
       "byteIdentical": true
+    },
+    {
+      "repository": "gezi-wen/dsh-naiwa-laugh",
+      "revision": "0f46a254495537d0cce21f7a730c57c6a02b727a",
+      "source": "assets/clip-02.mp3",
+      "credit": "gezi-wen (Bilibili BV1JT496HEYN)",
+      "license": "Repository MIT. The Bilibili source recording has no documented separate redistribution grant.",
+      "licenseRecord": "README.md",
+      "conversion": "Excerpt 0.000–1.620 s, fades 12/45 ms, mono 44100 Hz MP3 96 kbps",
+      "sourceSha256": "f6d433d44a7c67d2c6b2c7c07e3c1bb9f75bb1928246bf7222ab4c8d21574eeb",
+      "output": "audio/clip-02.mp3",
+      "outputSha256": "6215f6f30adab45330aa8c88d3c3618e0c9c2ac7d76e978cfb27953a92d84e68",
+      "bytes": 20420,
+      "byteIdentical": false
+    },
+    {
+      "repository": "gezi-wen/dsh-naiwa-laugh",
+      "revision": "0f46a254495537d0cce21f7a730c57c6a02b727a",
+      "source": "assets/clip-03.mp3",
+      "credit": "gezi-wen (Bilibili BV1JT496HEYN)",
+      "license": "Repository MIT. The Bilibili source recording has no documented separate redistribution grant.",
+      "licenseRecord": "README.md",
+      "conversion": "Excerpt 2.460–3.840 s, fades 12/45 ms, mono 44100 Hz MP3 96 kbps",
+      "sourceSha256": "019600a0943fd8aa80c2b1e11141674174338bb492b1922edc760fc0416505fc",
+      "output": "audio/clip-03.mp3",
+      "outputSha256": "baf83cd91573d42d2e281eb3cf2d772fcd3346bbb13cb8cd6e77d119b97657cb",
+      "bytes": 17285,
+      "byteIdentical": false
+    },
+    {
+      "repository": "gezi-wen/dsh-naiwa-laugh",
+      "revision": "0f46a254495537d0cce21f7a730c57c6a02b727a",
+      "source": "assets/clip-04.mp3",
+      "credit": "gezi-wen (Bilibili BV1JT496HEYN)",
+      "license": "Repository MIT. The Bilibili source recording has no documented separate redistribution grant.",
+      "licenseRecord": "README.md",
+      "conversion": "Excerpt 0.000–0.900 s, fades 12/45 ms, mono 44100 Hz MP3 96 kbps",
+      "sourceSha256": "1c8dad9e1e0f7ea48ddea3a96aebcb312c57e84a425fef90872225f27f7ab8b0",
+      "output": "audio/clip-04.mp3",
+      "outputSha256": "ee8e3496660b591020559420509b8b20e94b5e8a4f40b7b17276339db4a4e820",
+      "bytes": 11643,
+      "byteIdentical": false
+    },
+    {
+      "repository": "gezi-wen/dsh-naiwa-laugh",
+      "revision": "0f46a254495537d0cce21f7a730c57c6a02b727a",
+      "source": "assets/clip-05.mp3",
+      "credit": "gezi-wen (Bilibili BV1JT496HEYN)",
+      "license": "Repository MIT. The Bilibili source recording has no documented separate redistribution grant.",
+      "licenseRecord": "README.md",
+      "conversion": "Excerpt 0.420–1.270 s, fades 12/45 ms, mono 44100 Hz MP3 96 kbps",
+      "sourceSha256": "97493d6b679e73783b16d4f1d7af3c34eda8583df0e89483899fcfb38b9883cd",
+      "output": "audio/clip-05.mp3",
+      "outputSha256": "1c22199ff04da66830dd4812279f14e5c372c373c6fc4689ed2f392e7b5f790a",
+      "bytes": 11016,
+      "byteIdentical": false
+    },
+    {
+      "repository": "gezi-wen/dsh-naiwa-laugh",
+      "revision": "0f46a254495537d0cce21f7a730c57c6a02b727a",
+      "source": "assets/clip-13.mp3",
+      "credit": "gezi-wen (Bilibili BV1JT496HEYN)",
+      "license": "Repository MIT. The Bilibili source recording has no documented separate redistribution grant.",
+      "licenseRecord": "README.md",
+      "conversion": "Excerpt 1.920–3.240 s, fades 12/45 ms, mono 44100 Hz MP3 96 kbps",
+      "sourceSha256": "f6cc4f328a4a5da0c5c66bc22bee739d261ebe244321af5284edd8980c7ad7c8",
+      "output": "audio/clip-13.mp3",
+      "outputSha256": "2c284388c69651f60d37df9fe9cef7d18a6960cfe88ae31737dad933d634f556",
+      "bytes": 16658,
+      "byteIdentical": false
+    },
+    {
+      "repository": "Nailong-Studio/NaiWa-Wallpaper",
+      "revision": "ebfa08985edda8dd6b54ebdc2119d99ea868354d",
+      "source": "audio/奶蛙-桌宠笑声.wav",
+      "credit": "liaosongjie / Codex Voice Input contributors",
+      "license": "MIT",
+      "licenseRecord": "audio/奶蛙-桌宠笑声.wav.txt",
+      "sourceSha256": "02b5bb454c09fdfc9c1123646fbe80fd12db2fd878dcb5b66180cb71e317bb63",
+      "output": "audio/desktop-laugh.wav",
+      "outputSha256": "02b5bb454c09fdfc9c1123646fbe80fd12db2fd878dcb5b66180cb71e317bb63",
+      "bytes": 79504,
+      "byteIdentical": true,
+      "licenseRecordSha256": "d5f268569935712102b8e092927713b394b826f602295498629c3bd83d8155a6"
+    },
+    {
+      "repository": "lin-alg/NaiLoong",
+      "revision": "3365e2775bd75ef4c2eb31296ef39097dbab01de",
+      "source": "assets/audio/dupu.mp3",
+      "credit": "奶-hub / linalg",
+      "license": "Community voice. Upstream MIT covers code; no separate audio redistribution license identified.",
+      "licenseRecord": "README.md",
+      "sourceSha256": "38d353ef56b7ad8b9b38c1ade0ffb51d298fd34b622c77fe8c14eaaa7eef4dab",
+      "output": "audio/frog-dupu.mp3",
+      "outputSha256": "38d353ef56b7ad8b9b38c1ade0ffb51d298fd34b622c77fe8c14eaaa7eef4dab",
+      "bytes": 10596,
+      "byteIdentical": true
+    },
+    {
+      "repository": "sdjasj/naiwa-arcade",
+      "revision": "07399da4f9360ce6cf816c3c69dad3fdb4261ad1",
+      "source": "assets/voices/kakatte.mp3",
+      "credit": "sdjasj",
+      "license": "Third-party video excerpt; upstream documents no open redistribution license for the recording.",
+      "licenseRecord": "docs/voice-sources.md",
+      "sourceSha256": "8b40fbec72ed76a381f4818baa69f6c73e1c079fff3c1a51ea3c7dc9971abdd1",
+      "output": "audio/kakatte.mp3",
+      "outputSha256": "8b40fbec72ed76a381f4818baa69f6c73e1c079fff3c1a51ea3c7dc9971abdd1",
+      "bytes": 15575,
+      "byteIdentical": true
+    },
+    {
+      "repository": "DevourerM/dsh-naiwa-theme",
+      "revision": "e25421d9247aceecdc97852091991708a5897df0",
+      "source": "assets/naiwa-complete-laugh.mp3",
+      "credit": "DevourerM",
+      "license": "Internet video excerpt. MIT covers the plugin code only; no separate media redistribution grant identified.",
+      "licenseRecord": "ASSETS_NOTICE.md",
+      "sourceSha256": "35a4136aaf70959a4d358c62a54d5e38bd57461e071ae323d7a28ee78d2ffb99",
+      "output": "audio/naiwa-complete-laugh.mp3",
+      "outputSha256": "35a4136aaf70959a4d358c62a54d5e38bd57461e071ae323d7a28ee78d2ffb99",
+      "bytes": 44096,
+      "byteIdentical": true
+    },
+    {
+      "repository": "DevourerM/dsh-naiwa-theme",
+      "revision": "e25421d9247aceecdc97852091991708a5897df0",
+      "source": "assets/naiwa-send-crawl.mp3",
+      "credit": "DevourerM",
+      "license": "Internet video excerpt. MIT covers the plugin code only; no separate media redistribution grant identified.",
+      "licenseRecord": "ASSETS_NOTICE.md",
+      "sourceSha256": "2286de812e735ffc2e5f9a712ad534ad5d8aaba6d95df4095de762b9560ec586",
+      "output": "audio/naiwa-send-crawl.mp3",
+      "outputSha256": "2286de812e735ffc2e5f9a712ad534ad5d8aaba6d95df4095de762b9560ec586",
+      "bytes": 18392,
+      "byteIdentical": true
+    }
+  ],
+  "images": [
+    {
+      "sourceSha256": "39180627f3298805ae607be0e8f34f6e3905cbd7af4ac90bfb6a71b75cfb70c4",
+      "width": 98,
+      "height": 198,
+      "crop": [
+        0,
+        0,
+        98,
+        198
+      ],
+      "conversion": "Trim transparent margins, fit within 256 × 320, WebP quality 84 (static).",
+      "output": "states/think.webp",
+      "bytes": 5884,
+      "outputSha256": "32283c1fed3095f05246c358bd31d7ab34bee01e11f36f72abdd30a59d7a1f66",
+      "repository": "Nailong-Studio/NaiWa-Wallpaper",
+      "revision": "ebfa08985edda8dd6b54ebdc2119d99ea868354d",
+      "source": "pet/奶蛙-桌宠-张望-04.png",
+      "licenseRecord": "pet/奶蛙-桌宠-张望-04.png.txt",
+      "license": "MIT",
+      "credit": "linalg",
+      "byteIdentical": false,
+      "licenseRecordSha256": "ed741585fd2ca070de82b6c279b08dc0cac45277d2321f971db30a2ed8314d9d"
+    },
+    {
+      "sourceSha256": "d8fb8fa52f199df339df5d797fc86070e880fb54eaf89c41e200c2b3d39f746d",
+      "width": 123,
+      "height": 198,
+      "crop": [
+        0,
+        0,
+        123,
+        198
+      ],
+      "conversion": "Trim transparent margins, fit within 256 × 320, WebP quality 84 (static).",
+      "output": "states/confused.webp",
+      "bytes": 6408,
+      "outputSha256": "d340ad98d61fe8b4c68cae2052faf77be8a4a1e4f716291de73f756ce1017e3b",
+      "repository": "Nailong-Studio/NaiWa-Wallpaper",
+      "revision": "ebfa08985edda8dd6b54ebdc2119d99ea868354d",
+      "source": "pet/奶蛙-桌宠-思考-03.png",
+      "licenseRecord": "pet/奶蛙-桌宠-思考-03.png.txt",
+      "license": "MIT",
+      "credit": "linalg",
+      "byteIdentical": false,
+      "licenseRecordSha256": "a3ffca67460180e9c79a9a790791f913cc2b8fe0cee9d13dddb883a783e9b4c5"
+    },
+    {
+      "sourceSha256": "493cb494293a87bb670155e089e66316d6e18c8c1b37e91f87bf487aa2b23807",
+      "width": 256,
+      "height": 288,
+      "crop": [
+        200,
+        118,
+        1108,
+        1138
+      ],
+      "conversion": "Trim transparent margins, fit within 256 × 320, WebP quality 84 (static).",
+      "output": "states/celebrate.webp",
+      "bytes": 12706,
+      "outputSha256": "6a873d5f5689a3498bc2b15d9adc51201a3dc9f755f00e0d3954d49d6009281b",
+      "repository": "Nailong-Studio/NaiWa-Wallpaper",
+      "revision": "ebfa08985edda8dd6b54ebdc2119d99ea868354d",
+      "source": "emotes/奶蛙-胜利欢呼.png",
+      "licenseRecord": "emotes/奶蛙-胜利欢呼.png.txt",
+      "license": "MIT",
+      "credit": "Ti",
+      "byteIdentical": false,
+      "licenseRecordSha256": "fa8fdcc44b3a8331a6bf6f3bc291c702a96d83b246fd52fd7bb27121b9ed3e22"
+    },
+    {
+      "sourceSha256": "9b101af11c8c0ce0239fcbee290b2ad37cf583f39537510c24f35aaa2856cc20",
+      "width": 239,
+      "height": 320,
+      "crop": [
+        194,
+        69,
+        873,
+        980
+      ],
+      "conversion": "Trim transparent margins, fit within 256 × 320, WebP quality 84 (static).",
+      "output": "states/eat.webp",
+      "bytes": 15042,
+      "outputSha256": "1eae074b98adbdb37d3d58366581a32bfce8e850e27de9b339599ba20b5b5a29",
+      "repository": "Nailong-Studio/NaiWa-Wallpaper",
+      "revision": "ebfa08985edda8dd6b54ebdc2119d99ea868354d",
+      "source": "poses/奶蛙-姿势-捧炸鸡.webp",
+      "licenseRecord": "poses/奶蛙-姿势-捧炸鸡.webp.txt",
+      "license": "MIT",
+      "credit": "66970010-boop",
+      "byteIdentical": false,
+      "licenseRecordSha256": "eb347061d4f104e927f1bf582cf50d94f8426abc69f7947f45752068adeb22ad"
+    },
+    {
+      "sourceSha256": "b94985d10b6ac9887c7355760e61137f00d3882365da3eee7e5ee3cf6ab1628b",
+      "width": 256,
+      "height": 285,
+      "crop": [
+        260,
+        297,
+        985,
+        1104
+      ],
+      "conversion": "Trim transparent margins, fit within 256 × 320, WebP quality 84 (static).",
+      "output": "states/sleep.webp",
+      "bytes": 10656,
+      "outputSha256": "0b5ddb9750e7acdca409f2693f799f15fb032efdfc577de48d51dbad6cb9fa33",
+      "repository": "Nailong-Studio/NaiWa-Wallpaper",
+      "revision": "ebfa08985edda8dd6b54ebdc2119d99ea868354d",
+      "source": "art/奶蛙-打盹.png",
+      "licenseRecord": "art/奶蛙-打盹.png.txt",
+      "license": "MIT",
+      "credit": "Ti",
+      "byteIdentical": false,
+      "licenseRecordSha256": "a890801fec70c7230e103639f7cbbdaa7d21f7858a8ffb36936767257e082df2"
+    },
+    {
+      "sourceSha256": "1573565f6761a01334785eeb7615cdb22abcbeb10528160bebd09a175ce76dc9",
+      "width": 254,
+      "height": 320,
+      "crop": [
+        171,
+        328,
+        852,
+        1187
+      ],
+      "conversion": "Trim transparent margins, fit within 256 × 320, WebP quality 84 (static).",
+      "output": "skins/scholar.webp",
+      "bytes": 17816,
+      "outputSha256": "123575045dca3bae34dc87f1526e96fd9a2ce59d1c52f7094d438f6430cf0742",
+      "repository": "Nailong-Studio/NaiWa-Wallpaper",
+      "revision": "ebfa08985edda8dd6b54ebdc2119d99ea868354d",
+      "source": "poses/奶蛙-姿势-学生.webp",
+      "licenseRecord": "poses/奶蛙-姿势-学生.webp.txt",
+      "license": "MIT",
+      "credit": "66970010-boop",
+      "byteIdentical": false,
+      "licenseRecordSha256": "18c838e4c7e98d4d86d6e1d462816334ef14aaf05386d793cd5acac9c996f50f"
+    },
+    {
+      "sourceSha256": "1817b5ce11b9acc90c49a0eb823f356cb5c651e9376d0c201be76e4a1d0312e5",
+      "width": 256,
+      "height": 159,
+      "crop": [
+        0,
+        73,
+        1536,
+        1024
+      ],
+      "conversion": "Compose keyboard tap with five neutral face layers in upstream src/index.html order, trim transparent margins, fit within 256 × 320, static WebP quality 84.",
+      "output": "skins/coder.webp",
+      "bytes": 5916,
+      "outputSha256": "3aa323d4fcea3d20abf1f431e93d45a84ca3b078ffabeb64b622782e8c71208b",
+      "repository": "woainiunai/milk-frog-desktoppet",
+      "revision": "ce0b21224d4f1b7908ff2acd5be6c0ccca11292e",
+      "source": "assets/frames_no_face/keyboard_tap_right_no_face.png",
+      "licenseRecord": "LICENSE",
+      "license": "MIT",
+      "credit": "Yellow Jelly BongoCat Contributors",
+      "byteIdentical": false,
+      "layers": [
+        {
+          "source": "assets/frames_no_face/keyboard_tap_right_no_face.png",
+          "sourceSha256": "1817b5ce11b9acc90c49a0eb823f356cb5c651e9376d0c201be76e4a1d0312e5"
+        },
+        {
+          "source": "assets/eye_left_iris.png",
+          "sourceSha256": "fa20bd9601f5802e0b1c9c6e5c0f90d7ffdba3b7077ff9d7ad839d665a7ef7cf"
+        },
+        {
+          "source": "assets/eye_right_iris.png",
+          "sourceSha256": "cde86722bb6a78f22a2450776437b169fa52f840819ee49fdf0ddcaf9468cd2d"
+        },
+        {
+          "source": "assets/pupil_left.png",
+          "sourceSha256": "7f88aa38ca00241de20e34294ee480905e77213f337cecfd018fe89e02c35288"
+        },
+        {
+          "source": "assets/pupil_right.png",
+          "sourceSha256": "11414ec0deff2b27a0d3f12053fad1cd47e4625db40a3e85b3acb83bd0d83b6e"
+        },
+        {
+          "source": "assets/mouth.png",
+          "sourceSha256": "8fd9eab63387cb8ddbbcbaba43859d7d696e692703219f4a744cf7d5ec4b0e12"
+        }
+      ]
+    },
+    {
+      "sourceSha256": "3bd4826e8856547d793bd659b1f53ddcc0b2d2728b155465366281f2819a172a",
+      "width": 256,
+      "height": 310,
+      "crop": [
+        188,
+        120,
+        886,
+        964
+      ],
+      "conversion": "Trim transparent margins, fit within 256 × 320, WebP quality 84 (static).",
+      "output": "skins/slacker.webp",
+      "bytes": 14304,
+      "outputSha256": "780571d531d09ba87efd497ae6c413e5851fa097029894ca42b4c2617ee2ef6b",
+      "repository": "Nailong-Studio/NaiWa-Wallpaper",
+      "revision": "ebfa08985edda8dd6b54ebdc2119d99ea868354d",
+      "source": "poses/奶蛙-姿势-双份薯条.webp",
+      "licenseRecord": "poses/奶蛙-姿势-双份薯条.webp.txt",
+      "license": "MIT",
+      "credit": "66970010-boop",
+      "byteIdentical": false,
+      "licenseRecordSha256": "365cbddbbc00181fa58c8350e03557d8930bb2ddac70bd13a1c4ee36a9755615"
+    },
+    {
+      "sourceSha256": "301655d563d37185b2c46a2c24721786b19e71ae1620aefa6fde7c261dfcd4ca",
+      "width": 239,
+      "height": 320,
+      "crop": [
+        0,
+        0,
+        896,
+        1200
+      ],
+      "conversion": "Trim transparent margins, fit within 256 × 320, WebP quality 84 (static).",
+      "output": "skins/masterpiece.webp",
+      "bytes": 8370,
+      "outputSha256": "3244b1282cf6fb2da2826defbff56e6277884af65df147ef7855361e1ad742a9",
+      "repository": "Nailong-Studio/NaiWa-Wallpaper",
+      "revision": "ebfa08985edda8dd6b54ebdc2119d99ea868354d",
+      "source": "classic/奶蛙-戴珍珠耳环的少女.jpg",
+      "licenseRecord": "classic/奶蛙-戴珍珠耳环的少女.jpg.txt",
+      "license": "MIT",
+      "credit": "nit5607",
+      "byteIdentical": false,
+      "licenseRecordSha256": "5440ef7165ac481a74df51b4314600ca16edd92625f62de03f73fec682fc7dd2"
+    },
+    {
+      "sourceSha256": "4873ea84ae02e54f1a99de87a6c336625f4fbbc22bb65fce1a37cb94ca82d7f2",
+      "width": 256,
+      "height": 297,
+      "crop": [
+        41,
+        7,
+        470,
+        504
+      ],
+      "conversion": "Trim transparent margins, fit within 256 × 320, WebP quality 84 (static).",
+      "output": "cameos/egg.webp",
+      "bytes": 12984,
+      "outputSha256": "47d4adcb2e0ee0bba32479d46f1c2990e4020490c06d4763c1ebf1764b9366ee",
+      "repository": "Nailong-Studio/NaiWa-Wallpaper",
+      "revision": "ebfa08985edda8dd6b54ebdc2119d99ea868354d",
+      "source": "emotes/奶蛙-立绘-奶蛋.png",
+      "licenseRecord": "emotes/奶蛙-立绘-奶蛋.png.txt",
+      "license": "MIT",
+      "credit": "linalg",
+      "byteIdentical": false,
+      "licenseRecordSha256": "ff4950a9e89523943599a6a9c3515879fdb0ae2c1464e8d01e0a91d41b74ef7e"
+    },
+    {
+      "sourceSha256": "14e2c6ea1742a6476469b88072fa7a74e4dc8f728d0896fbd6449048dc3c4503",
+      "width": 256,
+      "height": 295,
+      "crop": [
+        40,
+        7,
+        471,
+        504
+      ],
+      "conversion": "Trim transparent margins, fit within 256 × 320, WebP quality 84 (static).",
+      "output": "cameos/mouse.webp",
+      "bytes": 17102,
+      "outputSha256": "66515f3ceed25793e238db083ba3825eaa8098210d29a223a3e298b95af03f96",
+      "repository": "musemantic/NaiLoong",
+      "revision": "8d6b2febb30a7ffe9e9ea67bc42760a72dff4f1e",
+      "source": "assets/memes/naiwa_0262.png",
+      "credit": "musemantic/NaiLoong · 奶-hub",
+      "license": "README: bundled images may be used with attribution",
+      "licenseRecord": "README.md",
+      "catalogue": "https://naiwahub.com/memes/github-naiwa-14e2c6ea1742",
+      "byteIdentical": false
+    },
+    {
+      "sourceSha256": "2e73e47325e7596cff8b59a5b690a40a559e4fe5810c2cd545affe5772c116e8",
+      "width": 154,
+      "height": 306,
+      "crop": [
+        67,
+        47,
+        221,
+        353
+      ],
+      "conversion": "Trim transparent margins, fit within 256 × 320, WebP quality 84 (static).",
+      "output": "portrait.webp",
+      "bytes": 9610,
+      "outputSha256": "e040fe8baca7163c67a943e251fa11648508caca3387a860dcd0e0c07b8cc18e",
+      "repository": "yugh6/Naiwa",
+      "revision": "553afb87508d3b05cda3af935616ed00e94dd3e4",
+      "source": "frog/idle.png",
+      "credit": "握石竹 (yugh6)",
+      "license": "PolyForm Noncommercial 1.0.0",
+      "licenseRecord": "NAIWA-LICENCE.txt",
+      "byteIdentical": false
+    }
+  ],
+  "imageBytes": 136798,
+  "originalFrames": {
+    "repository": "yugh6/Naiwa",
+    "revision": "553afb87508d3b05cda3af935616ed00e94dd3e4",
+    "upstreamFile": "素材.nwp",
+    "credit": "握石竹 (yugh6)",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "licenseRecord": "NAIWA-LICENCE.txt"
+  },
+  "notices": [
+    {
+      "output": "ICONS-LICENSE.txt",
+      "bytes": 3208,
+      "outputSha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    {
+      "output": "NAIWA-LICENCE.txt",
+      "bytes": 4563,
+      "outputSha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5"
+    },
+    {
+      "output": "THIRD-PARTY-NOTICES.md",
+      "bytes": 9207,
+      "outputSha256": "34155cf84464c3008c7876ea6fc7aec17d2cc6b44abc5e1e6ef9413007b8b22d"
     }
   ]
 }

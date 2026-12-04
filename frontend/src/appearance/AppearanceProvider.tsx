@@ -1,12 +1,11 @@
 import { createContext, useContext, useLayoutEffect, useState, type ReactNode } from "react";
-import frog from "./assets/naiwa-main.png";
 
-export { default as familyLaughSrc } from "./assets/naiwa-laugh-hub.gif";
+const frog = `${import.meta.env.BASE_URL}naiwa/portrait.webp`;
 
 export type VisualStyle = "frog" | "ustc";
 export type FamilyCharacterId = "frog";
 export const familyCharacters: readonly { id: FamilyCharacterId; name: string; src: string; line: string }[] = [
-  { id: "frog", name: "奶蛙", src: frog, line: "今天也开心一点" },
+  { id: "frog", name: "奶蛙", src: frog, line: "在呢" },
 ];
 const preferenceKey = "xiaowa-visual-style";
 const characterKey = "xiaowa-family-character";

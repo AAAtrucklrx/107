@@ -9,6 +9,7 @@ import { AppScaffold, useViewportForm } from "../ui/AppScaffold";
 import { TabBar, type NavigationItem } from "../ui/TabBar";
 import { FamilyShortcut } from "../appearance/FamilyPicker";
 import { emitPetFeedback } from "../mascot/events";
+import { petLine } from "../mascot/lines";
 import type { PublicConfig, SessionPayload, Theme, Workspace } from "../types";
 
 interface AppShellProps {
@@ -49,7 +50,7 @@ export function AppShell(props: AppShellProps) {
     setDrawerOpen(false);
     if (next !== workspace) {
       const action = next === "academic" ? "look" : (next === "campus" || next === "activities") ? "hop" : next === "profile" ? "sway" : "look";
-      const message = next === "academic" ? "一起看看学业安排。" : next === "activities" ? "看看校园里有什么活动。" : next === "campus" ? "去校园里逛逛。" : next === "profile" ? "我也跟过来啦。" : "想问什么？我在这里。";
+      const message = petLine(next === "chat" ? "idle" : next === "activities" ? "activityPage" : next);
       emitPetFeedback("navigate", `${navigationInstance}-${++navigationSequence.current}`, { action, message });
     }
     onWorkspaceChange(next);

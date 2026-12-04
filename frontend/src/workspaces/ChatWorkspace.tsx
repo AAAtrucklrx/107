@@ -15,8 +15,9 @@ import { useAppearance } from "../appearance/AppearanceProvider";
 import { Sheet } from "../ui/Sheet";
 import { Skeleton } from "../ui/Skeleton";
 import { useVisualViewport } from "../hooks/useVisualViewport";
-import { emitMascot, emitPetFeedback } from "../mascot/events";
-import { questionReaction, stageReaction, toolReaction } from "../mascot/reactions";
+import { petLine } from "../mascot/lines";
+import { emitMascot, emitRequestFeedback } from "../mascot/events";
+import { questionReaction, stageReaction, toolReaction, type PetScene } from "../mascot/reactions";
 import "../styles/chat.css";
 import { ConfirmDialog } from "../components/WorkspacePrimitives";
 import { starterPromptsFor } from "../data/starterPrompts";
@@ -706,19 +707,19 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     });
   }, [authenticated, persistLocal]);
 
-  const handleEvent = useCallback((event: SseEnvelope, assistantId: string, conversationId: string | null, selectedMode: RetrievalMode) => {
+  const handleEvent = useCallback((event: SseEnvelope, assistantId: string, conversationId: string | null, selectedMode: RetrievalMode, seenScenes: Set<PetScene>) => {
     const data = event.data as Record<string, unknown>;
     if (event.type === "stage.changed" || event.type === "run.created") {
       const stage = String(data.stage ?? "queued");
       const note = String(data.message ?? "");
-      const reaction = stageReaction(stage, note);
+      const reaction = stageReaction(stage, note, seenScenes);
       if (reaction) emitMascot("think", reaction);
       updateAssistant(assistantId, (message) => withStage(message, stage, note));
       return;
     }
     if (event.type === "data.table") {
       const table = data as unknown as StructuredBlock;
-      const reaction = toolReaction(String(table.source_tool ?? ""));
+      const reaction = toolReaction(String(table.source_tool ?? ""), seenScenes);
       if (reaction) emitMascot("think", reaction);
       updateAssistant(assistantId, (message) => {
         // 同一张卡服务端可能推两次（act 节点实时推 + run 结束重推），按内容指纹覆盖去重。
@@ -753,8 +754,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     if (event.type === "answer.completed") {
       const terminalReason = String(data.terminal_reason ?? "completed");
       const incomplete = ["EVIDENCE_INSUFFICIENT", "CRAWL_BLOCKED", "GENERATION_TIMEOUT_PARTIAL"].includes(terminalReason);
-      emitMascot(incomplete ? "error" : "success", incomplete ? { message: "诶？这次还没查到完整结果。" } : undefined);
-      emitPetFeedback(incomplete ? "error" : "complete", assistantId);
+      emitRequestFeedback(incomplete ? "error" : "complete", assistantId);
       activeRun.current = null;
       setBusy(false);
       // Final prose has an explicit contract. Claims include rejected evidence
@@ -789,8 +789,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
       return;
     }
     if (event.type === "run.failed") {
-      emitMascot("error", { message: "刚才没接上，再试一次吧。" });
-      emitPetFeedback("error", assistantId);
+      emitRequestFeedback("error", assistantId);
       activeRun.current = null;
       setBusy(false);
       failAnswer(assistantId, String(data.message ?? "回答失败，请重试。"), false, conversationId, selectedMode);
@@ -806,7 +805,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     const current = () => generation === requestGeneration.current && ownerEpoch === authEpoch();
     const controller = new AbortController();
     streamController.current = controller;
-    emitMascot("think", questionReaction(clean));
+    const seenScenes = new Set<PetScene>();
     setError(null);
     setBusy(true);
     setDraft("");
@@ -825,7 +824,7 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
     if (!authenticated && !activeId) setActiveId(localId);
     const userMessage: ChatMessage = { id: randomId("user"), role: "user", content: clean, createdAt: nowIso(), mode: selectedMode, status: "completed" };
     const assistantId = randomId("assistant");
-    emitPetFeedback("question", assistantId, { action: questionReaction(clean).action === "look" ? "look" : "confused", message: questionReaction(clean).message });
+    emitRequestFeedback("question", assistantId, questionReaction(clean));
     const assistantMessage: ChatMessage = { id: assistantId, role: "assistant", content: "", createdAt: nowIso(), mode: selectedMode, stage: "queued", stages: ["queued"], status: "streaming" };
     setMessages((current) => [...current, userMessage, assistantMessage]);
 
@@ -860,10 +859,10 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
             signal: controller.signal,
             afterEventId: lastEventId,
             onEvent: (event) => {
-              if (!current() || controller.signal.aborted) return;
+              if (!current() || controller.signal.aborted || terminal) return;
               lastEventId = Math.max(lastEventId, event.id);
               terminal = ["answer.completed", "run.cancelled", "run.failed"].includes(event.type);
-              handleEvent(event, assistantId, localId, selectedMode);
+              handleEvent(event, assistantId, localId, selectedMode, seenScenes);
             },
           });
         } catch (streamError) {
@@ -887,8 +886,8 @@ export function ChatWorkspace({ config, session, theme, onThemeToggle, seededQue
       // 2026-09-17 修 P3-10：匿名问个人数据时后端返回 401 AUTH_REQUIRED —— 这是**设计好的引导**，
       // 不是故障。原来一律渲染成"本次回答未完成"，看着像坏了，而且没告诉用户怎么登录。
       const loginRequired = reason instanceof ApiClientError && reason.code === "AUTH_REQUIRED";
-      emitMascot(loginRequired ? "idle" : "error", { message: loginRequired ? "连接学校账号后，我就能帮你查啦。" : "刚才没接上，再试一次吧。" });
-      if (!loginRequired) emitPetFeedback("error", assistantId);
+      if (loginRequired) emitMascot("idle", { message: petLine("loginRequired") });
+      else emitRequestFeedback("error", assistantId);
       failAnswer(assistantId, message, loginRequired, localId, selectedMode);
     }
   }, [activeId, authenticated, beforeChatSend, busy, cancelHistoryDetail, failAnswer, handleEvent, messages, session.csrf_token, session.principal.authenticated, updateAssistant]);

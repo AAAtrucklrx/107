@@ -12,6 +12,7 @@ ASSET_ROOTS = (
     'frontend/src/appearance/assets/', 'frontend/src/mascot/assets/',
     'frontend/public/naiwa/', 'frontend/src/appearance/fonts/',
 )
+NATIVE_PORTRAIT = 'mobile/android/app/src/main/res/drawable-nodpi/naiwa_portrait.webp'
 
 
 def sha256(path):
@@ -36,7 +37,7 @@ def restore(archive, manifest_path, root):
             name = member.name
             path = PurePosixPath(name)
             if (path.is_absolute() or '..' in path.parts or str(path) != name
-                    or not name.startswith(ASSET_ROOTS)):
+                    or not (name.startswith(ASSET_ROOTS) or name == NATIVE_PORTRAIT)):
                 raise ValueError(f'unsafe asset path: {name}')
             if not member.isfile():
                 raise ValueError(f'asset must be a regular file: {name}')
@@ -67,7 +68,7 @@ def main():
     parser.add_argument('archive', type=Path)
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--manifest', type=Path,
-                        default=ROOT / 'docs/assets/runtime-assets-20261116.json')
+                        default=ROOT / 'docs/assets/runtime-assets-20261204-r2.json')
     args = parser.parse_args()
     try:
         total, written = restore(args.archive, args.manifest, args.root)

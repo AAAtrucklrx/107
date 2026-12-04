@@ -50,4 +50,4 @@
 - [390px 真实匿名回答](xiaowa-family-pocket/chat-390.jpg)
 - [布局检查记录](xiaowa-family-pocket/layout-checks.json)
 
-三个原图来自奶家图鉴，大笑 GIF 来自奈 hub；保留原图文件、来源和校验信息。详见 [SOURCES.md](../frontend/src/appearance/assets/SOURCES.md)。图片许可与代码许可不同，本记录不作版权授权声明。
+2026-10-26 版采用三张图鉴原图和一张奈 hub 大笑 GIF。2026-12-04 版改用经典授权头像与可追溯的桌宠帧。详见 [SOURCES.md](../frontend/src/appearance/assets/SOURCES.md)。图片许可与代码许可不同，本记录不作版权授权声明。

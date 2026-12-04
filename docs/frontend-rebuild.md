@@ -29,7 +29,7 @@
 
 ## 奶蛙资产
 
-七张 AI 生成素材均为 1024×1024 透明图，提供 PNG 原稿与 WebP。WebP 单张约 53–95KB，合计 443,128 bytes；运行时仅打包 WebP。角色以用户本机参考与同一 idle 母版生成，记录于 [生成说明](../frontend/src/mascot/GENERATION.md) 和 [资产清单](../frontend/src/mascot/assets/manifest.json)。
+七张 AI 生成素材均为 1024×1024 透明图，提供 PNG 原稿与 WebP。WebP 单张约 53–95KB，合计 443,128 bytes；运行时仅打包 WebP。角色以用户本机参考与同一 idle 母版生成，记录于 2026-10-26 版生成记录（已归档）；该版 AI 图已移除，现用素材见[桌宠来源与许可](../frontend/public/naiwa/THIRD-PARTY-NOTICES.md)。
 
 工具不提供 seed 参数，因此没有伪称固定 seed；以相同母版和形象约束保持一致。奶蛙只保存问候日期、好感度，不读取身份、聊天、token 或学校 cookie。首屏引用 idle，其余状态闲时预加载。
 

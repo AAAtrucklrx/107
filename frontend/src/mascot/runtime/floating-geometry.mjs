@@ -26,3 +26,16 @@ export function gestureIntent(dx, dy, isHead) {
   if (isHead && dy > 0 && dy > Math.abs(dx) * 1.15) return dy >= 10 ? 'head' : 'pending';
   return 'drag';
 }
+
+// The hit target and the painted body share this position on every viewport.
+export function dockSideAt(x, width, petWidth) {
+  const left = x;
+  const right = width - x - petWidth;
+  if (Math.min(left, right) > 24) return null;
+  return left <= right ? 'left' : 'right';
+}
+
+export function dockedX(side, width, petWidth) {
+  const visible = petWidth * .43;
+  return side === 'left' ? visible - petWidth : width - visible;
+}

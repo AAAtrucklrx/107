@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { constrain, fittedPetSize, gestureIntent, petBounds, relativePoint, restoredPoint } from './floating-geometry.mjs';
+import { constrain, dockSideAt, dockedX, fittedPetSize, gestureIntent, petBounds, relativePoint, restoredPoint } from './floating-geometry.mjs';
 
 describe('floating pet geometry', () => {
   it('keeps the full pet between the header, composer and horizontal screen edges', () => {
@@ -11,6 +11,17 @@ describe('floating pet geometry', () => {
       expect(safe.x + petWidth).toBeLessThanOrEqual(width);
       expect(safe.y).toBeGreaterThanOrEqual(80);
       expect(safe.y + petHeight).toBeLessThanOrEqual(height - 190);
+    }
+  });
+
+  it('docks within 24 CSS pixels of either edge and exposes 43 percent of each pet size', () => {
+    for (const width of [320, 844]) for (const size of [100, 126, 154]) {
+      expect(dockSideAt(24, width, size)).toBe('left');
+      expect(dockSideAt(25, width, size)).toBeNull();
+      expect(dockSideAt(width - size - 24, width, size)).toBe('right');
+      expect(dockSideAt(width - size - 25, width, size)).toBeNull();
+      expect(dockedX('left', width, size) + size).toBeCloseTo(size * .43);
+      expect(width - dockedX('right', width, size)).toBeCloseTo(size * .43);
     }
   });
 

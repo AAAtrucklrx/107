@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { petLine } from "./lines";
 import { emitPetFeedback } from "./events";
 import { PET_PREFERENCES, readPetPreferences } from "./preferences";
 
@@ -40,7 +41,7 @@ export function useGradePetReaction({ active, studentId, eligible, gpa, gradeCou
     // Cleanup cancels stale identity/visit deliveries and StrictMode's first pass.
     const timer = window.setTimeout(() => {
       visit.current.reacted = true;
-      emitPetFeedback("grade", `grade-visit-${++presentationSequence}`, { action: "laugh", message: "少废话你GPA多少" });
+      emitPetFeedback("grade", `grade-visit-${++presentationSequence}`, { action: "laugh", message: petLine("grade") });
     }, 0);
     return () => window.clearTimeout(timer);
   }, [active, studentId, eligible, gpa, gradeCount, enabled]);

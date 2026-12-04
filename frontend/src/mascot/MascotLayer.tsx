@@ -3,7 +3,8 @@ import { useOptionalSession } from "../session/SessionProvider";
 import { APP_ACTIVITY_EVENT, readAppActive } from "../lib/appActivity";
 import { createFloatingPet, type FloatingPetHandle, type PetContext, type PetFeedback } from "./runtime/floating-pet.js";
 import { MASCOT_EVENT, PET_FEEDBACK_EVENT, type MascotEvent } from "./events";
-import { PET_COMMAND, PET_PREFERENCES, readPetPreferences, resolveReducedMotion, savePetPreferences, type PetPreferences } from "./preferences";
+import { petLine } from "./lines";
+import { PET_COMMAND, PET_PREFERENCES, isPetSkin, readPetPreferences, resolveReducedMotion, savePetPreferences, type PetPreferences } from "./preferences";
 import "./runtime/actor.css";
 import "./runtime/floating-pet.css";
 import "./pet.css";
@@ -11,7 +12,7 @@ export { emitMascot } from "./events";
 
 export function eventContext(event: MascotEvent): PetContext {
   const phase = event.type === "think" ? "working" : event.type === "success" ? "done" : event.type === "error" ? "error" : "idle";
-  return { phase, login: null, message: event.message, action: event.action, question: "" };
+  return { phase, login: null, message: event.message, action: event.action, skin: event.skin, cameo: event.cameo, feedbackPending: event.feedbackPending, question: "" };
 }
 
 /** One instance outside workspace/login branches; it never receives credentials or tool rows. */
@@ -36,6 +37,8 @@ export function MascotLayer() {
     const media = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
     const instance = createFloatingPet(host.current, {
       sound: preferences.sound,
+      skin: preferences.skin,
+      onSkin: skin => savePetPreferences({ skin }),
       reducedMotion: resolveReducedMotion(preferences.reducedMotion, !!media?.matches),
       onSound: sound => savePetPreferences({ sound }),
       onReducedMotion: reducedMotion => savePetPreferences({ reducedMotion }),
@@ -47,15 +50,26 @@ export function MascotLayer() {
     const onEvent = (event: Event) => {
       const detail = (event as CustomEvent<MascotEvent>).detail;
       if (!detail || !["think", "success", "error", "idle", "eat"].includes(detail.type)) return;
-      latestEvent.current = { type: detail.type, message: typeof detail.message === "string" ? detail.message.slice(0, 80) : undefined, action: detail.action === "look" ? "look" : "think" };
+      if (detail.type === "eat" && (override.current || latestEvent.current.type === "think")) return;
+      latestEvent.current = {
+        type: detail.type,
+        message: typeof detail.message === "string" ? detail.message.slice(0, 80) : detail.type === "eat" ? petLine("eat") : undefined,
+        action: detail.type === "eat" ? "eat" : detail.action === "look" ? "look" : "think",
+        skin: isPetSkin(detail.skin) && detail.skin !== "masterpiece" ? detail.skin : undefined,
+        cameo: detail.cameo === "mouse" ? "mouse" : undefined,
+        feedbackPending: detail.feedbackPending === true,
+      };
       if (!override.current) apply();
     };
-    const onPreferences = (event: Event) => {
-      preferences = (event as CustomEvent<PetPreferences>).detail;
+    const applyPreferences = (next: PetPreferences, manualSkin = false) => {
+      const skinChanged = preferences.skin !== next.skin;
+      preferences = next;
       instance.setSound(preferences.sound);
+      if (skinChanged) instance.setSkin(preferences.skin, { manual: manualSkin });
       instance.setReducedMotion(resolveReducedMotion(preferences.reducedMotion, !!media?.matches));
       if (preferences.hidden) instance.hide(); else instance.show();
     };
+    const onPreferences = (event: Event) => applyPreferences((event as CustomEvent<PetPreferences>).detail, true);
     const onCommand = (event: Event) => {
       const command = (event as CustomEvent<string>).detail;
       if (command === "menu") instance.openMenu();
@@ -72,7 +86,7 @@ export function MascotLayer() {
       if (event.isTrusted && preferences.sound && nativeActive && !override.current) instance.unlockAudio();
     };
     const onMedia = () => instance.setReducedMotion(resolveReducedMotion(preferences.reducedMotion, !!media?.matches));
-    const onStorage = () => onPreferences(new CustomEvent(PET_PREFERENCES, { detail: readPetPreferences() }));
+    const onStorage = () => applyPreferences(readPetPreferences());
     const pauseForDialog = () => {
       if (disposed || !host.current) return;
       const admin = !!document.querySelector(".admin-shell");
@@ -120,11 +134,11 @@ export function MascotLayer() {
 
   useEffect(() => {
     if (identity !== previousIdentity.current) { previousIdentity.current = identity; latestEvent.current = { type: "idle" }; }
-    if (offline) override.current = { phase: "error", login: null, message: "现在离线啦，联网后再一起查。" };
+    if (offline) override.current = eventContext({ type: "error", message: petLine("offline") });
     else if (phase && (phase !== "ready" || loginOpen)) {
       const login: PetContext["login"] = hasLoginError ? "error" : phase === "welcome" ? "welcome" : phase === "opening" ? "opening" : phase === "authorizing" ? "sync" : phase === "booting" ? "sync" : "intro";
-      override.current = { phase: "idle", login, message: undefined };
-    } else if (loginOpen) override.current = { phase: "idle", login: "intro", message: undefined };
+      override.current = { ...eventContext({ type: "idle" }), login };
+    } else if (loginOpen) override.current = { ...eventContext({ type: "idle" }), login: "intro" };
     else override.current = null;
     pet.current?.setContext(override.current ?? eventContext(latestEvent.current));
   }, [phase, loginOpen, offline, hasLoginError, identity]);

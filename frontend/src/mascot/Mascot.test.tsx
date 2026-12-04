@@ -3,11 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { MascotLayer } from "./MascotLayer";
 import { emitMascot, emitPetFeedback } from "./events";
-import { petCommand, savePetPreferences, defaultPreferences } from "./preferences";
+import { readPetPreferences, petCommand, savePetPreferences, defaultPreferences } from "./preferences";
 import { publishAppActivity } from "../lib/appActivity";
 import { PetSettings } from "./PetControls";
 
-const runtime = vi.hoisted(() => ({ setContext:vi.fn(),feedback:vi.fn(),unlockAudio:vi.fn(),setSound:vi.fn(),setReducedMotion:vi.fn(),setPaused:vi.fn(),setBusy:vi.fn(),show:vi.fn(),hide:vi.fn(),summon:vi.fn(),openMenu:vi.fn(),closeMenu:vi.fn(),play:vi.fn(),greet:vi.fn(),say:vi.fn(),destroy:vi.fn() }));
+const runtime = vi.hoisted(() => ({ setContext:vi.fn(),feedback:vi.fn(),unlockAudio:vi.fn(),setSound:vi.fn(),setSkin:vi.fn(),setReducedMotion:vi.fn(),setPaused:vi.fn(),setBusy:vi.fn(),show:vi.fn(),hide:vi.fn(),summon:vi.fn(),openMenu:vi.fn(),closeMenu:vi.fn(),play:vi.fn(),greet:vi.fn(),say:vi.fn(),destroy:vi.fn() }));
 const create = vi.hoisted(() => vi.fn());
 vi.mock("./runtime/floating-pet.js", () => ({ createFloatingPet: create }));
 beforeEach(() => { publishAppActivity(true); vi.clearAllMocks(); localStorage.clear(); savePetPreferences(defaultPreferences); create.mockReturnValue(runtime); });
@@ -164,7 +164,7 @@ test("unmount destroys the actor and removes the event listener",()=>{
 test("blocked storage still preserves multiple preferences in the current session",()=>{
   const blocked=vi.spyOn(Storage.prototype,"setItem").mockImplementation(()=>{throw new Error("blocked");});
   savePetPreferences({sound:true});
-  expect(savePetPreferences({reducedMotion:true})).toEqual({sound:true,reducedMotion:true,hidden:false,gradeReaction:true});
+  expect(savePetPreferences({reducedMotion:true})).toEqual({sound:true,reducedMotion:true,hidden:false,gradeReaction:true,skin:"classic"});
   blocked.mockRestore();savePetPreferences(defaultPreferences);
 });
 
@@ -208,4 +208,41 @@ test("a layer mounted while the native app is inactive starts paused", () => {
   expect(runtime.setPaused).toHaveBeenLastCalledWith(true);
   act(() => publishAppActivity(true));
   expect(runtime.setPaused).toHaveBeenLastCalledWith(false);
+});
+
+test("the floating menu and appearance preferences share one persistent skin", () => {
+  savePetPreferences({ skin: "scholar" });
+  render(<MascotLayer />);
+  const options = create.mock.lastCall?.[1];
+  expect(options.skin).toBe("scholar");
+  act(() => options.onSkin("masterpiece"));
+  expect(readPetPreferences().skin).toBe("masterpiece");
+  expect(runtime.setSkin).toHaveBeenLastCalledWith("masterpiece", { manual: true });
+  act(() => emitMascot("think", { message: "校园资料", action: "look", skin: "scholar" }));
+  expect(runtime.setContext).toHaveBeenLastCalledWith(expect.objectContaining({ skin: "scholar" }));
+  expect(readPetPreferences().skin).toBe("masterpiece");
+});
+
+test("choosing a skin in settings voices the change once, while cross-tab updates stay quiet", async () => {
+  const user = userEvent.setup();
+  savePetPreferences({ sound: true });
+  render(<><PetSettings /><MascotLayer /></>);
+  await user.selectOptions(screen.getByRole("combobox", { name: "常驻造型" }), "coder");
+  expect(runtime.setSkin).toHaveBeenCalledExactlyOnceWith("coder", { manual: true });
+  act(() => savePetPreferences({ gradeReaction: false }));
+  expect(runtime.setSkin).toHaveBeenCalledTimes(1);
+
+  localStorage.setItem("xiaowa.pet.preferences", JSON.stringify({ ...readPetPreferences(), skin: "scholar" }));
+  act(() => window.dispatchEvent(new StorageEvent("storage")));
+  expect(runtime.setSkin).toHaveBeenLastCalledWith("scholar", { manual: false });
+});
+
+test("an idle meal cue uses an eating pose and cannot replace a working request", () => {
+  render(<MascotLayer />);
+  act(() => emitMascot("eat"));
+  expect(runtime.setContext).toHaveBeenLastCalledWith(expect.objectContaining({ phase: "idle", action: "eat" }));
+  act(() => emitMascot("think", { action: "look", message: "正在查询" }));
+  const calls = runtime.setContext.mock.calls.length;
+  act(() => emitMascot("eat"));
+  expect(runtime.setContext).toHaveBeenCalledTimes(calls);
 });

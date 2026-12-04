@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { petLines } from '../lines';
 import type { ActorHandle, ActorState } from './actor.js';
 import type { FloatingPetHandle, PetContext } from './floating-pet.js';
 
@@ -95,7 +96,7 @@ describe('original-frame actor runtime', () => {
     await mount();
     expect(actor!.unlockAudio).toBeTypeOf('function');
   });
-  it('plays the requested Andi original for a belly tap without a synthesized oscillator', async () => {
+  it('gives the egg its own Andi pool and protects it from trailing belly taps', async () => {
     const createOscillator = vi.fn();
     vi.stubGlobal('AudioContext', class {
       state = 'running';
@@ -106,7 +107,14 @@ describe('original-frame actor runtime', () => {
     actor!.play('poke');
     await vi.advanceTimersByTimeAsync(0);
     expect(audioInstances).toHaveLength(1);
-    expect(audioInstances[0].src).toContain('/audio/frog-andi.mp3');
+    const { soundPools } = await import('./sound.js');
+    expect(soundPools.poke.some(path => audioInstances[0].src.endsWith(path))).toBe(true);
+    actor!.playCameoSound('egg');
+    expect(soundPools.egg.some(path => audioInstances[1].src.endsWith(path))).toBe(true);
+    actor!.play('poke');
+    expect(audioInstances).toHaveLength(2);
+    expect(audioInstances[1].pause).not.toHaveBeenCalled();
+    expect(audioInstances[0].pause).toHaveBeenCalledOnce();
     expect(audioInstances[0].play).toHaveBeenCalledOnce();
     expect(createOscillator).not.toHaveBeenCalled();
   });
@@ -161,25 +169,55 @@ describe('original-frame actor runtime', () => {
     expect(audioInstances[0].play).toHaveBeenCalledOnce();
   });
 
-  it.each([
-    ['headpress', 'frog-gajiaosai.mp3'], ['confused', 'frog-gajiaosai.mp3'],
-    ['hop', 'frog-gagadilashui.mp3'], ['sway', 'frog-gagadilashui.mp3'], ['celebrate', 'frog-gagadilashui.mp3'],
-  ] as const)('gives explicit %s its original short voice, but keeps automatic actions quiet', async (name, source) => {
+  it.each(['blink', 'look', 'poke', 'confused', 'hop', 'sway', 'celebrate', 'think', 'sleep', 'eat'] as const)(
+    'uses a clip from the %s pool only when the action permits sound', async name => {
+      const { soundPools } = await import('./sound.js');
+      await mount(); actor!.setSound(true); activeGesture = true;
+      actor!.play(name, { silent: true });
+      expect(audioInstances).toHaveLength(0);
+      actor!.play(name);
+      expect(audioInstances).toHaveLength(1);
+      expect(soundPools[name].some(path => audioInstances[0].src.endsWith(path))).toBe(true);
+    }
+  );
+
+  it('cues headpress on the spring release, including a menu demo after transient activation', async () => {
+    const { soundPools } = await import('./sound.js');
     await mount(); actor!.setSound(true); activeGesture = true;
-    actor!.play(name, { silent: true });
+    actor!.play('headpress');
+    activeGesture = false;
+    await vi.advanceTimersByTimeAsync(750);
     expect(audioInstances).toHaveLength(0);
-    actor!.play(name);
+    await vi.advanceTimersByTimeAsync(32);
+    expect(soundPools.headpress.some(path => audioInstances[0]?.src.endsWith(path))).toBe(true);
+    actor!.pressHead(.7);
+    await vi.advanceTimersByTimeAsync(1000);
     expect(audioInstances).toHaveLength(1);
-    expect(audioInstances[0].src).toContain(source);
+    actor!.releaseHead({ silent: false });
+    expect(soundPools.headpress.some(path => audioInstances[1]?.src.endsWith(path))).toBe(true);
   });
 
-  it('allows deliberate head release and waking to speak without enabling automatic speech', async () => {
+  it('wakes with a greeting only on an explicit wake', async () => {
+    const { soundPools } = await import('./sound.js');
     await mount(); actor!.setSound(true); activeGesture = true;
-    actor!.pressHead(.7); actor!.releaseHead({ silent: false });
-    expect(audioInstances[0]?.src).toContain('frog-gajiaosai.mp3');
-    audioInstances[0].onended?.();
-    actor!.play('sleep'); actor!.wake({ silent: false });
-    expect(audioInstances[1]?.src).toContain('frog-hello.mp3');
+    actor!.play('sleep', { silent: true }); actor!.wake();
+    expect(audioInstances).toHaveLength(0);
+    actor!.play('sleep', { silent: true }); actor!.wake({ silent: false });
+    expect(soundPools.wake.some(path => audioInstances[0]?.src.endsWith(path))).toBe(true);
+  });
+
+  it('permits gesture cues during a motion hold and silences a fully paused actor', async () => {
+    const { soundPools } = await import('./sound.js');
+    await mount(); actor!.setSound(true); activeGesture = true; actor!.unlockAudio();
+    actor!.hold(); activeGesture = false;
+    actor!.playSound('drag');
+    expect(audioInstances[0]?.src).toContain(soundPools.drag[0]);
+    actor!.play('hop', { sound: 'land' });
+    expect(audioInstances[1]?.src).toContain(soundPools.land[0]);
+    actor!.hold(); actor!.playSound('skin');
+    expect(audioInstances[2]?.src).toContain(soundPools.skin[0]);
+    actor!.stop(); actor!.playSound('dock');
+    expect(audioInstances).toHaveLength(3);
   });
 
   it('uses the Vite base for original assets and lets the parent own click arbitration', async () => {
@@ -194,12 +232,12 @@ describe('original-frame actor runtime', () => {
     expect(requestedFrames).toEqual([]);
   });
 
-  it('keeps the original closed-eye image asleep across suspension until wake', async () => {
+  it('keeps the sleep pose across suspension until wake', async () => {
     await mount();
     actor!.play('sleep');
     await vi.advanceTimersByTimeAsync(20000);
     expect(action()).toBe('sleep');
-    expect(new URL(still().src).pathname).toBe('/campus/naiwa/frog/blink/0/03.png');
+    expect(new URL(still().src).pathname).toBe('/campus/naiwa/states/sleep.webp');
     hidden = true;
     document.dispatchEvent(new Event('visibilitychange'));
     hidden = false;
@@ -213,8 +251,16 @@ describe('original-frame actor runtime', () => {
   it('plays every original laugh frame and holds the last lying frame', async () => {
     const onAction = vi.fn();
     await mount(onAction);
-    actor!.play('laugh', { silent: true });
-    await vi.advanceTimersByTimeAsync(14500);
+    actor!.setSound(true); activeGesture = true;
+    actor!.play('laugh'); activeGesture = false;
+    expect(audioInstances).toHaveLength(0);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(button().dataset.frame).toBe('0');
+    expect(audioInstances[0]?.src).toContain('/audio/frog-original-laugh.wav');
+    await vi.advanceTimersByTimeAsync(14033);
+    expect(button().dataset.frame).toBe('421');
+    await vi.advanceTimersByTimeAsync(33);
+    expect(audioInstances[0].pause).not.toHaveBeenCalled();
     expect(action()).toBe('lying');
     const laughFrames = new Set(requestedFrames.filter(source => source.includes('/laugh/')));
     expect(laughFrames.size).toBe(422);
@@ -225,6 +271,31 @@ describe('original-frame actor runtime', () => {
     expect(action()).toBe('lying');
     actor!.wake();
     expect(action()).toBe('idle');
+  });
+
+  it('holds the first laugh frame until its cold audio starts, then advances at the native cadence', async () => {
+    let start!: () => void;
+    vi.stubGlobal('Audio', class extends TestAudio {
+      play = vi.fn(() => new Promise<void>(resolve => { start = resolve; }));
+    });
+    await mount(); activeGesture = true; actor!.setSound(true);
+    actor!.play('laugh');
+    await vi.advanceTimersByTimeAsync(400);
+    expect(button().dataset.frame).toBe('0');
+    start();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(button().dataset.frame).toBe('30');
+  });
+
+  it('continues the 422-frame sequence silently if the local track stalls', async () => {
+    vi.stubGlobal('Audio', class extends TestAudio {
+      play = vi.fn(() => new Promise<void>(() => {}));
+    });
+    await mount(); activeGesture = true; actor!.setSound(true); actor!.play('laugh');
+    await vi.advanceTimersByTimeAsync(20000);
+    expect(audioInstances[0].pause).toHaveBeenCalledOnce();
+    expect(action()).toBe('lying');
+    expect(drawnLaughFrames()).toHaveLength(422);
   });
 
   it('requires sound plus a user gesture and preserves a playing clip across visual completion', async () => {
@@ -244,13 +315,12 @@ describe('original-frame actor runtime', () => {
     await vi.advanceTimersByTimeAsync(1200);
     expect(action()).toBe('idle');
     actor!.setBusy(true);
-    actor!.play('look');
+    actor!.play('look', { automatic: true });
     expect(audioInstances).toHaveLength(1);
     expect(audioInstances[0].pause).not.toHaveBeenCalled();
-    audioInstances[0].onended?.();
-    expect(audioInstances[0].pause).toHaveBeenCalledOnce();
     actor!.play('look');
     expect(audioInstances).toHaveLength(2);
+    expect(audioInstances[0].pause).toHaveBeenCalledOnce();
     hidden = true;
     document.dispatchEvent(new Event('visibilitychange'));
     expect(audioInstances[1].pause).toHaveBeenCalledOnce();
@@ -332,12 +402,57 @@ const drawnLaughFrames = () => context.drawImage.mock.calls
   .map(frame => frame.src.split('/').at(-1));
 
 describe('real actor with business state updates', () => {
+  it('opening the menu cuts a long laugh and retains the unlock for the outfit cue', async () => {
+    const pet = await mountFloating();
+    activeGesture = true; pet.play('laugh'); await vi.advanceTimersByTimeAsync(500);
+    expect(audioInstances[0]?.src).toContain('/audio/frog-original-laugh.wav');
+    pet.openMenu(); activeGesture = false;
+    expect(audioInstances[0].pause).toHaveBeenCalledOnce();
+    const frames = drawnLaughFrames().length;
+    const select = host.querySelector<HTMLSelectElement>('[data-pet-skin]')!;
+    select.value = 'coder'; select.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(audioInstances[1]?.src).toContain('/audio/frog-dupu.mp3');
+    await vi.advanceTimersByTimeAsync(15000);
+    expect(drawnLaughFrames()).toHaveLength(frames);
+    expect(audioInstances).toHaveLength(2);
+  });
+
+  it('hands the fifth tap to the egg and keeps its voice over a sixth belly tap', async () => {
+    const { soundPools } = await import('./sound.js');
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    await mountFloating(); activeGesture = true;
+    const tap = () => button().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    for (let index = 0; index < 4; index++) tap();
+    expect(audioInstances).toHaveLength(4);
+    expect(soundPools.poke.some(path => audioInstances[3].src.endsWith(path))).toBe(true);
+    tap();
+    expect(host.querySelector('[data-cameo="egg"]')).toBeInTheDocument();
+    expect(audioInstances[3].pause).toHaveBeenCalledOnce();
+    expect(soundPools.egg.some(path => audioInstances[4].src.endsWith(path))).toBe(true);
+    tap(); await vi.advanceTimersByTimeAsync(300);
+    expect(audioInstances).toHaveLength(5);
+    expect(audioInstances[4].pause).not.toHaveBeenCalled();
+  });
+
+  it('starts the classroom squeak when the mouse appears after a real question gesture', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const pet = await mountFloating();
+    activeGesture = true; pet.unlockAudio(); activeGesture = false;
+    pet.setContext({ phase: 'working', action: 'look', cameo: 'mouse' });
+    expect(host.querySelector('[data-cameo="mouse"]')).toBeInTheDocument();
+    expect(audioInstances).toHaveLength(1);
+    expect(audioInstances[0].src).toContain('/audio/mouse.ogg');
+    pet.setContext({ message: '正在查看空教室' });
+    expect(audioInstances).toHaveLength(1);
+  });
+
   it('plays grade laughter audio even when the preceding academic navigation is still speaking', async () => {
     const pet = await mountFloating();
     pet.setSound(true); activeGesture = true; pet.unlockAudio(); activeGesture = false;
     pet.feedback({ kind: 'navigate', id: 'academic-navigation', action: 'look' });
     await vi.advanceTimersByTimeAsync(0);
-    expect(audioInstances[0].src).toContain('/audio/frog-hello.mp3');
+    const { soundPools } = await import('./sound.js');
+    expect(soundPools.look.some(path => audioInstances[0]?.src.endsWith(path))).toBe(true);
     pet.feedback({ kind: 'grade', id: 'grade-audio', action: 'laugh', message: '少废话你GPA多少' });
     await vi.advanceTimersByTimeAsync(100);
     expect(action()).toBe('laugh');
@@ -370,7 +485,7 @@ describe('real actor with business state updates', () => {
     { name: 'answer completion', update: { phase: 'done', message: '查询已完成' }, next: 'celebrate', message: '查询已完成' },
     { name: 'answer failure', update: { phase: 'error', message: '查询未完成' }, next: 'confused', message: '查询未完成' },
     { name: 'return to idle', update: { phase: 'idle', message: '等你下一句话' }, next: 'idle', message: '等你下一句话' },
-    { name: 'login progress', update: { login: 'sync' }, next: 'think', message: '把你的校园数据带回来' },
+    { name: 'login progress', update: { login: 'sync' }, next: 'think', message: petLines.sync[0] },
   ];
 
   it.each(updates)('finishes all 422 laugh frames before reacting to $name', async ({ update, next, message }) => {
@@ -436,12 +551,12 @@ describe('real actor with business state updates', () => {
     pet.setContext({ phase: 'working', question: '我的课表', message: '正在读取课表' });
     await vi.advanceTimersByTimeAsync(20000);
     expect(action()).toBe('sleep');
-    expect(new URL(still().src).pathname).toBe('/campus/naiwa/frog/blink/0/03.png');
+    expect(new URL(still().src).pathname).toBe('/campus/naiwa/states/sleep.webp');
     expect(button().dataset.busy).toBe('true');
     button().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-    expect(action()).toBe('poke');
-    await vi.advanceTimersByTimeAsync(1200);
     expect(action()).toBe('think');
+    expect(petLines.wake).toContain(host.querySelector('.pet-bubble')!.textContent);
+    await vi.advanceTimersByTimeAsync(4500);
     expect(host.querySelector('.pet-bubble')).toHaveTextContent('正在读取课表');
   });
 
@@ -503,5 +618,53 @@ describe('actor completion contract', () => {
     actor.releaseHead();
     await vi.advanceTimersByTimeAsync(2000);
     expect(onActionEnd.mock.calls).toEqual([['blink', 'idle'], ['headpress', 'idle']]);
+  });
+});
+
+describe('outfits and distinct poses', () => {
+  it.each(['think', 'confused', 'eat', 'sleep', 'celebrate'] as const)('shows a dedicated local still for %s even with reduced motion', async state => {
+    await mount();
+    actor!.setReducedMotion(true);
+    actor!.play(state, { silent: true });
+    expect(new URL(still().src).pathname).toBe(`/campus/naiwa/states/${state}.webp`);
+    expect(host.querySelector('canvas')).toHaveAttribute('hidden');
+    expect(requestedFrames).toEqual([]);
+  });
+
+  it('restores the latest manual outfit after a scene, interruption or suspension', async () => {
+    await mount();
+    actor!.setSkin('masterpiece');
+    actor!.play('think', { skin: 'scholar', silent: true });
+    expect(still().src).toContain('/skins/scholar.webp');
+    actor!.setSkin('slacker');
+    expect(still().src).toContain('/skins/scholar.webp');
+    await vi.advanceTimersByTimeAsync(2800);
+    expect(still().src).toContain('/skins/slacker.webp');
+    actor!.play('eat', { skin: 'slacker' });
+    actor!.play('poke');
+    expect(button().dataset.skin).toBe('slacker');
+    actor!.play('sleep', { skin: 'coder', silent: true });
+    expect(still().src).toContain('/skins/coder.webp');
+    actor!.stop();
+    expect(still().src).toContain('/skins/slacker.webp');
+  });
+
+  it('finishes a temporary late-night nap and never auto-selects a masterpiece', async () => {
+    await mount();
+    actor!.setReducedMotion(true);
+    actor!.play('sleep', { skin: 'coder', silent: true });
+    await vi.advanceTimersByTimeAsync(2600);
+    expect(action()).toBe('idle');
+    expect(still().src).toContain('/frog/idle.png');
+    actor!.play('think', { skin: 'masterpiece' });
+    expect(button().dataset.skin).toBe('classic');
+  });
+
+  it('falls back to the original closed eyes when a local sleep still cannot load', async () => {
+    await mount(); actor!.play('sleep');
+    still().dispatchEvent(new Event('error'));
+    expect(still().src).toContain('/frog/blink/0/03.png');
+    actor!.resume();
+    expect(still().src).toContain('/frog/blink/0/03.png');
   });
 });

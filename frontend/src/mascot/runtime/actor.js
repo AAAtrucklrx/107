@@ -1,10 +1,14 @@
-import { createPetSound } from './sound.js';
+import { isPetSkin } from '../preferences';
+import { createPetSound, soundPools } from './sound.js';
 import { HeadPressMotion, bellyAmount, clamp, easeGaze, warpPixels } from './motion-math.js';
 
 const asset = path => new URL(`${import.meta.env.BASE_URL}naiwa/${path}`, document.baseURI).href;
 const idleSource = asset('frog/idle.png');
 const hoverSource = asset('frog/hover.png');
-const sleepSource = asset('frog/blink/0/03.png');
+const stateSources = Object.fromEntries(
+  ['think', 'celebrate', 'confused', 'sleep', 'eat'].map(action => [action, asset(`states/${action}.webp`)])
+);
+const closedEyes = asset('frog/blink/0/03.png');
 const lyingSource = asset('frog/laugh/0421.png');
 
 export const characters = [{
@@ -15,28 +19,24 @@ export const characters = [{
     { id: 'hop', label: '轻轻跳' }, { id: 'sway', label: '晃一晃' },
     { id: 'think', label: '想一想' }, { id: 'sleep', label: '打个盹' },
     { id: 'celebrate', label: '开心一下' }, { id: 'confused', label: '歪头看看' },
-    { id: 'laugh', label: '开怀大笑' },
+    { id: 'laugh', label: '开怀大笑' }, { id: 'eat', label: '干饭' },
   ],
 }];
 
 const actionNames = new Set(characters[0].actions.map(item => item.id));
-const audioSources = {
-  poke: 'audio/frog-andi.mp3',
-  look: 'audio/frog-hello.mp3', laugh: 'audio/frog-original-laugh.wav',
-  headpress: 'audio/frog-gajiaosai.mp3', confused: 'audio/frog-gajiaosai.mp3',
-  hop: 'audio/frog-gagadilashui.mp3', sway: 'audio/frog-gagadilashui.mp3', celebrate: 'audio/frog-gagadilashui.mp3',
-};
-const durations = { poke: 1.1, hop: .85, sway: 1.8, think: 2.5, celebrate: 1.9, confused: 1.8 };
+const durations = { poke: 1.1, hop: .85, sway: 1.8, think: 2.5, celebrate: 1.9, confused: 1.8, eat: 2.5 };
 
 /** Local original-frame actor. Its parent owns drag/click arbitration and bubbles. */
-export function createActor(host, { reducedMotion = false, onTap, onAction, onActionEnd } = {}) {
-  let reduced = Boolean(reducedMotion), busy = false, disposed = false, paused = false;
+export function createActor(host, { reducedMotion = false, skin = 'classic', onTap, onAction, onActionEnd } = {}) {
+  let reduced = Boolean(reducedMotion), busy = false, disposed = false, pauseMode = null;
   let generation = 0, actionTimer = 0, ambientTimer = 0, frameTimer = 0, raf = 0;
-  let resolveFrame = null, motion = null, previousTick = 0;
+  let resolveFrame = null, reboundSound = null, motion = null, previousTick = 0;
   let gazeX = 0, gazeY = 0, targetX = 0, targetY = 0, sequenceActive = false;
-  let resting = ''; // A held original sleep/lying image survives page suspension.
+  let resting = ''; // Manual sleep and the final lying frame survive page suspension.
   let activeAction = null;
-  const sounds = createPetSound({ asset, available: () => !disposed && !paused && !document.hidden });
+  let selectedSkin = isPetSkin(skin) ? skin : 'classic';
+  let temporarySkin = null;
+  const sounds = createPetSound({ asset, available: () => !disposed && pauseMode !== 'all' && !document.hidden });
   const head = new HeadPressMotion();
   const frames = new Map(); // At most eight decoded/in-flight sequence frames.
   const pixels = new Map(); // Only idle and hover are retained for local pixel warps.
@@ -81,7 +81,18 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
     if ((notify || (changed && (action === 'idle' || action === 'lying'))) && typeof onAction === 'function') onAction(action);
   }
 
+  function poseSource(action = 'idle') {
+    const outfit = temporarySkin || selectedSkin;
+    button.dataset.skin = outfit;
+    if (action === 'lying') return lyingSource;
+    if (temporarySkin || (outfit !== 'classic' && !stateSources[action])) return asset(`skins/${outfit}.webp`);
+    return stateSources[action] || (action === 'poke' ? hoverSource : idleSource);
+  }
+
   function showStill(source) {
+    if (failedStills.has(source) && source !== idleSource) {
+      source = source === stateSources.sleep && !failedStills.has(closedEyes) ? closedEyes : idleSource;
+    }
     canvas.hidden = true;
     if (still.src !== source) still.src = source;
     const failed = failedStills.has(source);
@@ -90,13 +101,13 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
   }
 
   function showPoster() {
-    showStill(idleSource);
+    showStill(poseSource());
     setAction('idle');
   }
 
   function showRest() {
-    if (resting === 'sleep') { showStill(sleepSource); setAction('sleep'); }
-    else if (resting === 'lying') { showStill(lyingSource); setAction('lying'); }
+    if (resting === 'sleep') { showStill(poseSource('sleep')); setAction('sleep'); }
+    else if (resting === 'lying') { showStill(poseSource('lying')); setAction('lying'); }
     else showPoster();
   }
 
@@ -110,7 +121,9 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
     if (resolveFrame) resolveFrame();
     resolveFrame = null;
     head.cancel();
+    reboundSound = null;
     activeAction = null;
+    temporarySkin = null;
     motion = null;
     sequenceActive = false;
     previousTick = 0;
@@ -154,7 +167,7 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
   }
 
   function renderWarp(belly = 0) {
-    const source = motion?.kind === 'poke' ? hoverSource : idleSource;
+    const source = still.src;
     const original = pixels.get(source);
     if (!context || !original) return;
     const output = warpPixels(original.data, canvas.width, canvas.height, { gazeX, gazeY, belly });
@@ -173,7 +186,7 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
 
   function scheduleAmbient() {
     clearTimeout(ambientTimer);
-    if (disposed || paused || reduced || resting || document.hidden) return;
+    if (disposed || pauseMode || reduced || resting || document.hidden) return;
     ambientTimer = setTimeout(() => perform(busy ? 'think' : 'blink', { silent: true, notify: false }), busy ? 6500 : 9000);
   }
 
@@ -189,6 +202,7 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
     body.style.transform = '';
     frames.clear();
     resting = nextRest;
+    temporarySkin = null;
     // Natural visual completion never truncates the original voice clip.
     showRest();
     scheduleAmbient();
@@ -197,15 +211,15 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
     if (completedAction && typeof onActionEnd === 'function') onActionEnd(completedAction, nextRest || 'idle');
   }
 
-  async function sequence(paths, token, fps = 30, nextRest = '') {
+  async function sequence(paths, token, fps = 30, nextRest = '', onFirstFrame) {
     sequenceActive = true;
+    let started;
     try {
       for (let index = 0; index < paths.length; index += 1) {
         if (disposed || token !== generation || document.hidden) return;
         for (let next = index; next < Math.min(index + 5, paths.length); next += 1) loadFrame(paths[next]);
         const frame = await loadFrame(paths[index]);
         if (disposed || token !== generation || document.hidden) return;
-        const started = performance.now();
         if (context) {
           try {
             context.clearRect(0, 0, canvas.width, canvas.height);
@@ -219,7 +233,12 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
         if (!context) showStill(frame.src);
         button.dataset.frame = String(index);
         fallback.hidden = true;
-        await waitFrame(Math.max(0, 1000 / fps - (performance.now() - started)));
+        if (index === 0) {
+          await onFirstFrame?.();
+          if (disposed || token !== generation || document.hidden) return;
+          started = performance.now();
+        }
+        await waitFrame(Math.max(0, started + (index + 1) * 1000 / fps - performance.now()));
       }
       finish(token, nextRest);
     } catch {
@@ -230,27 +249,35 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
 
   function playAudio(action, silent, automatic = false, replaceAutomatic = false) {
     if (silent) return;
-    sounds.play(audioSources[action], { automatic, replaceAutomatic });
+    return sounds.play(soundPools[action], { automatic, replaceAutomatic });
   }
 
   function startTick() {
-    if (raf || disposed || paused || document.hidden || reduced || sequenceActive || resting) return;
+    if (raf || disposed || pauseMode || document.hidden || reduced || sequenceActive || resting) return;
     previousTick = performance.now() / 1000;
     raf = requestAnimationFrame(tick);
   }
 
   function tick(time) {
     raf = 0;
-    if (disposed || paused || document.hidden || reduced || sequenceActive || resting) return;
+    if (disposed || pauseMode || document.hidden || reduced || sequenceActive || resting) return;
     const now = time / 1000, dt = clamp(now - previousTick, 0, .08);
     previousTick = now;
+    const wasHeld = head.held;
     head.advance(now);
+    if (wasHeld && !head.held) { reboundSound?.(); reboundSound = null; }
     const elapsed = motion ? now - motion.started : 0;
     const progress = motion ? clamp(elapsed / motion.duration, 0, 1) : 0;
     const envelope = motion ? Math.sin(progress * Math.PI) : 0;
     let x = 0, y = 0, rotation = 0, scaleX = 1, scaleY = 1;
     let goalX = targetX, goalY = targetY, belly = 0;
-    if (motion?.kind === 'poke') belly = bellyAmount(elapsed);
+    if (motion?.kind === 'poke') {
+      belly = bellyAmount(elapsed);
+      if (selectedSkin !== 'classic') {
+        scaleX += belly * .025;
+        scaleY -= belly * .02;
+      }
+    }
     if (motion?.kind === 'sway') { rotation = Math.sin(progress * Math.PI * 4) * 4 * envelope; x = Math.sin(progress * Math.PI * 4) * 3 * envelope; }
     if (motion?.kind === 'hop') { y = -Math.sin(progress * Math.PI) * 17; scaleX = 1 - envelope * .025; scaleY = 1 + envelope * .025; }
     if (motion?.kind === 'think') { rotation = -2.4 * envelope; goalX = -.65 * envelope; goalY = -.7 * envelope; scaleY = 1 + .006 * envelope; }
@@ -266,27 +293,31 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
     body.style.transform = `translate(${x}px, ${y}px) rotate(${rotation}deg) scale(${scaleX}, ${scaleY})`;
     const needsPixels = Math.abs(gazeX) + Math.abs(gazeY) + Math.abs(belly) > .001;
     if (needsPixels) renderWarp(belly);
-    else if (!canvas.hidden) showStill(motion?.kind === 'poke' ? hoverSource : idleSource);
+    else if (!canvas.hidden) showStill(poseSource(activeAction));
     if (motion && elapsed >= motion.duration) { finish(generation); return; }
     if (button.dataset.action === 'headpress' && !head.active) { finish(generation); return; }
     const unsettledGaze = Math.abs(gazeX - goalX) + Math.abs(gazeY - goalY) > .001;
     if (motion || head.active || unsettledGaze) raf = requestAnimationFrame(tick);
   }
 
-  function perform(requested, { silent = false, notify = true, automatic = false, replaceAutomatic = false } = {}) {
-    if (disposed || document.hidden || (paused && (silent || automatic))) return;
-    paused = false;
+  function perform(requested, { silent = false, notify = true, automatic = false, replaceAutomatic = false, skin: sceneSkin, sound } = {}) {
+    if (disposed || document.hidden || (pauseMode && (silent || automatic))) return;
+    pauseMode = null;
     const action = actionNames.has(requested) ? requested : 'poke';
     cancel();
     resting = '';
-    showStill(idleSource);
+    temporarySkin = isPetSkin(sceneSkin) && sceneSkin !== 'classic' && sceneSkin !== 'masterpiece' ? sceneSkin : null;
+    showStill(poseSource(action));
     const token = generation;
     activeAction = action;
     setAction(action, notify);
-    playAudio(action, silent, automatic, replaceAutomatic);
+    const cue = () => playAudio(sound || action, silent, automatic, replaceAutomatic);
+    const delayedCue = !reduced && (action === 'laugh' || action === 'headpress');
+    if (!delayedCue) cue();
+    else if (!silent && !automatic) void sounds.unlock();
     if (action === 'sleep') {
-      resting = 'sleep';
-      showStill(sleepSource);
+      if (temporarySkin) actionTimer = setTimeout(() => finish(token), 2500);
+      else resting = 'sleep';
       return;
     }
     if (reduced) {
@@ -295,18 +326,21 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
       return;
     }
     if (action === 'laugh') {
-      sequence(Array.from({ length: 422 }, (_, i) => `frog/laugh/${String(i).padStart(4, '0')}.png`), token, 30, 'lying');
+      sequence(Array.from({ length: 422 }, (_, i) => `frog/laugh/${String(i).padStart(4, '0')}.png`), token, 30, 'lying', cue);
+    } else if ((action === 'blink' || action === 'look') && (temporarySkin || selectedSkin !== 'classic')) {
+      // Outfits use a single still, including during ambient glances.
+      actionTimer = setTimeout(() => finish(token), 800);
     } else if (action === 'blink') {
       sequence(Array.from({ length: 7 }, (_, i) => `frog/blink/0/${String(i).padStart(2, '0')}.png`), token);
     } else if (action === 'look') {
       const order = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];
       sequence(order.map(i => `frog/look/${String(i).padStart(2, '0')}.png`), token, 18);
     } else if (action === 'headpress') {
+      reboundSound = cue;
       head.demo(performance.now() / 1000);
       startTick();
     } else {
       motion = { kind: action, started: performance.now() / 1000, duration: durations[action] };
-      if (action === 'poke') showStill(hoverSource);
       startTick();
     }
   }
@@ -314,20 +348,20 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
   function wake({ silent = true } = {}) {
     if (disposed) return;
     cancel();
-    paused = false;
+    pauseMode = null;
     resting = '';
     showPoster();
     scheduleAmbient();
-    playAudio('look', silent);
+    playAudio('wake', silent);
   }
 
   function pressHead(amount) {
     if (disposed || document.hidden) return;
     if (!head.held) {
       cancel();
-      paused = false;
+      pauseMode = null;
       resting = '';
-      showStill(idleSource);
+      showStill(poseSource());
       activeAction = 'headpress';
       setAction('headpress');
       head.begin(performance.now() / 1000);
@@ -342,14 +376,14 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
     head.release();
     playAudio('headpress', silent);
     delete button.dataset.acknowledge;
-    if (reduced || paused || document.hidden) { finish(generation); return; }
+    if (reduced || pauseMode || document.hidden) { finish(generation); return; }
     startTick();
   }
 
   const click = event => {
     if (disposed) return;
     if (typeof onTap === 'function') onTap(event);
-    else if (resting) wake();
+    else if (resting) wake({ silent: false });
     else perform('poke');
   };
   const suspendForPage = () => {
@@ -357,19 +391,19 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
     cancel({ audio: true });
     showRest();
   };
-  const hidden = () => { if (document.hidden) suspendForPage(); else if (!paused) resume(); };
+  const hidden = () => { if (document.hidden) suspendForPage(); else if (!pauseMode) resume(); };
   const pageHide = () => suspendForPage();
-  const pageShow = () => { if (!paused) resume(); };
+  const pageShow = () => { if (!pauseMode) resume(); };
 
-  function stop() {
+  function pause(mode) {
     if (disposed) return;
-    paused = true;
-    cancel({ audio: true });
+    pauseMode = mode;
+    cancel({ audio: mode === 'all' });
     showRest();
   }
   function resume() {
     if (disposed) return;
-    paused = false;
+    pauseMode = null;
     cancel();
     showRest();
     scheduleAmbient();
@@ -378,7 +412,7 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
   still.onerror = () => {
     const source = still.src;
     failedStills.add(source);
-    if (source !== idleSource) { showStill(idleSource); return; }
+    if (source !== idleSource) { showStill(source); return; }
     still.hidden = true;
     if (canvas.hidden) fallback.hidden = false;
   };
@@ -398,10 +432,21 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
 
   return {
     setCharacter() { busy = false; wake(); }, // Compatibility: this preview only offers frog.
-    play(action, { silent = false, automatic = false, replaceAutomatic = false } = {}) { perform(action, { silent, automatic, replaceAutomatic }); },
+    setSkin(value) {
+      if (disposed || !isPetSkin(value) || value === selectedSkin) return;
+      selectedSkin = value;
+      if (temporarySkin || sequenceActive) return;
+      showStill(poseSource(resting || activeAction || 'idle'));
+    },
+    play: perform,
+    playSound(cue) { playAudio(cue, false); },
+    playCameoSound(guest, { automatic = false } = {}) {
+      if (guest !== 'egg' && guest !== 'mouse') return;
+      sounds.play(soundPools[guest], { automatic, replaceAutomatic: true });
+    },
     unlockAudio() { void sounds.unlock(); },
     lookAt(x, y) {
-      if (disposed || paused || reduced || document.hidden || resting || sequenceActive) return;
+      if (disposed || pauseMode || reduced || document.hidden || resting || sequenceActive) return;
       targetX = clamp(x, -1, 1);
       targetY = clamp(y, -1, 1);
       startTick();
@@ -426,7 +471,7 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
       cancel();
       resting = '';
       showPoster();
-      if (busy && !paused && !reduced && !document.hidden) perform('think', { silent: true, notify: false });
+      if (busy && !pauseMode && !reduced && !document.hidden) perform('think', { silent: true, notify: false });
       else scheduleAmbient();
     },
     setReducedMotion(value) {
@@ -437,7 +482,11 @@ export function createActor(host, { reducedMotion = false, onTap, onAction, onAc
       scheduleAmbient();
     },
     setSound(value) { sounds.setEnabled(value); },
-    stop,
+    hold({ stopSound = false } = {}) {
+      pause('motion');
+      if (stopSound) sounds.interrupt();
+    },
+    stop() { pause('all'); },
     resume,
     destroy() {
       if (disposed) return;

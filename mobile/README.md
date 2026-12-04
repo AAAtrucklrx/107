@@ -1,3 +1,15 @@
+## 2026-12-04 · 1.3.20 奶蛙原声音效与全动作节点绑定
+
+[同签名 release APK](artifacts/xiaowa-1.3.20-release.apk) · [SHA-256](artifacts/xiaowa-1.3.20-release.apk.sha256) · [官网版本清单](https://xn--fiqy8y78zk5k.com/downloads/latest.json)。版本号 29，包名 `cn.xiaowo.app`，45,215,242 字节。沿用 `1.3.19` 同签名证书，支持旧版应用内自动更新与直接覆盖升级。
+
+全面移除违和电子 UI 音，替换为 17 段真实奶蛙原声切片；补齐拖动、贴边/弹出、落地、召回、换装、干饭、五连击奶蛋抢占与 422 帧大笑第 0 帧音画同步。
+
+## 2026-12-04 · 1.3.19 奶蛙桌宠升级、多造型与全场景科大味互动
+
+[同签名 release APK](artifacts/xiaowa-1.3.19-release.apk) · [SHA-256](artifacts/xiaowa-1.3.19-release.apk.sha256) · [官网版本清单](https://xn--fiqy8y78zk5k.com/downloads/latest.json)。版本号 28，包名 `cn.xiaowo.app`，45,022,792 字节（较 1.3.18 瘦身约 3.2 MB）。沿用 `1.3.18` 同签名证书，支持旧版应用内自动更新与直接覆盖升级。
+
+包含奶蛙左右贴边吸附与探头、5 种常驻与场景自动换装造型、连击唤出奶蛋与查空教室偶发奶鼠客串、评课/导师/联网/早八/饭点/深夜等全场景科大味随机台词池、18 段分池音效与设置页非官方声明。
+
 ## 2026-12-03 · 1.3.18 对话气泡区分与长流式续写
 
 [同签名 release APK](artifacts/xiaowa-1.3.18-release.apk) · [SHA-256](artifacts/xiaowa-1.3.18-release.apk.sha256) · [官网版本清单](https://xn--fiqy8y78zk5k.com/downloads/latest.json)。版本号 27，包名 `cn.xiaowo.app`，48,211,673 字节。沿用 `1.3.17` 同签名证书，支持旧版应用内自动更新与直接覆盖升级。
@@ -124,7 +136,7 @@ XIAOWO_MOBILE_API_BASE=https://xn--fiqy8y78zk5k.com/api/v1 npm run build:release
 
 客户端现名“小蛙助手”，默认采用用户选定的奶家口袋界面，保留科大蓝与深浅色切换。技术命名、包 ID 和产物文件名保留兼容。见 [奶家口袋交付记录与截图](../docs/xiaowa-family-pocket.md)。
 
-当前奶家口袋版的 Android 图标和启动画面使用[奶家图鉴](https://xn--6kr28k0gz4eq33b1t7a.com/naijia/)的原版奶蛙 PNG：`android/app/src/main/res/drawable-nodpi/naiwa_original.png` 与设计稿素材 `naiwa-main.png` 逐字节一致，没有重绘、改色或重新编码。黄色背景与等比留白由原生 XML 绘制；传统图标、自适应图标和启动画面共用 `drawable/xiaowa_mark.xml`。旧生成图暂留磁盘，但已不被资源入口引用。详见[素材来源记录](../frontend/src/appearance/assets/SOURCES.md)；原图版权归各自权利方，代码许可不代表图片许可。
+Android 图标及启动页共用 `drawable/xiaowa_mark.xml`。其中的 `drawable-nodpi/naiwa_portrait.webp` 与前端 `naiwa/portrait.webp` 字节一致，来自握石竹 / yugh6 的经典奶蛙待机帧。它保留原比例并裁去透明边距，随外置素材包恢复。详见[素材来源](../frontend/public/naiwa/THIRD-PARTY-NOTICES.md)。
 
 同一 React 前端与 Capacitor 7.6.9 工程。APK 内只有网页资源、Android 容器和原生登录桥；不包含 Python、模型、向量库或学校凭据。iOS 尚未实现原生桥，不能把 Android 验证结果视作 iOS 支持。
 

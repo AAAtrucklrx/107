@@ -1,0 +1,2701 @@
+{
+  "version": "2026-12-04-r2",
+  "archive": "xiaowo-runtime-assets-20261204-r2.tar.gz",
+  "archive_sha256": "bd0637cec7b56ab15afff8fc708b36203d28e7e4b464df06227d029667547765",
+  "archive_bytes": 42641283,
+  "file_count": 537,
+  "total_bytes": 43006622,
+  "roots": [
+    "frontend/src/appearance/assets",
+    "frontend/public/naiwa",
+    "frontend/src/appearance/fonts",
+    "mobile/android/app/src/main/res/drawable-nodpi/naiwa_portrait.webp"
+  ],
+  "files": [
+    {
+      "path": "frontend/public/naiwa/audio/andy-v3.mp3",
+      "size": 13836,
+      "sha256": "1eeae1e06df4a73d441baccbaf06d4820705e555d3aac6a6e27039c63b5372b1"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/clip-02.mp3",
+      "size": 20420,
+      "sha256": "6215f6f30adab45330aa8c88d3c3618e0c9c2ac7d76e978cfb27953a92d84e68"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/clip-03.mp3",
+      "size": 17285,
+      "sha256": "baf83cd91573d42d2e281eb3cf2d772fcd3346bbb13cb8cd6e77d119b97657cb"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/clip-04.mp3",
+      "size": 11643,
+      "sha256": "ee8e3496660b591020559420509b8b20e94b5e8a4f40b7b17276339db4a4e820"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/clip-05.mp3",
+      "size": 11016,
+      "sha256": "1c22199ff04da66830dd4812279f14e5c372c373c6fc4689ed2f392e7b5f790a"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/clip-13.mp3",
+      "size": 16658,
+      "sha256": "2c284388c69651f60d37df9fe9cef7d18a6960cfe88ae31737dad933d634f556"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/desktop-laugh.wav",
+      "size": 79504,
+      "sha256": "02b5bb454c09fdfc9c1123646fbe80fd12db2fd878dcb5b66180cb71e317bb63"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/frog-andi.mp3",
+      "size": 13112,
+      "sha256": "99a144f7d0fdc5a747c4dc326272c6185b7bd095ed1688aba3cccb7900434858"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/frog-dupu.mp3",
+      "size": 10596,
+      "sha256": "38d353ef56b7ad8b9b38c1ade0ffb51d298fd34b622c77fe8c14eaaa7eef4dab"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/frog-gagadilashui.mp3",
+      "size": 12403,
+      "sha256": "e4266f466e352659e3bb705383a0a73cd1740ac679849a037be5219457103d9e"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/frog-gajiaosai.mp3",
+      "size": 10265,
+      "sha256": "e227e71610d8525f4c0706cb08ef50a18b1d3757374e47a17ed33cd1836e1162"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/frog-hello.mp3",
+      "size": 27600,
+      "sha256": "45a94b77be6302d0f271461028f3ba48158e7662db585349aa21767a11525c6a"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/frog-original-laugh.wav",
+      "size": 622482,
+      "sha256": "e808f6f932abfb81e7104eb1c586fe6c828bda5db4ef62e52e0638a64a01fdfa"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/kakatte.mp3",
+      "size": 15575,
+      "sha256": "8b40fbec72ed76a381f4818baa69f6c73e1c079fff3c1a51ea3c7dc9971abdd1"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/mouse.ogg",
+      "size": 4397,
+      "sha256": "8be92c2a74266ee0954a3dce3bd1c70f7bae798e84e765b188fac8ad3d52fcdb"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/naiwa-complete-laugh.mp3",
+      "size": 44096,
+      "sha256": "35a4136aaf70959a4d358c62a54d5e38bd57461e071ae323d7a28ee78d2ffb99"
+    },
+    {
+      "path": "frontend/public/naiwa/audio/naiwa-send-crawl.mp3",
+      "size": 18392,
+      "sha256": "2286de812e735ffc2e5f9a712ad534ad5d8aaba6d95df4095de762b9560ec586"
+    },
+    {
+      "path": "frontend/public/naiwa/cameos/egg.webp",
+      "size": 12984,
+      "sha256": "47d4adcb2e0ee0bba32479d46f1c2990e4020490c06d4763c1ebf1764b9366ee"
+    },
+    {
+      "path": "frontend/public/naiwa/cameos/mouse.webp",
+      "size": 17102,
+      "sha256": "66515f3ceed25793e238db083ba3825eaa8098210d29a223a3e298b95af03f96"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/0/00.png",
+      "size": 49618,
+      "sha256": "e5936411358090b1c215cbd6764dee6400326790084c780cde91dbee4930ec45"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/0/01.png",
+      "size": 49581,
+      "sha256": "92f530ff4cdee31f820839c919c5a0d6425face65f534417ef74222ab409ae9b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/0/02.png",
+      "size": 49594,
+      "sha256": "6455f94d67cb08ce6c0d0e4ea912491517a2720810804cd663c5d15fc4231b5b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/0/03.png",
+      "size": 49613,
+      "sha256": "47dc15c75b56bb7686d9bf8fce80a40b00e1b042dbbe802fa20a5018ac388ea7"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/0/04.png",
+      "size": 49638,
+      "sha256": "45fad00dd89f3319cb0ff146765509ed26ff8f4849416c263a3c7a31e3e6b140"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/0/05.png",
+      "size": 49644,
+      "sha256": "e5b81222afbae78ded4801a806aee25609d12bec4c41aa5ea3d998ea1fe60b06"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/0/06.png",
+      "size": 49738,
+      "sha256": "582f8482c38290f8e2bf1dfae2cd296c735d800b5f60f09fbceefa4791f5733c"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/1/00.png",
+      "size": 49630,
+      "sha256": "7e8b305cf546469c1a04eb815c65ed1e7aadb6733b982136581a1d72500b7ce7"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/1/01.png",
+      "size": 49573,
+      "sha256": "8ebfceb25a6728652a5140a3fe286cf378cec224ea67b40127b93599081bdb63"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/1/02.png",
+      "size": 49611,
+      "sha256": "c42fa99b0b48be504bbbdf92cd71460f468913dfc449bde2b59ae0092119a0dd"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/1/03.png",
+      "size": 49639,
+      "sha256": "58422b46744bad9838b5e15047a8e23670f22965c997479a32a05ad1fd78f572"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/1/04.png",
+      "size": 49649,
+      "sha256": "390fc02e9595aa853b4ce7ad72240ad971382d37fe0af53af17ef32a789c9a47"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/1/05.png",
+      "size": 49693,
+      "sha256": "5f55c4882e81f4cbd2f5cf207c2d7b9808ff3bb19344de63c70cb213ecb986f3"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/blink/1/06.png",
+      "size": 49729,
+      "sha256": "ee15c6de4fc32bad1d9e69c4d4af67c6fc483f42face1e76e165f71efe1c9203"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/hover.png",
+      "size": 49851,
+      "sha256": "6447a43c782b17a98b2342c9554122e4142caf363618cf895929909769679807"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/idle.png",
+      "size": 49837,
+      "sha256": "2e73e47325e7596cff8b59a5b690a40a559e4fe5810c2cd545affe5772c116e8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0000.png",
+      "size": 55072,
+      "sha256": "ec75689ad47984eeef5d5597757a09d9bb91edd9234a25e03b4118524cc402d4"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0001.png",
+      "size": 55362,
+      "sha256": "bc74f1673adf7ffc1013995c1d84c7db451a1a41137647e2dcabffb1d52b16a4"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0002.png",
+      "size": 55409,
+      "sha256": "1c564e64da864a41bb22742031bc0a67875d4a784d1189571eee98aa4619ac3c"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0003.png",
+      "size": 55400,
+      "sha256": "f02e3de0b811ee7fb01c1d326f7e6de492a810c58e796032298e3b499ce3f1d4"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0004.png",
+      "size": 55281,
+      "sha256": "7a7bc015777ac29dbbc0d6ccc2b4c71d26cf187cd6c69726a9747c955bc6463d"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0005.png",
+      "size": 55299,
+      "sha256": "393269a1e2a45c93cd9627f5e2cef10a830dc2aa1703908d060f7d3b98592a02"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0006.png",
+      "size": 55403,
+      "sha256": "7e3c186ad57310a576fe12e51c998d6d61f78525e720e75969b3fa701833e422"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0007.png",
+      "size": 55231,
+      "sha256": "a26911656c0784a4af23d3bc50b3734b076d49166fe60ea053601b7f03a3a376"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0008.png",
+      "size": 55296,
+      "sha256": "0e667c1e1e8fa3f62fcca287408d49929a987d323bb050779c39193ad07708ce"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0009.png",
+      "size": 56136,
+      "sha256": "04646000c97c946d32a54ba5decafdc4c7e7e83a46d4d27d36abca95c07944ea"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0010.png",
+      "size": 53531,
+      "sha256": "5d2d5a72cc7229bd4577db484b7afdc6576ed2534282ba17f48ef1df5cd5a221"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0011.png",
+      "size": 53967,
+      "sha256": "52e6cdde155246460692349b08c175911391951dbcf298648097ececc07b841a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0012.png",
+      "size": 59493,
+      "sha256": "ab7e7c0266cf0d336632617c0529a4a9e571806e5fcb646ecea0123837a472b9"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0013.png",
+      "size": 59579,
+      "sha256": "db48406a571ca3df8d97588bdf3f3d594df065820b29c751083a23dfed51a538"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0014.png",
+      "size": 61378,
+      "sha256": "6ccf5cf15091638497e54d24b7b0744bd7a2c330d12f5def387a01e6c1c75335"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0015.png",
+      "size": 59332,
+      "sha256": "41fbb617655f895cbe17cdfdbf2bc0c0686568a5c3b55dc5dc68b467f41d21a5"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0016.png",
+      "size": 59488,
+      "sha256": "162acd35eef22784da932b1188fe0125dea14f802335e87dcc23a8e22ece01f2"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0017.png",
+      "size": 60851,
+      "sha256": "818e53dcee625a01a65fa523a462426b326edc3abb577a2ece382e47ef311947"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0018.png",
+      "size": 61368,
+      "sha256": "1fcee68039ac4c3c5da35450b6416df9148006a7cdd6c01188a3a1f3d1dda5b8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0019.png",
+      "size": 56013,
+      "sha256": "a2c6f63e34b27abcf4a370ba4b61d0312826264c11bd2937561e79a896bcd609"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0020.png",
+      "size": 57692,
+      "sha256": "7c5f40d4a23dd838e87488aa7fd1054f92333b839f068f14d8b17d26ba6b74ec"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0021.png",
+      "size": 57592,
+      "sha256": "b5494850d874d585d3ea91bce094a0c93a19c49fb619f5274025fefdffdcb1fd"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0022.png",
+      "size": 57554,
+      "sha256": "10027ae79a194faaf541f839bdce2efcf186648c09fabf5c0950c1abe2101fb6"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0023.png",
+      "size": 55569,
+      "sha256": "1f0973b51b42717a252ebf0c1e12042698899e4b2028d30706fcda18a3ba4da6"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0024.png",
+      "size": 56201,
+      "sha256": "6058d7b0210ac8a7ecf6e5ce023249b23cb5868d1fc09ee1c0c31cb3c02b2834"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0025.png",
+      "size": 55928,
+      "sha256": "890a6cc5f31d4d679d14e58983f078d0b563337566c25e7b0eea365a080cd10e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0026.png",
+      "size": 55951,
+      "sha256": "b670ea5415e2f5baaed40bc2dcae2539960a68b197d87ea90e724ccf233ee789"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0027.png",
+      "size": 53912,
+      "sha256": "1369d4c957aa36392edf031246060b034ec9cea722aefee4d2860869b9483503"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0028.png",
+      "size": 59729,
+      "sha256": "a3ea66d8fefc9aacd3470547af31e0fad46d3642c7ea13c77339b11a2bb51cad"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0029.png",
+      "size": 59362,
+      "sha256": "7bf4509a46cc214a7e06aa0a45ab37b6b474e3094e71e1ea30d5485da3cfe840"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0030.png",
+      "size": 59216,
+      "sha256": "5ed3eabe3434579ace78baa488c56f06903a77ce50a4033791c59d0878bbc894"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0031.png",
+      "size": 58511,
+      "sha256": "2d04446a5ff14250b2b85441aa562cf8acc48ddd9021d8e6273234f4ac478e44"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0032.png",
+      "size": 59048,
+      "sha256": "7af3e1b6ccbc6fc3b316d6e5cc7138ee05dba41c5d07744b0cb44e0a0bf90dd6"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0033.png",
+      "size": 59177,
+      "sha256": "8079c8fe68072a2ea3bc2cab67759a207e4f15064c1bb0b8f724d1616ea9772b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0034.png",
+      "size": 58561,
+      "sha256": "3592671d8c70e28624e10151126dfb65cb03c0611d2fe3c8e274308249dbf834"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0035.png",
+      "size": 57278,
+      "sha256": "83264bda735016923e404a80075375597a1f39324df2c4272a43645d9d60c774"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0036.png",
+      "size": 59085,
+      "sha256": "e316d06abfd2a31143233bfd81e1e4b3d83022bb84e694cf7605d5288b475040"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0037.png",
+      "size": 58996,
+      "sha256": "78b1654c477183e42d1523ef7cbc414ef78213d4f9066f5a97d4117859ddf0ed"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0038.png",
+      "size": 58444,
+      "sha256": "8600f9e82358431cc1c843d1db70ff265f63c051644212b8c0c80481f8bca130"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0039.png",
+      "size": 58315,
+      "sha256": "90225c515f26c97f05093b366d481558fd261a692f3151c38c6223b7ef92f8d6"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0040.png",
+      "size": 59031,
+      "sha256": "009f1294660a73d9aa1aa1f13f4fa2598db6cdec80df892afab8c1f9ab06ab18"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0041.png",
+      "size": 58991,
+      "sha256": "b1a030dc88791f8fdde2bb6494037e33facbc83ee2d61c8f756cb1ae5743013e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0042.png",
+      "size": 59111,
+      "sha256": "47ac765bc0d155dcb59a84d326ee2a5ddd4f704ac38909aec34df3825ae48c6b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0043.png",
+      "size": 56310,
+      "sha256": "3b0891b725e7fe86f29d4d69ff6aa1a899bf56fc90e4bfec6be9eeac38dffb8a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0044.png",
+      "size": 57683,
+      "sha256": "f72ecf6efb8784ba56615ff1473453303a1a815c455c5e76190613068d0a01f9"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0045.png",
+      "size": 57968,
+      "sha256": "2e18968ab0277a7ed52d227f7ec02420f83f247839c00a62134fc8cb0a58ba73"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0046.png",
+      "size": 58021,
+      "sha256": "e63bae8100156db94e85d9ebc8ad8e230b4c721eb8d4ff4de541041647b23e41"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0047.png",
+      "size": 57726,
+      "sha256": "0b2d003e7ea0957f05bec3d8cea2d7814a401373519801b1d5af8cdcf548e538"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0048.png",
+      "size": 58015,
+      "sha256": "e9a7b735d5b16ab0e726489e5e1e405c6cc35757471ed39d4d790b16d0e92a4d"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0049.png",
+      "size": 59530,
+      "sha256": "6dc48f5d0189fbfcccedac9fc7065d473464a4bdad0ce60c231c5c2facf9f117"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0050.png",
+      "size": 60190,
+      "sha256": "4e5e0439bbf6689c1ba00c0c3801db9d91d92792fe10a2f0851b240c28f63b40"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0051.png",
+      "size": 58991,
+      "sha256": "e453e272cb94f2cb7daf00392baf400201b1f8070217d1fe6c8b8648e9ab2926"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0052.png",
+      "size": 59657,
+      "sha256": "bf539912953384665e16afd65552743cf0c18c35e55a4f69e327248f90781869"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0053.png",
+      "size": 60304,
+      "sha256": "e01878093bc0def1fe1f873b3ddf245efee52605216c58427194d07c7c6c0828"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0054.png",
+      "size": 60392,
+      "sha256": "4c4a142f5789ea2b01ff802beea0213a2774ee44dffa8b22a4ddc5ebf255b095"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0055.png",
+      "size": 59507,
+      "sha256": "b827c7ab7ddce80b90c6326956b924e6a97c03cc8df68ac21c681d4c34e58f97"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0056.png",
+      "size": 60835,
+      "sha256": "c80833c1a69063efe4d9e02f3c5bdc950ddac9d0a0b21c8d25962fd4e3dbc03e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0057.png",
+      "size": 60813,
+      "sha256": "4a8e1871a0fde4c0132894152c34327979e4758d870370bc93bc9d3c4b706ca4"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0058.png",
+      "size": 60178,
+      "sha256": "974099ef5e2f76dc4b8b4ca6bb794c883f15af10d4a3382d3bd99884290a6e86"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0059.png",
+      "size": 58116,
+      "sha256": "e5d0bd33f386e019c99de4ec6fa013265dfab46283c9aa801930419fcdc375f0"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0060.png",
+      "size": 58932,
+      "sha256": "32890ed714c34cde024c660cd41fa6b977ac499873497cf52f4e19c28bf6e60d"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0061.png",
+      "size": 59144,
+      "sha256": "fca9f200c62b3d571f722bb1675c2c25daf6510f1fb4061ee3e7a65659062f0f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0062.png",
+      "size": 59768,
+      "sha256": "b34bff96290aa7b21491606868cd14d3b55547ba553b137a4f07b392d86f6778"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0063.png",
+      "size": 59635,
+      "sha256": "3da443b50e83280e85e187dd2167d9e58463077c239e928bcf430d810c350660"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0064.png",
+      "size": 60747,
+      "sha256": "2dfb7c16fa0f01c1898c606f12c9152b3c152bbcfdf52b09334c09778bae3cdb"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0065.png",
+      "size": 60393,
+      "sha256": "10b24340a99bcbc27289c10eb094dda9e6516664f84769505304bf183414e14d"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0066.png",
+      "size": 60893,
+      "sha256": "2776c30b945f0cf87116efba69c6f5090b3ef2184aadd8acaedc16f0dabe95a4"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0067.png",
+      "size": 56699,
+      "sha256": "f4e9f3a3289058edc4b550f6919ce248c61baee74290c210c551232b3b16d121"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0068.png",
+      "size": 58005,
+      "sha256": "3d959531cc3b952df809b52c81bdf733a233739aa6663108b00d0b7d021e0b3e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0069.png",
+      "size": 58183,
+      "sha256": "2742d0dc505fa76ae873299ca9d89467659becf33af011dc2a74b8eaab263cfa"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0070.png",
+      "size": 58885,
+      "sha256": "d8a0d4776ce0397794d915aa4d9a500ae11ef0e3a31e5d12ca8cbf6dbc647e42"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0071.png",
+      "size": 58021,
+      "sha256": "b6bb780e3bec89a40e1077dad2fc5d2a610d9ce4bfe862a288c75c1bef8e81a2"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0072.png",
+      "size": 58643,
+      "sha256": "23fa85ac3f2d736e6583a8e361fdbe0e245c9660920d5f66ca6b757eba47f41a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0073.png",
+      "size": 60826,
+      "sha256": "e4b647dec77d5879e7c72736295460ca3cc932126ed07e435fc87d9fe8c4e91b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0074.png",
+      "size": 61700,
+      "sha256": "7ca125db48b5c068afa86d4fe7d870efa3ca6709c9717305a061303e24590b86"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0075.png",
+      "size": 56718,
+      "sha256": "955773084030975d283952bf10479be0f5d93802281d6f87936c5aad03c8ddf8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0076.png",
+      "size": 56678,
+      "sha256": "c0a95e0a583497fdb4c17aa155b9e7916d4ff559899ff10f5ba6b191f0b0f777"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0077.png",
+      "size": 62918,
+      "sha256": "737d15b42dadc653ae102b3a0fa998c1c865927186b7f2ba21774946b567d232"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0078.png",
+      "size": 60988,
+      "sha256": "8b6bbbedaaf7996a8a2bcbfb0d0366583979db528937c5af4eeb7f6e2947ba32"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0079.png",
+      "size": 60986,
+      "sha256": "974137f5c53fbd02f64e75b4d6328bdab59c977d7de1f9308e02bd0d50cf4c73"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0080.png",
+      "size": 61812,
+      "sha256": "27fda20188db9d97aa0d4e9ef3a56ca3fe43b06ae522927856d163e8e853a437"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0081.png",
+      "size": 59060,
+      "sha256": "a529c20dc68973f9fffa61a3e7fc704dced7459219c13f30b74bef384d3f1c58"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0082.png",
+      "size": 58866,
+      "sha256": "d8d27c65c82c499a9f4765db7e7659f894593996801b7ee5b8b1bfa89a25813e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0083.png",
+      "size": 56655,
+      "sha256": "3773ced5b5bae9d2436c41e64d029e55711c6d9e09ed9b3b5f23d1a577332b1e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0084.png",
+      "size": 56700,
+      "sha256": "9eb38512f5f93777e8030669b71eed815447fd49404defb0584124bfd4878353"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0085.png",
+      "size": 57291,
+      "sha256": "6225c054fcc26dc970b5b2bad038218815f055fa5b2b522e562b7b4d0c427e41"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0086.png",
+      "size": 56914,
+      "sha256": "38fc831d41bf3ad32bae948e0ec5b0d93d1504cc89ad366f647528614628ad80"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0087.png",
+      "size": 56669,
+      "sha256": "f35e234bec35284d9d1aec0b0b8ee17a103ca16f628fa9294166676437350f0f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0088.png",
+      "size": 55740,
+      "sha256": "91d474aaf71f89c5ad240c4beed87e3caca2a7a8de64b43221c86f3eb2b03a9a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0089.png",
+      "size": 54851,
+      "sha256": "7ae46cacb5eb537b9e041286f5205d31d8157485dee789b5dd1a3895f9d8b305"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0090.png",
+      "size": 54810,
+      "sha256": "1275820628277ff816976c7307ac33e84c68fac9ccc142b721d4a619f9926f5a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0091.png",
+      "size": 53264,
+      "sha256": "60d400c0ae99068a14f365aa713aa3508d50f8561b8a1c7aa2bf1b1c4d23c31e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0092.png",
+      "size": 53255,
+      "sha256": "c5cfef3f07bcf6a50cca3f2921faac52829f471f45f30d5b2610382090627fac"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0093.png",
+      "size": 53224,
+      "sha256": "547cae33866647ed20399aaf69da84908cb3202cf64b98b60a60383c4934a289"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0094.png",
+      "size": 55099,
+      "sha256": "2109f83366d6a63dc44a1ef4df5e650f8c036c8394d4411c46901bddbf281a99"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0095.png",
+      "size": 58445,
+      "sha256": "a42a7af9b3a67397641e6f8a464f8f58fbcd282f5f68ab4eca09cad62500a9b9"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0096.png",
+      "size": 56181,
+      "sha256": "1bc52a4e61ad6f6d5559be51f4cb640b413f9033a9c10928b8f57eb7ac2af4ff"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0097.png",
+      "size": 61312,
+      "sha256": "e28367508429bc526d40ca16b7b529ff8a4b48601cbf84276766d63dfe74df2d"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0098.png",
+      "size": 58644,
+      "sha256": "b2fb20454f66647a288c848d0038f0419902a8e55609d55f51b955b76382877f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0099.png",
+      "size": 58761,
+      "sha256": "bc85a226add33f9b22c2fe60928829c956241afd8584653fdbc7ae24c9395ddd"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0100.png",
+      "size": 55471,
+      "sha256": "89963e8ccf4776b9e35fade05b565fca95ae6eedc399e9164349992936773188"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0101.png",
+      "size": 57110,
+      "sha256": "fa831d6a4b322b0f10417cbddf12d7b091918372b9a70fb858b1882579be8b54"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0102.png",
+      "size": 57107,
+      "sha256": "679c418f24baabc1872954ebf71a3b1acfee02a9eddbc977741eab9b844d21cc"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0103.png",
+      "size": 60959,
+      "sha256": "0a5588950290d2545fa4281b0654b09e767b8714e55407eff7491f9355ff7207"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0104.png",
+      "size": 61170,
+      "sha256": "bf31734c65b89b6f4619c554ae42cd5590cc2d42eb27d8b7a415357595499021"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0105.png",
+      "size": 59990,
+      "sha256": "ae5540e39d6aee22977d58398a6f4bc74a7cd63a2c25bd3cf7824c7915df7d7d"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0106.png",
+      "size": 60034,
+      "sha256": "e28acf315d6aeab3de7c7cc7580c6d190b21b889a3935ac5a3b537b9e1e2b424"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0107.png",
+      "size": 59967,
+      "sha256": "e146bd95fc757bee24b31e810cbeb99961564aa18c23ab618e0c9d4ec33397e0"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0108.png",
+      "size": 59933,
+      "sha256": "a5f0504eda55856dc2f553cdb1a53206c925a4e08a81fe3a9d44bac99fddaf7c"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0109.png",
+      "size": 58635,
+      "sha256": "8b08fc336e47581907e59a474f7ca72739afa378cb9e4c22ebd9a9f94570b4ed"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0110.png",
+      "size": 59860,
+      "sha256": "eaabdd5414ab2b295fa788eca87a60ba5de2530b47358558f07f11fefaab85f7"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0111.png",
+      "size": 59783,
+      "sha256": "189c580a9956572a1d829bdb2c91e72efedddd52e1b51f6519fed5a864b4dd9a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0112.png",
+      "size": 60221,
+      "sha256": "cd181f093c9f276cc234ac1c6f45e6cab0c43b8bef9067855e4ac56e524b53c5"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0113.png",
+      "size": 59964,
+      "sha256": "e73847408e637c8c9714310e1faa4c55e929b9a860d0e8edaf861b75e189d1be"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0114.png",
+      "size": 59984,
+      "sha256": "8542196d912f937517b498abfc9aaa0e6d0f5064111e6d2c5617d3328c318caf"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0115.png",
+      "size": 60307,
+      "sha256": "d470dfb16c0c6e3802ab94157b40b1d1c10ced68bca96e410394e00ed127a9c2"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0116.png",
+      "size": 59171,
+      "sha256": "aae9dd942bcd1b8773d19e82116da9ddf7b84529f3d3479a808478f880a58334"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0117.png",
+      "size": 59088,
+      "sha256": "ae7c90832a8dec1ef376a589dab6b78278a2c65f1fd990fc81bb6c8706b942da"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0118.png",
+      "size": 60848,
+      "sha256": "7b5216e7c14504ec102a41a77b43a5023d46c34ccf8f93c82dad20b2a229429d"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0119.png",
+      "size": 60147,
+      "sha256": "9c74ae990a38846a93b6132396b17fc439ffe061399ec555b4736c7fac60a4eb"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0120.png",
+      "size": 59165,
+      "sha256": "8ce085082ab8cef47de0c32b1277d9ff069fea39419e69f4a0887b19f53af668"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0121.png",
+      "size": 59265,
+      "sha256": "72d4fccd764d9f3c18c17c16dc46815e2587bef68e4d8af91de335c280443dc7"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0122.png",
+      "size": 60262,
+      "sha256": "bb23492ac17cc0f63be56da5cefa71d13739a8226d2b4e5336fe0c4aac84517f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0123.png",
+      "size": 59966,
+      "sha256": "4bc198357e74197a7d6f289f64fa7efc3bfcd5620f0d5c26ac05211bce09504b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0124.png",
+      "size": 60694,
+      "sha256": "2209a19527e8b133a96b98611f13569a21f8ad9eb400900a68515d888356f2a4"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0125.png",
+      "size": 60575,
+      "sha256": "3f1800b14498537d12dc145ba4939ed98edbe2c18dd88d1741af76501554184e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0126.png",
+      "size": 60732,
+      "sha256": "42e7d29a6e85a1b2cc717753393a84eca673b6f37388d06a9499de870ba5afae"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0127.png",
+      "size": 60134,
+      "sha256": "1b313ace668dc52e4c570e9aebc7b33d996e76170a50e0684f24d155800dc671"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0128.png",
+      "size": 60038,
+      "sha256": "57992024b45d30dbb43c629d2321c39f79fdb1b07b20763b0bd67387e8154a74"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0129.png",
+      "size": 59814,
+      "sha256": "ac00a8f05cc248c30f312fa7ad5c86e4d2d6b70e8395fa31be5d79d6c0c8bac2"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0130.png",
+      "size": 59590,
+      "sha256": "80f4d94dbbb2a1e9a91fbb4724d15a0dc4fcca6434374d12e0c2caac069895c4"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0131.png",
+      "size": 59497,
+      "sha256": "c97362e1a19baad3ca350a6ff54eb063c4c64d8b460b239347bea15b5f5c12d6"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0132.png",
+      "size": 59600,
+      "sha256": "cba410a0c7b3f12497da1952a32050d9885c9cddd5ee86ce9f529dbaf2c3f7c3"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0133.png",
+      "size": 58036,
+      "sha256": "dc3baef061561f1d17ee178ceae33da65f7d09880962e2f279c608013f309a70"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0134.png",
+      "size": 59736,
+      "sha256": "4aa3f5ac751496a2894256ba152402e3702dcea3efae0f4cbb7027dfd563c593"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0135.png",
+      "size": 60434,
+      "sha256": "971185aacd34f724aecc50cfb6e3e582790e91f5922b9a361f453514b56022e6"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0136.png",
+      "size": 60607,
+      "sha256": "4981860a4c44150bd6aa52e590ff748aa87699a19708ac9570e341b69efb0e7b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0137.png",
+      "size": 60446,
+      "sha256": "1f84bd1005302e807e95b41a6cbe5847c958a5aef2ae9d2565d85cc8cdae50a0"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0138.png",
+      "size": 60578,
+      "sha256": "3998ea192ae44f4b5dff80223e59c1ba3cde6f4374b7e4026a22dcf6121a7236"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0139.png",
+      "size": 61361,
+      "sha256": "9fcae55b07c345c75313bc6cab3afb4ff9ab28279695410363ad1af2105f1edc"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0140.png",
+      "size": 61648,
+      "sha256": "f77fd3041f399e1eb543a9c5f1092a6b02302a60da1f0d068f1541eb7cdda662"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0141.png",
+      "size": 60008,
+      "sha256": "257624e2bafeebfdc1deffd9e6cb4fa91b6fc8b275f9a038fb36287046eae26e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0142.png",
+      "size": 60710,
+      "sha256": "32bf3196eee2ce93f2e616620f9ef1ce0ed19ddd54b28e2ca6e9040b4ead67a8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0143.png",
+      "size": 59892,
+      "sha256": "f1a8e46e55bfb9f8532647bbb25547b106ba766275d8c7bff918030818c24679"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0144.png",
+      "size": 59878,
+      "sha256": "0353766c071dd028a389dae83495635170ffc5b6b5a0a01aac1806082444643e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0145.png",
+      "size": 60055,
+      "sha256": "2e09d1bea42dd4e1fadca76b31b9ad9ff765b850a2a93650348147ce0a1cbe22"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0146.png",
+      "size": 61140,
+      "sha256": "d85ec76d2f4f43ba182945e6afd4cc048bf2d457f5724136a56426ebe828b5d7"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0147.png",
+      "size": 61156,
+      "sha256": "30767ac9a61b1bc76d20575f7137db40f9b0a3ac03e76df4d12c2ff584989bc5"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0148.png",
+      "size": 61764,
+      "sha256": "7b0ce98041d3d7aab63e29784a7d03650e1a69f28dd551ec75779750f5aab082"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0149.png",
+      "size": 61312,
+      "sha256": "8737d8bdf797afc88faa6619acf9e222863b0e7e6c0af74f43c6b613e5db4f28"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0150.png",
+      "size": 62415,
+      "sha256": "52cefe00df9513fdaceb455da4c7ea3808c7a4ffc52530612ec6cc4458db3591"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0151.png",
+      "size": 62399,
+      "sha256": "694fa0377bd61656f07e2242d4db8c599b515ef2d399982cfc88f0840522c4a8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0152.png",
+      "size": 62208,
+      "sha256": "1f2a1761318ab80e084719f7d6900bcaca88c2cb4613901245db351128ce4b47"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0153.png",
+      "size": 62146,
+      "sha256": "d0971f9d8a9ee6cda52962e61ba1e16b056a7101bd44d9ceaa621f1abe3bb89a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0154.png",
+      "size": 62336,
+      "sha256": "35405e9c80a4a18921103f80860897088396276b5b6b1685d04868d4b26aa297"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0155.png",
+      "size": 61626,
+      "sha256": "59f91a028b3f20e18b106b57e99f0582d13b335b07c08b5ebd5d2b283c009e37"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0156.png",
+      "size": 61536,
+      "sha256": "36bc60b740ce6d9bcd1fea676a5617cb76de71e555f4adea74b80fff83959ff7"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0157.png",
+      "size": 58593,
+      "sha256": "895b3188c3f36d1c1ca7ee6d15929ca743ace07c561ccd213fbb7e7b42b7941e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0158.png",
+      "size": 60596,
+      "sha256": "7c261d85bf63042bcba61364d6a54be9d1e525d4deccb298a6911e92890247f9"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0159.png",
+      "size": 60583,
+      "sha256": "66adebaf43dddc05454792bdcc263826475252b0f0c362d20fede220f189e0f8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0160.png",
+      "size": 61187,
+      "sha256": "caedd90818e59fe6f1f25b6ea739a0e20b8510449085b628a854f58395d01c5f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0161.png",
+      "size": 55689,
+      "sha256": "49ea191ed38c2632dd2c8351df32e77d4fce53cb42af9f032a897b67011a8edc"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0162.png",
+      "size": 57454,
+      "sha256": "921908a8b961e7b2f522a861702284abfb5b0edad5c360e1ee1fdc09c7402fa5"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0163.png",
+      "size": 57411,
+      "sha256": "1a55c56299a4206d2e9e4f9d6f458c9aeba9ee5ceab8af90e7b6554bcf32e719"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0164.png",
+      "size": 51556,
+      "sha256": "3ca22d309049eacedb5d2ce41e5f8755497a3b48a8fac9714cf196b2c5fb2e2a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0165.png",
+      "size": 51544,
+      "sha256": "d078765f41dd1fa09f0bd1fbf93875af7f18f0819d786fee683977498b2a0b38"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0166.png",
+      "size": 56389,
+      "sha256": "ed13d358bb17faaaebba0562e1bfc01b3cac2619a29e47641617dce4c8508077"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0167.png",
+      "size": 56475,
+      "sha256": "f9c29cfa877a3d5e42b4fdcc50fed9e3d5765b359bf4777c790fd870aadaa26a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0168.png",
+      "size": 56981,
+      "sha256": "4e379b23fef8ed927c31baee0fdd4d9923af37f28004e49237146cf242b6a231"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0169.png",
+      "size": 55888,
+      "sha256": "8f5caa99614695c1f40519e168dcb29204c15c3de8e612e8f65b8e5fe2f66071"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0170.png",
+      "size": 56197,
+      "sha256": "06e1cbe2c9a21464e691c48a07d92c73dc70cc6c373d30f55b65778c3119a619"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0171.png",
+      "size": 59838,
+      "sha256": "938404d03af654960cfdbf251a100d28638a537bf24e5285778d19f4a737e126"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0172.png",
+      "size": 56854,
+      "sha256": "1c694db590d8b5608818648416e8a0b18831c7b1e23b0ef58b50e1eeeffae101"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0173.png",
+      "size": 56278,
+      "sha256": "fd20057edd699085f86a2a087676dcde41b0bb81efbec3633b0487666dbe1a1a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0174.png",
+      "size": 62027,
+      "sha256": "dd2f5d8bad02276ef7b2444040c307cfee5958e02e73b5cd22cdac74b69ab8c9"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0175.png",
+      "size": 63015,
+      "sha256": "4d11a8e348818ff0c6a290024f1e449f07e0b13f9a0d8a9984adbce99277be8f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0176.png",
+      "size": 63104,
+      "sha256": "dbd09ea90e401d238506ff7fb9b57689d043753dcfc4ee3a82d44d410eee94e0"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0177.png",
+      "size": 61137,
+      "sha256": "d5b2fb3c2d29fedfeb518aa763c2a10ccc2a8f5c905ef84ae3bbced71cc47ea1"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0178.png",
+      "size": 61296,
+      "sha256": "52628a71e11653b9da6241b6d6ba30371dda5c6a6161d8a170f539852c6e0f55"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0179.png",
+      "size": 60888,
+      "sha256": "82a3d93a5b943d24a070bed5d9a93201cd673318a299677db12b337085586ff2"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0180.png",
+      "size": 60902,
+      "sha256": "64cca7bc09b79f506d09c71aaafb6169f2079bc168bf0dffd377238992d48e30"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0181.png",
+      "size": 58168,
+      "sha256": "183b682613e48cd4d8879bbe99e3fc5d5c8c0324bba08d6db965a509e868e7f0"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0182.png",
+      "size": 58858,
+      "sha256": "bc0e2333e9de15f7a0e785f388f6b0ba855e02e44630c6d82881e99508f40cd7"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0183.png",
+      "size": 59513,
+      "sha256": "bc46cccbaf30b835989f9264c8d9ac7d768d8ee51e349df41862e3eca5144790"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0184.png",
+      "size": 59672,
+      "sha256": "3e6982559be4a10d73e765de22a5386134a62d9993ef275e66136d16b813b8a6"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0185.png",
+      "size": 61006,
+      "sha256": "f0f82663b4a8f4e07eba54180904a8c706df3308c6f0100141c64b3afe354791"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0186.png",
+      "size": 59670,
+      "sha256": "3bb5f41e12f71a30fd614c4fc87489ac8d489b561c11e9a7ca2f3595ce5ebbf5"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0187.png",
+      "size": 60362,
+      "sha256": "5755bb550de2a1ba8107fb8021ec22718518f1c269180a79128d7f0cbbf33d09"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0188.png",
+      "size": 60008,
+      "sha256": "c841b85b98da3c5babfdc72a6f724b0f8c5fd3a22df34f5bb1e2c3eda955eabd"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0189.png",
+      "size": 59940,
+      "sha256": "010f173af72f6424012f8351cf084b698b96c3030f64d9df6d4e1157774a4075"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0190.png",
+      "size": 58543,
+      "sha256": "3216e33e39512ad49e3407607d638ab0f228aeadbeeb2e40638d9f7b5beda547"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0191.png",
+      "size": 59034,
+      "sha256": "d5b84dbb99d43e99daf945187009da34ad885c238d973c59ce26b431333bfd75"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0192.png",
+      "size": 59968,
+      "sha256": "0397a9c99460d0106da5e6350e91dc8ccf0932747d4fda4790b56680cbf02025"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0193.png",
+      "size": 60720,
+      "sha256": "b162a8939b9c03e92f56018094d3751a62d4b2fc21910f5b019afbcad38adf44"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0194.png",
+      "size": 60898,
+      "sha256": "e86d47c28f0f4a359d9d628d41be11a21ad6c72ea765e85ee99ba8e975652b43"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0195.png",
+      "size": 61093,
+      "sha256": "e7eac7bad9f232ad1e3e44b3bfb4656821cf0dd7da43fafdf707d336072d25af"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0196.png",
+      "size": 61731,
+      "sha256": "51b77d83e782136ac09094be642edbc436753e84c2944e819dc6f0c29aad0006"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0197.png",
+      "size": 62134,
+      "sha256": "cf487b24bf10a4213d8b6ad594c97ec1b94d7c0919b2592d1e8a23205627b487"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0198.png",
+      "size": 61938,
+      "sha256": "8c6e5e34a969ef8264f278acde859cc3e663d057ae72a2d6f9ae4524a2ce4bd9"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0199.png",
+      "size": 61214,
+      "sha256": "09fe72c0784751d06157eac4a1ae29edece5e560d216186838fe0238ddaf71d2"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0200.png",
+      "size": 61015,
+      "sha256": "b4dc88729517dd864b5f5d283b1a5b468acc9c1a299de39925c35a903f1c74bf"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0201.png",
+      "size": 61262,
+      "sha256": "b868c14f4210f29854516f1f4d66e1dc82daaf3e1cd320a3be1345bec87536c0"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0202.png",
+      "size": 61512,
+      "sha256": "b8c47f93f720fb665a8c91ded28d39b5d363a99be88bbe6fab496827a22a1ced"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0203.png",
+      "size": 61864,
+      "sha256": "84af21dde7d768b591cf5be70fa55954818d65a5a43b8fa1041bad7260e78387"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0204.png",
+      "size": 61865,
+      "sha256": "33fa8ad45038541c8df48e89528c42c507b4e5332d9a5e4b70b31aba9a7c3064"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0205.png",
+      "size": 63322,
+      "sha256": "5994ae34ffece08bb571ff37c54ddd1120b08762b8d50708e6234ad936a3566f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0206.png",
+      "size": 63320,
+      "sha256": "aa55b9a5fbb66817ea4546d5692718b3f63a4abf6353fd43539de0794ef6ffb8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0207.png",
+      "size": 61912,
+      "sha256": "ac2025d031ad6c27da46a5d3bba6a84b8d19123e624413c9bdb8aaacdd1fb6c3"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0208.png",
+      "size": 63018,
+      "sha256": "26911553eade7a865f2c6c62cc36bd7b1a7cbfe85fc791d5b72d856bce0de86f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0209.png",
+      "size": 63058,
+      "sha256": "1fedb55a02800db76a88e68562098211d9fe3aefccd8926888fb3dc72114f7ad"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0210.png",
+      "size": 63189,
+      "sha256": "0bcb5edb6d0a84e1e20a700ed5bcf860d2b6ae124d07f20413fe907f9115c8e8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0211.png",
+      "size": 57574,
+      "sha256": "507bbfe93b38e2d514b7708f4253f4e36a59f4ee3c25a7731c7894466392552f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0212.png",
+      "size": 58255,
+      "sha256": "31670d6d3692adc8790b9cec300f25bcc267fa98b8dbf18570d79f3f15984cb1"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0213.png",
+      "size": 60177,
+      "sha256": "ed1c63f65cd3842f4efb571d7f187cb6e663c49559f197fd051de21cab6cb825"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0214.png",
+      "size": 60489,
+      "sha256": "10154221c0bfcd5b0e8c5f74603e81e3546851fabeef7ba28c05212723733115"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0215.png",
+      "size": 57910,
+      "sha256": "c1bfa21c2ff58361e8f951e3cfa7e5c3954857c88c1fabb42ec6e55c0b34fca5"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0216.png",
+      "size": 60519,
+      "sha256": "1bc01b93bc4de9d6aab204ccf06d0d8307336cc5f30f91e7155c08b1456c1e40"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0217.png",
+      "size": 61163,
+      "sha256": "c7689da2a5ae34a8617ed68008a195656aa5957bb4e96b0f4e4bf90df58abbc9"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0218.png",
+      "size": 61074,
+      "sha256": "f7cfcd4747ee396b67b2e98e438437cac691a9deaa2cb394488e9cd210d81132"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0219.png",
+      "size": 60732,
+      "sha256": "926880eb3cffcb54f079c3481eceb73916bc6da0632a37cfde1461c15110c350"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0220.png",
+      "size": 60759,
+      "sha256": "3476a061b3b8f50f6ab0668c45a98d25e937655318c7cc46a6175cdba1a8135b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0221.png",
+      "size": 60580,
+      "sha256": "baddea4f1fa70b2b70ec267b993be30edd3da19f9bcfeb77473454ee621bb50b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0222.png",
+      "size": 60175,
+      "sha256": "1f6b463bab24dff9353e85dc536c14202f8317ad7b0ddacb2a86172d2ac0c113"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0223.png",
+      "size": 58494,
+      "sha256": "8ecc1099d404ae2f29cea69baf59cf9189e8621a9d6633aea6f96bfbee1b3d85"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0224.png",
+      "size": 59489,
+      "sha256": "af08eb08d52b3e53b96974436f66fd271489764e5e2541535628056254dea082"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0225.png",
+      "size": 59499,
+      "sha256": "416b5f0fd5c04cf3f2d2f910188dc368e39adcb2490483c48ae302a361e4af94"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0226.png",
+      "size": 59387,
+      "sha256": "be71485e263bd30e382dc0a648332e9a75ec6cd22348d6202e2dc8a98c28509a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0227.png",
+      "size": 59464,
+      "sha256": "710e833e9ce4c1a6a84b1be3d5fe30f26cb400ae0c9993e90a1f9f7d8728c224"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0228.png",
+      "size": 60349,
+      "sha256": "4c11d79475e8b14f46c7c056513d07c9e1b221525b5f9c979d3b8bcc7e9cebb3"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0229.png",
+      "size": 60229,
+      "sha256": "4aa552bcd62dc7ee3a725d86cd524de565d1f6736eee86ab1bfcd23012c769c9"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0230.png",
+      "size": 60327,
+      "sha256": "3622e3aac5bebd46c2c832b920840725d78e9fc931acb5bd0d1972e99adaea76"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0231.png",
+      "size": 60567,
+      "sha256": "a18f9bccf19cbfc5b35d7125b4fd99f1f4fb8c08141d3ed97d371f4036b3cf7e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0232.png",
+      "size": 62137,
+      "sha256": "c2d33c4f45e3cd58a4922affdf6cfc99a8b9bad7f89cb705af57b44eaf1f8fa7"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0233.png",
+      "size": 62137,
+      "sha256": "b2c47d74ca0818f39eccf3595df2a5aa9bb150129de7e492aae8cfdd3b9de95b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0234.png",
+      "size": 62959,
+      "sha256": "7ede82d5afd5990f9b63d96da780566004bd2387e430e964bf6b2550056ec5bc"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0235.png",
+      "size": 61784,
+      "sha256": "26b8844f8def5b744d8ebd91b7cc124fd2a7138ae0ab8d4b51ba01372d64bd02"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0236.png",
+      "size": 61739,
+      "sha256": "cba364dcd939be1a02dbeb339ac16486ead92bceea580ba587648c465f5244d9"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0237.png",
+      "size": 61937,
+      "sha256": "1b3eab1d3a90298c2dd1e54ad8b26cf33c5e6071538f3e09ad2d5922da5c56e2"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0238.png",
+      "size": 61319,
+      "sha256": "9cb0e173eea6f08f6c44727cbe8a940096e4466bc1c5143184fadfbca8b0c2c4"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0239.png",
+      "size": 57743,
+      "sha256": "76fa4afb8a3fb53e2783d7b74490ab23535c7df3dcd7953973c08f30a6b5b301"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0240.png",
+      "size": 57814,
+      "sha256": "9fbf429aad8b54a6c6e12436135ec46cc6b7790521bea2bbc2a44ccbf861bfa4"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0241.png",
+      "size": 60547,
+      "sha256": "2f911c5aa5fe21a6e03765511f314dcf5b065940d1186989f97256d884b8a064"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0242.png",
+      "size": 60554,
+      "sha256": "237a13ca545b42b30e9b2427b372c479fa25f729b54e62f21f82905186f147ed"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0243.png",
+      "size": 59887,
+      "sha256": "5141f99131c8420e6a3bbe1f46ebce72fa8bd25fb32aa8fbc9a85d7d6d3246cb"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0244.png",
+      "size": 61200,
+      "sha256": "c5d8ed689676de219a5a67486d3930e2b6db077d75bb451b6a5d0125958f734e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0245.png",
+      "size": 60841,
+      "sha256": "a84c1eaf39e4d7bdc7a30898ac1b6e2304b0fb145fb97bf47a90b0f902010c32"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0246.png",
+      "size": 60240,
+      "sha256": "92a4bdef65d9ef62e4c0af404b766c6984340bb925a0318f4dbe0757f56c5efa"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0247.png",
+      "size": 58066,
+      "sha256": "f6fd721889035183ef84f0549ad1a4fb7c339b29dea76c333544aa8653a89d4b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0248.png",
+      "size": 58260,
+      "sha256": "7aa0f3d28facf215e8d70482e0151ae9fe827c208a23140edda526238e4f6b22"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0249.png",
+      "size": 58643,
+      "sha256": "f361cbd4cd3816eb80f7a6e079654d220208cabdc1fdb9046dff982136cd699e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0250.png",
+      "size": 58937,
+      "sha256": "f72854911991b0853b52bb6a77bfc2a24da45a3d9221ccc0d7d4c7507610d22e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0251.png",
+      "size": 58941,
+      "sha256": "cffe787b7539694d33e98c425068d0bfeff84b46604a10ce7add300d847c5cf3"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0252.png",
+      "size": 59143,
+      "sha256": "ec2935de3affbb4db15d268e7bc9b91938ce81ad39825833bed25e86277e15f6"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0253.png",
+      "size": 59050,
+      "sha256": "d0b067fd092a3ad04693b03981577f1ea59af04e776ec7bf857b13354c313b3a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0254.png",
+      "size": 58294,
+      "sha256": "e5966e21b628538500fce396617dcd883370918b09589cf77f5619f336dc733c"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0255.png",
+      "size": 57876,
+      "sha256": "4a0f8ad6ca2ba14e119a984b7b51bfc687cf43ccc1f392cca0e95fb2f38e882f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0256.png",
+      "size": 58582,
+      "sha256": "4174f9878f394e4c54c5110d61859fe6180c524f9b6a96c194894f05fba5f522"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0257.png",
+      "size": 58622,
+      "sha256": "04a03d2f5e71bdde7046a073bdcfc28317d4da4a31abd31ea90920684c7c4c35"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0258.png",
+      "size": 58720,
+      "sha256": "2849ad5254499a9618638fcf100d2f515198cb60bffb72ac32b4dd5c4c1d338e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0259.png",
+      "size": 58430,
+      "sha256": "dc2e3431182866baefa5681b7dd622bb59355f6a74a8f9f4999a434d71385df3"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0260.png",
+      "size": 58125,
+      "sha256": "29682c38a8e4c65cfa8f608f66c8a6d62af0c066b52ff67bd3ffefee1d3d7027"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0261.png",
+      "size": 58237,
+      "sha256": "eed64027380f2beb332c45c6f1d0c124ca46dadfec797678a384a9b683ee582d"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0262.png",
+      "size": 58693,
+      "sha256": "eb32327b67a10ac5df22f94c72ef90d1676a270f365ccc06fe7e70dd8f6722e2"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0263.png",
+      "size": 58695,
+      "sha256": "7c50a0df13ab32dd29116ba4a2a6fcb3e03f3f6660e40b41159a89fc9620f996"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0264.png",
+      "size": 58614,
+      "sha256": "5ce1a315d7e5ef2399ca9e57c73e0584f95dabb5573b1063d3cb6315458d9ad7"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0265.png",
+      "size": 58930,
+      "sha256": "d0ea97caf5053bebe622f5375315f6f798affd9c9a56f8bd7a8c28a92a48f240"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0266.png",
+      "size": 58929,
+      "sha256": "a4b9b0857c40a1041a8470e821514a1abf819f7101a4309379c10d8c753a5b27"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0267.png",
+      "size": 58500,
+      "sha256": "557942b9f6c00bbfc467ecee7ed9e1e9998f73b12a1049d89b423808ac663365"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0268.png",
+      "size": 58542,
+      "sha256": "8c837a026e90eb5638b103d913916778d1ce6980ea8b8c3a68503857e0f1a390"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0269.png",
+      "size": 60243,
+      "sha256": "60781063f5137cc34e5e8e5ee75029f3b98f874c2c8d301a20ac2e1bd5a7787b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0270.png",
+      "size": 60400,
+      "sha256": "cf55fb4ed7213a034e3c74ab44f3df23f743d1067642ffd0ae1f4774dcb21a22"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0271.png",
+      "size": 55215,
+      "sha256": "52b0a7992cfa3520ff454470a0284bf08175c3ffbc5e6193598d0f869c096bfa"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0272.png",
+      "size": 57817,
+      "sha256": "4f67a624c55d76e76588fe07214aaab5a8aad5170bc29f1f142b1c8b52ab796a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0273.png",
+      "size": 57965,
+      "sha256": "9c1094227e47795355372f78aca5f69fe9abd3b76d9f3cb3b5fa13f6eba74bdc"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0274.png",
+      "size": 57543,
+      "sha256": "fcc3ad3bffc2f00fa0d0b96e71d2c00ee5130e97d48511cec761650c4b1fdce8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0275.png",
+      "size": 58368,
+      "sha256": "4bccabeb45b879ba732d5c096d53eb0ed1858f9dccec814a05aef26360870c47"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0276.png",
+      "size": 57011,
+      "sha256": "39275508a3d476504d9928991d50c35e8bbb7082243ed97aa4c4e3d7b22cef18"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0277.png",
+      "size": 58667,
+      "sha256": "790b0693f6b7307b0c80f0371c9d678b8361aa3556b9ec2e6e8e2065254de27f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0278.png",
+      "size": 56872,
+      "sha256": "e6127e936f118e6d9621a0d66c7884ef2ef2b548be3aa5115f2bb40f29d35f71"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0279.png",
+      "size": 56763,
+      "sha256": "3fb5817c74c59e22844082af7b0b098853c1daddb8418e88a7c11021549e07e8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0280.png",
+      "size": 54326,
+      "sha256": "c81ccc8496f03948ac0b65b234ddb18359bb951447d4ee8967d5ec6835255141"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0281.png",
+      "size": 58673,
+      "sha256": "2dde62aac5dcc6815c1e38141933eb833dc16be05fe1c6978c53eaa1abdb99ce"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0282.png",
+      "size": 58550,
+      "sha256": "5c9ab2b5315583252013e0c11c048162ba311cfb1377b510c30dba016bcc6629"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0283.png",
+      "size": 59747,
+      "sha256": "222b11d6a4b838963d3f2d08f2106072100bcb82784d7fa44c426c16fd4bee8d"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0284.png",
+      "size": 60855,
+      "sha256": "8fb04ea9c6908797cb066825b1f0e12a1be166d00947ac09a55a95813c4db3b3"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0285.png",
+      "size": 60548,
+      "sha256": "0bd2a7e4073a710fdf5dbb71c57f067598fadd79965e325e7cdb3bda3a1938bf"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0286.png",
+      "size": 60219,
+      "sha256": "958f8ce55f561a5b69203083ed72f3c2a06e7d01c7bf821440f32b9af6d932da"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0287.png",
+      "size": 60095,
+      "sha256": "fec6a24a5b9fa5d219022db57c30f6f3b2b3c5cc0525c993c358d7737915b0a3"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0288.png",
+      "size": 60091,
+      "sha256": "482ba2ad76988cfdb89da1916ce1bc5ba9666b1f761f5299369e724f00b1bddc"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0289.png",
+      "size": 59628,
+      "sha256": "a2978226f3584cdf2d583d068add420d205f600dbad03981902a5a7e21edac17"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0290.png",
+      "size": 59808,
+      "sha256": "dd06955969b7753c929f8f3496a45f69a41c190a9ad46d041e49bd9bb15cfda1"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0291.png",
+      "size": 60133,
+      "sha256": "10bc119873e14b217756711bfa33d816c133bed052b0243776cfaa8e61afaf42"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0292.png",
+      "size": 61029,
+      "sha256": "25d0c292b0aff6bcc19a37c8d4953623128ebb658ac568619b7426ad38f72103"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0293.png",
+      "size": 61027,
+      "sha256": "f85a53e98dba25ab1b01d75fbffdd0ff7c21c6f7555eb8e85a99d6221ca58304"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0294.png",
+      "size": 60961,
+      "sha256": "2aba0c68c7782be655153a578d2aa05f20cd527c559ad1dfb57e2bc1a3b900d6"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0295.png",
+      "size": 60305,
+      "sha256": "8b1aa3d7f6b55004377af7c5a9d4e3c5fd7a279ed0add4f3625c4574222153eb"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0296.png",
+      "size": 59751,
+      "sha256": "1c7f8085de65c9e9d1ce09c98126a27d1cbce6979eb48c044d91fca701425dc8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0297.png",
+      "size": 59703,
+      "sha256": "54d361bcba9ff05c8c22925e63604693b8392686cc7074042b8a5a40db7d0569"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0298.png",
+      "size": 60392,
+      "sha256": "e919b9fab255b948c8f902001aa06094cb6d8b9e392a42dfd2122af39f036d89"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0299.png",
+      "size": 60914,
+      "sha256": "76b2bf69134b02c01a18574afd41fe7f1e14df2a1e516041be770a6e12e06e9f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0300.png",
+      "size": 61107,
+      "sha256": "a84808aae2d42dd47827ef85df8e8b2378a08ca4925cff265ec17e4e81b57fc5"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0301.png",
+      "size": 61186,
+      "sha256": "59f1df31e0c709ee1f8edcfad3e0e3976977aafdb67d1dc5454848cc828af224"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0302.png",
+      "size": 61375,
+      "sha256": "1d016f2a0a031a29198c1f6e5c202c3606893bf37b6645b266653431586c8c6b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0303.png",
+      "size": 61370,
+      "sha256": "b44139711509c64b49a0d007be8f0ff7f42155e5a25a311784a6142f8598fad8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0304.png",
+      "size": 61454,
+      "sha256": "b82ad30a06608d20ef2658620501d19b2fc16d72bbfeae2b7ef7027d7c16a66a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0305.png",
+      "size": 60588,
+      "sha256": "dc80d1adc222874cef90cf0b8cb2652b76abf64d87bf1dc235f7a712a3b9cb60"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0306.png",
+      "size": 60617,
+      "sha256": "68e63fd15be9500ae4fec53fc84c26f8cabc166d9370faa2364efee65e73cd1c"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0307.png",
+      "size": 61072,
+      "sha256": "84397c7fd73d2889bbc832470542edda43b7119ca6dd606fa4506d38fb196f22"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0308.png",
+      "size": 61386,
+      "sha256": "d2e4e5816afce27923ae4e24f52511f662de9c229d3f30c29e947522541edb0e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0309.png",
+      "size": 61461,
+      "sha256": "c83c5cac709c6a474d277a3deb2d50444a4bb6c6a074b87b15fb0259a07bd9fe"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0310.png",
+      "size": 61285,
+      "sha256": "2669128a2005fd75105ed8b1137dc683cc50edf80305cf036edfba99604ce13d"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0311.png",
+      "size": 61734,
+      "sha256": "89559220850001c72fc3f9713e6f989679d683babdd6870a13df2ec3da387585"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0312.png",
+      "size": 61718,
+      "sha256": "c3ff92065559d067af26d551b45db02fa5ba03486963bf2922fd3495ecf3f8cd"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0313.png",
+      "size": 60673,
+      "sha256": "ee7e43c661c5f8d64a9b47b6007101e44b0de95f9c8f4e1877fd2abb4aea1668"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0314.png",
+      "size": 60628,
+      "sha256": "adf70dfaa4b4c5fe3acad82ed3e351580406fe38d11832df60ae5a3184f89202"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0315.png",
+      "size": 60755,
+      "sha256": "2cd45a75ea02630ea1bff83f34547db39a1a8661f58f479377db4e6b5762d437"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0316.png",
+      "size": 60694,
+      "sha256": "a172098ca309b6e7f780e8edb90a3f9ff3b3dfccf544a9b6ee0d66554583165f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0317.png",
+      "size": 61126,
+      "sha256": "59317335394d3a0869f2e175ea85413569c72f185a09f51d5c930bdb3f8223af"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0318.png",
+      "size": 61089,
+      "sha256": "7a28e359dff6d8830f5d9b8a6748ced9fdda6a790218986feac5c8d0f8b31103"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0319.png",
+      "size": 61864,
+      "sha256": "1fb5e430f48e7a5ec4d87506fcffead95d5af7305d8d00309d27b1dca9a41562"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0320.png",
+      "size": 61977,
+      "sha256": "7342045d51b633b96497725afe1367b988bc99a1706c7a8ab59dab9f031ed344"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0321.png",
+      "size": 62579,
+      "sha256": "f4e3327fa82c00e3b20b8b87350fc3a780d3b0354e2d962da874d651f0d23085"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0322.png",
+      "size": 62964,
+      "sha256": "89a4d70c8d602cceafbed1e542c3813f8d6395c8fa1647689e861cd503c6aabf"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0323.png",
+      "size": 63179,
+      "sha256": "00873a7f1e82b5bd100171f9618b91c78240abdecf6fb6a018da5b6c1cb1845b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0324.png",
+      "size": 63107,
+      "sha256": "bb1c55c262ec75ff6dc7775030dc03ab28d7e8ab04d7e9a917e71a3c39af54ae"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0325.png",
+      "size": 62703,
+      "sha256": "340d9c959f710b0ae37136645ea3102acc52cfba448d12cc4549a1de33032cc3"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0326.png",
+      "size": 62216,
+      "sha256": "101718389b11a69787422e2ab9f6b4b587bbb98dbabb4d5a3c0683d5cf553a62"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0327.png",
+      "size": 62520,
+      "sha256": "15ac348763b9b8830d4de778b85c67809c4c51dded17a288a7131b9204f58c57"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0328.png",
+      "size": 61119,
+      "sha256": "2d507f539881b127b37c69f4b2d14bb067feec8baae2ab1161075f8fa3e48e5b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0329.png",
+      "size": 60656,
+      "sha256": "8a7c8511609db2adb8441c5cc7672758b967fe0035c21f94de44d93c038a68a2"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0330.png",
+      "size": 60880,
+      "sha256": "f565b36789e48a724f61f2bf599ae9d21d145178dfd36a6ccb0fd2341e5f34c4"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0331.png",
+      "size": 61011,
+      "sha256": "94b133ae83c8313551206c5edfc8732b989b5021d664efeee69db3f2a9ddbbd1"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0332.png",
+      "size": 60991,
+      "sha256": "a548e5f4124eb5243af38e79673f16539daaedba8cae7a7966617d1f6ee8b940"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0333.png",
+      "size": 61055,
+      "sha256": "1597146f9b01e36728d7a89e9bad83b9dde7e23801b199d9979b25fd5739b69e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0334.png",
+      "size": 61774,
+      "sha256": "a5056e98fa66e5d0127a92e9f84f76f1f7f78957113a0577151614e2e1dd1aeb"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0335.png",
+      "size": 61882,
+      "sha256": "14e9d14be5676017f6bb2a905430b13541cdaa219080e8634033da5b49d79667"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0336.png",
+      "size": 62338,
+      "sha256": "6e0edf146f6e3343fe2fbb5af9c26f7eb26e5b6ac2737220572bf380cdcb4adb"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0337.png",
+      "size": 62379,
+      "sha256": "3b0f04994149c98ed52fa1e7d15ae664ea96b4e87921c5388e6efa4998991cc2"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0338.png",
+      "size": 62342,
+      "sha256": "a216662319d5a9e2ecd227f879dbde8ef4bde600c8cedbe06e3c57d6eb7ee0c2"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0339.png",
+      "size": 62424,
+      "sha256": "31c8c08d89cdfa60e076534c6bfc090f72cadcbe770eeda83d7b3f12291c64e3"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0340.png",
+      "size": 62599,
+      "sha256": "1c6e88e2fab5ffc6ac490370c7f531bd1ba34945863d8fc98ef746c807a2dc3c"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0341.png",
+      "size": 63137,
+      "sha256": "ba768fb799f5fa581148167d43e87fda8df23fc8ff27eff81a8ec4d57c93b558"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0342.png",
+      "size": 63099,
+      "sha256": "5352cacb51cee6cfb83eb093fc0d88927d987c41c338dc00a511688f5299e52a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0343.png",
+      "size": 57782,
+      "sha256": "e026b598501722e59039d8bb7e2e4cf8a333b887707d2e6cfc0e9e9cfdcbad07"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0344.png",
+      "size": 59216,
+      "sha256": "833a03bd29bf3510258da618fb02fe62ace95507459a089f1938591bb30ccce6"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0345.png",
+      "size": 57328,
+      "sha256": "f5756c663db41a3d0c4836c122f7b1dff7d660a14dfe8d81325a3595513053bf"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0346.png",
+      "size": 57326,
+      "sha256": "5bcb4e27a38653c837d2508d65ca39d59b733e47ebcb35face43466ca8127ea0"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0347.png",
+      "size": 58103,
+      "sha256": "4a2ee59db2a35e925fa403177e1db09967b4af413aeb1dc2cb1e7bc63642a76f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0348.png",
+      "size": 58077,
+      "sha256": "2a48c2ab1386f82a98ff3d2fb3a6796a2fcc70e179975edcbcb874739f92ea38"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0349.png",
+      "size": 57431,
+      "sha256": "70bbabf98718d6db21833050b35fdaec6df6b23692534059a32370141d0e2f6a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0350.png",
+      "size": 57614,
+      "sha256": "3fc1106d78667bb306493329d201ae323b4ea737d06e3788035fd1d7cd04944e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0351.png",
+      "size": 57589,
+      "sha256": "bf210c966a1de35eb8ae1bef0cd28bdc8fa48a7925ccbd8bc427a2e762948443"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0352.png",
+      "size": 58224,
+      "sha256": "1dc7a4fddedee000a343a597084baccda1a0ac72eb54862682a8504c114aff42"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0353.png",
+      "size": 52954,
+      "sha256": "70608f59f71b4ade0f5767138dfd434ef1d905cf5e6e365c8ef89023a9ee7eda"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0354.png",
+      "size": 52956,
+      "sha256": "28c66f64cd9db187576752d6141fe758fd67b7b5b603dc12a392a043062b4a6a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0355.png",
+      "size": 54769,
+      "sha256": "90edacf91946bdf4dcaa57a24f4343e80f285ba4f714122c4c31a756e80be79e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0356.png",
+      "size": 51234,
+      "sha256": "ee8aeecbd7846a6428b412fcfacc1ec90fe950b2e30a60bdb6e30ec6952c0a93"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0357.png",
+      "size": 51211,
+      "sha256": "a6587af4ed093242eefabd9166e6b334206e78e3670d9d6744661e661e6540ba"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0358.png",
+      "size": 47154,
+      "sha256": "2f330deeee0361f49335bf33a1a9d4a8555e68be5865596f77e2bbbbf59b6a20"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0359.png",
+      "size": 44897,
+      "sha256": "d3fba8d706aa984eb02814f7d6f58f4bc305fc3ed3e11abbabaf7113c2782aa7"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0360.png",
+      "size": 41373,
+      "sha256": "bd6aec4f6c067a2ecc890c2fca5d0c7cbd5b6de8783995bbbeb0c690094032a8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0361.png",
+      "size": 41359,
+      "sha256": "85a9f4a7232205144af5fb3f0492edcfea07a97a4b94ebcee33591233b18f7a0"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0362.png",
+      "size": 41831,
+      "sha256": "aa57aadb6d072a6c8f8dd4066372b80a131aecfb7f590762bd6061c486bfdaed"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0363.png",
+      "size": 41832,
+      "sha256": "8b87bcc62a9c0480f35b290a51ac6bdec8c0ab6a6ecb26c554e1be73ace1f8cf"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0364.png",
+      "size": 36999,
+      "sha256": "7e601145152e8bb715cbb7d3101a0c9b5f89a67039cc91a685edc538c5dc00b0"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0365.png",
+      "size": 37643,
+      "sha256": "067dc87f3bf3bfeaaa62026f0404065bcc5fabf30a7df39698ed191c5062e3e2"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0366.png",
+      "size": 35304,
+      "sha256": "d58a40c0e91563d4ab08a4ce563574ca7d6fbb03b8a4e576b40c4d1681900ad6"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0367.png",
+      "size": 35961,
+      "sha256": "f52dfc90e143f7f5783efe30253e90f891eed6ba99bfd44548f7e731d1b35417"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0368.png",
+      "size": 35103,
+      "sha256": "a345afdf29f3182f76f68fa0f58b88ae4c49424af00e04415f25feacd7452fd9"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0369.png",
+      "size": 35669,
+      "sha256": "190ed8e439749c7e5e5d08c24bc0d32c98bd7254118acb13874d4ee87ff027ca"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0370.png",
+      "size": 34012,
+      "sha256": "b2e195cb9152fbd4d0604f1c3fcdc0a53d68c01d1ba4f49f8c4f4267e8a69180"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0371.png",
+      "size": 35872,
+      "sha256": "e3c0511d2c91cc6ed70fc956f87d0224ebf1f950731e8bd2c47a493108cfafae"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0372.png",
+      "size": 35872,
+      "sha256": "e3c0511d2c91cc6ed70fc956f87d0224ebf1f950731e8bd2c47a493108cfafae"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0373.png",
+      "size": 36949,
+      "sha256": "51a15a594b7c6df0bf10f999584806276133021454efc095477c8717578e6f76"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0374.png",
+      "size": 38804,
+      "sha256": "eb5f9c7b5704d409bef0c57a151e1784e194ea55007d7dc82551ed16c468eae8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0375.png",
+      "size": 37405,
+      "sha256": "ec60410ddbe52635f5fb9fa2e1a041dc317288a0f66ace3fb9678923274776db"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0376.png",
+      "size": 37366,
+      "sha256": "b44c96fc12422c3edc14ea8071ac747759f323130fb026840ae8440f6e7f3532"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0377.png",
+      "size": 38239,
+      "sha256": "907c3644008ed924ce80cb56443bea920ae4ab83318a8f4781ab4e71d0e2ecb2"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0378.png",
+      "size": 38175,
+      "sha256": "2954e66cb4d9ecb29efc4a920a758cfb6d7e707507fcd990e76d7d5a7f39a04f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0379.png",
+      "size": 37248,
+      "sha256": "b10f222dd81af6cae45fabe9a92ebf72328cf853b51065e9adf1f0bb633f11de"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0380.png",
+      "size": 37117,
+      "sha256": "f5cd18a96d27417705ab74cff7439bce77941281d9d887d44258645f478a9ea9"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0381.png",
+      "size": 37094,
+      "sha256": "f8c6d53e9b9557774dbb23de7b72ecb6f3434bb02d6a71119841bf178710b2e0"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0382.png",
+      "size": 37019,
+      "sha256": "d9320368511c8e12990f41c15b33580d82904da1e27203f0b663f5237ad2ac2b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0383.png",
+      "size": 37044,
+      "sha256": "9961cf2670154089fc14409ec611b3dcc96edc68b9fc50c32577d9ef99b00c4a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0384.png",
+      "size": 37021,
+      "sha256": "0dbe82c359f3f16f497ec9168311ae7bf8ecc353100744b85a2ead4e76900d40"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0385.png",
+      "size": 37020,
+      "sha256": "da12eed9df9bbfe6cfdf3fc20a8a830b5bc14142c2c7d9541f58ec88db7c2ab8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0386.png",
+      "size": 37033,
+      "sha256": "b4469766911cf13e4498e0ea50836cf0e48c4b5010c7f733eb5f26625ab89c2b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0387.png",
+      "size": 37010,
+      "sha256": "157e01a7ab05f275b417140984098070b5494f57f8b9bfdf81324859096c60cd"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0388.png",
+      "size": 37251,
+      "sha256": "f35372d90793b74db61a18435d0e44a1013ffcd3f470da09891cc683ed6dde79"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0389.png",
+      "size": 37259,
+      "sha256": "945e6d236649670b5c49c68416f17148c336f26691c4aa539cb2a5f1b0de042a"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0390.png",
+      "size": 37249,
+      "sha256": "c05a09cb6a0582ea5365a5affeb7387a2016e8282388fad48d4dcd9fd0297b1f"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0391.png",
+      "size": 37251,
+      "sha256": "99e8c2c290eff621e68ac3a98bb7258cf04ffc02a97c375a4282492e628403be"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0392.png",
+      "size": 37249,
+      "sha256": "3f365877e81d25382a6cd6c1527a8aae6bbaa4024e9b7d9718a8678221d4d7b8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0393.png",
+      "size": 37257,
+      "sha256": "53ee69f46eab061b0c7ddba67fe5b778825226acf75a367bc30b379cb36023f8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0394.png",
+      "size": 37254,
+      "sha256": "ad38fe810097eecc52711052baf1beb1c408507501a1f7fbcf61aa479a56415d"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0395.png",
+      "size": 37322,
+      "sha256": "ebfb552649a250337c9a6c5fe71619d3ea8c9b686305ebd530ea4d4cdbe8710c"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0396.png",
+      "size": 37401,
+      "sha256": "95c834811915df25045cf22d07a941a366874e75cddda4d27f7c8c149852bc8e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0397.png",
+      "size": 37401,
+      "sha256": "def3ab5d046fd0d9d027f7507a720316ae8d9cf59b1462e1cddae76d05f3d1bd"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0398.png",
+      "size": 37397,
+      "sha256": "7559752668415aa566edf3978137446553e1cd45fbc757d4591a2db17a552160"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0399.png",
+      "size": 37409,
+      "sha256": "ebc063764027e09a9ad89b6ed9c4e294aea4cf8fbe8a350563ad531ef586b55e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0400.png",
+      "size": 37412,
+      "sha256": "f558f185dc3bcf015ec4f80c65fcb4008f5b50eef733d5dca85d19dadd044980"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0401.png",
+      "size": 37422,
+      "sha256": "6182d6ec2962ab6a95bc9b32190e36e0fc75a66775b309f49bc0fe738e22481e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0402.png",
+      "size": 37423,
+      "sha256": "29e49ed37cc45cac05c9f5f22c3e015e900401375fddab09bf45517e8b13577e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0403.png",
+      "size": 37659,
+      "sha256": "8cfc59353834444bbe90e79578673e8b11a20ed1f4c4455bfc0b41c07c3a1fc1"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0404.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0405.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0406.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0407.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0408.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0409.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0410.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0411.png",
+      "size": 37659,
+      "sha256": "45e1a9ae15f3c3ef40a870d9c88af5019f0845d3aee3537ff3b26ec7d61a0765"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0412.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0413.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0414.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0415.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0416.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0417.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0418.png",
+      "size": 37660,
+      "sha256": "c5f2d333a2cf77554d662506a520964d6150a9ea0d17a33c4e9b8b4fa5bddd12"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0419.png",
+      "size": 37659,
+      "sha256": "8cfc59353834444bbe90e79578673e8b11a20ed1f4c4455bfc0b41c07c3a1fc1"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0420.png",
+      "size": 37659,
+      "sha256": "8cfc59353834444bbe90e79578673e8b11a20ed1f4c4455bfc0b41c07c3a1fc1"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/laugh/0421.png",
+      "size": 37659,
+      "sha256": "8cfc59353834444bbe90e79578673e8b11a20ed1f4c4455bfc0b41c07c3a1fc1"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/look/00.png",
+      "size": 49837,
+      "sha256": "2e73e47325e7596cff8b59a5b690a40a559e4fe5810c2cd545affe5772c116e8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/look/01.png",
+      "size": 49841,
+      "sha256": "8f54a85a568b02aa65bb47e972f793c7a52a65b5c7dda9fe1414e320c527d61e"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/look/02.png",
+      "size": 49851,
+      "sha256": "2e161ff850103f9dfc747916cf031110dd2417986e5ba31cccf426da197b7521"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/look/03.png",
+      "size": 49872,
+      "sha256": "15af442bc797ce421ee237b2b30aa528ba9c4020395d710973e87210742f1ad1"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/look/04.png",
+      "size": 49869,
+      "sha256": "d8a7ad156cd96df5a88c59282c81baf0981c9b616abfaa6f0a45c8b857ce8926"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/look/05.png",
+      "size": 49873,
+      "sha256": "30a50f3cfdf3455336431a2b14dc6235fefc3f168fb7a7d5ba721f24acf84327"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/look/06.png",
+      "size": 49867,
+      "sha256": "a45e1c64cc1a6016c7d05c8f28e7c33c3e3a8cd2f1615de20c963c6f693949c7"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/look/07.png",
+      "size": 49856,
+      "sha256": "46cdd3f3bc1f04c9973573721645f6cef4179b1019348d6b6c3aacee1663169b"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/look/08.png",
+      "size": 49864,
+      "sha256": "9c0c397150c9bfa15a96809bc416f24237eeeaf4efdf09707ff9b058812201e8"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/look/09.png",
+      "size": 49862,
+      "sha256": "3fc1aa5f56142dc95916669e467e4d10593c95cde5e00cf5dc9587e299bd8384"
+    },
+    {
+      "path": "frontend/public/naiwa/frog/look/10.png",
+      "size": 49851,
+      "sha256": "6447a43c782b17a98b2342c9554122e4142caf363618cf895929909769679807"
+    },
+    {
+      "path": "frontend/public/naiwa/portrait.webp",
+      "size": 9610,
+      "sha256": "e040fe8baca7163c67a943e251fa11648508caca3387a860dcd0e0c07b8cc18e"
+    },
+    {
+      "path": "frontend/public/naiwa/skins/coder.webp",
+      "size": 5916,
+      "sha256": "3aa323d4fcea3d20abf1f431e93d45a84ca3b078ffabeb64b622782e8c71208b"
+    },
+    {
+      "path": "frontend/public/naiwa/skins/masterpiece.webp",
+      "size": 8370,
+      "sha256": "3244b1282cf6fb2da2826defbff56e6277884af65df147ef7855361e1ad742a9"
+    },
+    {
+      "path": "frontend/public/naiwa/skins/scholar.webp",
+      "size": 17816,
+      "sha256": "123575045dca3bae34dc87f1526e96fd9a2ce59d1c52f7094d438f6430cf0742"
+    },
+    {
+      "path": "frontend/public/naiwa/skins/slacker.webp",
+      "size": 14304,
+      "sha256": "780571d531d09ba87efd497ae6c413e5851fa097029894ca42b4c2617ee2ef6b"
+    },
+    {
+      "path": "frontend/public/naiwa/states/celebrate.webp",
+      "size": 12706,
+      "sha256": "6a873d5f5689a3498bc2b15d9adc51201a3dc9f755f00e0d3954d49d6009281b"
+    },
+    {
+      "path": "frontend/public/naiwa/states/confused.webp",
+      "size": 6408,
+      "sha256": "d340ad98d61fe8b4c68cae2052faf77be8a4a1e4f716291de73f756ce1017e3b"
+    },
+    {
+      "path": "frontend/public/naiwa/states/eat.webp",
+      "size": 15042,
+      "sha256": "1eae074b98adbdb37d3d58366581a32bfce8e850e27de9b339599ba20b5b5a29"
+    },
+    {
+      "path": "frontend/public/naiwa/states/sleep.webp",
+      "size": 10656,
+      "sha256": "0b5ddb9750e7acdca409f2693f799f15fb032efdfc577de48d51dbad6cb9fa33"
+    },
+    {
+      "path": "frontend/public/naiwa/states/think.webp",
+      "size": 5884,
+      "sha256": "32283c1fed3095f05246c358bd31d7ab34bee01e11f36f72abdd30a59d7a1f66"
+    },
+    {
+      "path": "frontend/src/appearance/assets/cloud-leisure.png",
+      "size": 10087437,
+      "sha256": "949f7025b1a63e43fb54856cb7ec19b12fddaeb15c09b52c354d829894e8821c"
+    },
+    {
+      "path": "frontend/src/appearance/assets/moorland-dark.png",
+      "size": 2286415,
+      "sha256": "2689429710c3c073ff2a326c40f6043c35a1eaeb4605c6336e7939f080defbb6"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.00e5e326abdd742f.32.woff2",
+      "size": 91908,
+      "sha256": "cd1d17b9216e9a14874585b16e408def4d6970f856ebefd739f04afe7e828f6a"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.07049c65c3675ff8.36.woff2",
+      "size": 97480,
+      "sha256": "be64aa1e3c38788997f435e29e406e8de217ca669efb647b06464d89daa9288a"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.095a221022c600d3.15.woff2",
+      "size": 82052,
+      "sha256": "cf5cc5a8cbda4aa834b5790949091c8c06a83dd402c402946b56f394b9d13dd2"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.0a2bcde63f0ee024.2.woff2",
+      "size": 66584,
+      "sha256": "806b32a0da52c3bed04fc0726f05c6a7f6568ae9abbecf22c999befe48a13de0"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.0c0c93c6a76b948c.8.woff2",
+      "size": 78600,
+      "sha256": "d2eb0f47c3a3529156a0d39fe536568fa2e673a919acc6426c1df88ba5940822"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.110c877f86ac5d85.26.woff2",
+      "size": 88588,
+      "sha256": "2fc75fe18a3a94d6fb1aa9022963ffc1c66b8cc09bf51c08c6e06fb60206c602"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.141da5f0dc12316c.12.woff2",
+      "size": 81508,
+      "sha256": "fbb26c77c3d18e4fa09c750469c51e2a20a990f1bdda81df976633f36d317d05"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.1dbe1c54c0ad524b.6.woff2",
+      "size": 75640,
+      "sha256": "b9bc03a3620cb7deded278dc83d65d1e8c225cff3f635839309a7502998c1960"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.2063412ee3302e36.41.woff2",
+      "size": 108820,
+      "sha256": "a61256e6abe68ae1a20facd8d233e0208553cf11127d164036982e9b1233927c"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.22023aabe95a5c44.48.woff2",
+      "size": 109788,
+      "sha256": "8b267e6dac400c645bb7f7f3521a6c41dd21ec4b21a465677f40f7eda8a4e8b3"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.2f934f6a30be65c8.0.woff2",
+      "size": 49492,
+      "sha256": "45ee54838fe3d13900cc9dcef719828252c06fab3df4942a72384d2b0f1e2366"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.310709743b8ca816.28.woff2",
+      "size": 86772,
+      "sha256": "215db6bc08e9471ee32120efd45fdca10b6933ed03d59427fa7df488528cf2f8"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.3436af72e50c93db.38.woff2",
+      "size": 101384,
+      "sha256": "d9c35e46c53d3ae602b30b49730ff657cf5df92ed9743bc5855458660f001f7d"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.420808337216d98a.5.woff2",
+      "size": 72420,
+      "sha256": "f7a727ffb9d7179f4356026665a673a4be12802eaee39700e90ca85a980df214"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.4c4e12ac93f9ad70.19.woff2",
+      "size": 89484,
+      "sha256": "1b83c050ab32f1588992021c29738d9aeef64462c40e0d66289b04d7798b9d53"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.4d27a9d86130a78f.29.woff2",
+      "size": 90632,
+      "sha256": "775aa4768b44b74abd18b51ae86de14f117aae1ce45245dd54830ea7026b7a0b"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.4f183c581c5241b8.35.woff2",
+      "size": 98408,
+      "sha256": "f56e4017af2b5c4cc7658230eee6ba59b0f0f0aaad8166c37567ce51af78857d"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.52d1f6ea493e9986.25.woff2",
+      "size": 86548,
+      "sha256": "c77ed0ed926ae4071cdf6d340b86fb543a0708b1b849aaa9783653893d5e4ef4"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.5a57e2c0f0e251c3.46.woff2",
+      "size": 104812,
+      "sha256": "40da8a0ffb4eb78cd3a025158d00320c63c61e6c5000590614a16fdd56673f0a"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.5b904a0fa6f4effd.18.woff2",
+      "size": 86796,
+      "sha256": "747d648c866b506a602e85512cea67547c42dbf57176fb57109ad5968d0a7d44"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.63f8a16ecec3548a.37.woff2",
+      "size": 99808,
+      "sha256": "7b48d7128771b4f5fc34d00c4ec5a9e381ed3f978413691e81086e79dc6cd0cc"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.64e92d707619091c.14.woff2",
+      "size": 82648,
+      "sha256": "a019b3c0e37fb7def05627cd7dd1f678ce9c1fe76e5f9988bafec40218c21945"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.674a7eef87c03f30.45.woff2",
+      "size": 103164,
+      "sha256": "28c2267a530a50ff0113e8da4e27d25c989b741026127d5236cfc5d19c14a92d"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.676016cc32fdd564.20.woff2",
+      "size": 84032,
+      "sha256": "09099063f02958da886bb57b8305f8b79dec87072df9fd2a56fd45f805108a4a"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.6ac14e3b704c950f.10.woff2",
+      "size": 79172,
+      "sha256": "dcbbbd996c1dc5ed9479192a99923be2c90cba0ec9c3d8582b20bd13be025683"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.6ca1c59e5f9c131e.33.woff2",
+      "size": 96708,
+      "sha256": "c27611e954e63ca6a4fce8fa8bd56b1f7e987b334d306f4c26be152885e5ef04"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.6f2593f221c73e6a.9.woff2",
+      "size": 78492,
+      "sha256": "4e2b2232cae04efccde39d21d3ab3ff10740ff606671eb204c53f934958d5e9e"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.6ffdd5493465a1ff.16.woff2",
+      "size": 81904,
+      "sha256": "a17186270946256c3abd6f2056073f64529300f6aa907bfa07c857daafe7db94"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.77ad5100083db1de.4.woff2",
+      "size": 70168,
+      "sha256": "3a8cadb981dad83d7f8ec18230b766d8dd792cad5373bec4a6259582f2513aad"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.79f31a96df0d4ce6.42.woff2",
+      "size": 105492,
+      "sha256": "9f70fa502b883c1be2e746132d4d62742fa3ceb826ea42edc5de08b32387dc4d"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.7b4b64f28d8f845a.21.woff2",
+      "size": 84820,
+      "sha256": "7ea73d275b6d023ee81eb7c76586d7fe30e8f96f536d149d377c8ed05ced5575"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.879a7489d2d98db2.39.woff2",
+      "size": 105912,
+      "sha256": "b4910033a3ca660ac778e5946204b70746fcd4b40ad510bbe574412138ceb871"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.9429c3c224ecc664.31.woff2",
+      "size": 94408,
+      "sha256": "ab56f9114e47ae3d990cba6c2fcd021b729b2dfdad331ee178c7ddd5a45b6d8a"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.a71630d21ac638b5.23.woff2",
+      "size": 84248,
+      "sha256": "29e0f32b2ececbd30f42c5dc44004c00524da45bc41fee8ed0395fe9cb119e99"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.af8da91ea228d8ab.11.woff2",
+      "size": 81800,
+      "sha256": "d5115e6984ecd68cb5acc92874f03829f82b89bbdc284d69e41d09ef2010a051"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.b4dc7107cc4fed1a.47.woff2",
+      "size": 99908,
+      "sha256": "f86088bf2741b7ea409e4c9f5b4ec49d184725849b59db9a1d4d56e4009a2136"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.b5194d6a46db5ca6.43.woff2",
+      "size": 106360,
+      "sha256": "3117d045d95dd2488fbab8e952204e2f8f520daf1893f2a5b1ab1c13d1a08d55"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.b9dd9990c4e70f2d.3.woff2",
+      "size": 68484,
+      "sha256": "541c5556c97e12328e11b6b190d78846794622f68299e8fad4269a0eeb198683"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.bce8f5e6414f421c.22.woff2",
+      "size": 86940,
+      "sha256": "6d8209907c95fa55df5d9fccf0a01cc3748dc96f906c5fe00ae28eb9d72fad3e"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.bed5a9f90c41657c.30.woff2",
+      "size": 88984,
+      "sha256": "df669c3f29874f14bfe54626fcf70fa9265cf0cb5cbd85d69fbfcc848c33b09e"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.c41a65c89ff7abe2.13.woff2",
+      "size": 81836,
+      "sha256": "21fa66033d45a47096de31b90b8b047723de4656a8145a3ef68899116ae0018b"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.cccfe8627a70856c.34.woff2",
+      "size": 96524,
+      "sha256": "727ed2624870046fb6537e385176dee14623964e1423d08c544cd443507fee54"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.cf03b249f24d5a05.44.woff2",
+      "size": 103340,
+      "sha256": "30053b744f43a3f2128c8694a4f5235d49afcfb211ab2d27bd1e48bbf833b743"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.cfab7f2372445257.24.woff2",
+      "size": 90664,
+      "sha256": "bc712b91f0b08f4a0673d9d008dc561fa6105487a70ef66002cbeb7b41b3e4ee"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.cff9af74f3741baf.1.woff2",
+      "size": 60116,
+      "sha256": "4e921528f6371de95ef6ef750a9483ddc9e80abfaf191375523ea55b7837cb64"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.e7c824f4f29bda10.40.woff2",
+      "size": 102044,
+      "sha256": "5e3daff3770d62ecf706596ffe0831f9203cfbfb9abc52a06502eae7c8694985"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.e84f7cf1ae448570.17.woff2",
+      "size": 82480,
+      "sha256": "55ea4ecf420d3a555ee19b0db0488b1f05ac2f3e27ff24890df5fac8ebee6f3c"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.e851aa7736638ddf.49.woff2",
+      "size": 71464,
+      "sha256": "7d7e4386689a64ad79e046334d01fd13912cd7f65e3bbbd10afe2889b113b298"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.ed58b14505caca5a.7.woff2",
+      "size": 78220,
+      "sha256": "15564220f66ec8aafd902a168e6618d683570ebfcebb4823b2f8750adffbfc8e"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/cs.ffafe949cb5fc0d4.27.woff2",
+      "size": 86896,
+      "sha256": "fbb92ce30cc4cd7dd057d4d81ace3ca8ccd41c213d04953e418318ff973d5034"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/lt.0ac29c0be305bc1f.2.woff2",
+      "size": 28024,
+      "sha256": "28d3db070308f007fb9827dd0cc58a62d2a491b4d7445fbbbe63fd357a17cf41"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/lt.1c8ba56c4cd96839.5.woff2",
+      "size": 8504,
+      "sha256": "be32e6e5088433e2c634a19f63fd33884c334a0fab1f7e6a17055ef8c45f63d7"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/lt.246f7ce5260e8e3e.3.woff2",
+      "size": 23340,
+      "sha256": "60bc4df555679a228994a1cc4acff73873008404fe96811d1a179254b7fbbad0"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/lt.a6a7c6e600ff19f0.0.woff2",
+      "size": 30724,
+      "sha256": "cb68601d57ecb23a61bc2f18bdf5c36e630723baeb02876535baec612fa2bb4c"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/lt.c77fd348439af20e.1.woff2",
+      "size": 23592,
+      "sha256": "acd38a7c8046e01d7d083e3fd351f5b308bf170d0d4b44450a604ce16adbfd3f"
+    },
+    {
+      "path": "frontend/src/appearance/fonts/lt.e4bf938f700cee4e.4.woff2",
+      "size": 24832,
+      "sha256": "abd4138be0138f1240da694fd34de4a972beaa32a7060aaf245bda5c4f8a478e"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable-nodpi/naiwa_portrait.webp",
+      "size": 9610,
+      "sha256": "e040fe8baca7163c67a943e251fa11648508caca3387a860dcd0e0c07b8cc18e"
+    }
+  ]
+}

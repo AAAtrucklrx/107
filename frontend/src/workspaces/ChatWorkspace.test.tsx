@@ -4,7 +4,9 @@ import { beforeEach, vi } from "vitest";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { ChatWorkspace } from "./ChatWorkspace";
 import { AppearanceProvider } from "../appearance/AppearanceProvider";
-import { PET_FEEDBACK_EVENT } from "../mascot/events";
+import { MASCOT_EVENT, PET_FEEDBACK_EVENT, type MascotEvent } from "../mascot/events";
+import { petLines } from "../mascot/lines";
+import type { PetFeedback } from "../mascot/runtime/floating-pet.js";
 import { listLocalConversations } from "../lib/anonymousHistory";
 import { ApiClientError, apiGet, apiMutation, streamRunEvents } from "../lib/api";
 import type { PublicConfig, SessionPayload, SseEnvelope } from "../types";
@@ -191,6 +193,55 @@ test("request boundaries emit pet feedback but streaming tokens and stages do no
     await waitFor(() => expect(cues.map(cue => cue.kind)).toEqual(["question", "complete"]));
     expect(cues[0].id).toBe(cues[1].id);
   } finally { window.removeEventListener(PET_FEEDBACK_EVENT, record); }
+});
+
+test.each([
+  ["中国奶蛙大学", "laugh", "universityEgg"], ["遇事不决量子力学", "confused", "quantumEgg"],
+  ["不要命的上科大", "sway", "ustcEgg"],
+] as const)("Easter phrase %s stays in the normal QA request and produces one pet action", async (phrase, action, pool) => {
+  const question = phrase + "，顺便查下代码 PRIVATE_SUFFIX";
+  const states: MascotEvent[] = [];
+  const recordState = (event: Event) => states.push((event as CustomEvent<MascotEvent>).detail);
+  window.addEventListener(MASCOT_EVENT, recordState);
+  const cues: PetFeedback[] = [];
+  const record = (event: Event) => cues.push((event as CustomEvent<PetFeedback>).detail);
+  window.addEventListener(PET_FEEDBACK_EVENT, record);
+  try {
+    render(<Tooltip.Provider><ChatWorkspace config={config} session={session} seededQuestion={question} /></Tooltip.Provider>);
+    await userEvent.click(screen.getByRole("button", { name: "发送" }));
+    await waitFor(() => expect(cues.map(cue => cue.kind)).toEqual(["question", "complete"]));
+    const call = vi.mocked(apiMutation).mock.calls.filter(([path]) => path === "/chat/runs").at(-1);
+    expect(JSON.parse(String(call?.[2]?.body))).toMatchObject({ question, mode: "auto" });
+    expect(cues[0]).toMatchObject({ action, message: petLines[pool][0] });
+    expect(petLines.complete).toContain(cues[1].message);
+    expect(JSON.stringify(cues)).not.toContain("PRIVATE_SUFFIX");
+    expect(states.find(state => state.type === "think")?.message).toBe(petLines.think[0]);
+  } finally {
+    window.removeEventListener(MASCOT_EVENT, recordState);
+    window.removeEventListener(PET_FEEDBACK_EVENT, record);
+  }
+});
+
+test("one actual room lookup has one mouse opportunity across plan, completion note and duplicate tables", async () => {
+  const states: MascotEvent[] = [];
+  const record = (event: Event) => states.push((event as CustomEvent<MascotEvent>).detail);
+  vi.mocked(streamRunEvents).mockImplementationOnce(async (_path, options) => {
+    let id = 0;
+    const emit = (type: string, data: SseEnvelope["data"]) => options.onEvent({ id: ++id, run_id: "run-fixture", at: "now", type, data });
+    emit("stage.changed", { stage: "action", message: "正在查询：空教室" });
+    emit("stage.changed", { stage: "action", message: "已获取空教室结果" });
+    for (let i = 0; i < 2; i++) emit("data.table", { title: "空教室", source_tool: "find_empty_room", columns: ["楼"], rows: [["一教"]] });
+    emit("answer.completed", { markdown: "一教", terminal_reason: "completed" });
+  });
+  window.addEventListener(MASCOT_EVENT, record);
+  try {
+    render(<Tooltip.Provider><ChatWorkspace config={config} session={session} seededQuestion="有空教室吗" /></Tooltip.Provider>);
+    await userEvent.click(screen.getByRole("button", { name: "发送" }));
+    await waitFor(() => expect(states.map(state => state.type)).toEqual(["think", "think", "success"]));
+    expect(states.filter(state => state.cameo === "mouse")).toHaveLength(1);
+    expect(states[0].cameo).toBeUndefined();
+    expect(petLines.classroom).toContain(states[1].message);
+  } finally { window.removeEventListener(MASCOT_EVENT, record); }
 });
 
 test("live progress follows the current backend step and folds into evidence after the table arrives", async () => {
