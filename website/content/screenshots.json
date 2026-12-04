@@ -1,6 +1,9 @@
 {
-  "preparedAt": "2026-11-18",
+  "preparedAt": "2026-12-03",
   "items": [
+    { "id": "chat-rich-bubbles", "category": "校园问答", "title": "双色气泡与高亮外链", "description": "1.3.18 升级提问气泡与助手卡片层次，正文外链带显眼配色与标记。", "image": "demo-v2/chat-rich-bubbles.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：1.3.18 双色对话气泡、Markdown 层级排版与高亮外链" },
+    { "id": "chat-continue", "category": "校园问答", "title": "长回答支持「继续生成」", "description": "长内容触顶截断后可一键续写，自动保留上轮来源与编号。", "image": "demo-v2/chat-continue.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：长回答截断后的继续生成按钮与来源栏" },
+    { "id": "chat-faculty", "category": "校园问答", "title": "查导师与科研实验室", "description": "按学院和研究方向检索师资与科研平台，结构化卡片可展开查看。", "image": "demo-v2/chat-faculty.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：示例学院师资与科研实验室结构化结果卡片" },
     { "id": "chat-schedule-answer", "category": "校园问答", "title": "问一句，查看明日课程", "description": "用自然语言询问明天的课程，查看上课时间与地点摘要。", "image": "demo-v2/chat-schedule-answer.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：明日课程问答及课程时间、地点摘要" },
     { "id": "academic-overview", "category": "学业", "title": "整周课表", "description": "按周浏览课程时间与教室，点开课程查看详细安排。", "image": "demo-v2/academic-overview.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：学业页整周课表、日期切换及课程时间网格" },
     { "id": "services-home", "category": "校园服务", "title": "校园办事入口", "description": "搜索校园服务，快速找到教务、课程目录和图书馆等常用入口。", "image": "demo-v2/services-home.webp", "alt": "小蛙助手 App 界面演示（数据为虚拟示例）：校园服务搜索、常用入口和服务分类" },

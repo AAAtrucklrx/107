@@ -1,0 +1,160 @@
+.naiwa-play {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  align-items: stretch;
+  gap: clamp(24px, 3.5vw, 52px);
+  padding: clamp(16px, 2.6vw, 36px);
+  border-radius: 28px;
+}
+
+.naiwa-stage {
+  container-type: inline-size;
+  isolation: isolate;
+  position: relative;
+  min-height: 270px;
+  overflow: hidden;
+  border: 1px solid #eddb9b;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle, #d8b24542 1px, transparent 1.4px) 0 0 / 14px 14px,
+    linear-gradient(130deg, #fff9e6, #fff0bb);
+}
+
+.naiwa-stage::before {
+  content: "";
+  position: absolute;
+  width: 215px;
+  aspect-ratio: 1;
+  bottom: -33px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #ffe493;
+  box-shadow: 0 0 0 16px #fff3cb99;
+}
+
+.naiwa-bubble {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%);
+  border: 1px solid #e8d89d;
+  border-radius: 18px;
+  padding: 8px 14px;
+  width: max-content;
+  max-width: calc(100% - 22px);
+  background: #fffef9;
+  box-shadow: 0 3px 10px #7857000d;
+  color: #58420e;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  font-weight: 650;
+}
+
+.naiwa-bubble::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 5px);
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: #fffef9;
+  border: solid #e8d89d;
+  border-width: 0 1px 1px 0;
+}
+
+.naiwa-actor {
+  --edge: 50cqw;
+  --tilt: -12deg;
+  position: absolute;
+  bottom: 10px;
+  left: calc(50% - 84px);
+  width: 168px;
+  transform-origin: 50% 92%;
+}
+.naiwa-actor[data-side="left"] { --edge: -50cqw; --tilt: 12deg; }
+.naiwa-actor::before {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 24%;
+  width: 52%;
+  height: 9px;
+  border-radius: 50%;
+  background: #9169162b;
+  filter: blur(3px);
+}
+.naiwa-actor img { position: relative; width: 100%; height: auto; }
+
+.naiwa-copy { align-self: center; min-width: 0; }
+.naiwa-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.naiwa-heading > span {
+  border: 1px solid #eed673;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+  color: #614a05;
+  background: #fff0b2;
+}
+.naiwa-copy > p { max-width: 38em; margin: 12px 0 0; line-height: 1.7; color: #3d6270; }
+.naiwa-copy .naiwa-sound { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-size: 14px; }
+.naiwa-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.naiwa-actions button, .naiwa-guide {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #073b50;
+  font-size: 14px;
+  font-weight: 700;
+}
+.naiwa-actions button {
+  padding: 8px 13px;
+  border: 1px solid #cbdcdd;
+  border-radius: 999px;
+  background: #fff;
+}
+.naiwa-actions button:first-child { background: #ffd447; border-color: #ffd447; }
+.naiwa-actions button:hover { border-color: #5e828a; }
+.naiwa-guide { padding: 0; margin-top: 2px; }
+.naiwa-guide:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .naiwa-actor[data-action="poke"] { animation: naiwa-hop .45s ease-out; }
+  .naiwa-actor[data-action="grade"] { animation: naiwa-lean .55s ease-in-out; }
+  .naiwa-actor[data-action="peek"] { animation: naiwa-peek 1.55s ease-in-out; }
+}
+@keyframes naiwa-hop {
+  25% { transform: translateY(-10px) rotate(-5deg); }
+  70% { transform: scale(1.04, .96); }
+}
+@keyframes naiwa-lean {
+  40% { transform: rotate(-10deg); }
+  75% { transform: rotate(3deg); }
+}
+@keyframes naiwa-peek {
+  27%, 65% { transform: translateX(var(--edge)) rotate(var(--tilt)); }
+  86% { transform: translateY(-5px) rotate(3deg); }
+}
+
+@media (max-width: 720px) {
+  .naiwa-play { grid-template-columns: 1fr; gap: 20px; }
+  .naiwa-stage { min-height: 215px; }
+  .naiwa-stage::before { width: 175px; }
+  .naiwa-actor { width: 132px; left: calc(50% - 66px); bottom: 5px; }
+  .naiwa-bubble { top: 12px; }
+  .naiwa-copy { padding-inline: 2px; }
+  .naiwa-actions { margin-top: 14px; }
+}
+
+@media (max-width: 440px) {
+  .naiwa-actions { gap: 6px; }
+  .naiwa-actions button { padding: 8px 10px; }
+  .naiwa-actions svg { display: none; }
+}

@@ -107,6 +107,69 @@
       "provenance": "Existing frontend/public/naiwa/frog/idle.png; yugh6 (握石竹) / Naiwa."
     },
     {
+      "file": "demo-v2/chat-rich-bubbles.webp",
+      "kind": "app-ui-demo",
+      "data": "fictional",
+      "source": "isolated App fixture preview",
+      "sourcePath": "/home/aaatrucklrx/桌面/小蜗项目/调研/小蛙官网虚构演示_20261118/chat-rich-bubbles.jpg",
+      "source_sha256": "d83b0f4f0f3bab1c73bfa27a3bdd21dbf487ff86ef3c29d4cef59ecc9555e05f",
+      "source_bytes": 68432,
+      "width": 391,
+      "height": 844,
+      "sha256": "130cc601b45f0499a78a4f9de6ea08a1e7b7046b56f69d0c297998cb5bfb14fb",
+      "bytes": 47158,
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
+      "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
+      "authorization": {
+        "local_preview": true,
+        "public_release": true,
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
+      }
+    },
+    {
+      "file": "demo-v2/chat-continue.webp",
+      "kind": "app-ui-demo",
+      "data": "fictional",
+      "source": "isolated App fixture preview",
+      "sourcePath": "/home/aaatrucklrx/桌面/小蜗项目/调研/小蛙官网虚构演示_20261118/chat-continue.jpg",
+      "source_sha256": "7c6e92ae80f52ae3e3bb7d852439ea3c34c57b0ce23ce12a7be51a68d6c7a785",
+      "source_bytes": 78076,
+      "width": 391,
+      "height": 844,
+      "sha256": "2960ec54866d4fb94284d235953333ee462c41bd906adcf3f2ee2a0f8ab209ad",
+      "bytes": 56492,
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
+      "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
+      "authorization": {
+        "local_preview": true,
+        "public_release": true,
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
+      }
+    },
+    {
+      "file": "demo-v2/chat-faculty.webp",
+      "kind": "app-ui-demo",
+      "data": "fictional",
+      "source": "isolated App fixture preview",
+      "sourcePath": "/home/aaatrucklrx/桌面/小蜗项目/调研/小蛙官网虚构演示_20261118/chat-faculty.jpg",
+      "source_sha256": "5482a9cea6b23c91fbeb591e3f68b962e7e883eb35e0de6fcd8f408de5049628",
+      "source_bytes": 69213,
+      "width": 391,
+      "height": 844,
+      "sha256": "d6598c375d9088f164e43d6e39b899ddbad211fa533b76786de16c9781aa012e",
+      "bytes": 48158,
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
+      "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
+      "authorization": {
+        "local_preview": true,
+        "public_release": true,
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
+      }
+    },
+    {
       "file": "demo-v2/chat-schedule-answer.webp",
       "kind": "app-ui-demo",
       "data": "fictional",
@@ -118,13 +181,13 @@
       "height": 844,
       "sha256": "9181ce6aef5d3ea228f8442fbc609c6cb8d0a0a21248d27dd50ae357840e6527",
       "bytes": 50254,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -139,13 +202,13 @@
       "height": 844,
       "sha256": "06f65c4f09af6c02ec6dd52146d00b72a8bba3d3859a985e2c4aa78035a20e2c",
       "bytes": 44066,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -160,13 +223,13 @@
       "height": 844,
       "sha256": "28df2e7e1a3f5c8d1f72bf9e7e0d7fd46a1362715a000a1c202e5b922e1b7273",
       "bytes": 32596,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -181,13 +244,13 @@
       "height": 844,
       "sha256": "d62cdf4974db7e97eb574004031be4d2fb464088aca16c626f5c6b95f9178386",
       "bytes": 38078,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -202,13 +265,13 @@
       "height": 844,
       "sha256": "91ea05f372ca3a864ef375efb8a3c69adb287a7aff7b56acd9b66274458cc344",
       "bytes": 43282,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -223,13 +286,13 @@
       "height": 844,
       "sha256": "017c09a8da5ec613a5d01c4b8d334fbb612a2de7482a16d1090666d86550e56b",
       "bytes": 52860,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -244,13 +307,13 @@
       "height": 844,
       "sha256": "f8070b4ce651988242602a467fcd5bea81a7ef507efab768ff011b81af39f035",
       "bytes": 50462,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -265,13 +328,13 @@
       "height": 844,
       "sha256": "a00f77d481d98a6d37267fd2c6552e0e1471110c8b5679bd946b251796ff1333",
       "bytes": 40236,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -286,13 +349,13 @@
       "height": 844,
       "sha256": "0db3f8481b3b4e0f7f4e06d3279212fe9123d1444856218220b68c5e40978564",
       "bytes": 41548,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -307,13 +370,13 @@
       "height": 844,
       "sha256": "4d7e44ded12542a9daa031116d011f548b47c2e9e171cf5676d9cfda36cbc00e",
       "bytes": 29782,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -328,13 +391,13 @@
       "height": 844,
       "sha256": "8a0cfd9990cf21dc16c0cb3e8752644028a430f4d2a57b89fe547a2be10b0ece",
       "bytes": 40518,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -349,13 +412,13 @@
       "height": 844,
       "sha256": "1d125ff739e1ef34c593361d86e596c9ccae1868afb8b1d191a52f9fd4b88126",
       "bytes": 36902,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -370,13 +433,13 @@
       "height": 844,
       "sha256": "02a1be50b8d26f05f9259733c2827e17e3926e9b9b8e9dea83327ed0f2da7bf2",
       "bytes": 29498,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -391,13 +454,13 @@
       "height": 844,
       "sha256": "42a86d7ae0bb6f60087bfb614e83061e55fefc6eef2d66106046c493434fd830",
       "bytes": 31440,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -412,13 +475,13 @@
       "height": 844,
       "sha256": "c55a2652da23b4fe98334aaf1784b45a6e6d54eb1993e6eaa524c93cd465c4e9",
       "bytes": 31756,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -433,13 +496,13 @@
       "height": 844,
       "sha256": "ddad89130fa248f6c0df13052e023d040852d283bcf562f424577c754df9759f",
       "bytes": 36798,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -454,13 +517,13 @@
       "height": 844,
       "sha256": "e44e0afad93fa081509a9ed78815d300bc9fc71d4cd7b031474c5318200b100a",
       "bytes": 36842,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -475,13 +538,13 @@
       "height": 844,
       "sha256": "d71381efe03ae0809e7cec51f4f5f72cc8758b4cda74747432a767cd167f919d",
       "bytes": 35490,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -496,13 +559,13 @@
       "height": 844,
       "sha256": "ca918624070a6eeef5b2e4b6279dda48a7dc09f17ce123e6afdd76db9570fab1",
       "bytes": 45520,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -517,13 +580,13 @@
       "height": 844,
       "sha256": "bc0f59d04440871e0170de38d2247e5012966d54dbb9710faa4ef1f8ea33b69b",
       "bytes": 46952,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -538,13 +601,13 @@
       "height": 844,
       "sha256": "31ab3eeb446000cd72f8d56554474385cb3f9b0ccc6014cab66ecd241a585950",
       "bytes": 30374,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     },
     {
@@ -559,13 +622,13 @@
       "height": 844,
       "sha256": "1ae67a68392df9de5ac2eb13ff361b9339f94133f79a1aed043003300dbcff27",
       "bytes": 49220,
-      "prepared_on": "2026-11-18",
-      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.",
+      "prepared_on": "2026-12-03",
+      "provenance": "Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.",
       "transform": "JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.",
       "authorization": {
         "local_preview": true,
         "public_release": true,
-        "scope": "User requested replacement of personal website data with fictional demonstrations."
+        "scope": "User requested fictional App UI demonstrations including 1.3.18 additions."
       }
     }
   ],

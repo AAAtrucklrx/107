@@ -1,7 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
-import { CaretDown, Check, Copy } from '@phosphor-icons/react';
+import {
+  AddressBook, Books, Briefcase, CaretDown, ChatCenteredText, Check, Copy,
+  Flask, ForkKnife, IdentificationCard, Megaphone, Student, Trophy,
+} from '@phosphor-icons/react';
 import knowledge from '../content/knowledge.json';
 import './knowledge.css';
+
+const categories = [...knowledge.categories, ...knowledge.collections];
+const icons = {
+  academic: Student,
+  'campus-life': ForkKnife,
+  'campus-affairs': IdentificationCard,
+  'second-classroom': Trophy,
+  research: Flask,
+  graduation: Briefcase,
+  contacts: AddressBook,
+  reviews: ChatCenteredText,
+  'official-notices': Megaphone,
+};
 
 async function copyQuestion(text) {
   if (navigator.clipboard?.writeText) {
@@ -50,57 +66,55 @@ export function KnowledgeSection() {
   }
 
   return (
-    <section id="knowledge" className="knowledge-section section-width" aria-labelledby="knowledge-title">
-      <div className="knowledge-heading">
-        <h2 id="knowledge-title">{knowledge.title}</h2>
-        <p>{knowledge.description}</p>
-      </div>
-
-      <div className="knowledge-panel glass">
-        <div className="knowledge-overview">
-          <p>已整理 <strong>{knowledge.documentCount} 篇资料</strong>，覆盖 {knowledge.categories.length} 类校园主题。</p>
-          <p className="knowledge-hint">{knowledge.interactionHint}</p>
+    <section id="knowledge" className="knowledge-section section-width surface" aria-labelledby="knowledge-title">
+      <header className="section-header knowledge-heading">
+        <div>
+          <h2 className="section-title" id="knowledge-title">校园知识库</h2>
+          <p>{knowledge.interactionHint}</p>
         </div>
+        <span className="knowledge-coverage"><Books size={19} aria-hidden="true" />
+          {knowledge.documentCount} 篇指南 · {categories.length} 类主题
+        </span>
+      </header>
 
-        <ul className="knowledge-categories">
-          {knowledge.categories.map((category) => {
-            const current = feedback?.id === category.id ? feedback : null;
-            const feedbackId = `knowledge-copy-${category.id}`;
-            return (
-              <li className="knowledge-category" key={category.id}>
-                <details>
-                  <summary>
-                    <h3>{category.name}<span>{category.documentCount} 篇</span></h3>
-                    <CaretDown className="knowledge-caret" size={18} aria-hidden="true" />
-                  </summary>
-                  <p className="knowledge-topics">{category.topics.join('、')}。</p>
-                </details>
-                <button
-                  type="button"
-                  className="knowledge-example"
-                  onClick={() => handleCopy(category)}
-                  aria-label={`复制示例问题：${category.example}`}
-                  aria-describedby={feedbackId}
-                  aria-busy={current?.state === 'pending'}
-                >
-                  <span>{category.example}</span>
-                  {current?.state === 'success'
-                    ? <Check size={18} aria-hidden="true" />
-                    : <Copy size={18} aria-hidden="true" />}
-                </button>
-                <p id={feedbackId} className="knowledge-copy-feedback" role="status" aria-live="polite" aria-atomic="true">
-                  {current?.message ?? ''}
-                </p>
-              </li>
-            );
-          })}
-        </ul>
+      <ul className="knowledge-categories">
+        {categories.map((category) => {
+          const current = feedback?.id === category.id ? feedback : null;
+          const feedbackId = `knowledge-copy-${category.id}`;
+          const Icon = icons[category.id] ?? Books;
+          return (
+            <li key={category.id} className="knowledge-category">
+              <details>
+                <summary>
+                  <span className="knowledge-icon"><Icon size={21} aria-hidden="true" /></span>
+                  <span className="knowledge-category-name">{category.name}</span>
+                  <small>{category.coverage ?? `${category.documentCount} 篇`}</small>
+                  <CaretDown className="knowledge-caret" size={15} weight="bold" aria-hidden="true" />
+                </summary>
+                <div className="knowledge-detail">
+                  <p>{category.topics.join('、')}。</p>
+                  <button type="button" className="knowledge-example" onClick={() => handleCopy(category)}
+                    aria-label={`复制示例问题：${category.example}`}
+                    aria-describedby={feedbackId} aria-busy={current?.state === 'pending'}>
+                    <span>{category.example}</span>
+                    {current?.state === 'success'
+                      ? <Check size={17} aria-hidden="true" />
+                      : <Copy size={17} aria-hidden="true" />}
+                  </button>
+                  <p id={feedbackId} className="knowledge-copy-feedback" role="status">{current?.message}</p>
+                </div>
+              </details>
+            </li>
+          );
+        })}
+      </ul>
 
-        <div className="knowledge-notes">
-          <p className="knowledge-personal-note">{knowledge.personalDataNote}</p>
-          <p className="knowledge-audit-note"><span>{knowledge.checkedLabel}。</span><span>{knowledge.freshnessNote}</span></p>
-        </div>
-      </div>
+      <details className="knowledge-sources">
+        <summary>资料来源与核对时间 <CaretDown size={15} aria-hidden="true" /></summary>
+        <p>{knowledge.authoritySummary}</p>
+        <p>{knowledge.personalDataNote}</p>
+        <p>{knowledge.checkedLabel}。{knowledge.freshnessNote}</p>
+      </details>
     </section>
   );
 }

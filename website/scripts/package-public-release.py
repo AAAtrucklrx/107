@@ -19,9 +19,9 @@ def demo_provenance(approval, catalog, asset_manifest):
         raise SystemExit('The old personal phone screenshot authorization must remain revoked')
     items = catalog.get('items', [])
     ids = [item.get('id') for item in items]
-    if len(items) != 22 or any(not isinstance(value, str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]*', value) for value in ids):
-        raise SystemExit('The demo catalog must contain exactly 22 safe image IDs')
-    if len(set(ids)) != 22 or approval.get('screenshotIds') != ids:
+    if len(items) < 22 or any(not isinstance(value, str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]*', value) for value in ids):
+        raise SystemExit('The demo catalog must contain at least 22 safe image IDs')
+    if len(set(ids)) != len(ids) or approval.get('screenshotIds') != ids:
         raise SystemExit('Publication approval does not cover the demo catalog')
     images = {}
     for record in asset_manifest.get('images', []):

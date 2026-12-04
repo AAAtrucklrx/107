@@ -37,15 +37,15 @@ for item in catalog['items']:
             'source_sha256': hashlib.sha256(raw.read_bytes()).hexdigest(),
             'source_bytes': raw.stat().st_size, 'width': image.width, 'height': image.height,
             'sha256': hashlib.sha256(dest.read_bytes()).hexdigest(), 'bytes': dest.stat().st_size,
-            'prepared_on': '2026-11-18',
-            'provenance': 'Current App frontend rendered locally with independently invented fixtures; captured through Codex browser UI.',
+            'prepared_on': '2026-12-03',
+            'provenance': 'Current App frontend rendered locally with independently invented fixtures; captured through isolated local preview.',
             'transform': 'JPEG to WebP encoding only; no resize, pixel retouch, redrawing, or personal screenshot reuse.',
             'authorization': {'local_preview': True, 'public_release': True,
-                'scope': 'User requested replacement of personal website data with fictional demonstrations.'}
+                'scope': 'User requested fictional App UI demonstrations including 1.3.18 additions.'}
         })
 manifest['images'] = [i for i in manifest['images'] if not i['file'].startswith('demo-v2/')] + rows
 manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
-report = {'prepared_on': '2026-11-18', 'personal_data': False, 'items': rows,
+report = {'prepared_on': '2026-12-03', 'personal_data': False, 'items': rows,
     'fixture_sha256': hashlib.sha256((ROOT / 'demo-preview/fixtures.mjs').read_bytes()).hexdigest()}
 (source / 'capture-manifest.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
 print(json.dumps({'encoded': len(rows), 'total_bytes': sum(i['bytes'] for i in rows)}, ensure_ascii=False))

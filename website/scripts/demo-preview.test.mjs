@@ -30,10 +30,15 @@ test('chat streams a synthetic fixture; arbitrary mutation remains blocked',asyn
   assert.match(text,/answer.completed/);assert.match(text,/演示数据/);assert.match(text,/structured/);
   const response=await fetch(`${origin}/api/v1/auth/logout`,{method:'POST'});assert.equal(response.status,405);
 }));
-test('catalog provides 22 views and browser policy blocks remote destinations',async()=>withServer(async origin=>{
-  const response=await fetch(`${origin}/__demo/catalog`);const data=await response.json();assert.equal(data.views.length,22);
+test('catalog provides 25 views and browser policy blocks remote destinations',async()=>withServer(async origin=>{
+  const response=await fetch(`${origin}/__demo/catalog`);const data=await response.json();assert.equal(data.views.length,25);
   assert.match(response.headers.get('content-security-policy'),/connect-src 'self'/);
   const blocked=await fetch(`${origin}/__demo/blocked`);assert.equal(blocked.status,403);
+}));
+test('chat-continue streams truncated metadata for continue-generation UI',async()=>withServer(async origin=>{
+  const run=await (await fetch(`${origin}/api/v1/chat/runs?demoView=chat-continue`,{method:'POST',body:'{}'})).json();
+  const text=await (await fetch(`${origin}/api/v1${run.events_url}`)).text();
+  assert.match(text,/"truncated":true/);assert.match(text,/"terminal_reason":"MAX_TOKENS"/);
 }));
 test('activity module codes match the App five-education filter contract',async()=>withServer(async origin=>{
   const data=await (await fetch(`${origin}/api/v1/campus/activities`)).json();

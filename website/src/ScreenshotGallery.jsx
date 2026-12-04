@@ -1,96 +1,80 @@
-import { useEffect, useId, useRef, useState } from 'react';
-import { CaretLeft, CaretRight } from '@phosphor-icons/react';
+import { useId, useState } from 'react';
+import { CaretDown, MagnifyingGlassPlus } from '@phosphor-icons/react';
 import screenshots from '../content/screenshots.json';
 import './gallery.css';
 
-function ScreenshotImage({ item }) {
+const previewLimit = 6;
+const items = screenshots.items;
+const categories = [...new Set(items.map((item) => item.category))];
+const categoryCovers = categories.map((category) => items.find((item) => item.category === category));
+const overview = [...categoryCovers, ...items.filter((item) => !categoryCovers.includes(item))];
+
+function GalleryPreview({ item, onOpen }) {
   const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [item.image]);
-  if (failed) return <span className="screenshot-gallery__image-error" role="status">图片暂时未能加载<span>点击查看大图</span></span>;
-  const source = item.image.startsWith('/') ? item.image : `/assets/${item.image}`;
-  return <img src={source} alt={item.alt} width="780" height="1597" loading="lazy" decoding="async" onError={() => setFailed(true)} />;
-}
 
-function ScreenshotRow({ category, items, onOpen }) {
-  const trackRef = useRef(null);
-  const [edges, setEdges] = useState({ start: true, end: true });
-  const instanceId = useId();
-  const headingId = `screenshot-category-${instanceId}`;
-  const trackId = `screenshot-track-${instanceId}`;
-
-  useEffect(() => {
-    const track = trackRef.current;
-    const updateEdges = () => {
-      const start = track.scrollLeft <= 2;
-      const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-      setEdges((previous) => previous.start === start && previous.end === end ? previous : { start, end });
-    };
-    updateEdges();
-    track.addEventListener('scroll', updateEdges, { passive: true });
-    const observer = new ResizeObserver(updateEdges);
-    observer.observe(track);
-    return () => {
-      track.removeEventListener('scroll', updateEdges);
-      observer.disconnect();
-    };
-  }, []);
-
-  const move = (direction) => {
-    const track = trackRef.current;
-    const card = track.firstElementChild;
-    const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
-    const left = direction === 'start' ? 0 : direction === 'end' ? track.scrollWidth : track.scrollLeft + direction * step;
-    track.scrollTo({ left, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  };
-
-  const onKeyDown = (event) => {
-    if (event.target !== event.currentTarget) return;
-    const directions = { ArrowLeft: -1, ArrowRight: 1, Home: 'start', End: 'end' };
-    if (!(event.key in directions)) return;
-    event.preventDefault();
-    move(directions[event.key]);
-  };
-
-  return <div className="screenshot-gallery__category">
-    <div className="screenshot-gallery__row-heading">
-      <h3 id={headingId}>{category}<span>{items.length} 张</span></h3>
-      <div className="screenshot-gallery__controls" role="group" aria-label={`${category}截图翻页`}>
-        <button type="button" onClick={() => move(-1)} disabled={edges.start} aria-controls={trackId} aria-label={`上一张${category}截图`}><CaretLeft size={19} weight="bold" /></button>
-        <button type="button" onClick={() => move(1)} disabled={edges.end} aria-controls={trackId} aria-label={`下一张${category}截图`}><CaretRight size={19} weight="bold" /></button>
-      </div>
-    </div>
-    <div id={trackId} ref={trackRef} className="screenshot-gallery__track" role="region" aria-labelledby={headingId} tabIndex={0} onKeyDown={onKeyDown}>
-      {items.map((item) => <figure key={item.id} className="screenshot-gallery__item">
-        <button type="button" className="screenshot-gallery__preview" onClick={() => onOpen(item)} aria-label={`查看${item.title}完整界面`}>
-          <ScreenshotImage item={item} />
-          <span className="screenshot-gallery__zoom" aria-hidden="true">放大查看</span>
-        </button>
-        <figcaption className="screenshot-gallery__caption">
-          <h4>{item.title}</h4>
-          {item.description && <p>{item.description}</p>}
-        </figcaption>
-      </figure>)}
-    </div>
-  </div>;
+  return (
+    <button
+      type="button"
+      className="gallery-preview"
+      aria-label={`查看${item.title}完整界面`}
+      onClick={() => onOpen(item)}
+    >
+      <span className="gallery-thumbnail" data-preview={item.id}>
+        {failed ? <span className="gallery-image-error">图片暂时未能加载</span> : (
+          <img src={`/assets/${item.image}`} alt={item.alt} width="780" height="1597"
+            loading="lazy" decoding="async" onError={() => setFailed(true)} />
+        )}
+        <span className="gallery-zoom"><MagnifyingGlassPlus size={16} aria-hidden="true" /></span>
+      </span>
+      <span className="gallery-caption">
+        <span>{item.category}</span>
+        <strong>{item.title}</strong>
+      </span>
+    </button>
+  );
 }
 
 export function ScreenshotGallery({ onOpen }) {
-  const headingId = `screenshot-gallery-heading-${useId()}`;
-  const items = screenshots.items ?? [];
-  const categories = [...new Set(items.map((item) => item.category))];
+  const filterId = useId();
+  const [selected, setSelected] = useState('全部');
+  const [expanded, setExpanded] = useState(false);
+  const matching = selected === '全部' ? overview : items.filter((item) => item.category === selected);
+  const visible = expanded ? matching : matching.slice(0, previewLimit);
 
-  return <section id="screenshots" className="screenshot-gallery section-width" aria-labelledby={headingId}>
-    <div className="screenshot-gallery__heading">
-      <div>
-        <p className="screenshot-gallery__label">App界面演示 · 数据为虚拟示例</p>
-        <h2 id={headingId}>把校园日常，<br />展开看看。</h2>
+  return (
+    <section id="screenshots" className="screenshot-gallery section-width surface" aria-labelledby="screenshots-title">
+      <header className="section-header gallery-heading">
+        <h2 className="section-title" id="screenshots-title">界面图集</h2>
+        <p>App界面演示 · 数据为虚拟示例</p>
+      </header>
+      <fieldset className="gallery-filters">
+        <legend>按功能筛选界面</legend>
+        {['全部', ...categories].map((category) => (
+          <label key={category} className="gallery-filter">
+            <input type="radio" name={filterId} value={category} checked={selected === category}
+              aria-controls="gallery-results"
+              onChange={() => { setSelected(category); setExpanded(false); }} />
+            <span>{category}</span>
+          </label>
+        ))}
+      </fieldset>
+      <ul className="gallery-grid" id="gallery-results">
+        {visible.map((item) => (
+          <li key={item.id}><GalleryPreview item={item} onOpen={(preview) => onOpen(preview, matching)} /></li>
+        ))}
+      </ul>
+      <div className="gallery-footer">
+        <p role="status">已展示 {visible.length} / {matching.length} 张</p>
+        {matching.length > previewLimit && (
+          <button type="button" className="gallery-disclosure" aria-controls="gallery-results"
+            aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+            {expanded ? '收起' : `展开全部 ${matching.length} 张界面演示`}
+            <CaretDown size={16} weight="bold" aria-hidden="true" />
+          </button>
+        )}
       </div>
-      <p className="screenshot-gallery__intro">同类左右滑动，向下发现更多。<br />{items.length} 张界面演示，点开就能放大。</p>
-    </div>
-    <div className="screenshot-gallery__rows">
-      {categories.map((category) => <ScreenshotRow key={category} category={category} items={items.filter((item) => item.category === category)} onOpen={onOpen} />)}
-    </div>
-  </section>;
+    </section>
+  );
 }
 
 export default ScreenshotGallery;

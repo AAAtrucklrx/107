@@ -3,7 +3,7 @@ export const stamp = '2026-11-18T02:00:00.000Z';
 export const source = {kind:'website_demo',label:'演示数据',demo:true,stale:false};
 export const identity = {id:'DEMO-2026-0001',name:'小蛙同学（演示）',major:'智能科学（演示）',grade:'2025级',profile_source:'website_demo'};
 export const session = {jw_session:false,principal:{id:identity.id,auth_mode:'demo',authenticated:true,profile:identity,is_admin:false,review_namespace:null},capabilities:{public_chat:true,server_history:false,personal_academic:true,knowledge_review:false,production_publish:false},csrf_token:'local-synthetic-demo-only'};
-export const config = {environment:'development',auth_mode:'demo',version:'1.3.15 · 合成演示',features:{chat:true,web_search:false,personal_workspace:true,review_workspace:false,ingestion_worker:false,demo_reset_enabled:false,school_sso:false,cas_callback:false,mobile_session_v2:false},time_budget_seconds:{search:4,evidence:12,generation:18,total:20}};
+export const config = {environment:'development',auth_mode:'demo',version:'1.3.18 · 合成演示',features:{chat:true,web_search:false,personal_workspace:true,review_workspace:false,ingestion_worker:false,demo_reset_enabled:false,school_sso:false,cas_callback:false,mobile_session_v2:false},time_budget_seconds:{search:4,evidence:12,generation:18,total:20}};
 export const courses = [
  ['D101','计算思维导论','林示例',1,'08:10','09:45','星河楼 A101',3,[1,2]],
  ['D102','离散结构基础','周示例',1,'14:10','15:45','星河楼 B202',4,[6,7]],
@@ -46,11 +46,47 @@ export const young = {schema_version:1,owner:{student_id:identity.id},fetched_at
 export const toolsDirectory={items:[{id:'demo-calendar',name:'示例日程助手',description:'整理虚构的学习安排。',url:'http://127.0.0.1:5198/__demo/blocked',category:'study',tool_id:'demo-calendar',application_id:'DEMO-TOOL-1',display_description:'整理虚构的学习安排。',normalized_url:'http://127.0.0.1:5198/__demo/blocked',published_at:1794967200,version:1,status:'active'},{id:'demo-reading',name:'示例阅读清单',description:'记录阅读灵感与计划。',url:'http://127.0.0.1:5198/__demo/blocked',category:'study',tool_id:'demo-reading',application_id:'DEMO-TOOL-2',display_description:'记录阅读灵感与计划。',normalized_url:'http://127.0.0.1:5198/__demo/blocked',published_at:1794967200,version:1,status:'active'}],categories:['study','life','information','community','other'],source};
 export const views = [
  ['chat-schedule-answer','/','发送“明天有哪些课程？”'],['academic-overview','/academic','默认周课表'],['services-home','/campus','默认服务页'],['activities-overview','/activities','默认五育概览'],['academic-program','/academic','点击“培养方案”'],['chat-sources','/','发送“示例图书馆怎么借书？”后点击来源'],['pet-companion','/','默认欢迎页；等待奶蛙提示结束'],['academic-grades','/academic','点击“成绩”'],['academic-day','/academic','点击“日”'],['academic-course-detail','/academic','点击一节课程'],['academic-grade-stats','/academic','点击“成绩”，展开统计详情'],['academic-courses','/academic','点击“在修课程”'],['services-study-abroad','/campus','展开“出国交流”'],['services-personal','/campus','展开“个人事务”'],['services-tools','/campus','点击“校园工具”'],['activities-progress','/activities','向下滚动至“我的兴趣”和活动分类'],['activities-categories','/activities','向下滚动至五育活动分类'],['activities-list','/activities','点击“智育”分类'],['pet-settings','/profile','向下滚动至“奶蛙桌宠”'],['pet-menu','/profile','点击“和奶蛙玩一会儿”'],['chat-table','/','发送“展示我的课程成绩”'],['chat-current','/','发送“帮我整理学习计划”'],
+ ['chat-rich-bubbles','/','发送“示例实验室怎么预约开放时间？”展示双色气泡与高亮外链排版'],
+ ['chat-continue','/','发送“请详细整理示例新生的选课与培养方案攻略”展示长回答截断与继续生成'],
+ ['chat-faculty','/','发送“示例信息学院有哪些做智能感知方向的老师和实验室？”展示师资与实验室卡片'],
 ].map(([id,path,steps])=>({id,path,steps,url:`${path}?demoView=${id}`}));
 export function chatFixture(view){
+ if(view==='chat-rich-bubbles'){
+  return {
+   question:'示例实验室怎么预约开放时间？',
+   answer:'### 开放时段与预约\n\n1. **日常开放**：周一至周五 `08:30–21:30`，周末 `09:00–18:00`。\n2. **线上预约**：提前一天在 [示例实验预约平台](https://example.edu.cn/lab-booking) 登记工位。\n3. **安全准入**：首次进入前阅读 [实验室安全须知](https://example.edu.cn/lab-safety)。\n\n> 以上链接与时间均为虚构演示数据。',
+   structured:[],
+   sources:[{source_id:'DEMO-LAB-1',title:'示例创想实验室开放指南（演示资料）',display_url:'https://example.edu.cn/lab-booking',institution:'虚构校园资料库',domain:'example.edu.cn',published_at:'2026-12-01',fetched_at:stamp,level:'演示来源',validity:'仅演示',citation:1,excerpt:'周一至周五 08:30–21:30 开放，需提前一天在线登记工位。',excerpt_kind:'local_chunk',excerpt_truncated:false}],
+   truncated:false,
+   terminal_reason:'completed',
+  };
+ }
+ if(view==='chat-continue'){
+  return {
+   question:'请详细整理示例新生的选课与培养方案攻略',
+   answer:'### 一、先看培养方案模块\n\n示例智能科学方案共 **150 学分**（108 必修 + 42 选修），建议按以下顺序安排：\n\n1. **通识与数理基础**：前两学期优先修完核心基础课，避免影响后续专业课先修关系。\n2. **实验与实践学分**：尽早了解工坊类课程容量，合理搭配作业量较大的课程。\n\n### 二、选课阶段注意事项\n\n- **预选阶段**：先锁定必修课与心仪时间段，留意跨校区通勤间隔。\n- **退改选阶段**：前两周试听后再决定是否调整……',
+   structured:[],
+   sources:[{source_id:'DEMO-GUIDE-1',title:'示例本科选课与培养方案说明（演示资料）',display_url:null,institution:'虚构教务指南',domain:'本地演示',published_at:'2026-12-01',fetched_at:stamp,level:'演示来源',validity:'仅演示',citation:1,excerpt:'虚构选课与培养方案示例，用于展示长回答触顶后的「继续生成」续写入口。',excerpt_kind:'local_chunk',excerpt_truncated:false}],
+   truncated:true,
+   terminal_reason:'MAX_TOKENS',
+  };
+ }
+ if(view==='chat-faculty'){
+  return {
+   question:'示例信息学院有哪些做智能感知方向的老师和实验室？',
+   answer:'在虚构的「示例信息学院」演示库中，检索到以下相关师资与科研平台，可点击卡片条目继续追问研究方向：',
+   structured:[
+    {title:'示例信息学院 · 相关师资（演示数据）',columns:['姓名','职称','研究方向'],rows:[['林示例','教授','智能感知、边缘计算'],['周示例','特任副研究员','无线感知、物联网系统'],['陈示例','副教授','多模态信号处理']],source_tool:'query_faculty_and_org',scope:'public',source_label:'演示师资库',range_label:'示例信息学院',fetched_at:stamp},
+    {title:'关联科研平台（演示数据）',columns:['实验室名称','方向关键词'],rows:[['星河智能感知实验室','智能感知、低功耗传感'],['创想物联网工坊','无线网络、嵌入式系统']],source_tool:'query_faculty_and_org',scope:'public',source_label:'演示实验室库',range_label:'示例信息学院',fetched_at:stamp},
+   ],
+   sources:[{source_id:'DEMO-FACULTY-1',title:'示例信息学院师资与实验室名录（演示资料）',display_url:null,institution:'虚构校园权威库',domain:'本地演示',published_at:'2026-12-01',fetched_at:stamp,level:'演示来源',validity:'仅演示',citation:1,excerpt:'以上学院、师资与实验室均为独立虚构数据，用于展示权威校园库结构化卡片。',excerpt_kind:'local_chunk',excerpt_truncated:false}],
+   truncated:false,
+   terminal_reason:'completed',
+  };
+ }
  const question=view==='chat-table'?'展示我的课程成绩':view==='chat-sources'?'示例图书馆怎么借书？':view==='chat-current'?'帮我整理学习计划':'明天有哪些课程？';
  const answer=view==='chat-table'?'下面是虚构同学的课程成绩，供界面演示。':view==='chat-sources'?'示例图书馆支持查询馆藏、预约借阅和查看归还日期。下列来源是本地演示资料，不代表实际校园规定。':view==='chat-current'?'可以先安排一段专注学习，再留出复盘与休息时间。下面是一份虚构的学习计划：\n\n1. 09:00–10:00，梳理课程笔记。\n2. 10:15–11:00，完成练习与自测。\n3. 下午整理疑问，留出运动和休息时间。\n\n你也可以按自己的节奏调整。':'演示课表中，周四安排了“概率与生活”，10:00–11:35，在月湾楼 B203。课程、时间和地点均为虚构示例。';
  const structured=view==='chat-table'?[{title:'课程成绩（演示数据）',columns:['课程','学分','成绩'],rows:grades.slice(0,4).map(g=>[g.course_name,String(g.credits),g.score_display]),source_tool:'query_grade',scope:'account',source_label:'演示数据',range_label:'虚构学期',fetched_at:stamp}]:[];
  const sources=view==='chat-sources'?[{source_id:'DEMO-SOURCE-1',title:'示例图书馆借阅说明（演示资料）',display_url:null,institution:'虚构校园资料库',domain:'本地演示',published_at:'2026-11-01',fetched_at:stamp,level:'演示来源',validity:'仅演示',citation:1,excerpt:'本地虚构资料：提供馆藏查询、借阅预约和归还提醒，仅供展示来源面板。',excerpt_kind:'local_chunk',excerpt_truncated:false}]:[];
- return {question,answer,structured,sources};
+ return {question,answer,structured,sources,truncated:false,terminal_reason:'completed'};
 }

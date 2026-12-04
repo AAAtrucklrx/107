@@ -27,7 +27,7 @@ export function demoMiddleware(){return (req,res,next)=>{
   }
   if(!['GET','HEAD'].includes(req.method))return send(405,{error:{code:'DEMO_ONLY',message:'演示预览不保存修改。'}});
   const events=/^\/chat\/runs\/demo-([a-z-]+)\/events$/.exec(path);
-  if(events){const {answer,structured,sources}=chatFixture(events[1]);return send(200,[{type:'answer.segment',data:{markdown:answer}},{type:'answer.completed',data:{answer_id:`demo-${events[1]}`,answer,structured,sources,claims:[],limitations:['演示数据：所有个人内容均为独立虚构。'],terminal_reason:'completed'}}].map((event,i)=>`data: ${JSON.stringify({id:i+1,run_id:`demo-${events[1]}`,at:stamp,...event})}\n\n`).join(''),'text/event-stream; charset=utf-8');}
+  if(events){const {answer,structured,sources,truncated=false,terminal_reason='completed'}=chatFixture(events[1]);return send(200,[{type:'answer.segment',data:{markdown:answer}},{type:'answer.completed',data:{answer_id:`demo-${events[1]}`,answer,structured,sources,claims:[],limitations:['演示数据：所有个人内容均为独立虚构。'],truncated,terminal_reason}}].map((event,i)=>`data: ${JSON.stringify({id:i+1,run_id:`demo-${events[1]}`,at:stamp,...event})}\n\n`).join(''),'text/event-stream; charset=utf-8');}
   if(path.startsWith('/campus/activities/')){const item=activities.items.find(a=>a.id===decodeURIComponent(path.split('/').pop()));return item?send(200,{item,source}):send(404,{error:{code:'DEMO_ONLY'}});}
   if(Object.hasOwn(api,path)){
     let data=api[path];
