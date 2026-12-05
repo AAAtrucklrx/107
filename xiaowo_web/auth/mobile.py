@@ -202,18 +202,29 @@ class MobileAuth(RememberedDevices):
             sid = str(identity.get("student_id") or "").strip().upper()
             name = str(identity.get("name") or "").strip()
             data_id = client.student_data_id
-            if (not re.fullmatch(r"[A-Z0-9_-]{4,32}", sid) or not name
-                    or type(data_id) is not int or data_id <= 0):
+            if type(data_id) is not int or data_id <= 0:
                 import logging
                 logging.getLogger(__name__).warning(
-                    "Mobile authorize school identity unavailable: has_sid=%s has_name=%s has_data_id=%s",
+                    "Mobile authorize school identity unavailable: has_sid=%s has_name=%s has_data_id=False",
                     bool(re.fullmatch(r"[A-Z0-9_-]{4,32}", sid)),
                     bool(name),
-                    type(data_id) is int and data_id > 0,
                 )
                 raise ApiError(401, "SCHOOL_IDENTITY_UNAVAILABLE", "暂时无法核验学校身份，请重新登录。")
+            used_sid_fallback = not re.fullmatch(r"[A-Z0-9_-]{4,32}", sid)
+            used_name_fallback = not name
+            if used_sid_fallback:
+                sid = f"JW{data_id}"
+            if used_name_fallback:
+                name = "同学"
+            if used_sid_fallback or used_name_fallback:
+                import logging
+                logging.getLogger(__name__).info(
+                    "Mobile authorize identity fallback applied: used_sid_fallback=%s used_name_fallback=%s",
+                    used_sid_fallback,
+                    used_name_fallback,
+                )
             profile = {k: str(identity.get(k) or "") for k in ("name", "major", "grade", "college")}
-            profile.update(id=sid, student_id=sid, logged_in=True, profile_source="mobile_school_verified")
+            profile.update(id=sid, student_id=sid, name=name, logged_in=True, profile_source="mobile_school_verified")
             # Probe/profile requests may rotate SESSION; persist only the necessary jar.
             jar = essential_cookies(client, baseline)
             payload = {"principal_id": sid, "profile": profile, "cookies": self.validate_cookies(jar, stored=True),

@@ -511,3 +511,41 @@ def test_sse_requires_owner_and_stops_after_revocation(client):
         with pytest.raises(StopAsyncIteration):
             await anext(stream)
     asyncio.run(stream_then_revoke())
+
+
+def test_authorize_falls_back_safely_when_verified_data_id_lacks_sid_or_name(settings, monkeypatch):
+    from services.cas_client import CASClient
+    import services.jw_session as jw
+    import requests
+
+    monkeypatch.setattr(requests.Session, "request", lambda *_a, **_kw: (_ for _ in ()).throw(AssertionError("no network")))
+    monkeypatch.setattr(CASClient, "probe_jw_session", lambda self: True)
+
+    def partial_identity(cas_client):
+        cas_client._student_data_id = 519999
+        return {"major": "数学", "grade": "2026"}
+
+    monkeypatch.setattr(jw, "identity_for_client", partial_identity)
+    with TestClient(create_app(settings, runner=ImmediateRunner())) as c:
+        grant = authorize(c)
+        assert grant.status_code == 200, grant.text
+        ex = exchange(c, grant.json()["code"])
+        assert ex.status_code == 200, ex.text
+        session = c.get("/api/v1/auth/session", headers=headers(ex.json()["access_token"])).json()
+        assert session["principal"]["id"] == "JW519999"
+        assert session["jw_identity"]["student_id"] == "JW519999"
+        assert session["jw_identity"]["name"] == "同学"
+
+
+def test_authorize_still_rejects_missing_data_id(settings, monkeypatch):
+    from services.cas_client import CASClient
+    import services.jw_session as jw
+    import requests
+
+    monkeypatch.setattr(requests.Session, "request", lambda *_a, **_kw: (_ for _ in ()).throw(AssertionError("no network")))
+    monkeypatch.setattr(CASClient, "probe_jw_session", lambda self: True)
+    monkeypatch.setattr(jw, "identity_for_client", lambda _c: {"student_id": "PB26000001", "name": "无档案号"})
+    with TestClient(create_app(settings, runner=ImmediateRunner())) as c:
+        grant = authorize(c)
+        assert grant.status_code == 401
+        assert grant.json()["error"]["code"] == "SCHOOL_IDENTITY_UNAVAILABLE"
