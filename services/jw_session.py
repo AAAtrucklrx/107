@@ -232,9 +232,33 @@ def identity_for_client(client: Any, *, now: float | None = None) -> dict:
                                 sem_id = int(cur["id"])
                         except Exception:  # noqa: BLE001
                             sem_id = None
-                    if sem_id:
+                    if not sem_id:
+                        # 兜底尝试从课表入口页提取当前 semesterId，或回退 461（2026秋）
+                        try:
+                            r_ct = client.session.get(
+                                f"{client.JW_BASE}/for-std/course-table/info/{data_id}",
+                                timeout=client.TIMEOUT,
+                            )
+                            if r_ct.status_code == 200 and r_ct.text:
+                                m_sem = _re.search(r'"semesterId"\s*:\s*(\d+)|semesterId=(\d+)', r_ct.text)
+                                if m_sem:
+                                    sem_id = int(m_sem.group(1) or m_sem.group(2))
+                                if not info["student_id"]:
+                                    m_code = _re.search(r'"(?:code|studentCode|studentNo)"\s*:\s*"([A-Za-z0-9_-]{4,32})"', r_ct.text)
+                                    if m_code:
+                                        info["student_id"] = m_code.group(1).strip().upper()
+                                if not info["name"]:
+                                    m_nm = _re.search(r'"(?:name|studentName|nameZh)"\s*:\s*"([^"\\]{2,32})"', r_ct.text)
+                                    if m_nm:
+                                        info["name"] = m_nm.group(1).strip()
+                        except Exception:  # noqa: BLE001
+                            pass
+                    if not sem_id:
+                        sem_id = 461
+                    table = None
+                    vm = None
+                    if (not info["name"] or not info["student_id"]) and sem_id:
                         table = client.get_course_table_details(sem_id, data_id) or {}
-                        vm = None
                         if isinstance(table, dict):
                             vm = table.get("studentTableVm")
                             if not isinstance(vm, dict):
@@ -253,15 +277,15 @@ def identity_for_client(client: Any, *, now: float | None = None) -> dict:
                             if vm_major and not info["major"]:
                                 info["major"] = _re.sub(r"^\d+", "", vm_major).strip()
                             info["grade"] = info["grade"] or str(vm.get("grade") or "").strip()
-                        if not info["name"] or not info["student_id"]:
-                            import logging as _logging
-                            _logging.getLogger(__name__).warning(
-                                "identity_for_client incomplete: info_fields=%d sem_id=%s table_keys=%s vm_keys=%s",
-                                len(prof),
-                                sem_id,
-                                sorted(table.keys())[:10] if isinstance(table, dict) else type(table).__name__,
-                                sorted(vm.keys())[:12] if isinstance(vm, dict) else None,
-                            )
+                    if not info["name"] or not info["student_id"]:
+                        import logging as _logging
+                        _logging.getLogger(__name__).warning(
+                            "identity_for_client incomplete: info_fields=%d sem_id=%s table_keys=%s vm_keys=%s",
+                            len(prof),
+                            sem_id,
+                            sorted(table.keys())[:10] if isinstance(table, dict) else type(table).__name__,
+                            sorted(vm.keys())[:12] if isinstance(vm, dict) else None,
+                        )
                 except Exception:  # noqa: BLE001
                     pass
     except Exception:  # noqa: BLE001 — 身份拿不到不影响会话

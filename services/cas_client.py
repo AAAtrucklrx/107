@@ -988,9 +988,10 @@ class CASClient:
                     profile[key] = val
         if not profile.get("学号"):
             m_sid = (
-                re.search(r'"(?:studentCode|studentNo|code|username)"\s*:\s*"([A-Za-z]{2}\d{6,10})"', html)
-                or re.search(r"学号[：:\s]*</[^>]+>\s*<[^>]+>\s*([A-Za-z0-9_-]{4,32})\s*<", html)
-                or re.search(r"\b((?:PB|SA|BA|SG|SY|SZ|BY|BZ|MB|MS|MG|MF|MP|MA|ME|MT)\d{6,10})\b", html)
+                re.search(r'"(?:studentCode|studentNo|code|username|stuNo)"\s*:\s*"([A-Za-z0-9_-]{4,32})"', html)
+                or re.search(r"学号[：:\s]*(?:</[^>]+>\s*<[^>]+>\s*)?([A-Za-z0-9_-]{4,32})", html)
+                or re.search(r"\b([A-Z]{2}\d{8})\b", html)
+                or re.search(r"\b((?:PB|SA|BA|SC|SG|SY|SZ|BY|BZ|MB|MS|MG|MF|MP|MA|ME|MT|PA|SB|SD|SE|SF|SH|SJ|SK|SL|SM|SN|SP|SQ|SR|SS|ST|SW|SX|GY|GZ)\d{6,10})\b", html)
             )
             if m_sid:
                 profile["学号"] = m_sid.group(1).strip().upper()
