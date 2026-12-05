@@ -234,7 +234,13 @@ def identity_for_client(client: Any, *, now: float | None = None) -> dict:
                             sem_id = None
                     if sem_id:
                         table = client.get_course_table_details(sem_id, data_id) or {}
-                        vm = (table.get("studentTableVm") or {}) if isinstance(table, dict) else {}
+                        vm = None
+                        if isinstance(table, dict):
+                            vm = table.get("studentTableVm")
+                            if not isinstance(vm, dict):
+                                vms = table.get("studentTableVms")
+                                if isinstance(vms, list) and vms and isinstance(vms[0], dict):
+                                    vm = vms[0]
                         if isinstance(vm, dict):
                             info["student_id"] = info["student_id"] or str(
                                 vm.get("code") or vm.get("studentCode") or vm.get("studentNo") or ""
@@ -247,6 +253,15 @@ def identity_for_client(client: Any, *, now: float | None = None) -> dict:
                             if vm_major and not info["major"]:
                                 info["major"] = _re.sub(r"^\d+", "", vm_major).strip()
                             info["grade"] = info["grade"] or str(vm.get("grade") or "").strip()
+                        if not info["name"] or not info["student_id"]:
+                            import logging as _logging
+                            _logging.getLogger(__name__).warning(
+                                "identity_for_client incomplete: info_fields=%d sem_id=%s table_keys=%s vm_keys=%s",
+                                len(prof),
+                                sem_id,
+                                sorted(table.keys())[:10] if isinstance(table, dict) else type(table).__name__,
+                                sorted(vm.keys())[:12] if isinstance(vm, dict) else None,
+                            )
                 except Exception:  # noqa: BLE001
                     pass
     except Exception:  # noqa: BLE001 — 身份拿不到不影响会话

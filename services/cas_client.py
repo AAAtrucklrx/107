@@ -975,10 +975,33 @@ class CASClient:
             return {"error": str(exc)[:120]}
         pairs = re.findall(r"<dt[^>]*>([^<]+)</dt>\s*<dd[^>]*>(.*?)</dd>", html, re.S)
         profile = {
-            key.strip(): re.sub(r"<[^>]+>", "", value).strip()
+            key.strip().rstrip(":："): re.sub(r"<[^>]+>", "", value).strip()
             for key, value in pairs
             if key.strip()
         }
+        # 部分页面/账号的学号与姓名不在 <dt>/<dd> 中，补充从 <th>/<td> 或页面内嵌字段提取
+        if not profile.get("学号") or not profile.get("姓名"):
+            for k, v in re.findall(r"<th[^>]*>([^<]+)</th>\s*<td[^>]*>(.*?)</td>", html, re.S):
+                key = k.strip().rstrip(":：")
+                val = re.sub(r"<[^>]+>", "", v).strip()
+                if key and val and key not in profile:
+                    profile[key] = val
+        if not profile.get("学号"):
+            m_sid = (
+                re.search(r'"(?:studentCode|studentNo|code|username)"\s*:\s*"([A-Za-z]{2}\d{6,10})"', html)
+                or re.search(r"学号[：:\s]*</[^>]+>\s*<[^>]+>\s*([A-Za-z0-9_-]{4,32})\s*<", html)
+                or re.search(r"\b((?:PB|SA|BA|SG|SY|SZ|BY|BZ|MB|MS|MG|MF|MP|MA|ME|MT)\d{6,10})\b", html)
+            )
+            if m_sid:
+                profile["学号"] = m_sid.group(1).strip().upper()
+        if not profile.get("姓名"):
+            m_name = (
+                re.search(r'"(?:studentName|nameZh)"\s*:\s*"([^"\\]{2,32})"', html)
+                or re.search(r"姓名[：:\s]*</[^>]+>\s*<[^>]+>\s*([^<\s]{2,32})\s*<", html)
+                or re.search(r'<h[1-4][^>]*class="[^"]*(?:name|student|user)[^"]*"[^>]*>\s*([^<\s]{2,32})\s*</h[1-4]>', html, re.I)
+            )
+            if m_name:
+                profile["姓名"] = m_name.group(1).strip()
         return {"profile": profile, "fields": len(profile)}
 
     def get_sport_grades(self) -> dict | list:
