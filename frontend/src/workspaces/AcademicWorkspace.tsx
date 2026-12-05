@@ -112,7 +112,8 @@ function GradeTable({ rows, phone = false }: { rows: AcademicCourses["grades"]; 
     groups.set(key, [...(groups.get(key) ?? []), row]);
   }
   const ordered = sortGroups([...groups.entries()], semesterSortKey);
-  const latestSemester = ordered.filter(([semester]) => semesterSortKey(semester)).at(-1)?.[0] ?? ordered.at(-1)?.[0];
+  const datedSemesters = ordered.filter(([semester]) => semesterSortKey(semester));
+  const latestSemester = (datedSemesters.length ? datedSemesters[datedSemesters.length - 1]?.[0] : undefined) ?? (ordered.length ? ordered[ordered.length - 1]?.[0] : undefined);
   const semester = selectedSemester === "all" || groups.has(selectedSemester ?? "") ? selectedSemester : latestSemester;
   const visible = semester === "all" ? ordered : ordered.filter(([name]) => name === semester);
   if (!rows.length) return <WorkspaceEmpty title="暂无成绩记录" detail="当前数据源没有返回可展示的成绩。" />;

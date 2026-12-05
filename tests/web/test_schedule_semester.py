@@ -351,3 +351,44 @@ def test_route_semester_schedule_unaffected_by_day_branch() -> None:
     """边界：没有日期词的"我的课表"仍看整学期列表。"""
     out = nodes._direct_tool_route(_route_state("我的课表"))
     assert [c["tool"] for c in out["tool_calls"]] == ["query_schedule"]
+
+
+def test_jw_current_semester_falls_back_to_catalog_when_grade_semesters_empty(monkeypatch) -> None:
+    class _FakeCas:
+        is_logged_in = True
+
+        def get_grade_semesters(self):
+            return []
+
+        def get_current_teach_week(self):
+            return {}
+
+    class _FakeCatalog:
+        def get_current_semester(self):
+            return {"id": 461, "nameZh": "2026年秋季学期"}
+
+    monkeypatch.setattr(course_tools, "_request_jw_semesters", lambda: (_FakeCas(), []))
+    monkeypatch.setattr(course_tools, "_catalog", lambda: _FakeCatalog())
+    current = course_tools._get_current_semester()
+    assert current is not None and current["id"] == 461
+
+
+def test_fetch_real_schedule_skips_malformed_lesson_instead_of_failing_all() -> None:
+    class _FakeCas:
+        def get_course_table(self, _sem_id):
+            return {
+                "lessons": [
+                    {"id": 1, "course": None},
+                    {
+                        "id": 2,
+                        "code": "CS101.01",
+                        "course": {"code": "CS101", "nameZh": "计算机导论", "credits": 3},
+                        "teacherAssignmentList": [{"person": {"nameZh": "张老师"}}],
+                        "scheduleGroupStr": "周一 1~16周 1,2节 3C101",
+                    },
+                ]
+            }
+
+    courses = course_tools._fetch_real_schedule_uncached(_FakeCas(), 461)
+    assert courses is not None and len(courses) == 1
+    assert courses[0]["course_name"] == "计算机导论"

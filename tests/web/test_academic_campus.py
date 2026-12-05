@@ -122,9 +122,12 @@ def test_cas_profile_mismatch_or_missing_fields_never_guess() -> None:
         is_admin=False,
         session_key="session",
     )
+    # 培养方案缺少专业/年级且无个人树时必须拒绝猜测
     with pytest.raises(ApiError) as incomplete_error:
-        service.overview(incomplete)
+        service.program(incomplete)
     assert incomplete_error.value.code == "PROFILE_INCOMPLETE"
+    # 但课表与总览不依赖专业/年级，不应被培养方案门槛误杀
+    assert service._identity(incomplete)["id"] == "PB25111691"
 
 
 def test_campus_services_are_public_and_curated(tmp_path) -> None:

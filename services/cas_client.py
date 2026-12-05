@@ -627,9 +627,57 @@ class CASClient:
                         if did:
                             log.info("从成绩接口提取到学生档案标识")
                             return int(did)
+            # 若前 2 个学期无出分（如交流/休学/论文期），继续检查更早学期
+            sem_data = self.get_grade_semesters()
+            if isinstance(sem_data, list) and len(sem_data) > 2:
+                extra_ids = [s.get("id") for s in sem_data[2:6] if isinstance(s, dict) and s.get("id")]
+                if extra_ids:
+                    more = self.get_grades(extra_ids)
+                    if isinstance(more, dict):
+                        for sem in more.get("semesters", []):
+                            for sc in (sem.get("scores") or []):
+                                did = sc.get("studentAssoc")
+                                if did:
+                                    log.info("从历史学期成绩接口提取到学生档案标识")
+                                    return int(did)
         except Exception as e:
             log.warning(f"从成绩接口解析 data_id 失败: {type(e).__name__}")
         return None
+
+    def _resolve_data_id_from_redirect(self) -> int | None:
+        """从教务标准入口重定向提取 student_data_id（不依赖成绩记录，新生/研究生通用）。"""
+        for entry in ("/for-std/student-info", "/for-std/course-table", "/for-std/program"):
+            try:
+                resp = self._session.get(
+                    f"{self.JW_BASE}{entry}",
+                    timeout=self.TIMEOUT,
+                    allow_redirects=False,
+                )
+            except Exception as exc:  # noqa: BLE001
+                log.warning("教务入口 %s 探测失败: %s", entry, type(exc).__name__)
+                continue
+            location = resp.headers.get("Location") or ""
+            match = re.search(r"/for-std/[^/]+/info/(\d+)", location)
+            if match:
+                did = int(match.group(1))
+                if did > 0:
+                    log.info("从教务入口重定向提取到学生档案标识 (%s)", entry)
+                    return did
+            if resp.status_code == 200 and resp.text:
+                m_html = re.search(r"/for-std/[^\"']+/info/(\d+)|dataId[\"'\s:=]+(\d+)", resp.text)
+                if m_html:
+                    raw = m_html.group(1) or m_html.group(2)
+                    if raw and int(raw) > 0:
+                        log.info("从教务入口页面提取到学生档案标识 (%s)", entry)
+                        return int(raw)
+        return None
+
+    def resolve_student_data_id(self) -> int | None:
+        """多路径解析 student_data_id：先成绩接口（兼容现有路径），无成绩时回退教务入口重定向。"""
+        did = self._resolve_data_id_from_grades()
+        if type(did) is int and did > 0:
+            return did
+        return self._resolve_data_id_from_redirect()
 
     def get_student_info(self) -> dict | None:
         """
@@ -729,8 +777,22 @@ class CASClient:
         did = data_id or self._student_data_id
         if not did:
             return {"error": "缺少 student_data_id，请先登录或手动指定"}
-        path = f"/for-std/course-table/get-data?bizTypeId=2&semesterId={semester_id}&dataId={did}"
-        return self.get_json(path)
+        biz_type_id = getattr(self, "_biz_type_id", 2) or 2
+        path = f"/for-std/course-table/get-data?bizTypeId={biz_type_id}&semesterId={semester_id}&dataId={did}"
+        result = self.get_json(path)
+        if (isinstance(result, dict) and "error" not in result
+                and isinstance(result.get("lessons"), list)):
+            return result
+        # 兼容非本科培养类型（如研究生 bizTypeId=3）
+        alt_biz = 3 if biz_type_id == 2 else 2
+        alt_result = self.get_json(
+            f"/for-std/course-table/get-data?bizTypeId={alt_biz}&semesterId={semester_id}&dataId={did}"
+        )
+        if (isinstance(alt_result, dict) and "error" not in alt_result
+                and isinstance(alt_result.get("lessons"), list)):
+            self._biz_type_id = alt_biz
+            return alt_result
+        return result
 
     def get_course_table_by_week(self, semester_id: int, week_index: int, data_id: int = None) -> dict | list:
         """
@@ -911,8 +973,12 @@ class CASClient:
             html = resp.text
         except Exception as exc:
             return {"error": str(exc)[:120]}
-        pairs = re.findall(r"<dt>([^<]+)</dt>\s*<dd>([^<]*)</dd>", html)
-        profile = {key.strip(): value.strip() for key, value in pairs if key.strip()}
+        pairs = re.findall(r"<dt[^>]*>([^<]+)</dt>\s*<dd[^>]*>(.*?)</dd>", html, re.S)
+        profile = {
+            key.strip(): re.sub(r"<[^>]+>", "", value).strip()
+            for key, value in pairs
+            if key.strip()
+        }
         return {"profile": profile, "fields": len(profile)}
 
     def get_sport_grades(self) -> dict | list:

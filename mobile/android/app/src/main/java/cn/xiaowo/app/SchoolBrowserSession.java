@@ -113,14 +113,27 @@ final class SchoolBrowserSession {
         }
         if(importFailure)autofill.stopAutomatic();
         status(state,message);
-        if(!automatic)browser.setVisibility(importFailure?View.VISIBLE:View.INVISIBLE);
+        if(!automatic)browser.setVisibility(View.INVISIBLE);
         return saveResult;
     }
     boolean importFailed() { return importFailure; }
     void retry() {
         if(!isActive() || automatic) return;
-        cancelTimers();browser.stopLoading();pageFailed=false;importFailure=false;casFallback=false;session.retry();
+        cancelTimers();browser.stopLoading();pageFailed=false;importFailure=false;casFallback=false;terminal=false;session.retry();
         browser.setVisibility(View.VISIBLE);browser.loadUrl(SchoolPolicy.LOGIN_URL);
+    }
+    void reloginFresh() {
+        if(!isActive() || automatic) return;
+        cancelTimers();browser.stopLoading();pageFailed=false;importFailure=false;casFallback=false;terminal=false;
+        autofill.stopAutomatic();session.retry();
+        status("loading","正在清理旧会话并重新打开统一认证…");
+        CookieManager manager=CookieManager.getInstance();
+        manager.removeAllCookies(ignored->{
+            if(!isActive())return;
+            manager.flush();
+            browser.setVisibility(View.VISIBLE);
+            browser.loadUrl(SchoolPolicy.CAS_LOGIN_URL);
+        });
     }
 
     @SuppressLint("SetJavaScriptEnabled")

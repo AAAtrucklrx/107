@@ -132,7 +132,7 @@
 .message--user .message__identity { display:none; }
 .message--user .message__body {
   max-width:86%; border-radius:18px 18px 5px 18px; padding:10px 15px;
-  border:1px solid color-mix(in srgb, var(--user-bubble) 72%, var(--on-user-bubble) 18%);
+  border:1px solid var(--gborder-soft);
   background:var(--user-bubble); color:var(--on-user-bubble);
   box-shadow:var(--shadow-low);
 }
@@ -143,7 +143,7 @@
 .user-message .markdown-body { flex:1 1 auto; min-width:0; }
 .user-message__actions { display:inline-flex; align-items:center; margin-inline-start:auto; }
 .message-edit-button { flex-shrink:0; color:var(--on-user-bubble); opacity:.82; }
-.message-edit-button:hover { opacity:1; background:color-mix(in srgb, var(--on-user-bubble) 12%, transparent); }
+.message-edit-button:hover { opacity:1; background:rgba(0, 0, 0, 0.12); }
 .message-actions { display:flex; flex-wrap:wrap; gap:2px; margin:10px 0 0 -8px; padding:6px 0 0; border-top:1px solid var(--gborder-soft); opacity:1; }
 .message-action { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:0; border-radius:10px; background:transparent; color:var(--muted); opacity:1; cursor:pointer; }
 .message-action:hover { background:var(--surface-muted); color:var(--ink); }
@@ -220,7 +220,7 @@
 .chat-workspace .markdown-body a,
 .chat-workspace .markdown-body .answer-link {
   color:var(--link, var(--primary)); font-weight:500;
-  text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--link, var(--primary)) 65%, transparent);
+  text-decoration:underline; text-decoration-color:var(--link, var(--primary));
   text-underline-offset:3px; text-decoration-thickness:1.5px;
   padding:0 2px; border-radius:4px; word-break:break-word;
   transition:color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);

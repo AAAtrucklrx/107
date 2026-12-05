@@ -46,7 +46,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--retrieval) 55%, transparent);
+  outline: 3px solid var(--retrieval-soft);
   outline-offset: 2px;
 }
 
@@ -71,7 +71,7 @@ button:disabled {
   min-width: 0;
   flex-direction: column;
   border-right: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  background: var(--glass);
   padding: 21px 16px 16px;
   backdrop-filter: blur(14px);
 }
@@ -312,7 +312,7 @@ button:disabled {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  border-bottom: 1px solid color-mix(in srgb, var(--warning) 35%, var(--line));
+  border-bottom: 1px solid var(--line);
   background: var(--warning-soft);
   color: var(--warning);
   font-size: 11px;
@@ -320,7 +320,7 @@ button:disabled {
 }
 
 .demo-band span:first-child {
-  border-right: 1px solid color-mix(in srgb, var(--warning) 45%, transparent);
+  border-right: 1px solid var(--warning);
   padding-right: 12px;
 }
 
@@ -401,7 +401,7 @@ button:disabled {
   left: 50%;
   max-width: min(520px, calc(100% - 32px));
   transform: translateX(-50%);
-  border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--line));
+  border: 1px solid var(--line);
   border-radius: 5px;
   background: var(--danger-soft);
   padding: 8px 12px;
@@ -575,7 +575,7 @@ button:disabled {
 }
 
 .ask-xiaowo {
-  border-color: color-mix(in srgb, var(--primary) 35%, var(--line));
+  border-color: var(--line);
   color: var(--primary);
   white-space: nowrap;
 }
@@ -795,13 +795,13 @@ button:disabled {
 }
 
 .data-source[data-demo="true"] {
-  border-color: color-mix(in srgb, var(--warning) 40%, var(--line));
+  border-color: var(--line);
   background: var(--warning-soft);
   color: var(--warning);
 }
 
 .data-source[data-stale="true"] {
-  border-color: color-mix(in srgb, var(--warning) 38%, var(--line));
+  border-color: var(--line);
   color: var(--warning);
 }
 
@@ -809,7 +809,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 7px;
-  border-bottom: 1px solid color-mix(in srgb, var(--danger) 35%, var(--line));
+  border-bottom: 1px solid var(--line);
   background: var(--danger-soft);
   padding: 8px 20px;
   color: var(--danger);
@@ -969,7 +969,7 @@ button:disabled {
   width: 52px;
   height: 52px;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--line));
+  border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--primary-soft);
   color: var(--primary);
@@ -1279,7 +1279,7 @@ button:disabled {
   height: 6px;
   border-radius: 50%;
   background: var(--retrieval);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--retrieval) 45%, transparent);
+  box-shadow: 0 0 0 0 var(--retrieval-soft);
   animation: pulse 1.5s ease-out infinite;
 }
 
@@ -1371,7 +1371,7 @@ button:disabled {
   flex: none;
   border-radius: 6px;
   padding: 1px 7px;
-  background: var(--retrieval-soft, color-mix(in srgb, var(--retrieval) 12%, transparent));
+  background: var(--retrieval-soft, var(--retrieval-soft));
   color: var(--retrieval);
   font-size: 10px;
   font-weight: 700;
@@ -1563,7 +1563,7 @@ button:disabled {
   gap: 8px;
   border: 1px solid var(--line);
   border-radius: 5px;
-  background: color-mix(in srgb, var(--surface-muted) 40%, var(--surface));
+  background: var(--surface-muted);
   padding: 9px;
 }
 
@@ -2111,7 +2111,7 @@ button:disabled {
 }
 
 .schedule-calendar .fc-timegrid-col.fc-day-today {
-  background: color-mix(in srgb, var(--primary-soft) 28%, transparent);
+  background: var(--primary-soft);
 }
 
 .schedule-calendar .fc-timegrid-now-indicator-line {
@@ -2128,10 +2128,10 @@ button:disabled {
 
 .schedule-calendar .schedule-calendar-event {
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--line));
+  border: 1px solid var(--line);
   border-left: 3px solid var(--primary);
   border-radius: 4px;
-  background: color-mix(in srgb, var(--primary-soft) 68%, transparent);
+  background: var(--primary-soft);
   box-shadow: none;
   color: var(--ink);
   cursor: pointer;
@@ -2212,7 +2212,7 @@ button:disabled {
 
 .schedule-unparsed {
   margin-top: 18px;
-  border: 1px solid color-mix(in srgb, var(--warning) 45%, var(--line));
+  border: 1px solid var(--line);
   border-radius: 5px;
   background: var(--warning-soft);
   padding: 14px;
@@ -2245,9 +2245,9 @@ button:disabled {
   gap: 1px;
   margin-top: 11px;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--warning) 25%, var(--line));
+  border: 1px solid var(--line);
   border-radius: 4px;
-  background: color-mix(in srgb, var(--warning) 25%, var(--line));
+  background: var(--line);
 }
 
 .schedule-unparsed__list article {
@@ -2287,7 +2287,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid color-mix(in srgb, var(--danger) 42%, var(--line));
+  border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--danger-soft);
   padding: 9px 10px;
@@ -2585,7 +2585,7 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid color-mix(in srgb, var(--warning) 35%, var(--line));
+  border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--warning-soft);
   padding: 6px 9px;
@@ -2600,7 +2600,7 @@ button:disabled {
   flex: none;
   align-items: center;
   gap: 7px;
-  border-bottom: 1px solid color-mix(in srgb, var(--success) 25%, var(--line));
+  border-bottom: 1px solid var(--line);
   background: var(--success-soft);
   padding: 7px 18px;
   color: var(--success);
@@ -2656,7 +2656,7 @@ button:disabled {
   min-height: 0;
   flex-direction: column;
   border-right: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface-muted) 42%, var(--surface));
+  background: var(--surface-muted);
 }
 
 .review-queue__header {

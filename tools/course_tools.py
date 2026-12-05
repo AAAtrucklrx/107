@@ -339,13 +339,15 @@ def _fetch_real_schedule_uncached(cas_client, semester_id: int) -> list[dict] | 
     for lesson in lessons:
         if not isinstance(lesson, dict):
             continue
-        course_obj = lesson.get("course", {})
+        course_obj = lesson.get("course") or {}
         if not isinstance(course_obj, dict):
-            return None
-        course_code = course_obj.get("code", lesson.get("code", ""))
-        course_name = course_obj.get("nameZh", lesson.get("nameZh", ""))
+            log.warning("课表单条记录缺少 course 字段，已跳过")
+            continue
+        course_code = course_obj.get("code") or lesson.get("code") or ""
+        course_name = course_obj.get("nameZh") or lesson.get("nameZh") or ""
         if not any(isinstance(value, str) and value.strip() for value in (course_code, course_name)):
-            return None
+            log.warning("课表单条记录缺少课程名与课号，已跳过")
+            continue
         credits = lesson.get("credits", 0) or course_obj.get("credits", 0)
 
         # 解析教师
@@ -557,10 +559,27 @@ def _unique_jw_current(semesters) -> dict | None:
 
 
 def _get_current_semester() -> dict | None:
-    """School current flag is authoritative; use public Catalog without a JW request."""
+    """School current flag is authoritative; fall back to teach-week or public Catalog when unavailable."""
     cas, semesters = _request_jw_semesters()
     if cas is not None:
-        return _unique_jw_current(semesters)
+        unique = _unique_jw_current(semesters)
+        if unique is not None:
+            return unique
+        # 若成绩学期列表无唯一 current（如新生尚无成绩学期），先用官方教学周名匹配，再回退公开目录
+        if isinstance(semesters, list) and semesters and hasattr(cas, "get_current_teach_week"):
+            try:
+                tw = cas.get_current_teach_week()
+                tw_name = str((tw or {}).get("currentSemester") or "").strip() if isinstance(tw, dict) else ""
+                if tw_name:
+                    for item in semesters:
+                        if isinstance(item, dict) and str(item.get("nameZh") or "").strip() == tw_name:
+                            sid = item.get("id")
+                            if isinstance(sid, str) and sid.isascii() and sid.isdecimal():
+                                sid = int(sid)
+                            if type(sid) is int and sid > 0:
+                                return {**item, "id": sid}
+            except Exception:
+                pass
     try:
         api = _catalog()
         current = api.get_current_semester()

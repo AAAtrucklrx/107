@@ -1,5 +1,5 @@
-:root { --wallpaper-default-image: url("./assets/cloud-leisure.png"); }
-:root[data-theme="dark"] { --wallpaper-default-image: url("./assets/moorland-dark.png"); }
+:root { --wallpaper-default-image: url("./assets/cloud-leisure.webp"); }
+:root[data-theme="dark"] { --wallpaper-default-image: url("./assets/moorland-dark.webp"); }
 .wallpaper-settings { padding: 14px; margin: 14px 0; border: 1px solid var(--line); border-radius: 16px; background: var(--glass); }
 .wallpaper-settings h2 { font-size: 13px; margin: 0 0 12px; }
 .wallpaper-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }

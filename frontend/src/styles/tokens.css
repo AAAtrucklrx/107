@@ -18,7 +18,7 @@
   --accent: var(--primary);
   --on-accent: var(--on-primary);
   --on-user-bubble: #ffffff;
-  --assistant-bubble: color-mix(in srgb, var(--surface) 92%, transparent);
+  --assistant-bubble: rgba(255, 255, 255, 0.92);
   --link: #1a54d8;
   --link-hover: #0f3ca8;
   --link-bg: rgb(35 89 223 / 8%);
@@ -41,14 +41,14 @@
   --rail-ink: var(--ink);
   --rail-muted: var(--muted);
   /* Reading surfaces are translucent; solid surfaces remain the accessible fallback. */
-  --glass: color-mix(in srgb, var(--surface) 86%, transparent);
-  --glass-strong: color-mix(in srgb, var(--surface-raised) 92%, transparent);
-  --glass-weak: color-mix(in srgb, var(--surface-muted) 60%, transparent);
-  --glass-control: color-mix(in srgb, var(--surface-raised) 88%, transparent);
-  --glass-rail: color-mix(in srgb, var(--surface) 86%, transparent);
+  --glass: rgba(255, 255, 255, 0.86);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --glass-weak: rgba(238, 242, 248, 0.6);
+  --glass-control: rgba(255, 255, 255, 0.88);
+  --glass-rail: rgba(255, 255, 255, 0.86);
   --glass-solid: var(--surface-raised);
-  --gborder: color-mix(in srgb, var(--line-strong) 58%, transparent);
-  --gborder-soft: color-mix(in srgb, var(--line) 76%, transparent);
+  --gborder: rgba(165, 178, 196, 0.58);
+  --gborder-soft: rgba(220, 227, 237, 0.76);
   --gblur: blur(6px) saturate(108%);
   --scrim: rgb(22 29 39 / 26%);
   --on-danger: #ffffff;
@@ -116,7 +116,14 @@
   --shadow: 0 16px 48px rgb(0 0 0 / 35%);
   --user-bubble: #355f98;
   --on-user-bubble: #f7faff;
-  --assistant-bubble: color-mix(in srgb, var(--surface) 88%, transparent);
+  --assistant-bubble: rgba(45, 60, 76, 0.88);
+  --glass: rgba(45, 60, 76, 0.86);
+  --glass-strong: rgba(53, 70, 88, 0.92);
+  --glass-weak: rgba(59, 77, 96, 0.6);
+  --glass-control: rgba(53, 70, 88, 0.88);
+  --glass-rail: rgba(45, 60, 76, 0.86);
+  --gborder: rgba(135, 155, 173, 0.58);
+  --gborder-soft: rgba(82, 101, 121, 0.76);
   --link: #7dc4ff;
   --link-hover: #b4dcff;
   --link-bg: rgb(125 196 255 / 14%);
@@ -131,8 +138,8 @@
 /* Light surfaces preserve more of the wallpaper's texture and original color.
    :where keeps the opaque accessibility fallbacks below authoritative. */
 :root:where(:not([data-theme="dark"])) {
-  --glass: color-mix(in srgb, var(--surface) 72%, transparent);
-  --glass-rail: color-mix(in srgb, var(--surface) 80%, transparent);
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-rail: rgba(255, 255, 255, 0.8);
   --gblur: blur(2px);
 }
 
@@ -156,7 +163,14 @@
   --on-accent: #34331f;
   --user-bubble: #ffdf4f;
   --on-user-bubble: #302709;
-  --assistant-bubble: color-mix(in srgb, var(--surface) 90%, transparent);
+  --assistant-bubble: rgba(255, 254, 248, 0.9);
+  --glass: rgba(255, 254, 248, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --glass-weak: rgba(255, 247, 217, 0.6);
+  --glass-control: rgba(255, 255, 255, 0.88);
+  --glass-rail: rgba(255, 254, 248, 0.82);
+  --gborder: rgba(197, 191, 169, 0.58);
+  --gborder-soft: rgba(112, 99, 54, 0.13);
   --link: #0b6669;
   --link-hover: #064c4f;
   --link-bg: rgb(8 116 119 / 9%);
@@ -184,7 +198,14 @@
   --on-accent: #302709;
   --user-bubble: #e6c24a;
   --on-user-bubble: #261e04;
-  --assistant-bubble: color-mix(in srgb, var(--surface) 88%, transparent);
+  --assistant-bubble: rgba(48, 63, 78, 0.88);
+  --glass: rgba(48, 63, 78, 0.86);
+  --glass-strong: rgba(57, 74, 91, 0.92);
+  --glass-weak: rgba(64, 81, 100, 0.6);
+  --glass-control: rgba(57, 74, 91, 0.88);
+  --glass-rail: rgba(48, 63, 78, 0.86);
+  --gborder: rgba(141, 157, 169, 0.58);
+  --gborder-soft: rgba(86, 104, 121, 0.76);
   --link: #7ce2d8;
   --link-hover: #b0f2eb;
   --link-bg: rgb(124 226 216 / 14%);

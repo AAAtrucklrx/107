@@ -101,9 +101,10 @@ export async function attachMobileLifecycle(
       if (path !== null) navigate(path);
     }));
     handles.push(await CapacitorApp.addListener("backButton", () => {
-      const dialog = Array.from(document.querySelectorAll<HTMLElement>(
+      const dialogs = Array.from(document.querySelectorAll<HTMLElement>(
         '[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]',
-      )).at(-1);
+      ));
+      const dialog = dialogs.length ? dialogs[dialogs.length - 1] : undefined;
       if (dialog) {
         // Radix routes Escape to its topmost layer and restores trigger focus.
         // A dialog may veto dismissal; either way this Back press is consumed.

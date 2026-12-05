@@ -39,7 +39,7 @@
 .young-interests { margin-top: 24px; }
 .young-overview .young-interests h2 { margin-bottom: 3px; }
 .young-interest-tags { display: flex; flex-wrap: wrap; gap: 9px 8px; margin-top: 14px; }
-.young-interest-tags > span { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 11px; border: 1px solid var(--line-strong); border-radius: 20px; background: color-mix(in srgb, var(--surface-muted) 55%, transparent); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; max-width: 100%; }
+.young-interest-tags > span { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 11px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--glass-weak); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; max-width: 100%; }
 .young-interest-tags > span::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); opacity: .65; }
 .campus-workspace h2.campus-activities-title { border-top: 1px solid var(--line); padding-top: 22px; margin-bottom: 8px; }
 .young-activity-notes { border-top: 1px solid var(--line); margin-top: 24px; color: var(--muted); font-size: 12px; }
@@ -58,7 +58,7 @@
 .app-scaffold .campus-workspace[data-personal-overview="true"] .campus-module-row[data-module="t"] { --young-category: #a5c6e4; }
 .app-scaffold .campus-workspace[data-personal-overview="true"] .campus-module-row[data-module="m"] { --young-category: #f0c1a8; }
 .app-scaffold .campus-workspace[data-personal-overview="true"] .campus-module-row[data-module="l"] { --young-category: #cbb8e1; }
-.app-scaffold .campus-workspace[data-personal-overview="true"] .campus-module-row .campus-module-mark { background: color-mix(in srgb, var(--young-category, var(--muted)) 30%, transparent); color: var(--ink); }
+.app-scaffold .campus-workspace[data-personal-overview="true"] .campus-module-row .campus-module-mark { background: var(--young-category, var(--surface-muted)); color: var(--ink); }
 /* Routine freshness belongs in the margin, not under the page title. */
 .young-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 3px 7px; margin: 2px 0 8px; color: var(--muted); font-size: 10px; }
 .young-overview .young-meta .young-section-status { font-size: 10px; }

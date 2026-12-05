@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: '小蛙助手',
   webDir: 'www',
   loggingBehavior: 'none',
-  android: { allowMixedContent: false, webContentsDebuggingEnabled: false },
+  android: { allowMixedContent: false, webContentsDebuggingEnabled: false, adjustMarginsForEdgeToEdge: 'auto' },
   server: { hostname: 'localhost', androidScheme: 'https', cleartext: false },
   plugins: {
     CapacitorHttp: { enabled: false },

@@ -41,7 +41,7 @@ function sourceMetadata(source: Source) {
 }
 
 function SourceLevel({ level }: { level: string }) {
-  return <span className="source-level" data-level={level}>{Object.hasOwn(levelLabels, level) ? levelLabels[level] : "参考来源"}</span>;
+  return <span className="source-level" data-level={level}>{Object.prototype.hasOwnProperty.call(levelLabels, level) ? levelLabels[level] : "参考来源"}</span>;
 }
 
 export function SourcePreview({ source }: { source: Source }) {
@@ -68,10 +68,10 @@ export function SourceList({ sources, sourceElementId }: { sources: Source[]; so
         <div className="source-item__meta">
           <span className="source-origin">{origin}</span>
           <SourceLevel level={source.level} />
-          <span>{Object.hasOwn(validityLabels, source.validity) ? validityLabels[source.validity] : "时效待核实"}</span>
+          <span>{Object.prototype.hasOwnProperty.call(validityLabels, source.validity) ? validityLabels[source.validity] : "时效待核实"}</span>
         </div>
         {source.excerpt ? <div className="source-item__passage">
-          <small>{source.excerpt_kind && Object.hasOwn(excerptLabels, source.excerpt_kind) ? excerptLabels[source.excerpt_kind] : "来源摘录"}</small>
+          <small>{source.excerpt_kind && Object.prototype.hasOwnProperty.call(excerptLabels, source.excerpt_kind) ? excerptLabels[source.excerpt_kind] : "来源摘录"}</small>
           <blockquote className="source-item__excerpt">{source.excerpt}{source.excerpt_truncated && <span>…（摘录已截取）</span>}</blockquote>
         </div> : <p className="source-item__unavailable">{missingExcerpt}</p>}
         {(source.published_at || source.fetched_at || href) && <div className="source-item__footer">

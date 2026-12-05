@@ -17,6 +17,9 @@ import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 /** Visible school UI; the shared browser session owns navigation and opt-in credentials. */
 public final class SchoolLoginActivity extends Activity {
@@ -26,6 +29,7 @@ public final class SchoolLoginActivity extends Activity {
     private TextView status;
     private ProgressBar progress;
     private Button retry;
+    private Button relogin;
     private CheckBox remember;
     private SchoolBrowserSession browser;
     private boolean closing;
@@ -55,6 +59,12 @@ public final class SchoolLoginActivity extends Activity {
         progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progress.setIndeterminate(true);
         content.addView(progress,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,padding/3));
         retry=new Button(this);retry.setText("重试");retry.setVisibility(View.GONE);retry.setOnClickListener(view->retryLogin());content.addView(retry);
+        relogin=new Button(this);relogin.setText("清除会话重新登录");relogin.setVisibility(View.GONE);relogin.setOnClickListener(view->reloginFresh());content.addView(relogin);
+        ViewCompat.setOnApplyWindowInsetsListener(content,(view,windowInsets)->{
+            Insets bars=windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            view.setPadding(bars.left,bars.top,bars.right,bars.bottom);
+            return windowInsets;
+        });
         setContentView(content);
         Window window=getWindow();if(window!=null) {window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.MATCH_PARENT);}
         renderStatus("loading","正在初始化学校浏览器…");
@@ -96,8 +106,10 @@ public final class SchoolLoginActivity extends Activity {
     private void renderStatus(String state,String message) {
         if(closing || status==null)return;
         status.setText(message);progress.setVisibility("loading".equals(state)||"slow".equals(state)?View.VISIBLE:View.GONE);
-        retry.setText("slow".equals(state)?"重新加载":"重试");
+        boolean importError="error".equals(state) && browser!=null && browser.importFailed();
+        retry.setText("slow".equals(state)?"重新加载":importError?"重试验证":"重试");
         retry.setVisibility("error".equals(state)||"slow".equals(state)?View.VISIBLE:View.GONE);
+        if(relogin!=null)relogin.setVisibility(importError?View.VISIBLE:View.GONE);
     }
     private void retryLogin() {
         if(!isActive())return;
@@ -105,6 +117,10 @@ public final class SchoolLoginActivity extends Activity {
             renderStatus("loading","正在重新验证登录状态…");
             if(SchoolSessionService.current!=null)SchoolSessionService.current.event("retry",new Bundle());
         } else browser.retry();
+    }
+    private void reloginFresh() {
+        if(!isActive())return;
+        browser.reloginFresh();
     }
     void closeWindow() {
         if(closing)return;closing=true;main.removeCallbacksAndMessages(null);removeFirstDrawListener();

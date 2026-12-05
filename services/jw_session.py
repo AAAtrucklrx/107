@@ -182,30 +182,79 @@ def identity_for_client(client: Any, *, now: float | None = None) -> dict:
     info: dict[str, Any] = {}
     data_id = None
     try:
-        data_id = client._resolve_data_id_from_grades()
+        resolver = getattr(client, "resolve_student_data_id", None)
+        data_id = resolver() if callable(resolver) else client._resolve_data_id_from_grades()
         if type(data_id) is int and data_id > 0:
             client._student_data_id = data_id
-            page = client.get_student_info_page(data_id) or {}
-            prof = page.get("profile") or {}
+            prof: dict[str, Any] = {}
+            try:
+                page = client.get_student_info_page(data_id) or {}
+                prof = page.get("profile") or {}
+            except Exception:  # noqa: BLE001
+                prof = {}
+            import re as _re
+            raw_major = prof.get("专业") or prof.get("所修专业") or prof.get("所在专业") or ""
+            major = _re.sub(r"^\d+", "", str(raw_major)).strip() if raw_major else ""
             info = {
                 "student_id": prof.get("学号") or "",
                 "name": prof.get("姓名") or "",
                 "college": prof.get("所在学院") or "",
-                "major": prof.get("专业") or prof.get("所修专业") or "",
+                "major": major,
                 "grade": prof.get("年级") or "",
             }
-            # 姓名/学号不在档案页，取成绩档案的 stdGradeRank
-            try:
-                gp = client._fetch_grade_profile() or {}
-                rank = (gp.get("stdGradeRank") or {}) if isinstance(gp, dict) else {}
-                info["name"] = info["name"] or str(rank.get("studentName") or "")
-                info["student_id"] = info["student_id"] or str(rank.get("studentCode") or "")
-            except Exception:  # noqa: BLE001
-                pass
+            # 姓名/学号不在档案页，先取成绩档案的 stdGradeRank
+            if not info["name"] or not info["student_id"]:
+                try:
+                    gp = client._fetch_grade_profile() or {}
+                    rank = (gp.get("stdGradeRank") or {}) if isinstance(gp, dict) else {}
+                    info["name"] = info["name"] or str(rank.get("studentName") or "")
+                    info["student_id"] = info["student_id"] or str(rank.get("studentCode") or "")
+                except Exception:  # noqa: BLE001
+                    pass
+            # 无成绩新生/研究生可能没有 stdGradeRank，回退课表 print-data 的 studentTableVm
+            if (not info["name"] or not info["student_id"]) and hasattr(client, "get_course_table_details"):
+                try:
+                    sem_id = None
+                    try:
+                        sems = client.get_grade_semesters()
+                        if isinstance(sems, list) and sems:
+                            cur = next((s for s in sems if isinstance(s, dict) and s.get("current") is True), None)
+                            picked = cur or next((s for s in sems if isinstance(s, dict) and s.get("id")), None)
+                            if picked and picked.get("id"):
+                                sem_id = int(picked["id"])
+                    except Exception:  # noqa: BLE001
+                        sem_id = None
+                    if not sem_id:
+                        try:
+                            from tools.api_client import CatalogAPI
+                            cur = CatalogAPI().get_current_semester()
+                            if isinstance(cur, dict) and cur.get("id"):
+                                sem_id = int(cur["id"])
+                        except Exception:  # noqa: BLE001
+                            sem_id = None
+                    if sem_id:
+                        table = client.get_course_table_details(sem_id, data_id) or {}
+                        vm = (table.get("studentTableVm") or {}) if isinstance(table, dict) else {}
+                        if isinstance(vm, dict):
+                            info["student_id"] = info["student_id"] or str(
+                                vm.get("code") or vm.get("studentCode") or vm.get("studentNo") or ""
+                            ).strip()
+                            info["name"] = info["name"] or str(
+                                vm.get("name") or vm.get("studentName") or vm.get("nameZh") or ""
+                            ).strip()
+                            info["college"] = info["college"] or str(vm.get("department") or vm.get("college") or "").strip()
+                            vm_major = str(vm.get("major") or "").strip()
+                            if vm_major and not info["major"]:
+                                info["major"] = _re.sub(r"^\d+", "", vm_major).strip()
+                            info["grade"] = info["grade"] or str(vm.get("grade") or "").strip()
+                except Exception:  # noqa: BLE001
+                    pass
     except Exception:  # noqa: BLE001 — 身份拿不到不影响会话
         info = {}
     info = {k: v for k, v in info.items() if v}
-    _identity_cache[key] = (now + _IDENTITY_TTL, info, data_id)
+    # 禁止负缓存：仅当核验到完整有效身份时才写入缓存，避免瞬时失败或异常重试被锁 10 分钟
+    if info.get("student_id") and info.get("name") and type(data_id) is int and data_id > 0:
+        _identity_cache[key] = (now + _IDENTITY_TTL, info, data_id)
     return dict(info)
 
 

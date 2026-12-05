@@ -1,6 +1,6 @@
 /* Native safe areas are supplied by Android; no simulated status bar or device frame. */
 html[data-mobile="true"] body { overscroll-behavior: none; }
-.mobile-login-page { height: 100dvh; overflow-y: auto; padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); }
+.mobile-login-page { height: 100vh; height: 100dvh; overflow-y: auto; padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); }
 .mobile-login-page .login-page__card { margin: auto; padding: 12px 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
 .mobile-login-page .login-page__primary { margin-top: 28px; min-height: 48px; border-radius: 24px; font-size: 15px; }
 .mobile-login-page .login-page__ghost { min-height: 44px; font-size: 14px; }

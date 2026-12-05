@@ -46,14 +46,14 @@ def _ensure_business_database() -> None:
 
 
 class AcademicService:
-    def _identity(self, principal: Principal) -> dict[str, Any]:
+    def _identity(self, principal: Principal, *, require_program_fields: bool = False) -> dict[str, Any]:
         if not principal.is_authenticated:
             raise ApiError(401, "AUTH_REQUIRED", "个人学业功能需要登录。")
         profile = dict(principal.profile)
         student_id = str(profile.get("id") or principal.principal_id).strip().upper()
         if student_id != principal.principal_id.strip().upper():
             raise ApiError(403, "PROFILE_ID_MISMATCH", "认证身份与学业档案不一致。")
-        if not profile.get("major") or not profile.get("grade"):
+        if require_program_fields and (not profile.get("major") or not profile.get("grade")):
             raise ApiError(409, "PROFILE_INCOMPLETE", "当前认证档案缺少专业或年级，无法加载培养方案。")
         return profile
 
@@ -391,9 +391,11 @@ class AcademicService:
                     personal_tree = container.cas_client.get_my_program_tree()
                 except Exception:
                     personal_tree = None
+            if not personal_tree and (not profile.get("major") or not profile.get("grade")):
+                raise ApiError(409, "PROFILE_INCOMPLETE", "当前认证档案缺少专业或年级，无法加载培养方案。")
             arguments = {
-                "major": str(profile["major"]),
-                "grade": str(profile["grade"]),
+                "major": str(profile.get("major") or ""),
+                "grade": str(profile.get("grade") or ""),
                 "personal_tree": personal_tree,
             }
             program = get_my_program.invoke(arguments)

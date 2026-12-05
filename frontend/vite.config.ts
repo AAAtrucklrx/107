@@ -4,6 +4,8 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   build: {
+    target: "chrome87",
+    cssTarget: ["chrome87", "safari14"],
     rollupOptions: {
       output: {
         // react/react-dom/scheduler 单独成块：业务代码迭代时不破坏框架层长效缓存

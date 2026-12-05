@@ -2,7 +2,7 @@
 @import "./mobile.css";
 
 * {
-  scrollbar-color: color-mix(in srgb, var(--faint) 55%, transparent) transparent;
+  scrollbar-color: var(--faint) transparent;
   scrollbar-width: thin;
 }
 
@@ -58,12 +58,12 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--retrieval) 78%, white);
+  outline: 2px solid var(--retrieval);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--retrieval) 28%, transparent);
+  background: var(--retrieval-soft);
 }
 
 .app-shell {
@@ -169,7 +169,7 @@ select:focus-visible,
 
 .demo-band {
   min-height: 30px;
-  border-color: color-mix(in srgb, var(--warning) 32%, var(--line));
+  border-color: var(--line);
   font-size: 10px;
 }
 
@@ -271,8 +271,8 @@ select:focus-visible,
 }
 
 .danger-button:hover {
-  border-color: color-mix(in srgb, var(--danger) 84%, black);
-  background: color-mix(in srgb, var(--danger) 84%, black);
+  border-color: var(--danger);
+  background: var(--danger);
 }
 
 .secondary-button {
@@ -443,7 +443,7 @@ select:focus-visible,
 .chat-empty__mark {
   width: 44px;
   height: 44px;
-  border-color: color-mix(in srgb, var(--primary) 32%, var(--line));
+  border-color: var(--line);
   border-radius: 6px;
   background: var(--primary-soft);
 }
@@ -490,8 +490,8 @@ select:focus-visible,
 }
 
 .launch-tile:hover {
-  border-color: color-mix(in srgb, var(--primary) 58%, var(--line-strong));
-  background: color-mix(in srgb, var(--primary-soft) 34%, var(--surface-raised));
+  border-color: var(--line-strong);
+  background: var(--primary-soft);
   color: var(--ink);
 }
 
@@ -630,7 +630,7 @@ select:focus-visible,
 
 .source-item {
   border-color: var(--line);
-  background: color-mix(in srgb, var(--surface-muted) 48%, var(--surface));
+  background: var(--surface-muted);
 }
 
 .source-item__number {
@@ -647,7 +647,7 @@ select:focus-visible,
 }
 
 .campus-search:focus-within {
-  border-color: color-mix(in srgb, var(--primary) 45%, var(--gborder-soft));
+  border-color: var(--gborder-soft);
 }
 
 .campus-search input:focus-visible,
@@ -752,7 +752,7 @@ select:focus-visible,
 }
 
 .data-table tbody tr:hover td {
-  background: color-mix(in srgb, var(--primary-soft) 34%, var(--surface-raised));
+  background: var(--primary-soft);
 }
 
 .program-banner {
@@ -854,7 +854,7 @@ select:focus-visible,
 .compact-select select:focus-visible,
 .compact-select select:focus {
   outline: none;
-  border-color: color-mix(in srgb, var(--primary) 45%, var(--gborder-soft));
+  border-color: var(--gborder-soft);
 }
 
 /* tabs 区的类别下拉：压过 index.css 共享组的 line-strong 方框 */
@@ -866,7 +866,7 @@ select:focus-visible,
 
 .tabs-list .compact-select select:focus-visible,
 .tabs-list .compact-select select:focus {
-  border-color: color-mix(in srgb, var(--primary) 45%, var(--gborder-soft));
+  border-color: var(--gborder-soft);
 }
 
 .activity-item {
@@ -1022,7 +1022,7 @@ select:focus-visible,
 .review-view-tabs button[data-state="active"] {
   background: var(--surface-raised);
   color: var(--primary);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 13%, transparent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
 .review-demo-lock {
@@ -1047,7 +1047,7 @@ select:focus-visible,
 }
 
 .review-queue {
-  background: color-mix(in srgb, var(--surface-muted) 48%, var(--surface));
+  background: var(--surface-muted);
 }
 
 .review-queue__header {
@@ -1184,7 +1184,7 @@ select:focus-visible,
 .source-level-control label[data-active="true"] {
   background: var(--surface-raised);
   color: var(--ink);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 13%, transparent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
 .chunk-decision label:has(input:focus-visible),
@@ -1583,7 +1583,7 @@ select:focus-visible,
 
 .workspace-nav__item[data-active="true"] {
   border-left: 0;
-  background: color-mix(in srgb, var(--primary) 23%, var(--rail-raised));
+  background: var(--rail-raised);
   color: #f7fbff;
 }
 
@@ -1602,7 +1602,7 @@ select:focus-visible,
 .program-banner--fallback,
 .workspace-limitations,
 .limitations {
-  border: 1px solid color-mix(in srgb, var(--warning) 34%, var(--line));
+  border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--warning-soft);
   color: var(--warning);
@@ -1613,12 +1613,12 @@ select:focus-visible,
 }
 
 .claim-conflict {
-  border: 1px solid color-mix(in srgb, var(--danger) 34%, var(--line));
+  border: 1px solid var(--line);
   border-radius: 4px;
 }
 
 .claim-conflict {
-  border-color: color-mix(in srgb, var(--warning) 34%, var(--line));
+  border-color: var(--line);
 }
 
 .schedule-course {
@@ -1838,11 +1838,11 @@ select:focus-visible,
 }
 
 .review-chunk[data-approval-status="approved"] {
-  background: color-mix(in srgb, var(--success-soft) 52%, var(--surface-raised));
+  background: var(--success-soft);
 }
 
 .review-chunk[data-approval-status="rejected"] {
-  background: color-mix(in srgb, var(--danger-soft) 42%, var(--surface-raised));
+  background: var(--danger-soft);
 }
 
 .mobile-bottom-nav .workspace-nav__item,
@@ -2198,7 +2198,7 @@ select:focus-visible,
 
 .campus-tools-notice {
   margin-bottom: 14px;
-  border: 1px solid color-mix(in srgb, var(--success) 35%, var(--line));
+  border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--success-soft);
   padding: 9px 11px;
@@ -2274,7 +2274,7 @@ select:focus-visible,
 .campus-tool-card:hover,
 .campus-tool-card:focus-visible {
   border-color: var(--primary);
-  background: color-mix(in srgb, var(--primary-soft) 35%, var(--surface-raised));
+  background: var(--primary-soft);
   color: var(--ink);
 }
 
@@ -2382,7 +2382,7 @@ select:focus-visible,
 
 .campus-tool-notification-list article[data-unread="true"] {
   border-left: 3px solid var(--retrieval);
-  background: color-mix(in srgb, var(--retrieval-soft) 45%, transparent);
+  background: var(--retrieval-soft);
   padding-inline: 11px;
 }
 
@@ -3428,7 +3428,7 @@ select:focus-visible,
 
 .workspace-nav__item[data-active="true"] {
   border-left-color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  background: var(--primary-soft);
   color: var(--primary);
 }
 
@@ -3868,7 +3868,7 @@ select:focus-visible,
 }
 
 .markdown-body th {
-  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  background: var(--primary-soft);
 }
 
 .markdown-body th,
@@ -4077,7 +4077,7 @@ select:focus-visible,
 }
 
 .catalog-rows--tiles .activity-item.catalog-row:hover {
-  border-color: color-mix(in srgb, var(--primary) 40%, var(--gborder-soft));
+  border-color: var(--gborder-soft);
   transform: translateY(-1px);
 }
 
@@ -4621,7 +4621,7 @@ select:focus-visible,
 }
 
 .schedule-event-card[data-conflict] {
-  background: color-mix(in srgb, var(--danger-soft) 82%, transparent);
+  background: var(--danger-soft);
 }
 
 /* 2026-09-04 今日条活动 chips：与课程 chips 同风格，略区分配色 */
@@ -4847,7 +4847,7 @@ select:focus-visible,
 
 /* 回答反馈闭环（2026-09-17）：状态色、处理记录、来源清单与操作区 */
 .review-status--anonymous {
-  background: color-mix(in srgb, var(--muted) 14%, transparent);
+  background: var(--muted);
   color: var(--muted);
   border: 1px dashed var(--line-strong);
 }

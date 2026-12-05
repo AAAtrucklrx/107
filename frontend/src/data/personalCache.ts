@@ -54,7 +54,7 @@ function project(value: unknown, shape: Shape, nullable = false): unknown {
     return value.map((item) => project(item, shape[0]));
   }
   if (!record(value)) throw new Error("Invalid personal data");
-  return Object.fromEntries(Object.entries(shape).filter(([key]) => Object.hasOwn(value, key)).map(([key, sub]) => [key, project(value[key], sub, key === "progress" || key === "teach_week" || key === "transcript")]));
+  return Object.fromEntries(Object.entries(shape).filter(([key]) => Object.prototype.hasOwnProperty.call(value, key)).map(([key, sub]) => [key, project(value[key], sub, key === "progress" || key === "teach_week" || key === "transcript")]));
 }
 class IdentityMismatch extends Error {}
 function sanitize<K extends ResourceKey>(key: K, value: unknown, studentId: string): ResourceData[K] {
@@ -192,7 +192,8 @@ export class PersonalCache {
       }
       if (resources.young?.data) {
         const current = resources.young;
-        const data = expireYoung(structuredClone(current.data!), this.now());
+        const cloned = typeof structuredClone === "function" ? structuredClone(current.data!) : JSON.parse(JSON.stringify(current.data!));
+        const data = expireYoung(cloned, this.now());
         const stale = Object.values(data.sections).some((section) => section.status !== "ok");
         resources.young = { ...current, data, stale: stale || current.stale };
       }
