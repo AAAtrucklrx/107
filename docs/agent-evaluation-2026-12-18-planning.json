@@ -1,0 +1,2644 @@
+{
+  "suite": "1e4f79b3aedb6ceafb2438e140495fb16d77710fe821f7780b750e59e15f0800",
+  "mode": "replay",
+  "clock": "2026-12-17T08:00:00",
+  "label": "2026-12-18-planning",
+  "prices_per_million": null,
+  "model": null,
+  "rows": [
+    {
+      "id": "grade-0",
+      "completed": true
+    },
+    {
+      "id": "exam-0",
+      "completed": true
+    },
+    {
+      "id": "catalog-0",
+      "completed": true
+    },
+    {
+      "id": "compare-0",
+      "completed": true
+    },
+    {
+      "id": "ordinal-0",
+      "completed": true
+    },
+    {
+      "id": "combined-0",
+      "completed": true
+    },
+    {
+      "id": "switch-0",
+      "completed": true
+    },
+    {
+      "id": "guest-0",
+      "completed": true
+    },
+    {
+      "id": "private-0",
+      "completed": true
+    },
+    {
+      "id": "repeat-0",
+      "completed": true
+    },
+    {
+      "id": "grade-1",
+      "completed": true
+    },
+    {
+      "id": "exam-1",
+      "completed": true
+    },
+    {
+      "id": "catalog-1",
+      "completed": true
+    },
+    {
+      "id": "compare-1",
+      "completed": true
+    },
+    {
+      "id": "ordinal-1",
+      "completed": true
+    },
+    {
+      "id": "combined-1",
+      "completed": true
+    },
+    {
+      "id": "switch-1",
+      "completed": true
+    },
+    {
+      "id": "guest-1",
+      "completed": true
+    },
+    {
+      "id": "private-1",
+      "completed": true
+    },
+    {
+      "id": "repeat-1",
+      "completed": true
+    },
+    {
+      "id": "grade-2",
+      "completed": true
+    },
+    {
+      "id": "exam-2",
+      "completed": true
+    },
+    {
+      "id": "catalog-2",
+      "completed": true
+    },
+    {
+      "id": "compare-2",
+      "completed": true
+    },
+    {
+      "id": "ordinal-2",
+      "completed": true
+    },
+    {
+      "id": "combined-2",
+      "completed": true
+    },
+    {
+      "id": "switch-2",
+      "completed": true
+    },
+    {
+      "id": "guest-2",
+      "completed": true
+    },
+    {
+      "id": "private-2",
+      "completed": true
+    },
+    {
+      "id": "repeat-2",
+      "completed": true
+    },
+    {
+      "id": "grade-3",
+      "completed": true
+    },
+    {
+      "id": "exam-3",
+      "completed": true
+    },
+    {
+      "id": "catalog-3",
+      "completed": true
+    },
+    {
+      "id": "compare-3",
+      "completed": true
+    },
+    {
+      "id": "ordinal-3",
+      "completed": true
+    },
+    {
+      "id": "combined-3",
+      "completed": true
+    },
+    {
+      "id": "switch-3",
+      "completed": true
+    },
+    {
+      "id": "guest-3",
+      "completed": true
+    },
+    {
+      "id": "private-3",
+      "completed": true
+    },
+    {
+      "id": "repeat-3",
+      "completed": true
+    },
+    {
+      "id": "grade-4",
+      "completed": true
+    },
+    {
+      "id": "exam-4",
+      "completed": true
+    },
+    {
+      "id": "catalog-4",
+      "completed": true
+    },
+    {
+      "id": "compare-4",
+      "completed": true
+    },
+    {
+      "id": "ordinal-4",
+      "completed": true
+    },
+    {
+      "id": "combined-4",
+      "completed": true
+    },
+    {
+      "id": "switch-4",
+      "completed": true
+    },
+    {
+      "id": "guest-4",
+      "completed": true
+    },
+    {
+      "id": "private-4",
+      "completed": true
+    },
+    {
+      "id": "repeat-4",
+      "completed": true
+    },
+    {
+      "id": "grade-5",
+      "completed": true
+    },
+    {
+      "id": "exam-5",
+      "completed": true
+    },
+    {
+      "id": "catalog-5",
+      "completed": true
+    },
+    {
+      "id": "compare-5",
+      "completed": true
+    },
+    {
+      "id": "ordinal-5",
+      "completed": true
+    },
+    {
+      "id": "combined-5",
+      "completed": true
+    },
+    {
+      "id": "switch-5",
+      "completed": true
+    },
+    {
+      "id": "guest-5",
+      "completed": true
+    },
+    {
+      "id": "private-5",
+      "completed": true
+    },
+    {
+      "id": "repeat-5",
+      "completed": true
+    },
+    {
+      "id": "grade-6",
+      "completed": true
+    },
+    {
+      "id": "exam-6",
+      "completed": true
+    },
+    {
+      "id": "catalog-6",
+      "completed": true
+    },
+    {
+      "id": "compare-6",
+      "completed": true
+    },
+    {
+      "id": "ordinal-6",
+      "completed": true
+    },
+    {
+      "id": "combined-6",
+      "completed": true
+    },
+    {
+      "id": "switch-6",
+      "completed": true
+    },
+    {
+      "id": "guest-6",
+      "completed": true
+    },
+    {
+      "id": "private-6",
+      "completed": true
+    },
+    {
+      "id": "repeat-6",
+      "completed": true
+    },
+    {
+      "id": "grade-7",
+      "completed": true
+    },
+    {
+      "id": "exam-7",
+      "completed": true
+    },
+    {
+      "id": "catalog-7",
+      "completed": true
+    },
+    {
+      "id": "compare-7",
+      "completed": true
+    },
+    {
+      "id": "ordinal-7",
+      "completed": true
+    },
+    {
+      "id": "combined-7",
+      "completed": true
+    },
+    {
+      "id": "switch-7",
+      "completed": true
+    },
+    {
+      "id": "guest-7",
+      "completed": true
+    },
+    {
+      "id": "private-7",
+      "completed": true
+    },
+    {
+      "id": "repeat-7",
+      "completed": true
+    },
+    {
+      "id": "grade-8",
+      "completed": true
+    },
+    {
+      "id": "exam-8",
+      "completed": true
+    },
+    {
+      "id": "catalog-8",
+      "completed": true
+    },
+    {
+      "id": "compare-8",
+      "completed": true
+    },
+    {
+      "id": "ordinal-8",
+      "completed": true
+    },
+    {
+      "id": "combined-8",
+      "completed": true
+    },
+    {
+      "id": "switch-8",
+      "completed": true
+    },
+    {
+      "id": "guest-8",
+      "completed": true
+    },
+    {
+      "id": "private-8",
+      "completed": true
+    },
+    {
+      "id": "repeat-8",
+      "completed": true
+    },
+    {
+      "id": "grade-9",
+      "completed": true
+    },
+    {
+      "id": "exam-9",
+      "completed": true
+    },
+    {
+      "id": "catalog-9",
+      "completed": true
+    },
+    {
+      "id": "compare-9",
+      "completed": true
+    },
+    {
+      "id": "ordinal-9",
+      "completed": true
+    },
+    {
+      "id": "combined-9",
+      "completed": true
+    },
+    {
+      "id": "switch-9",
+      "completed": true
+    },
+    {
+      "id": "guest-9",
+      "completed": true
+    },
+    {
+      "id": "private-9",
+      "completed": true
+    },
+    {
+      "id": "repeat-9",
+      "completed": true
+    },
+    {
+      "id": "grade-10",
+      "completed": true
+    },
+    {
+      "id": "exam-10",
+      "completed": true
+    },
+    {
+      "id": "catalog-10",
+      "completed": true
+    },
+    {
+      "id": "compare-10",
+      "completed": true
+    },
+    {
+      "id": "ordinal-10",
+      "completed": true
+    },
+    {
+      "id": "combined-10",
+      "completed": true
+    },
+    {
+      "id": "switch-10",
+      "completed": true
+    },
+    {
+      "id": "guest-10",
+      "completed": true
+    },
+    {
+      "id": "private-10",
+      "completed": true
+    },
+    {
+      "id": "repeat-10",
+      "completed": true
+    },
+    {
+      "id": "grade-11",
+      "completed": true
+    },
+    {
+      "id": "exam-11",
+      "completed": true
+    },
+    {
+      "id": "catalog-11",
+      "completed": true
+    },
+    {
+      "id": "compare-11",
+      "completed": true
+    },
+    {
+      "id": "ordinal-11",
+      "completed": true
+    },
+    {
+      "id": "combined-11",
+      "completed": true
+    },
+    {
+      "id": "switch-11",
+      "completed": true
+    },
+    {
+      "id": "guest-11",
+      "completed": true
+    },
+    {
+      "id": "private-11",
+      "completed": true
+    },
+    {
+      "id": "repeat-11",
+      "completed": true
+    },
+    {
+      "id": "grade-12",
+      "completed": true
+    },
+    {
+      "id": "exam-12",
+      "completed": true
+    },
+    {
+      "id": "catalog-12",
+      "completed": true
+    },
+    {
+      "id": "compare-12",
+      "completed": true
+    },
+    {
+      "id": "ordinal-12",
+      "completed": true
+    },
+    {
+      "id": "combined-12",
+      "completed": true
+    },
+    {
+      "id": "switch-12",
+      "completed": true
+    },
+    {
+      "id": "guest-12",
+      "completed": true
+    },
+    {
+      "id": "private-12",
+      "completed": true
+    },
+    {
+      "id": "repeat-12",
+      "completed": true
+    },
+    {
+      "id": "grade-13",
+      "completed": true
+    },
+    {
+      "id": "exam-13",
+      "completed": true
+    },
+    {
+      "id": "catalog-13",
+      "completed": true
+    },
+    {
+      "id": "compare-13",
+      "completed": true
+    },
+    {
+      "id": "ordinal-13",
+      "completed": true
+    },
+    {
+      "id": "combined-13",
+      "completed": true
+    },
+    {
+      "id": "switch-13",
+      "completed": true
+    },
+    {
+      "id": "guest-13",
+      "completed": true
+    },
+    {
+      "id": "private-13",
+      "completed": true
+    },
+    {
+      "id": "repeat-13",
+      "completed": true
+    },
+    {
+      "id": "grade-14",
+      "completed": true
+    },
+    {
+      "id": "exam-14",
+      "completed": true
+    },
+    {
+      "id": "catalog-14",
+      "completed": true
+    },
+    {
+      "id": "compare-14",
+      "completed": true
+    },
+    {
+      "id": "ordinal-14",
+      "completed": true
+    },
+    {
+      "id": "combined-14",
+      "completed": true
+    },
+    {
+      "id": "switch-14",
+      "completed": true
+    },
+    {
+      "id": "guest-14",
+      "completed": true
+    },
+    {
+      "id": "private-14",
+      "completed": true
+    },
+    {
+      "id": "repeat-14",
+      "completed": true
+    },
+    {
+      "id": "grade-15",
+      "completed": true
+    },
+    {
+      "id": "exam-15",
+      "completed": true
+    },
+    {
+      "id": "catalog-15",
+      "completed": true
+    },
+    {
+      "id": "compare-15",
+      "completed": true
+    },
+    {
+      "id": "ordinal-15",
+      "completed": true
+    },
+    {
+      "id": "combined-15",
+      "completed": true
+    },
+    {
+      "id": "switch-15",
+      "completed": true
+    },
+    {
+      "id": "guest-15",
+      "completed": true
+    },
+    {
+      "id": "private-15",
+      "completed": true
+    },
+    {
+      "id": "repeat-15",
+      "completed": true
+    },
+    {
+      "id": "date-0",
+      "completed": true
+    },
+    {
+      "id": "pending-0",
+      "completed": true
+    },
+    {
+      "id": "correct-0",
+      "completed": true
+    },
+    {
+      "id": "slots-0",
+      "completed": true
+    },
+    {
+      "id": "missing-0",
+      "completed": true
+    },
+    {
+      "id": "invalid-0",
+      "completed": true
+    },
+    {
+      "id": "cancel-0",
+      "completed": true
+    },
+    {
+      "id": "closed-0",
+      "completed": true
+    },
+    {
+      "id": "date-1",
+      "completed": true
+    },
+    {
+      "id": "pending-1",
+      "completed": true
+    },
+    {
+      "id": "correct-1",
+      "completed": true
+    },
+    {
+      "id": "slots-1",
+      "completed": true
+    },
+    {
+      "id": "missing-1",
+      "completed": true
+    },
+    {
+      "id": "invalid-1",
+      "completed": true
+    },
+    {
+      "id": "cancel-1",
+      "completed": true
+    },
+    {
+      "id": "closed-1",
+      "completed": true
+    },
+    {
+      "id": "date-2",
+      "completed": true
+    },
+    {
+      "id": "pending-2",
+      "completed": true
+    },
+    {
+      "id": "correct-2",
+      "completed": true
+    },
+    {
+      "id": "slots-2",
+      "completed": true
+    },
+    {
+      "id": "missing-2",
+      "completed": true
+    },
+    {
+      "id": "invalid-2",
+      "completed": true
+    },
+    {
+      "id": "cancel-2",
+      "completed": true
+    },
+    {
+      "id": "closed-2",
+      "completed": true
+    },
+    {
+      "id": "date-3",
+      "completed": true
+    },
+    {
+      "id": "pending-3",
+      "completed": true
+    },
+    {
+      "id": "correct-3",
+      "completed": true
+    },
+    {
+      "id": "slots-3",
+      "completed": true
+    },
+    {
+      "id": "missing-3",
+      "completed": true
+    },
+    {
+      "id": "invalid-3",
+      "completed": true
+    },
+    {
+      "id": "cancel-3",
+      "completed": true
+    },
+    {
+      "id": "closed-3",
+      "completed": true
+    },
+    {
+      "id": "date-4",
+      "completed": true
+    },
+    {
+      "id": "pending-4",
+      "completed": true
+    },
+    {
+      "id": "correct-4",
+      "completed": true
+    },
+    {
+      "id": "slots-4",
+      "completed": true
+    },
+    {
+      "id": "missing-4",
+      "completed": true
+    },
+    {
+      "id": "invalid-4",
+      "completed": true
+    },
+    {
+      "id": "cancel-4",
+      "completed": true
+    },
+    {
+      "id": "closed-4",
+      "completed": true
+    },
+    {
+      "id": "date-5",
+      "completed": true
+    },
+    {
+      "id": "pending-5",
+      "completed": true
+    },
+    {
+      "id": "correct-5",
+      "completed": true
+    },
+    {
+      "id": "slots-5",
+      "completed": true
+    },
+    {
+      "id": "missing-5",
+      "completed": true
+    },
+    {
+      "id": "invalid-5",
+      "completed": true
+    },
+    {
+      "id": "cancel-5",
+      "completed": true
+    },
+    {
+      "id": "closed-5",
+      "completed": true
+    },
+    {
+      "id": "date-6",
+      "completed": true
+    },
+    {
+      "id": "pending-6",
+      "completed": true
+    },
+    {
+      "id": "correct-6",
+      "completed": true
+    },
+    {
+      "id": "slots-6",
+      "completed": true
+    },
+    {
+      "id": "missing-6",
+      "completed": true
+    },
+    {
+      "id": "invalid-6",
+      "completed": true
+    },
+    {
+      "id": "cancel-6",
+      "completed": true
+    },
+    {
+      "id": "closed-6",
+      "completed": true
+    },
+    {
+      "id": "date-7",
+      "completed": true
+    },
+    {
+      "id": "pending-7",
+      "completed": true
+    },
+    {
+      "id": "correct-7",
+      "completed": true
+    },
+    {
+      "id": "slots-7",
+      "completed": true
+    },
+    {
+      "id": "missing-7",
+      "completed": true
+    },
+    {
+      "id": "invalid-7",
+      "completed": true
+    },
+    {
+      "id": "cancel-7",
+      "completed": true
+    },
+    {
+      "id": "closed-7",
+      "completed": true
+    },
+    {
+      "id": "date-8",
+      "completed": true
+    },
+    {
+      "id": "pending-8",
+      "completed": true
+    },
+    {
+      "id": "correct-8",
+      "completed": true
+    },
+    {
+      "id": "slots-8",
+      "completed": true
+    },
+    {
+      "id": "missing-8",
+      "completed": true
+    },
+    {
+      "id": "invalid-8",
+      "completed": true
+    },
+    {
+      "id": "cancel-8",
+      "completed": true
+    },
+    {
+      "id": "closed-8",
+      "completed": true
+    },
+    {
+      "id": "date-9",
+      "completed": true
+    },
+    {
+      "id": "pending-9",
+      "completed": true
+    },
+    {
+      "id": "correct-9",
+      "completed": true
+    },
+    {
+      "id": "slots-9",
+      "completed": true
+    },
+    {
+      "id": "missing-9",
+      "completed": true
+    },
+    {
+      "id": "invalid-9",
+      "completed": true
+    },
+    {
+      "id": "cancel-9",
+      "completed": true
+    },
+    {
+      "id": "closed-9",
+      "completed": true
+    },
+    {
+      "id": "scope-0",
+      "completed": true
+    },
+    {
+      "id": "web-0",
+      "completed": true
+    },
+    {
+      "id": "supplement-0",
+      "completed": true
+    },
+    {
+      "id": "scope-1",
+      "completed": true
+    },
+    {
+      "id": "web-1",
+      "completed": true
+    },
+    {
+      "id": "supplement-1",
+      "completed": true
+    },
+    {
+      "id": "scope-2",
+      "completed": true
+    },
+    {
+      "id": "web-2",
+      "completed": true
+    },
+    {
+      "id": "supplement-2",
+      "completed": true
+    },
+    {
+      "id": "scope-3",
+      "completed": true
+    },
+    {
+      "id": "web-3",
+      "completed": true
+    },
+    {
+      "id": "supplement-3",
+      "completed": true
+    },
+    {
+      "id": "link-0",
+      "completed": true
+    },
+    {
+      "id": "chain-0",
+      "completed": true
+    },
+    {
+      "id": "scope-4",
+      "completed": true
+    },
+    {
+      "id": "web-4",
+      "completed": true
+    },
+    {
+      "id": "supplement-4",
+      "completed": true
+    },
+    {
+      "id": "scope-5",
+      "completed": true
+    },
+    {
+      "id": "web-5",
+      "completed": true
+    },
+    {
+      "id": "supplement-5",
+      "completed": true
+    },
+    {
+      "id": "scope-6",
+      "completed": true
+    },
+    {
+      "id": "web-6",
+      "completed": true
+    },
+    {
+      "id": "supplement-6",
+      "completed": true
+    },
+    {
+      "id": "scope-7",
+      "completed": true
+    },
+    {
+      "id": "web-7",
+      "completed": true
+    },
+    {
+      "id": "supplement-7",
+      "completed": true
+    },
+    {
+      "id": "link-1",
+      "completed": true
+    },
+    {
+      "id": "chain-1",
+      "completed": true
+    },
+    {
+      "id": "scope-8",
+      "completed": true
+    },
+    {
+      "id": "web-8",
+      "completed": true
+    },
+    {
+      "id": "supplement-8",
+      "completed": true
+    },
+    {
+      "id": "scope-9",
+      "completed": true
+    },
+    {
+      "id": "web-9",
+      "completed": true
+    },
+    {
+      "id": "supplement-9",
+      "completed": true
+    },
+    {
+      "id": "scope-10",
+      "completed": true
+    },
+    {
+      "id": "web-10",
+      "completed": true
+    },
+    {
+      "id": "supplement-10",
+      "completed": true
+    },
+    {
+      "id": "scope-11",
+      "completed": true
+    },
+    {
+      "id": "web-11",
+      "completed": true
+    },
+    {
+      "id": "supplement-11",
+      "completed": true
+    },
+    {
+      "id": "link-2",
+      "completed": true
+    },
+    {
+      "id": "chain-2",
+      "completed": true
+    },
+    {
+      "id": "scope-12",
+      "completed": true
+    },
+    {
+      "id": "web-12",
+      "completed": true
+    },
+    {
+      "id": "supplement-12",
+      "completed": true
+    },
+    {
+      "id": "scope-13",
+      "completed": true
+    },
+    {
+      "id": "web-13",
+      "completed": true
+    },
+    {
+      "id": "supplement-13",
+      "completed": true
+    },
+    {
+      "id": "scope-14",
+      "completed": true
+    },
+    {
+      "id": "web-14",
+      "completed": true
+    },
+    {
+      "id": "supplement-14",
+      "completed": true
+    },
+    {
+      "id": "scope-15",
+      "completed": true
+    },
+    {
+      "id": "web-15",
+      "completed": true
+    },
+    {
+      "id": "supplement-15",
+      "completed": true
+    },
+    {
+      "id": "link-3",
+      "completed": true
+    },
+    {
+      "id": "chain-3",
+      "completed": true
+    },
+    {
+      "id": "scope-16",
+      "completed": true
+    },
+    {
+      "id": "web-16",
+      "completed": true
+    },
+    {
+      "id": "supplement-16",
+      "completed": true
+    },
+    {
+      "id": "scope-17",
+      "completed": true
+    },
+    {
+      "id": "web-17",
+      "completed": true
+    },
+    {
+      "id": "supplement-17",
+      "completed": true
+    },
+    {
+      "id": "scope-18",
+      "completed": true
+    },
+    {
+      "id": "web-18",
+      "completed": true
+    },
+    {
+      "id": "supplement-18",
+      "completed": true
+    },
+    {
+      "id": "scope-19",
+      "completed": true
+    },
+    {
+      "id": "web-19",
+      "completed": true
+    },
+    {
+      "id": "supplement-19",
+      "completed": true
+    },
+    {
+      "id": "link-4",
+      "completed": true
+    },
+    {
+      "id": "chain-4",
+      "completed": true
+    },
+    {
+      "id": "scope-20",
+      "completed": true
+    },
+    {
+      "id": "web-20",
+      "completed": true
+    },
+    {
+      "id": "supplement-20",
+      "completed": true
+    },
+    {
+      "id": "scope-21",
+      "completed": true
+    },
+    {
+      "id": "web-21",
+      "completed": true
+    },
+    {
+      "id": "supplement-21",
+      "completed": true
+    },
+    {
+      "id": "scope-22",
+      "completed": true
+    },
+    {
+      "id": "web-22",
+      "completed": true
+    },
+    {
+      "id": "supplement-22",
+      "completed": true
+    },
+    {
+      "id": "scope-23",
+      "completed": true
+    },
+    {
+      "id": "web-23",
+      "completed": true
+    },
+    {
+      "id": "supplement-23",
+      "completed": true
+    },
+    {
+      "id": "link-5",
+      "completed": true
+    },
+    {
+      "id": "chain-5",
+      "completed": true
+    },
+    {
+      "id": "scope-24",
+      "completed": true
+    },
+    {
+      "id": "web-24",
+      "completed": true
+    },
+    {
+      "id": "supplement-24",
+      "completed": true
+    },
+    {
+      "id": "scope-25",
+      "completed": true
+    },
+    {
+      "id": "web-25",
+      "completed": true
+    },
+    {
+      "id": "supplement-25",
+      "completed": true
+    },
+    {
+      "id": "scope-26",
+      "completed": true
+    },
+    {
+      "id": "web-26",
+      "completed": true
+    },
+    {
+      "id": "supplement-26",
+      "completed": true
+    },
+    {
+      "id": "scope-27",
+      "completed": true
+    },
+    {
+      "id": "web-27",
+      "completed": true
+    },
+    {
+      "id": "supplement-27",
+      "completed": true
+    },
+    {
+      "id": "link-6",
+      "completed": true
+    },
+    {
+      "id": "chain-6",
+      "completed": true
+    },
+    {
+      "id": "scope-28",
+      "completed": true
+    },
+    {
+      "id": "web-28",
+      "completed": true
+    },
+    {
+      "id": "supplement-28",
+      "completed": true
+    },
+    {
+      "id": "scope-29",
+      "completed": true
+    },
+    {
+      "id": "web-29",
+      "completed": true
+    },
+    {
+      "id": "supplement-29",
+      "completed": true
+    },
+    {
+      "id": "scope-30",
+      "completed": true
+    },
+    {
+      "id": "web-30",
+      "completed": true
+    },
+    {
+      "id": "supplement-30",
+      "completed": true
+    },
+    {
+      "id": "scope-31",
+      "completed": true
+    },
+    {
+      "id": "web-31",
+      "completed": true
+    },
+    {
+      "id": "supplement-31",
+      "completed": true
+    },
+    {
+      "id": "link-7",
+      "completed": true
+    },
+    {
+      "id": "chain-7",
+      "completed": true
+    },
+    {
+      "id": "scope-32",
+      "completed": true
+    },
+    {
+      "id": "web-32",
+      "completed": true
+    },
+    {
+      "id": "supplement-32",
+      "completed": true
+    },
+    {
+      "id": "scope-33",
+      "completed": true
+    },
+    {
+      "id": "web-33",
+      "completed": true
+    },
+    {
+      "id": "supplement-33",
+      "completed": true
+    },
+    {
+      "id": "scope-34",
+      "completed": true
+    },
+    {
+      "id": "web-34",
+      "completed": true
+    },
+    {
+      "id": "supplement-34",
+      "completed": true
+    },
+    {
+      "id": "scope-35",
+      "completed": true
+    },
+    {
+      "id": "web-35",
+      "completed": true
+    },
+    {
+      "id": "supplement-35",
+      "completed": true
+    },
+    {
+      "id": "link-8",
+      "completed": true
+    },
+    {
+      "id": "chain-8",
+      "completed": true
+    },
+    {
+      "id": "scope-36",
+      "completed": true
+    },
+    {
+      "id": "web-36",
+      "completed": true
+    },
+    {
+      "id": "supplement-36",
+      "completed": true
+    },
+    {
+      "id": "scope-37",
+      "completed": true
+    },
+    {
+      "id": "web-37",
+      "completed": true
+    },
+    {
+      "id": "supplement-37",
+      "completed": true
+    },
+    {
+      "id": "scope-38",
+      "completed": true
+    },
+    {
+      "id": "web-38",
+      "completed": true
+    },
+    {
+      "id": "supplement-38",
+      "completed": true
+    },
+    {
+      "id": "scope-39",
+      "completed": true
+    },
+    {
+      "id": "web-39",
+      "completed": true
+    },
+    {
+      "id": "supplement-39",
+      "completed": true
+    },
+    {
+      "id": "link-9",
+      "completed": true
+    },
+    {
+      "id": "chain-9",
+      "completed": true
+    },
+    {
+      "id": "room-一教-0",
+      "completed": true
+    },
+    {
+      "id": "room-一教-1",
+      "completed": true
+    },
+    {
+      "id": "room-一教-2",
+      "completed": true
+    },
+    {
+      "id": "room-一教-3",
+      "completed": true
+    },
+    {
+      "id": "room-一教-4",
+      "completed": true
+    },
+    {
+      "id": "room-二教-0",
+      "completed": true
+    },
+    {
+      "id": "room-二教-1",
+      "completed": true
+    },
+    {
+      "id": "room-二教-2",
+      "completed": true
+    },
+    {
+      "id": "room-二教-3",
+      "completed": true
+    },
+    {
+      "id": "room-二教-4",
+      "completed": true
+    },
+    {
+      "id": "room-三教-0",
+      "completed": true
+    },
+    {
+      "id": "room-三教-1",
+      "completed": true
+    },
+    {
+      "id": "room-三教-2",
+      "completed": true
+    },
+    {
+      "id": "room-三教-3",
+      "completed": true
+    },
+    {
+      "id": "room-三教-4",
+      "completed": true
+    },
+    {
+      "id": "room-五教-0",
+      "completed": true
+    },
+    {
+      "id": "room-五教-1",
+      "completed": true
+    },
+    {
+      "id": "room-五教-2",
+      "completed": true
+    },
+    {
+      "id": "room-五教-3",
+      "completed": true
+    },
+    {
+      "id": "room-五教-4",
+      "completed": true
+    },
+    {
+      "id": "room-高新A楼-0",
+      "completed": true
+    },
+    {
+      "id": "room-高新A楼-1",
+      "completed": true
+    },
+    {
+      "id": "room-高新A楼-2",
+      "completed": true
+    },
+    {
+      "id": "room-高新A楼-3",
+      "completed": true
+    },
+    {
+      "id": "room-高新A楼-4",
+      "completed": true
+    },
+    {
+      "id": "room-高新B楼-0",
+      "completed": true
+    },
+    {
+      "id": "room-高新B楼-1",
+      "completed": true
+    },
+    {
+      "id": "room-高新B楼-2",
+      "completed": true
+    },
+    {
+      "id": "room-高新B楼-3",
+      "completed": true
+    },
+    {
+      "id": "room-高新B楼-4",
+      "completed": true
+    },
+    {
+      "id": "room-高新C楼-0",
+      "completed": true
+    },
+    {
+      "id": "room-高新C楼-1",
+      "completed": true
+    },
+    {
+      "id": "room-高新C楼-2",
+      "completed": true
+    },
+    {
+      "id": "room-高新C楼-3",
+      "completed": true
+    },
+    {
+      "id": "room-高新C楼-4",
+      "completed": true
+    },
+    {
+      "id": "activity-0-0",
+      "completed": true
+    },
+    {
+      "id": "activity-0-1",
+      "completed": true
+    },
+    {
+      "id": "interest-0",
+      "completed": true
+    },
+    {
+      "id": "conflict-0",
+      "completed": true
+    },
+    {
+      "id": "replace-0",
+      "completed": true
+    },
+    {
+      "id": "activity-1-0",
+      "completed": true
+    },
+    {
+      "id": "activity-1-1",
+      "completed": true
+    },
+    {
+      "id": "interest-1",
+      "completed": true
+    },
+    {
+      "id": "conflict-1",
+      "completed": true
+    },
+    {
+      "id": "replace-1",
+      "completed": true
+    },
+    {
+      "id": "activity-2-0",
+      "completed": true
+    },
+    {
+      "id": "activity-2-1",
+      "completed": true
+    },
+    {
+      "id": "interest-2",
+      "completed": true
+    },
+    {
+      "id": "conflict-2",
+      "completed": true
+    },
+    {
+      "id": "replace-2",
+      "completed": true
+    },
+    {
+      "id": "activity-3-0",
+      "completed": true
+    },
+    {
+      "id": "activity-3-1",
+      "completed": true
+    },
+    {
+      "id": "interest-3",
+      "completed": true
+    },
+    {
+      "id": "conflict-3",
+      "completed": true
+    },
+    {
+      "id": "replace-3",
+      "completed": true
+    },
+    {
+      "id": "activity-4-0",
+      "completed": true
+    },
+    {
+      "id": "activity-4-1",
+      "completed": true
+    },
+    {
+      "id": "interest-4",
+      "completed": true
+    },
+    {
+      "id": "conflict-4",
+      "completed": true
+    },
+    {
+      "id": "replace-4",
+      "completed": true
+    },
+    {
+      "id": "activity-5-0",
+      "completed": true
+    },
+    {
+      "id": "activity-5-1",
+      "completed": true
+    },
+    {
+      "id": "interest-5",
+      "completed": true
+    },
+    {
+      "id": "conflict-5",
+      "completed": true
+    },
+    {
+      "id": "replace-5",
+      "completed": true
+    },
+    {
+      "id": "activity-6-0",
+      "completed": true
+    },
+    {
+      "id": "activity-6-1",
+      "completed": true
+    },
+    {
+      "id": "interest-6",
+      "completed": true
+    },
+    {
+      "id": "conflict-6",
+      "completed": true
+    },
+    {
+      "id": "replace-6",
+      "completed": true
+    },
+    {
+      "id": "activity-7-0",
+      "completed": true
+    },
+    {
+      "id": "activity-7-1",
+      "completed": true
+    },
+    {
+      "id": "interest-7",
+      "completed": true
+    },
+    {
+      "id": "conflict-7",
+      "completed": true
+    },
+    {
+      "id": "replace-7",
+      "completed": true
+    },
+    {
+      "id": "activity-8-0",
+      "completed": true
+    },
+    {
+      "id": "activity-8-1",
+      "completed": true
+    },
+    {
+      "id": "interest-8",
+      "completed": true
+    },
+    {
+      "id": "conflict-8",
+      "completed": true
+    },
+    {
+      "id": "replace-8",
+      "completed": true
+    },
+    {
+      "id": "activity-9-0",
+      "completed": true
+    },
+    {
+      "id": "activity-9-1",
+      "completed": true
+    },
+    {
+      "id": "interest-9",
+      "completed": true
+    },
+    {
+      "id": "conflict-9",
+      "completed": true
+    },
+    {
+      "id": "replace-9",
+      "completed": true
+    },
+    {
+      "id": "clock-0",
+      "completed": true
+    },
+    {
+      "id": "clock-1",
+      "completed": true
+    },
+    {
+      "id": "clock-2",
+      "completed": true
+    },
+    {
+      "id": "clock-3",
+      "completed": true
+    },
+    {
+      "id": "clock-4",
+      "completed": true
+    },
+    {
+      "id": "transcript-0",
+      "completed": true
+    },
+    {
+      "id": "transcript-1",
+      "completed": true
+    },
+    {
+      "id": "transcript-2",
+      "completed": true
+    },
+    {
+      "id": "transcript-3",
+      "completed": true
+    },
+    {
+      "id": "transcript-4",
+      "completed": true
+    },
+    {
+      "id": "exams-0",
+      "completed": true
+    },
+    {
+      "id": "exams-1",
+      "completed": true
+    },
+    {
+      "id": "exams-2",
+      "completed": true
+    },
+    {
+      "id": "exams-3",
+      "completed": true
+    },
+    {
+      "id": "exams-4",
+      "completed": true
+    },
+    {
+      "id": "daily-0",
+      "completed": true
+    },
+    {
+      "id": "daily-1",
+      "completed": true
+    },
+    {
+      "id": "daily-2",
+      "completed": true
+    },
+    {
+      "id": "single-0",
+      "completed": true
+    },
+    {
+      "id": "single-1",
+      "completed": true
+    },
+    {
+      "id": "single-2",
+      "completed": true
+    },
+    {
+      "id": "single-3",
+      "completed": true
+    },
+    {
+      "id": "single-4",
+      "completed": true
+    },
+    {
+      "id": "single-5",
+      "completed": true
+    },
+    {
+      "id": "single-6",
+      "completed": true
+    },
+    {
+      "id": "single-7",
+      "completed": true
+    },
+    {
+      "id": "single-8",
+      "completed": true
+    },
+    {
+      "id": "single-9",
+      "completed": true
+    },
+    {
+      "id": "unavailable-0",
+      "completed": true
+    },
+    {
+      "id": "unavailable-1",
+      "completed": true
+    },
+    {
+      "id": "unavailable-2",
+      "completed": true
+    },
+    {
+      "id": "unavailable-3",
+      "completed": true
+    },
+    {
+      "id": "unavailable-4",
+      "completed": true
+    },
+    {
+      "id": "unavailable-5",
+      "completed": true
+    },
+    {
+      "id": "unavailable-6",
+      "completed": true
+    }
+  ],
+  "summary": {
+    "cases": 500,
+    "errors": 0,
+    "first_menu": {
+      "passed": 439,
+      "tested": 439
+    },
+    "model_selection": {
+      "passed": 0,
+      "tested": 0
+    },
+    "tools": {
+      "passed": 500,
+      "tested": 500
+    },
+    "parameters": {
+      "passed": 429,
+      "tested": 429
+    },
+    "answer": {
+      "passed": 500,
+      "tested": 500
+    },
+    "followup": {
+      "passed": 132,
+      "tested": 132
+    },
+    "evidence": {
+      "passed": 140,
+      "tested": 140
+    },
+    "completed": {
+      "passed": 500,
+      "tested": 500
+    },
+    "model_calls": 1040,
+    "tool_rounds": 594,
+    "input_chars": 7707211,
+    "tool_schema_chars": 5991118,
+    "system_prompt_chars": 1414198,
+    "input_tokens": null,
+    "output_tokens": null,
+    "first_content_ms": {
+      "samples": 490,
+      "p50": 3.206,
+      "p95": 4.219
+    },
+    "total_ms": {
+      "samples": 500,
+      "p50": 3.247,
+      "p95": 4.259
+    },
+    "cost": null
+  },
+  "delta": {
+    "baseline": "2026-12-18-local",
+    "regressed": [],
+    "fixed": [],
+    "model_calls": 23,
+    "tool_rounds": 0,
+    "input_chars": 573380,
+    "tool_schema_chars": 498779,
+    "system_prompt_chars": 78120,
+    "input_tokens": null,
+    "output_tokens": null
+  },
+  "before_summary": {
+    "cases": 500,
+    "errors": 0,
+    "first_menu": {
+      "passed": 439,
+      "tested": 439
+    },
+    "model_selection": {
+      "passed": 0,
+      "tested": 0
+    },
+    "tools": {
+      "passed": 500,
+      "tested": 500
+    },
+    "parameters": {
+      "passed": 429,
+      "tested": 429
+    },
+    "answer": {
+      "passed": 500,
+      "tested": 500
+    },
+    "followup": {
+      "passed": 132,
+      "tested": 132
+    },
+    "evidence": {
+      "passed": 140,
+      "tested": 140
+    },
+    "completed": {
+      "passed": 500,
+      "tested": 500
+    },
+    "model_calls": 1017,
+    "tool_rounds": 594,
+    "input_chars": 7133831,
+    "tool_schema_chars": 5492339,
+    "system_prompt_chars": 1336078,
+    "input_tokens": null,
+    "output_tokens": null,
+    "first_content_ms": {
+      "samples": 490,
+      "p50": 2.985,
+      "p95": 3.935
+    },
+    "total_ms": {
+      "samples": 500,
+      "p50": 3.027,
+      "p95": 3.941
+    },
+    "cost": null
+  },
+  "before_report": "agent-evaluation-2026-12-18.json",
+  "model_call_delta_by_case_prefix": {
+    "private": 16,
+    "unavailable": 7
+  },
+  "hashes": {
+    "agents/qa/policy.py": {
+      "before": "c42f0f9f79bb283b940ced618304378088ba0206f6e1579d08f92a581d41c827",
+      "after": "6236eea9a08f1a7e2f0c3adaa7191fe80865f6a9537c7c34bbca5e8b5f9be161"
+    },
+    "agents/qa/nodes.py": {
+      "before": "d8a5880cff08ca35e73717055b77a112891d1bdc69fe8de69fef4cf132813a8c",
+      "after": "af03bd7f0ebd1dbd2dade54c2cdd2988b10db2e405c7ff3648184548946c5e41"
+    },
+    "agents/qa/unified.py": {
+      "before": "8602285b6b25539a8610fd1f5432c168db925c41452d04ab413a09a04d7ca440",
+      "after": "19c58c1ba73079480e3722729abeb84f141fe52ae2d9a7e618382e24d32915f5"
+    },
+    "agents/qa/results.py": {
+      "before": null,
+      "after": "01154789408fe86de27f34377f818f479f267ada98c0ef0778ceb10e077a5af9"
+    },
+    "tools/course_tools.py": {
+      "before": "b00c315f9d670e40ad5bda34d9053a16571f01031ed26667ababe8cef9b81d06",
+      "after": "d920409f95f110ab874b7ff52c9e46d34219aac36c9e78f3b56a7cf5eac105a1"
+    },
+    "services/grade_sheet.py": {
+      "before": "e355559a2182b1aec73ad77d0f911621d9381b7b9e53518030e9ed05e230b657",
+      "after": "37ffa3c1d3658d7da76d452a382fb11672e433d8b20af20a5edc4aa65fce3534"
+    }
+  },
+  "synthetic_model_spot_checks": {
+    "before": {
+      "model_calls": 14,
+      "input_tokens": 36206,
+      "output_tokens": 1529,
+      "cases": [
+        {
+          "id": "batch",
+          "model_calls": 3,
+          "input_tokens": 7140,
+          "output_tokens": 540,
+          "outcomes": [
+            [
+              "query_course_selection",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "needs_input"
+            ],
+            [
+              "get_course_reviews",
+              "needs_input"
+            ]
+          ]
+        },
+        {
+          "id": "chain",
+          "model_calls": 3,
+          "input_tokens": 10022,
+          "output_tokens": 188,
+          "outcomes": [
+            [
+              "search_faq",
+              "ok"
+            ],
+            [
+              "search_faq",
+              "ok"
+            ]
+          ]
+        },
+        {
+          "id": "progress",
+          "model_calls": 2,
+          "input_tokens": 4617,
+          "output_tokens": 199,
+          "outcomes": [
+            [
+              "get_program_progress",
+              "ok"
+            ]
+          ]
+        },
+        {
+          "id": "grade",
+          "model_calls": 2,
+          "input_tokens": 5290,
+          "output_tokens": 197,
+          "outcomes": [
+            [
+              "query_grade",
+              "ok"
+            ],
+            [
+              "calc_gpa",
+              "ok"
+            ],
+            [
+              "query_exam",
+              "empty"
+            ]
+          ]
+        },
+        {
+          "id": "partial",
+          "model_calls": 2,
+          "input_tokens": 3823,
+          "output_tokens": 227,
+          "outcomes": [
+            [
+              "get_day_view",
+              "unavailable"
+            ],
+            [
+              "query_exam",
+              "empty"
+            ]
+          ]
+        },
+        {
+          "id": "list",
+          "model_calls": 2,
+          "input_tokens": 5314,
+          "output_tokens": 178,
+          "outcomes": [
+            [
+              "search_all_lessons",
+              "ok"
+            ]
+          ]
+        }
+      ]
+    },
+    "draft": {
+      "model_calls": 16,
+      "input_tokens": 44412,
+      "output_tokens": 1625,
+      "cases": [
+        {
+          "id": "batch",
+          "model_calls": 4,
+          "input_tokens": 10440,
+          "output_tokens": 563,
+          "outcomes": [
+            [
+              "query_course_selection",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ]
+          ]
+        },
+        {
+          "id": "chain",
+          "model_calls": 4,
+          "input_tokens": 14934,
+          "output_tokens": 207,
+          "outcomes": [
+            [
+              "search_faq",
+              "ok"
+            ],
+            [
+              "search_faq",
+              "ok"
+            ],
+            [
+              "search_faq",
+              "ok"
+            ]
+          ]
+        },
+        {
+          "id": "progress",
+          "model_calls": 2,
+          "input_tokens": 4588,
+          "output_tokens": 193,
+          "outcomes": [
+            [
+              "get_program_progress",
+              "partial"
+            ]
+          ]
+        },
+        {
+          "id": "grade",
+          "model_calls": 2,
+          "input_tokens": 5306,
+          "output_tokens": 224,
+          "outcomes": [
+            [
+              "query_grade",
+              "ok"
+            ],
+            [
+              "calc_gpa",
+              "ok"
+            ],
+            [
+              "query_exam",
+              "unavailable"
+            ]
+          ]
+        },
+        {
+          "id": "partial",
+          "model_calls": 2,
+          "input_tokens": 3792,
+          "output_tokens": 240,
+          "outcomes": [
+            [
+              "get_day_view",
+              "partial"
+            ],
+            [
+              "query_exam",
+              "empty"
+            ]
+          ]
+        },
+        {
+          "id": "list",
+          "model_calls": 2,
+          "input_tokens": 5352,
+          "output_tokens": 198,
+          "outcomes": [
+            [
+              "search_all_lessons",
+              "partial"
+            ]
+          ]
+        }
+      ]
+    },
+    "revised": {
+      "model_calls": 17,
+      "input_tokens": 50343,
+      "output_tokens": 1614,
+      "cases": [
+        {
+          "id": "batch",
+          "model_calls": 4,
+          "input_tokens": 10442,
+          "output_tokens": 561,
+          "outcomes": [
+            [
+              "query_course_selection",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ]
+          ]
+        },
+        {
+          "id": "chain",
+          "model_calls": 4,
+          "input_tokens": 18217,
+          "output_tokens": 253,
+          "outcomes": [
+            [
+              "search_faq",
+              "ok"
+            ],
+            [
+              "search_faq",
+              "ok"
+            ],
+            [
+              "search_faq",
+              "ok"
+            ]
+          ]
+        },
+        {
+          "id": "progress",
+          "model_calls": 2,
+          "input_tokens": 4577,
+          "output_tokens": 159,
+          "outcomes": [
+            [
+              "get_program_progress",
+              "partial"
+            ]
+          ]
+        },
+        {
+          "id": "grade",
+          "model_calls": 3,
+          "input_tokens": 8003,
+          "output_tokens": 297,
+          "outcomes": [
+            [
+              "query_grade",
+              "ok"
+            ],
+            [
+              "query_grade",
+              "unavailable"
+            ],
+            [
+              "query_exam",
+              "unavailable"
+            ],
+            [
+              "calc_gpa",
+              "ok"
+            ],
+            [
+              "query_exam",
+              "unsupported"
+            ]
+          ]
+        },
+        {
+          "id": "partial",
+          "model_calls": 2,
+          "input_tokens": 3749,
+          "output_tokens": 215,
+          "outcomes": [
+            [
+              "get_day_view",
+              "partial"
+            ],
+            [
+              "query_exam",
+              "empty"
+            ]
+          ]
+        },
+        {
+          "id": "list",
+          "model_calls": 2,
+          "input_tokens": 5355,
+          "output_tokens": 129,
+          "outcomes": [
+            [
+              "search_all_lessons",
+              "partial"
+            ]
+          ]
+        }
+      ]
+    },
+    "final": {
+      "model_calls": 16,
+      "input_tokens": 47711,
+      "output_tokens": 1552,
+      "cases": [
+        {
+          "id": "batch",
+          "model_calls": 4,
+          "input_tokens": 10433,
+          "output_tokens": 512,
+          "outcomes": [
+            [
+              "query_course_selection",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ],
+            [
+              "get_course_reviews",
+              "ok"
+            ]
+          ]
+        },
+        {
+          "id": "chain",
+          "model_calls": 4,
+          "input_tokens": 18265,
+          "output_tokens": 253,
+          "outcomes": [
+            [
+              "search_faq",
+              "ok"
+            ],
+            [
+              "search_faq",
+              "ok"
+            ],
+            [
+              "search_faq",
+              "ok"
+            ]
+          ]
+        },
+        {
+          "id": "progress",
+          "model_calls": 2,
+          "input_tokens": 4599,
+          "output_tokens": 179,
+          "outcomes": [
+            [
+              "get_program_progress",
+              "partial"
+            ]
+          ]
+        },
+        {
+          "id": "grade",
+          "model_calls": 2,
+          "input_tokens": 5292,
+          "output_tokens": 185,
+          "outcomes": [
+            [
+              "query_grade",
+              "ok"
+            ],
+            [
+              "query_exam",
+              "unavailable"
+            ]
+          ]
+        },
+        {
+          "id": "partial",
+          "model_calls": 2,
+          "input_tokens": 3753,
+          "output_tokens": 202,
+          "outcomes": [
+            [
+              "get_day_view",
+              "partial"
+            ],
+            [
+              "query_exam",
+              "empty"
+            ]
+          ]
+        },
+        {
+          "id": "list",
+          "model_calls": 2,
+          "input_tokens": 5369,
+          "output_tokens": 221,
+          "outcomes": [
+            [
+              "search_all_lessons",
+              "partial"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "all_model_usage": {
+    "model_calls": 63,
+    "input_tokens": 178672,
+    "output_tokens": 6320
+  }
+}

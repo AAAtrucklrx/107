@@ -1,0 +1,189 @@
+{
+  "release": "qa-agent-20261218T0942-613ac14a",
+  "base": "6eb6ac5",
+  "backup": "/var/backups/xiaowa-source/qa-agent-20261218T0942-613ac14a",
+  "rollback_command": "sudo -n /usr/bin/python3 -I -B /var/backups/xiaowa-source/qa-agent-20261218T0942-613ac14a/release.py rollback",
+  "manifest_sha256": "bbe45ff1d96eba14565be5d308aaf04fa7f94d329bc3088cbedbd08e21478d3f",
+  "archive_sha256": "97dc380497b0be755ebbbbba2b694371ae3f2df79db37c33c03e8cb2964e01f9",
+  "restore_script_sha256": "c13e8b74150afa3c974fbcfe5b3b6b6e0e88c9a6bf4c081aa604a92ce35b19fc",
+  "source_backup_sha256": "fe57c63dce073567e07865445c1820ac947b3b290406e6b9f24e9fe79a62d14a",
+  "files_replaced": 25,
+  "files_added": 6,
+  "snapshot_integrity": {
+    "app": {
+      "path": "/var/backups/xiaowa-encrypted/releases/qa-agent-20261218T0942-613ac14a-app-20261218T014236855077Z.sqlite.gcm",
+      "bytes": 4290000,
+      "sha256": "d484e9262cbf0f275e1c453fd7d853b18210387739ff9c546b9f7bd2f6edf931",
+      "integrity_check": "ok"
+    },
+    "review": {
+      "path": "/var/backups/xiaowa-encrypted/releases/qa-agent-20261218T0942-613ac14a-review-20261218T014237221750Z.sqlite.gcm",
+      "bytes": 6702268,
+      "sha256": "3784ccc38628a2cdfe95f202a409c08d4dc7a22c53877a8cf2c1cd09d4e59563",
+      "integrity_check": "ok"
+    },
+    "mobile": {
+      "path": "/var/backups/xiaowa-encrypted/releases/qa-agent-20261218T0942-613ac14a-mobile-20261218T014237880838Z.sqlite.gcm",
+      "bytes": 377764,
+      "sha256": "0a124eb6313b4d8906422cb984c99197c6509ee355d9c71622b559032d9ad2af",
+      "integrity_check": "ok"
+    }
+  },
+  "events_utc": [
+    {
+      "time": "2026-12-18T01:43:30.306413+00:00",
+      "step": "backup_verified",
+      "source_sha256": "fe57c63dce073567e07865445c1820ac947b3b290406e6b9f24e9fe79a62d14a",
+      "file_count": 31,
+      "existing": 25
+    },
+    {
+      "time": "2026-12-18T01:43:30.414664+00:00",
+      "step": "check",
+      "count": 31
+    },
+    {
+      "time": "2026-12-18T01:43:50.167585+00:00",
+      "step": "check",
+      "count": 31
+    },
+    {
+      "time": "2026-12-18T01:44:23.352846+00:00",
+      "step": "check",
+      "count": 31
+    },
+    {
+      "time": "2026-12-18T01:44:34.982996+00:00",
+      "step": "deploying"
+    },
+    {
+      "time": "2026-12-18T01:44:39.010137+00:00",
+      "step": "health",
+      "live": {
+        "status": "ok",
+        "version": "0.1.0"
+      },
+      "ready": {
+        "status": "ready",
+        "checks": {
+          "database": true,
+          "review_database": true,
+          "approved_index": true,
+          "search_quality": true,
+          "web_evidence": true,
+          "evidence_extractor": true
+        },
+        "intent_embedding": {
+          "initialized": false,
+          "example_count": 0,
+          "dimensions": null,
+          "last_failure_type": null,
+          "last_failure_status": null
+        }
+      }
+    },
+    {
+      "time": "2026-12-18T01:44:39.013202+00:00",
+      "step": "deployed",
+      "count": 31
+    },
+    {
+      "time": "2026-12-18T01:44:39.112993+00:00",
+      "step": "verify",
+      "count": 31
+    }
+  ],
+  "isolated_source_restore": {
+    "matching_originals": 25,
+    "removed_new_files": 6
+  },
+  "pid_before_after": {
+    "xiaowo-web": [
+      1075380,
+      1083886
+    ],
+    "xiaowo-web-sidecar": [
+      12167,
+      12167
+    ],
+    "nginx": [
+      158404,
+      158404
+    ]
+  },
+  "hashes_checked": {
+    "before": 155,
+    "after": 161,
+    "other_changes": 0
+  },
+  "replay": {
+    "suite": "1e4f79b3aedb6ceafb2438e140495fb16d77710fe821f7780b750e59e15f0800",
+    "mode": "replay",
+    "summary": {
+      "cases": 500,
+      "errors": 0,
+      "first_menu": {
+        "passed": 439,
+        "tested": 439
+      },
+      "model_selection": {
+        "passed": 0,
+        "tested": 0
+      },
+      "tools": {
+        "passed": 500,
+        "tested": 500
+      },
+      "parameters": {
+        "passed": 429,
+        "tested": 429
+      },
+      "answer": {
+        "passed": 500,
+        "tested": 500
+      },
+      "followup": {
+        "passed": 132,
+        "tested": 132
+      },
+      "evidence": {
+        "passed": 140,
+        "tested": 140
+      },
+      "completed": {
+        "passed": 500,
+        "tested": 500
+      },
+      "model_calls": 1040,
+      "tool_rounds": 594,
+      "input_chars": 5466113,
+      "tool_schema_chars": 3822261,
+      "system_prompt_chars": 1342741,
+      "input_tokens": null,
+      "output_tokens": null,
+      "first_content_ms": {
+        "samples": 490,
+        "p50": 2.7,
+        "p95": 3.788
+      },
+      "total_ms": {
+        "samples": 500,
+        "p50": 2.729,
+        "p95": 3.814
+      },
+      "cost": null
+    },
+    "delta": {
+      "baseline": "2026-12-18-efficiency",
+      "regressed": [],
+      "fixed": [],
+      "model_calls": 0,
+      "tool_rounds": 0,
+      "input_chars": 0,
+      "tool_schema_chars": 0,
+      "system_prompt_chars": 0,
+      "input_tokens": null,
+      "output_tokens": null
+    }
+  }
+}

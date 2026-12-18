@@ -1,0 +1,1578 @@
+{
+  "timezone": "Asia/Shanghai",
+  "questions": {
+    "batch": {
+      "text": "请逐门查线性代数(B1)、数学分析(B1)、计算机程序设计A、电磁学A、概率论与数理统计的评课社区平均评分、评价人数和对应教师。按这个顺序列一张表，缺项标明，不要评论正文。",
+      "mode": "local"
+    },
+    "mixed": {
+      "text": "查线性代数(B1)和数学分析(B1)两门课的评课，分别报教师、评分和人数。只给线性代数(B1)引用一句学生评论原话，说明作业量。",
+      "mode": "local"
+    },
+    "chain": {
+      "text": "先查量子物理的评课，找出这次命中评课页的授课教师，再查其中第一位教师还教过哪些别的课。请列出这位教师和有依据的其他课程，区分不同课的评分和人数。",
+      "mode": "local"
+    },
+    "program": {
+      "text": "请分别核对中国科大2024级计算机科学与技术、数学与应用数学两个专业通用培养方案。各列两门必修和对应学分，说明是否能确定毕业学分要求，不要把课程之和当成要求。",
+      "mode": "local"
+    },
+    "campus": {
+      "text": "请帮我查校内办事资料，学生证遗失怎么补办，受理部门和要带的材料分别是什么？给出处，资料没写的标出来。",
+      "mode": "local"
+    },
+    "web": {
+      "text": "请联网核实中国科学技术大学图书馆的官方主页和馆藏图书检索入口，分别给可点击的链接和出处。如果检索入口没有核实就直说。",
+      "mode": "web"
+    },
+    "clock": {
+      "text": "现在几点了？",
+      "mode": "auto"
+    },
+    "three_steps": {
+      "text": "请按顺序完成三步。先查线性代数(B1)的评课页，找出该页任课教师；再查这位教师另外教过的课程；最后查其中一门其他课程在这位教师名下的评课，引用一句评价原文。逐步写明依据和评价人数，不能用其他班代替。",
+      "mode": "local"
+    },
+    "clarify": {
+      "text": "帮我比较两门课的评课，重点看作业量和给分，只比较指定教师的班次。",
+      "mode": "auto"
+    },
+    "planning": {
+      "text": "我想在下学期选两门艺术类选修课，偏好音乐或电影，希望作业少，还想避开课表冲突。结合已有评课说明各自理由和不确定性，不要猜我的课表。",
+      "mode": "auto"
+    },
+    "recommend": {
+      "text": "请从艺术类选修课里推荐两门，偏好音乐或电影、作业少。结合已有评课说明各自的理由、评价人数和不确定性。",
+      "mode": "auto"
+    },
+    "multi": {
+      "text": "请先查数学分析(B1)这门课在评课社区命中的教师，再查这位教师的其他课程，最后核对其另一门评价人数超过 10 的课程的评课，给出课程名、教师、分数、人数和依据。不要查询我的资料。",
+      "mode": "local"
+    }
+  },
+  "common_cases": [
+    "batch",
+    "mixed",
+    "chain",
+    "program",
+    "campus",
+    "web"
+  ],
+  "summary": {
+    "before": {
+      "n": 6,
+      "model_calls": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "tokens_total": null,
+      "tokens_per_request": null,
+      "median_tokens": null,
+      "median_first_text_ms": 1520.35,
+      "mean_first_text_ms": 2142.45,
+      "max_first_text_ms": 4936.1,
+      "median_elapsed_ms": 3160.1,
+      "mean_elapsed_ms": 3440.73,
+      "max_elapsed_ms": 7053.4
+    },
+    "after": {
+      "n": 6,
+      "model_calls": 15,
+      "input_tokens": 80947,
+      "output_tokens": 2381,
+      "tokens_total": 83328,
+      "tokens_per_request": 13888,
+      "median_tokens": 11564.0,
+      "median_first_text_ms": 2134.55,
+      "mean_first_text_ms": 2578.72,
+      "max_first_text_ms": 5323.5,
+      "median_elapsed_ms": 3584.05,
+      "mean_elapsed_ms": 3710.92,
+      "max_elapsed_ms": 5356.3
+    },
+    "warm": {
+      "n": 6,
+      "model_calls": 15,
+      "input_tokens": 81301,
+      "output_tokens": 2477,
+      "tokens_total": 83778,
+      "tokens_per_request": 13963,
+      "median_tokens": 11549.5,
+      "median_first_text_ms": 1613.15,
+      "mean_first_text_ms": 2130.08,
+      "max_first_text_ms": 5103.8,
+      "median_elapsed_ms": 2961.15,
+      "mean_elapsed_ms": 3289.67,
+      "max_elapsed_ms": 5134.8
+    },
+    "post_common": {
+      "n": 12,
+      "model_calls": 30,
+      "input_tokens": 162248,
+      "output_tokens": 4858,
+      "tokens_total": 167106,
+      "tokens_per_request": 13925.5,
+      "median_tokens": 11554.5,
+      "median_first_text_ms": 1812.85,
+      "mean_first_text_ms": 2354.4,
+      "max_first_text_ms": 5323.5,
+      "median_elapsed_ms": 3048.7,
+      "mean_elapsed_ms": 3500.29,
+      "max_elapsed_ms": 5356.3
+    },
+    "post_completed": {
+      "n": 18,
+      "model_calls": 43,
+      "input_tokens": 265586,
+      "output_tokens": 7235,
+      "tokens_total": 272821,
+      "tokens_per_request": 15156.7,
+      "median_tokens": 11554.5,
+      "median_first_text_ms": 1703.45,
+      "mean_first_text_ms": 2021.86,
+      "max_first_text_ms": 5323.5,
+      "median_elapsed_ms": 3048.7,
+      "mean_elapsed_ms": 3307.66,
+      "max_elapsed_ms": 7522.4
+    }
+  },
+  "runs": {
+    "before": {
+      "start": "2026-12-18T09:38:49+08:00",
+      "end": "2026-12-18T09:39:19+08:00",
+      "logout": 200,
+      "revoked": 401,
+      "cases": [
+        {
+          "case": "batch",
+          "start": "2026-12-18T09:38:50+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 35.9,
+          "first_text_ms": 2253.3,
+          "first_card_ms": null,
+          "elapsed_ms": 3222.2,
+          "delta_count": 204,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "8da5ff61c308e3bf8f732409dbf9c68ad349d65ec1d08a962e6a61fd7369b89a",
+          "diagnostics": {
+            "model_calls": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "first_content_ms": null,
+            "total_ms": 3184.86,
+            "tool_rounds": 2,
+            "tools": [
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "needs_input",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "needs_input",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 189.86
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 190.16
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 182.96
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 113.67
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 110.31
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 1,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 322,
+            "web_attempted": false
+          },
+          "total_tokens": null
+        },
+        {
+          "case": "mixed",
+          "start": "2026-12-18T09:38:54+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 78.5,
+          "first_text_ms": 1223.2,
+          "first_card_ms": null,
+          "elapsed_ms": 2103.7,
+          "delta_count": 173,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "324976e8747db790aaecdcb970d1561d6055a7ace441425deca88c0f7bab6ba0",
+          "diagnostics": {
+            "model_calls": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "first_content_ms": null,
+            "total_ms": 2025.68,
+            "tool_rounds": 1,
+            "tools": [
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 115.84
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 107.79
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 1,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 325,
+            "web_attempted": false
+          },
+          "total_tokens": null
+        },
+        {
+          "case": "chain",
+          "start": "2026-12-18T09:38:57+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 86.1,
+          "first_text_ms": 1581.0,
+          "first_card_ms": 1298.7,
+          "elapsed_ms": 1928.9,
+          "delta_count": 37,
+          "protocol_or_field_matches": [
+            "DSML",
+            "course_name",
+            "get_course_reviews"
+          ],
+          "answer_sha256": "8c4407168775cb08c39c945a9b0919e899fa19d41305d9bb5fb5fd3413e1257e",
+          "diagnostics": {
+            "model_calls": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "first_content_ms": null,
+            "total_ms": 1832.59,
+            "tool_rounds": 2,
+            "tools": [
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "analyze_teacher",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 31.16
+              },
+              {
+                "tool": "analyze_teacher",
+                "elapsed_ms": 35.11
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 2,
+            "card_count": 1,
+            "row_count": 32,
+            "truncated": false,
+            "answer_chars": 616,
+            "web_attempted": false
+          },
+          "total_tokens": null
+        },
+        {
+          "case": "program",
+          "start": "2026-12-18T09:39:00+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 85.5,
+          "first_text_ms": 1401.4,
+          "first_card_ms": 829.0,
+          "elapsed_ms": 3098.0,
+          "delta_count": 331,
+          "protocol_or_field_matches": [
+            "generic",
+            "required_credits"
+          ],
+          "answer_sha256": "d066ea5c695eb7c7806e67e93624e6d679eac1ae85165303f9a473449eb2176a",
+          "diagnostics": {
+            "model_calls": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "first_content_ms": null,
+            "total_ms": 3004.81,
+            "tool_rounds": 1,
+            "tools": [
+              {
+                "tool": "get_my_program",
+                "outcome": "ok",
+                "scope": "account"
+              },
+              {
+                "tool": "get_my_program",
+                "outcome": "ok",
+                "scope": "account"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_my_program",
+                "elapsed_ms": 10.72
+              },
+              {
+                "tool": "get_my_program",
+                "elapsed_ms": 9.63
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 2,
+            "card_count": 2,
+            "row_count": 154,
+            "truncated": false,
+            "answer_chars": 604,
+            "web_attempted": false
+          },
+          "total_tokens": null
+        },
+        {
+          "case": "campus",
+          "start": "2026-12-18T09:39:04+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 84.6,
+          "first_text_ms": 1459.7,
+          "first_card_ms": null,
+          "elapsed_ms": 3238.2,
+          "delta_count": 364,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "19dac1c1414f5ac860e3c071f15e17b65dece8083350c563af0da83af24e6661",
+          "diagnostics": {
+            "model_calls": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "first_content_ms": null,
+            "total_ms": 3147.63,
+            "tool_rounds": 1,
+            "tools": [
+              {
+                "tool": "search_faq",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "search_faq",
+                "elapsed_ms": 285.11
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 1,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 574,
+            "web_attempted": false
+          },
+          "total_tokens": null
+        },
+        {
+          "case": "web",
+          "start": "2026-12-18T09:39:08+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 78.9,
+          "first_text_ms": 4936.1,
+          "first_card_ms": null,
+          "elapsed_ms": 7053.4,
+          "delta_count": 368,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "acd44a64b1470b74b4e76f68f646636fe62b7780c2d14363b1710d6023ffb075",
+          "diagnostics": {
+            "model_calls": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "first_content_ms": null,
+            "total_ms": 6943.88,
+            "tool_rounds": 1,
+            "tools": [
+              {
+                "tool": "search_web",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "search_web",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "search_web",
+                "elapsed_ms": 2739.23
+              },
+              {
+                "tool": "search_web",
+                "elapsed_ms": 3376.6
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 3,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 710,
+            "web_attempted": true
+          },
+          "total_tokens": null
+        },
+        {
+          "case": "clock",
+          "start": "2026-12-18T09:39:16+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 113.5,
+          "first_text_ms": 1598.8,
+          "first_card_ms": null,
+          "elapsed_ms": 1671.9,
+          "delta_count": 10,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "e60b27b7020a74087b56b6c8d4a4e118ed6136237d0cf4d9c0e91476d2ee353c",
+          "diagnostics": {
+            "model_calls": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "first_content_ms": null,
+            "total_ms": 1571.18,
+            "tool_rounds": 0,
+            "tools": [],
+            "tool_timings_ms": [],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 0,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 43,
+            "web_attempted": false
+          },
+          "total_tokens": null
+        }
+      ]
+    },
+    "after": {
+      "start": "2026-12-18T09:44:43+08:00",
+      "end": "2026-12-18T09:45:12+08:00",
+      "logout": 200,
+      "revoked": 401,
+      "cases": [
+        {
+          "case": "batch",
+          "start": "2026-12-18T09:44:43+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 627.2,
+          "first_text_ms": 3272.9,
+          "first_card_ms": null,
+          "elapsed_ms": 4389.9,
+          "delta_count": 196,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "9630c6e7fb0d32928f9a8aa73acf9362267d6544e9ac3db437bfeeabfdd75ef7",
+          "diagnostics": {
+            "model_calls": 3,
+            "input_tokens": 8395,
+            "output_tokens": 486,
+            "first_content_ms": 3168.3,
+            "total_ms": 4278.09,
+            "tool_rounds": 2,
+            "tools": [
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 194.22
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 178.27
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 185.5
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 116.83
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 109.56
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 1,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 330,
+            "web_attempted": false
+          },
+          "total_tokens": 8881
+        },
+        {
+          "case": "mixed",
+          "start": "2026-12-18T09:44:48+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 80.5,
+          "first_text_ms": 1667.8,
+          "first_card_ms": null,
+          "elapsed_ms": 2855.6,
+          "delta_count": 200,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "410e863abcd69c1f1890af5266c322ba83547bc6fd62526db22f2d1020e71986",
+          "diagnostics": {
+            "model_calls": 3,
+            "input_tokens": 10820,
+            "output_tokens": 404,
+            "first_content_ms": 1594.45,
+            "total_ms": 2772.92,
+            "tool_rounds": 2,
+            "tools": [
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 111.85
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 115.45
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 26.72
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 1,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 362,
+            "web_attempted": false
+          },
+          "total_tokens": 11224
+        },
+        {
+          "case": "chain",
+          "start": "2026-12-18T09:44:52+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 317.9,
+          "first_text_ms": 1739.1,
+          "first_card_ms": 1449.7,
+          "elapsed_ms": 3053.5,
+          "delta_count": 239,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "dcc2cc82cbc4cc0bf1530b43188b39c5686ffc156da4180601a0d89595ec1a77",
+          "diagnostics": {
+            "model_calls": 3,
+            "input_tokens": 17919,
+            "output_tokens": 321,
+            "first_content_ms": 1136.65,
+            "total_ms": 2726.8,
+            "tool_rounds": 2,
+            "tools": [
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "analyze_teacher",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 25.77
+              },
+              {
+                "tool": "analyze_teacher",
+                "elapsed_ms": 36.22
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 2,
+            "card_count": 1,
+            "row_count": 32,
+            "truncated": false,
+            "answer_chars": 396,
+            "web_attempted": false
+          },
+          "total_tokens": 18240
+        },
+        {
+          "case": "program",
+          "start": "2026-12-18T09:44:56+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 86.5,
+          "first_text_ms": 939.0,
+          "first_card_ms": 628.7,
+          "elapsed_ms": 2495.6,
+          "delta_count": 320,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "a89694f74e5c772d9510a5a337ec06a0d71335a9dac331c1d3a093ba2cc0104a",
+          "diagnostics": {
+            "model_calls": 2,
+            "input_tokens": 11461,
+            "output_tokens": 443,
+            "first_content_ms": 548.8,
+            "total_ms": 2409.4,
+            "tool_rounds": 1,
+            "tools": [
+              {
+                "tool": "get_my_program",
+                "outcome": "ok",
+                "scope": "account"
+              },
+              {
+                "tool": "get_my_program",
+                "outcome": "ok",
+                "scope": "account"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_my_program",
+                "elapsed_ms": 9.91
+              },
+              {
+                "tool": "get_my_program",
+                "elapsed_ms": 5.7
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 2,
+            "card_count": 2,
+            "row_count": 154,
+            "truncated": false,
+            "answer_chars": 612,
+            "web_attempted": false
+          },
+          "total_tokens": 11904
+        },
+        {
+          "case": "campus",
+          "start": "2026-12-18T09:45:00+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 91.5,
+          "first_text_ms": 2530.0,
+          "first_card_ms": null,
+          "elapsed_ms": 4114.6,
+          "delta_count": 326,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "e0d182c4c8a621a15cf19f01bfe0f0ed259b65069a239c2112438d3f5d30ca37",
+          "diagnostics": {
+            "model_calls": 2,
+            "input_tokens": 7792,
+            "output_tokens": 385,
+            "first_content_ms": 2397.28,
+            "total_ms": 4026.09,
+            "tool_rounds": 1,
+            "tools": [
+              {
+                "tool": "search_faq",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "search_faq",
+                "elapsed_ms": 1608.86
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 1,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 545,
+            "web_attempted": false
+          },
+          "total_tokens": 8177
+        },
+        {
+          "case": "web",
+          "start": "2026-12-18T09:45:05+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 83.0,
+          "first_text_ms": 5323.5,
+          "first_card_ms": null,
+          "elapsed_ms": 5356.3,
+          "delta_count": 1,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "e0cbcc64903d57b2cf8aaba7b859b090f4e0f9fbfef9197ee4f8bfc4cc26c201",
+          "diagnostics": {
+            "model_calls": 2,
+            "input_tokens": 24560,
+            "output_tokens": 342,
+            "first_content_ms": 5178.63,
+            "total_ms": 5240.5,
+            "tool_rounds": 1,
+            "tools": [
+              {
+                "tool": "search_web",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "search_web",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "search_web",
+                "elapsed_ms": 2097.85
+              },
+              {
+                "tool": "search_web",
+                "elapsed_ms": 3093.03
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 4,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 502,
+            "web_attempted": true
+          },
+          "total_tokens": 24902
+        },
+        {
+          "case": "clock",
+          "start": "2026-12-18T09:45:11+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 99.9,
+          "first_text_ms": 148.7,
+          "first_card_ms": null,
+          "elapsed_ms": 148.8,
+          "delta_count": 1,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "7dfd44058e95d1bb6db5c86a7c548b16f756832dad538a67e56bacc4545847bc",
+          "diagnostics": {
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "first_content_ms": 25.42,
+            "total_ms": 39.5,
+            "tool_rounds": 0,
+            "tools": [],
+            "tool_timings_ms": [],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 0,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 14,
+            "web_attempted": false
+          },
+          "total_tokens": 0
+        }
+      ]
+    },
+    "warm": {
+      "start": "2026-12-18T09:45:25+08:00",
+      "end": "2026-12-18T09:45:59+08:00",
+      "logout": 200,
+      "revoked": 401,
+      "cases": [
+        {
+          "case": "batch",
+          "start": "2026-12-18T09:45:26+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 33.8,
+          "first_text_ms": 2321.4,
+          "first_card_ms": null,
+          "elapsed_ms": 3240.3,
+          "delta_count": 185,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "17d7b503d3759f64e98bea20b11e520cb12bca9b2d771b34c57ea1011f9e32ce",
+          "diagnostics": {
+            "model_calls": 3,
+            "input_tokens": 8749,
+            "output_tokens": 575,
+            "first_content_ms": 2292.79,
+            "total_ms": 3205.12,
+            "tool_rounds": 2,
+            "tools": [
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "needs_input",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "needs_input",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 201.66
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 197.53
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 193.49
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 116.81
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 112.27
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 1,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 311,
+            "web_attempted": false
+          },
+          "total_tokens": 9324
+        },
+        {
+          "case": "mixed",
+          "start": "2026-12-18T09:45:30+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 93.7,
+          "first_text_ms": 1886.6,
+          "first_card_ms": null,
+          "elapsed_ms": 2878.4,
+          "delta_count": 188,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "8ff8f8e7490e392647865d9fc46ecde9da8a6e28e1d341c0a80ecf382d3d6f3f",
+          "diagnostics": {
+            "model_calls": 3,
+            "input_tokens": 10820,
+            "output_tokens": 394,
+            "first_content_ms": 1802.04,
+            "total_ms": 2788.17,
+            "tool_rounds": 2,
+            "tools": [
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 116.66
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 109.64
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 25.55
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 1,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 343,
+            "web_attempted": false
+          },
+          "total_tokens": 11214
+        },
+        {
+          "case": "chain",
+          "start": "2026-12-18T09:45:34+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 77.7,
+          "first_text_ms": 1339.7,
+          "first_card_ms": 1066.7,
+          "elapsed_ms": 3043.9,
+          "delta_count": 281,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "4b6e91b0b8dce0ce9c314f7628d87cc808e6c69fa0895878f8b1b2f1d45a40c4",
+          "diagnostics": {
+            "model_calls": 3,
+            "input_tokens": 17919,
+            "output_tokens": 363,
+            "first_content_ms": 991.37,
+            "total_ms": 2957.86,
+            "tool_rounds": 2,
+            "tools": [
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "analyze_teacher",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 26.49
+              },
+              {
+                "tool": "analyze_teacher",
+                "elapsed_ms": 37.59
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 2,
+            "card_count": 1,
+            "row_count": 32,
+            "truncated": false,
+            "answer_chars": 421,
+            "web_attempted": false
+          },
+          "total_tokens": 18282
+        },
+        {
+          "case": "program",
+          "start": "2026-12-18T09:45:38+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 83.2,
+          "first_text_ms": 1017.7,
+          "first_card_ms": 750.8,
+          "elapsed_ms": 2646.2,
+          "delta_count": 303,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "9c26df5435f254871aa8cb07559dbd6b8ba23a9d927b4175663368569479117c",
+          "diagnostics": {
+            "model_calls": 2,
+            "input_tokens": 11461,
+            "output_tokens": 424,
+            "first_content_ms": 674.21,
+            "total_ms": 2561.05,
+            "tool_rounds": 1,
+            "tools": [
+              {
+                "tool": "get_my_program",
+                "outcome": "ok",
+                "scope": "account"
+              },
+              {
+                "tool": "get_my_program",
+                "outcome": "ok",
+                "scope": "account"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_my_program",
+                "elapsed_ms": 6.02
+              },
+              {
+                "tool": "get_my_program",
+                "elapsed_ms": 4.88
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 2,
+            "card_count": 2,
+            "row_count": 154,
+            "truncated": false,
+            "answer_chars": 580,
+            "web_attempted": false
+          },
+          "total_tokens": 11885
+        },
+        {
+          "case": "campus",
+          "start": "2026-12-18T09:45:41+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 87.0,
+          "first_text_ms": 1111.3,
+          "first_card_ms": null,
+          "elapsed_ms": 2794.4,
+          "delta_count": 311,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "d2b2a61b907955253f22cef119c528952bc3bbd1c69adbb6c7c145e2ce4a7352",
+          "diagnostics": {
+            "model_calls": 2,
+            "input_tokens": 7792,
+            "output_tokens": 370,
+            "first_content_ms": 1025.56,
+            "total_ms": 2705.86,
+            "tool_rounds": 1,
+            "tools": [
+              {
+                "tool": "search_faq",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "search_faq",
+                "elapsed_ms": 233.48
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 1,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 514,
+            "web_attempted": false
+          },
+          "total_tokens": 8162
+        },
+        {
+          "case": "web",
+          "start": "2026-12-18T09:45:45+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 79.0,
+          "first_text_ms": 5103.8,
+          "first_card_ms": null,
+          "elapsed_ms": 5134.8,
+          "delta_count": 1,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "dfde1ffa608d2edd70a8c1e2fe2ad65e3f2f92756e780c5ef337e374931c9faf",
+          "diagnostics": {
+            "model_calls": 2,
+            "input_tokens": 24560,
+            "output_tokens": 351,
+            "first_content_ms": 4969.62,
+            "total_ms": 5012.24,
+            "tool_rounds": 1,
+            "tools": [
+              {
+                "tool": "search_web",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "search_web",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "search_web",
+                "elapsed_ms": 2004.96
+              },
+              {
+                "tool": "search_web",
+                "elapsed_ms": 2950.74
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 4,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 511,
+            "web_attempted": true
+          },
+          "total_tokens": 24911
+        },
+        {
+          "case": "clock",
+          "start": "2026-12-18T09:45:51+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 99.9,
+          "first_text_ms": 139.8,
+          "first_card_ms": null,
+          "elapsed_ms": 141.9,
+          "delta_count": 1,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "7dfd44058e95d1bb6db5c86a7c548b16f756832dad538a67e56bacc4545847bc",
+          "diagnostics": {
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "first_content_ms": 20.57,
+            "total_ms": 34.18,
+            "tool_rounds": 0,
+            "tools": [],
+            "tool_timings_ms": [],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 0,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 14,
+            "web_attempted": false
+          },
+          "total_tokens": 0
+        },
+        {
+          "case": "three_steps",
+          "start": "2026-12-18T09:45:53+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 82.3,
+          "first_text_ms": 902.1,
+          "first_card_ms": 1101.7,
+          "elapsed_ms": 3624.4,
+          "delta_count": 363,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "a812c057d0857c79d6f7ae7b3ecafba6aef40a28df69f46bf141fdada42f963a",
+          "diagnostics": {
+            "model_calls": 4,
+            "input_tokens": 24743,
+            "output_tokens": 565,
+            "first_content_ms": 1024.39,
+            "total_ms": 3529.67,
+            "tool_rounds": 3,
+            "tools": [
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "analyze_teacher",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 26.8
+              },
+              {
+                "tool": "analyze_teacher",
+                "elapsed_ms": 14.98
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 24.94
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 2,
+            "card_count": 1,
+            "row_count": 2,
+            "truncated": false,
+            "answer_chars": 488,
+            "web_attempted": false
+          },
+          "total_tokens": 25308
+        },
+        {
+          "case": "clarify",
+          "start": "2026-12-18T09:45:57+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 85.0,
+          "first_text_ms": 713.2,
+          "first_card_ms": null,
+          "elapsed_ms": 1186.4,
+          "delta_count": 90,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "72246482e7962428d9f3f4a75ca81e769ba63c1c5450ffb8dc65cb69e0e70787",
+          "diagnostics": {
+            "model_calls": 1,
+            "input_tokens": 2289,
+            "output_tokens": 105,
+            "first_content_ms": 633.91,
+            "total_ms": 1102.99,
+            "tool_rounds": 0,
+            "tools": [],
+            "tool_timings_ms": [],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 0,
+            "card_count": 0,
+            "row_count": 0,
+            "truncated": false,
+            "answer_chars": 164,
+            "web_attempted": false
+          },
+          "total_tokens": 2394
+        },
+        {
+          "case": "planning",
+          "start": "2026-12-18T09:45:59+08:00",
+          "http": 401,
+          "terminal": null,
+          "post_ms": 69.6,
+          "first_text_ms": null,
+          "first_card_ms": null,
+          "elapsed_ms": null,
+          "delta_count": 0
+        }
+      ]
+    },
+    "extra": {
+      "start": "2026-12-18T09:46:14+08:00",
+      "end": "2026-12-18T09:46:15+08:00",
+      "logout": 200,
+      "revoked": 401,
+      "cases": [
+        {
+          "case": "planning",
+          "start": "2026-12-18T09:46:15+08:00",
+          "http": 401,
+          "terminal": null,
+          "post_ms": 19.3,
+          "first_text_ms": null,
+          "first_card_ms": null,
+          "elapsed_ms": null,
+          "delta_count": 0,
+          "code": "AUTH_REQUIRED"
+        }
+      ]
+    },
+    "extended": {
+      "start": "2026-12-18T09:46:27+08:00",
+      "end": "2026-12-18T09:46:42+08:00",
+      "logout": 200,
+      "revoked": 401,
+      "cases": [
+        {
+          "case": "recommend",
+          "start": "2026-12-18T09:46:28+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 52.1,
+          "first_text_ms": 4255.4,
+          "first_card_ms": 2390.1,
+          "elapsed_ms": 7522.4,
+          "delta_count": 609,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "43050e53268d20b62bd043c006adf986f1b411bca4d6c02d402a7c540a7b0f01",
+          "diagnostics": {
+            "model_calls": 4,
+            "input_tokens": 37033,
+            "output_tokens": 995,
+            "first_content_ms": 2360.5,
+            "total_ms": 7477.0,
+            "tool_rounds": 3,
+            "tools": [
+              {
+                "tool": "recommend_courses",
+                "outcome": "ok",
+                "scope": "account"
+              },
+              {
+                "tool": "search_courses",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "search_courses",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "recommend_courses",
+                "elapsed_ms": 1685.54
+              },
+              {
+                "tool": "search_courses",
+                "elapsed_ms": 158.35
+              },
+              {
+                "tool": "search_courses",
+                "elapsed_ms": 155.54
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 190.04
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 175.22
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 181.49
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 3,
+            "card_count": 3,
+            "row_count": 18,
+            "truncated": false,
+            "answer_chars": 925,
+            "web_attempted": false
+          },
+          "total_tokens": 38028,
+          "stream_prefix_chars_outside_final": 0
+        },
+        {
+          "case": "multi",
+          "start": "2026-12-18T09:46:36+08:00",
+          "http": 200,
+          "terminal": "answer.completed",
+          "post_ms": 90.4,
+          "first_text_ms": 1981.5,
+          "first_card_ms": 1321.5,
+          "elapsed_ms": 4910.5,
+          "delta_count": 493,
+          "protocol_or_field_matches": [],
+          "answer_sha256": "24a4caec0542fb0f5a4204729b2e36da07bdee154831df5c4eca5dc2d5bc5a1b",
+          "diagnostics": {
+            "model_calls": 4,
+            "input_tokens": 39273,
+            "output_tokens": 712,
+            "first_content_ms": 1234.93,
+            "total_ms": 4812.42,
+            "tool_rounds": 3,
+            "tools": [
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "analyze_teacher",
+                "outcome": "ok",
+                "scope": "public"
+              },
+              {
+                "tool": "get_course_reviews",
+                "outcome": "ok",
+                "scope": "public"
+              }
+            ],
+            "tool_timings_ms": [
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 25.51
+              },
+              {
+                "tool": "analyze_teacher",
+                "elapsed_ms": 19.89
+              },
+              {
+                "tool": "get_course_reviews",
+                "elapsed_ms": 26.0
+              }
+            ],
+            "terminal_reason": "local_answer",
+            "cache_kind": null,
+            "source_count": 2,
+            "card_count": 1,
+            "row_count": 8,
+            "truncated": false,
+            "answer_chars": 672,
+            "web_attempted": false
+          },
+          "total_tokens": 39985,
+          "stream_prefix_chars_outside_final": 84
+        }
+      ]
+    }
+  }
+}

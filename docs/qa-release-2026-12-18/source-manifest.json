@@ -1,0 +1,188 @@
+[
+  {
+    "path": "agents/qa/graph.py",
+    "previous_sha256": "f8270b12637e64dea0569cda92a769a29141b567f5148c5a22fe78e82cd2c62e",
+    "sha256": "382e573fadfa11ea98ba56b60e34f68b7029b0b1de2d950dfcec5b8b5523ca53",
+    "source": "working"
+  },
+  {
+    "path": "agents/qa/nodes.py",
+    "previous_sha256": "1fd68b3a0eba328b5a40afaa4588eb442962d24ca8e480d65dad7fd476dbc9cc",
+    "sha256": "46584c7d89730e2f16d9bbe1b9dd26ac6c3ef8bbc0404c401cb2dc9e34f39e68",
+    "source": "working"
+  },
+  {
+    "path": "agents/qa/policy.py",
+    "previous_sha256": null,
+    "sha256": "2c8a3f121c0e67e8cf8f178ccaab691c841bfaf37836eb3e3fb219780463700c",
+    "source": "working"
+  },
+  {
+    "path": "agents/qa/policy_evidence.py",
+    "previous_sha256": null,
+    "sha256": "a2cde77867a8198adbb3401baa311deae074714f3ad78b818baeea5c6f8091e4",
+    "source": "working"
+  },
+  {
+    "path": "agents/qa/recommendation.py",
+    "previous_sha256": "d07ee9e91b4daf2f6a77e7ae7923076bc18e39fafdba1f95257ad97957272d46",
+    "sha256": "f6492b2e1d67d1d9218a714d696a3cf25a135376f3ec9f2e947e017c22a121d3",
+    "source": "working"
+  },
+  {
+    "path": "agents/qa/results.py",
+    "previous_sha256": null,
+    "sha256": "41ca292ca38b252a23c11e92038cc270282dc74b76e3cb64be129a3cbfbde325",
+    "source": "working"
+  },
+  {
+    "path": "agents/qa/state.py",
+    "previous_sha256": "58419f5d0d6e1234a31abcd3b223a9bc7d267646da66732493c1a32d57cd9e4b",
+    "sha256": "130f7e347a007024c522b177e08fbbe9199acd494100fda8adee2e7e4c0363f7",
+    "source": "working"
+  },
+  {
+    "path": "agents/qa/tasks.py",
+    "previous_sha256": null,
+    "sha256": "48e56a3edb46c8f5c58bb0444535f086ff937f7a4106993a547c5a6acd1d657c",
+    "source": "working"
+  },
+  {
+    "path": "agents/qa/unified.py",
+    "previous_sha256": "4fc8b84b01a7d08a31fe9ac238e55be1a70a28401be7f530aecc30c03b52a866",
+    "sha256": "afa8ff47f6a43a73a64a92a666cb041ac371b4828167c5302a467cfe96e51848",
+    "source": "working"
+  },
+  {
+    "path": "services/cas_client.py",
+    "previous_sha256": "9b4c2f7401e43fc9d71605812ed081378e172089b5fbe414751f9ec6c3d83c5e",
+    "sha256": "47af2d68ef697308adfeca13a9ccca949cc7fd98bdd783390e3619f29b34598f",
+    "source": "scoped"
+  },
+  {
+    "path": "services/grade_sheet.py",
+    "previous_sha256": "e355559a2182b1aec73ad77d0f911621d9381b7b9e53518030e9ed05e230b657",
+    "sha256": "37ffa3c1d3658d7da76d452a382fb11672e433d8b20af20a5edc4aa65fce3534",
+    "source": "working"
+  },
+  {
+    "path": "services/personal_resource_cache.py",
+    "previous_sha256": "9c828f1056d4ecdcdc900caf036295d36402718289dcd4762c6d550f9c54c980",
+    "sha256": "25a0f9e36c647066bc449ac3ecfae28602f04509f9f7a38db57ef807a91476f8",
+    "source": "working"
+  },
+  {
+    "path": "tools/advisor_tools.py",
+    "previous_sha256": "7b48f22335757ec1339bc0ea691c1baf5ed5b697e20f7c0144f022ff6cdc6434",
+    "sha256": "71aa16a48baa15e1644934717e3f3a806c0ca0c2b71b35d05f2a2ea606270779",
+    "source": "working"
+  },
+  {
+    "path": "tools/course_tools.py",
+    "previous_sha256": "3804a19cc4917b9411245b0ab8bc2bf2101c85e311aa6ccbf410139168e69aeb",
+    "sha256": "d920409f95f110ab874b7ff52c9e46d34219aac36c9e78f3b56a7cf5eac105a1",
+    "source": "working"
+  },
+  {
+    "path": "tools/program_tools.py",
+    "previous_sha256": "9d10514b854a097011b1c10a6bb63d977adbf25a3614b2fdfb2205e04a888b27",
+    "sha256": "33c1d0aaa1edccc780ba3ddef773bcd00b33b6d0df8bafb73c9a4ab8cf824c76",
+    "source": "working"
+  },
+  {
+    "path": "utils/answer_protocol.py",
+    "previous_sha256": null,
+    "sha256": "197b816242715da442e43f09b6c740ba1486846fc4f47394b666891f1185b895",
+    "source": "working"
+  },
+  {
+    "path": "utils/llm_client.py",
+    "previous_sha256": "4c451cfbd4a52515dda3647b5f81660279ba8d63f7cb0222f3b06a27ae69feb0",
+    "sha256": "ad7a9bb59f8323ea36be8d8f0b5c05e6743e1f69ad7d34fa9889851c2ee90a16",
+    "source": "working"
+  },
+  {
+    "path": "utils/schedule_normalize.py",
+    "previous_sha256": "f33060be5a94e73fdfbe18a7086c948de3d1d7490b0e1d9dddd831f8e076bdd9",
+    "sha256": "bafdfd3ea5cec99020f8d462bc840383003bd57e670c8f8ae85175b9b4f3e285",
+    "source": "working"
+  },
+  {
+    "path": "utils/time_parser.py",
+    "previous_sha256": "c61df3adf513955d01f7fe7fe7710c19d66b492680dc7ef42a5483c333d6e96a",
+    "sha256": "56b5033b7aa0ec21f263a54d7eba5edae01d498b8f9b1a2f25d8ab48380479f5",
+    "source": "working"
+  },
+  {
+    "path": "xiaowo_web/academic/service.py",
+    "previous_sha256": "9d438175cef9e638d2849b7ffed5eac1688e24642ceb556917faaaef8b73f3b5",
+    "sha256": "fb7e05652e1ca90d1b5872b266ac972fe9289f5e02fdee492889082afc44ac65",
+    "source": "scoped"
+  },
+  {
+    "path": "xiaowo_web/api/routers/data.py",
+    "previous_sha256": "c93fda30896fa66314a69fb3d4387515494c327534898ac0188bfa86e1716975",
+    "sha256": "99f73f0b25fe06a2a54092561c214dba4b4aab740cae9651ed882135756e2dce",
+    "source": "working"
+  },
+  {
+    "path": "xiaowo_web/chat/cache_policy.py",
+    "previous_sha256": "ebe6f370e9f19e498fedb27f742e21315fdba62c98899ff2c6759897885fd2b3",
+    "sha256": "74d33d3a84c7072a873d9551d0c4a756ca674aa66f08a78b7a09daeea2b376e5",
+    "source": "working"
+  },
+  {
+    "path": "xiaowo_web/chat/diagnostics.py",
+    "previous_sha256": "b7e8cabdf011f6cbec3720948002374662f4bf414271988a706cd37fe2113446",
+    "sha256": "d1f92ca9a42603e5c85a3caaf70e1f30d1d6cb040070b98ac8af709c45129c65",
+    "source": "working"
+  },
+  {
+    "path": "xiaowo_web/chat/history_context.py",
+    "previous_sha256": "15cb432e2c06112dec53bbfbd6ef06ec58faa11accf5b618c06ea751894e45a7",
+    "sha256": "aa55b5746bdad454ea0da3895f8d8af32e25267c5a0bdd0a1bb0542f288e0682",
+    "source": "scoped"
+  },
+  {
+    "path": "xiaowo_web/chat/manager.py",
+    "previous_sha256": "a87e842a2816cef096d037670a73210d04c5d468b01fc7979b804eb8880f7d42",
+    "sha256": "52b8cc221609a90c0d955bbc11b482e4e8abd51d9e7bae539819ce900ea28049",
+    "source": "scoped"
+  },
+  {
+    "path": "xiaowo_web/chat/memory.py",
+    "previous_sha256": null,
+    "sha256": "1f95f5c142f7203ff2a5ca2ed2e37a13bde0d4ac451740e76781d8197ec95989",
+    "source": "working"
+  },
+  {
+    "path": "xiaowo_web/chat/models.py",
+    "previous_sha256": "0e09723ba0f67221b805443a918de6b40da819374eb2e50d43abff8086b225a1",
+    "sha256": "e6c620d025479166bb147808c113b27b136cff7e9a836d3e0a4ea5987cb0e765",
+    "source": "scoped"
+  },
+  {
+    "path": "xiaowo_web/chat/privacy.py",
+    "previous_sha256": "3c8b8e41f592f520b42cb7dd10386b660977bcc3e0c8624011845cd356dbab48",
+    "sha256": "e1c3e066e2dd62da5c50001c8a6888ff9642b4fb7bd14ea74dbf8c2a8c79f32e",
+    "source": "working"
+  },
+  {
+    "path": "xiaowo_web/chat/runner.py",
+    "previous_sha256": "e08373d0ad63c5456c80e291dcce3e77d5f8d1e9abdd696058e55bbf3f0a96d6",
+    "sha256": "7777fbe4226b2102a0bd96e7d8b9bedfeb0d9d0e77bceecb55fbfba0b705b164",
+    "source": "scoped"
+  },
+  {
+    "path": "xiaowo_web/evidence/pipeline.py",
+    "previous_sha256": "2f6c2c75b8d2e0749574643441f2ab78f44cbb743c4417c0acc1f47848c8ffcd",
+    "sha256": "d1ce2fb4776183ac856a2e8aad192686aac060372f904cece3a8c5534bfb096d",
+    "source": "working"
+  },
+  {
+    "path": "xiaowo_web/main.py",
+    "previous_sha256": "9a78b29648c889d5c57e7c960e2105a70bccccee30bfe07b69ca834d1a51f177",
+    "sha256": "04541eae672f2ff0f09c16b1ca50bc5fa381ff77d96a2a1a1ac2939d7d6e1f35",
+    "source": "scoped"
+  }
+]
