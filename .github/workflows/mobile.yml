@@ -75,4 +75,6 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt
       - run: python -m pip install --no-deps --require-hashes -r deploy/sidecars/crawl4ai_runtime/requirements.txt
+      - name: Prepare offline public course test catalog
+        run: python tests/fixtures/course_catalog/build.py --root .
       - run: python -m pytest tests mobile/scripts/test_dev_server.py -q -rs
