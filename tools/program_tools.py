@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import re
+import math
 import sqlite3
 from pathlib import Path
 from typing import Optional
@@ -81,12 +82,22 @@ def _load_full_program_courses(conn: sqlite3.Connection, program_id: int) -> lis
     return out
 
 
+def program_course_nature(value) -> str:
+    """教务返回布尔值或其字符串形式，方案库保存中文枚举。"""
+    flag = str(value).strip().lower()
+    if flag in {"true", "必修"}:
+        return "必修"
+    if flag in {"false", "选修"}:
+        return "选修"
+    return "待核实"
+
+
 def _make_course(code, name, required, credit, category, term, course_id=None) -> dict:
     """构造统一 courses 条目（全量库与个人树共用同一结构）。"""
     return {
         "code": code or "",
         "name": name or "",
-        "required": required or "",
+        "required": program_course_nature(required),
         "credit": _to_float(credit),
         "category": category or "",
         "term": term or "",
@@ -150,8 +161,8 @@ def _walk_tree(node, courses: list[dict], parent_category: str = "") -> None:
             courses.append(_make_course(
                 c.get("code", ""),
                 c.get("nameZh") or c.get("name", ""),
-                "必修" if pc.get("compulsory") or c.get("required") == "必修" else "选修",
-                c.get("credits") or c.get("credit"),
+                pc.get("compulsory") if pc.get("compulsory") is not None else c.get("required"),
+                c.get("credits") if c.get("credits") is not None else c.get("credit"),
                 category,
                 terms or c.get("term", ""),
                 course_id=None,
@@ -162,6 +173,63 @@ def _walk_tree(node, courses: list[dict], parent_category: str = "") -> None:
     elif isinstance(node, list):
         for item in node:
             _walk_tree(item, courses, parent_category)
+
+
+def school_credit_requirement(node: dict) -> float | None:
+    """Only an explicit school requirement can be labelled as required credits."""
+    info = node.get("requireInfo")
+    value = info.get("requiredCredits", node.get("requiredCredits")) if isinstance(info, dict) else node.get("requiredCredits")
+    number = _to_float(value) if not isinstance(value, bool) else None
+    return number if number is not None and math.isfinite(number) and number >= 0 else None
+
+
+def _plan_parts(tree):
+    """区分整份方案与单模块或模块列表。根上直属课程单列，不吞并子模块。"""
+    modules = (tree.get("children") or tree.get("subModules")) if isinstance(tree, dict) else None
+    if not isinstance(modules, list) or not modules:
+        return tree, None
+    if tree.get("planCourses"):
+        modules = [{"planCourses": tree["planCourses"]}, *modules]
+    return modules, school_credit_requirement(tree)
+
+
+def plan_credit_summary(courses: list[dict], tree=None) -> dict:
+    modules, graduation = _plan_parts(tree)
+    requirements = _module_requirements(modules)
+    grouped = {name: [] for name, quota in requirements.items() if quota is not None}
+    for course in courses:
+        category = str(course.get("category") or "").split("/")[0].strip() or "未分类"
+        grouped.setdefault(category, []).append(course)
+    def listed(rows):
+        values = [_to_float(row.get("credit")) for row in rows]
+        known = [v for v in values if v is not None and math.isfinite(v) and v >= 0]
+        return round(sum(known), 1) if known or not rows else None
+    return {
+        "totalCredits": graduation,
+        "listed_credits": listed(courses),
+        "modules": [{"category": name, "required_credits": requirements.get(name),
+                     "listed_credits": listed(rows), "course_count": len(rows)}
+                    for name, rows in sorted(grouped.items())],
+    }
+
+
+def _module_requirements(tree) -> dict:
+    requirements = {}
+    def visit(node):
+        if isinstance(node, list):
+            for child in node:
+                visit(child)
+        elif isinstance(node, dict):
+            kind = node.get("type") or {}
+            name = ((kind.get("nameZh") if isinstance(kind, dict) else None)
+                    or node.get("nameZh") or node.get("name") or "").strip()
+            if name:
+                # Two modules with the same display name cannot share a quota.
+                requirements[name] = None if name in requirements else school_credit_requirement(node)
+            else:
+                visit(node.get("children") or node.get("subModules") or [])
+    visit(tree)
+    return requirements
 
 
 def _join_category(parent: str, name: str) -> str:
@@ -177,7 +245,8 @@ def _join_category(parent: str, name: str) -> str:
 def _resolve_courses(major: str, grade: str, personal_tree: dict | list | None):
     """返回 (program_meta, courses)，并显式区分个人、通用和不可用来源。"""
     if personal_tree is not None:
-        courses = _parse_tree(personal_tree)
+        modules, _ = _plan_parts(personal_tree)
+        courses = _parse_tree(modules)
         if courses:
             return {"id": None, "name": "个人培养方案", "college": "", "grade": grade or "",
                     "personal": True, "source": "personal",
@@ -239,35 +308,19 @@ def get_my_program(major: str, grade: Optional[str] = None,
             传入时优先用个人方案
 
     Returns:
-        {"program_id", "name", "college", "grade", "totalCredits",
-         "modules": [{"category", "required_credits", "course_count"}],
+        {"program_id", "name", "college", "grade", "totalCredits", "listed_credits",
+         "modules": [{"category", "required_credits", "listed_credits", "course_count"}],
          "courses": [{"code","name","required","credit","term","category"}]}
-        courses 已按 category 分组（category 升序）。
+        totalCredits 为学校给出的整份方案要求，缺失时为 None。
+        required_credits 为模块要求，listed_credits 仅合计所列课程的已知学分。
     """
     issue = _lookup_issue(major, grade, personal_tree)
     if issue is not None:
         return issue
     prog, courses = _resolve_courses(major, grade, personal_tree)
 
-    # modules: 按一级模块名聚合（category 首段），若无 category 用空段位
-    module_agg: dict[str, dict] = {}
-    for c in courses:
-        first = (c["category"].split("/")[0] if c["category"] else "").strip()
-        key = first or "未分类"
-        m = module_agg.setdefault(key, {"category": first, "credits": 0.0, "count": 0})
-        m["count"] += 1
-        if c["credit"] is not None:
-            m["credits"] += c["credit"]
-
-    modules = [{
-        "category": agg["category"],
-        "required_credits": round(agg["credits"], 1),
-        "course_count": agg["count"],
-    } for agg in module_agg.values()]
-    modules.sort(key=lambda x: x["category"])
-
-    # totalCredits: 全量库 programs 无该字段 → 用课程学分汇总
-    total = round(sum(c["credit"] or 0 for c in courses), 1)
+    tree = personal_tree if prog.get("personal") else None
+    credits = plan_credit_summary(courses, tree)
 
     courses_public = sorted((_public_plan_course(c) for c in courses),
                             key=lambda c: (c["category"], c["term"]))
@@ -279,8 +332,7 @@ def get_my_program(major: str, grade: Optional[str] = None,
         "personal": prog.get("personal", False),
         "source": prog.get("source", "unavailable"),
         "fallback_from_personal": prog.get("fallback_from_personal", False),
-        "totalCredits": total,
-        "modules": modules,
+        **credits,
         "courses": [dict(c) for c in courses_public],
     }
 
@@ -304,9 +356,10 @@ def get_program_progress(major: str, grade: Optional[str] = None,
         {"program_id", "name", "required_total", "required_taken",
          "required_remaining": [{"code","name","credit","term","category"}],
          "required_taken_list": [同结构，已对应上的必修],
-         "credits_taken", "credits_required", "percent",
+         "credits_taken", "credits_required", "percent", "graduation_required_credits",
          "taken_courses_known", "modules_progress": [{"category", "taken", "total"}]}
 
+    credits_required 与 percent 只统计必修，graduation_required_credits 单列学校毕业学分要求。
     taken_courses_known=False 时 taken/credits/percent 的 0 只是缺省占位，
     不代表学生实际未修；调用方不得据此断言完成度，也不得称 remaining 为「缺口」。
     """
@@ -315,6 +368,7 @@ def get_program_progress(major: str, grade: Optional[str] = None,
         return issue
     prog, courses = _resolve_courses(major, grade, personal_tree)
 
+    _, graduation = _plan_parts(personal_tree if prog.get("personal") else None)
     required = [c for c in courses if c["required"] == "必修"]
 
     # 已修判定：taken_courses 归一化匹配方案课程名（兼容 (L) 班型后缀）
@@ -375,6 +429,7 @@ def get_program_progress(major: str, grade: Optional[str] = None,
         } for c in taken],
         "credits_taken": credits_taken,
         "credits_required": credits_required,
+        "graduation_required_credits": graduation,
         "percent": percent,
         "modules_progress": modules_progress,
         "personal": prog.get("personal", False),

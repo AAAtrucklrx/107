@@ -23,6 +23,20 @@ def clock_text(value) -> str:
     return ""
 
 
+def semester_labels(name: str) -> set[str]:
+    labels = {name, name.replace("-", "")} if name else set()
+    match = re.fullmatch(r"(\d{4})-(\d{4})-([123])", name)
+    if match:
+        start, end, term = match.groups()
+        season = {"1": "秋季", "2": "春季", "3": "夏季"}[term]
+        labels.update({f"{start}{term}", f"{start if term == '1' else end}年{season}学期"})
+    return labels
+
+
+def calendar_matches_semester(calendar: dict, semester: str) -> bool:
+    return calendar.get("calendar_source") == "jw" or not semester or semester in semester_labels(str(calendar.get("semester_code") or ""))
+
+
 def configured_calendar() -> dict:
     from config import SEMESTER
     start = str(SEMESTER.get("start_date") or "")
@@ -244,7 +258,7 @@ def courses_from_activities(payload: dict, summaries: list[dict]) -> list[dict] 
             summary = known.get(key, {})
             rows[key] = {**deepcopy(known.get(key, {})), "lesson_id": key,
                          "lesson_code": str(activity.get("lessonCode") or summary.get("lesson_code") or ""), "course_code": str(activity.get("courseCode") or summary.get("course_code") or ""),
-                         "course_name": activity["courseName"], "teacher": "", "credits": activity.get("credits") if activity.get("credits") is not None else summary.get("credits", 0),
+                         "course_name": activity["courseName"], "teacher": "", "credits": activity.get("credits") if activity.get("credits") is not None else summary.get("credits"),
                          "time": "", "location": "", "meetings": [], "schedule_precision": "structured"}
         row = rows[key]
         row["teacher"] = ",".join(dict.fromkeys(_names(row["teacher"]) + _names(teachers)))

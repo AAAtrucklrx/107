@@ -1758,6 +1758,14 @@ def recommend_courses(profile: dict | None = None, major: str | None = None,
             if value is not None:
                 request_profile[key] = value
         if request.get("mode") != "program_plan":
+            if not request.get("domains") and not request.get("excluded_domains"):
+                terms = _as_list(interests)
+                if not terms and not request_profile.get("_auto_interests"):
+                    terms = _as_list(request_profile.get("interests"))
+                if terms:
+                    request["domains"] = terms
+                    # A request without hard_fields historically treats domains as a filter.
+                    request.setdefault("hard_fields", [])
             return _recommend_discovery_request(request, request_profile,
                 min(max(int(request_profile.get("max_results") or (5 if max_results == 10 else max_results)), 1), 20), personal_tree)
         if max_results == 10:
@@ -2460,7 +2468,7 @@ def get_course_reviews(course_name: str, teacher: str | None = None, limit: int 
     Args:
         course_name: 课程名（如 "数学分析(B1)"、"英语交流进阶I"）
         teacher: 教师姓名（可选）；可用顿号、逗号、空格或斜杠分隔合教教师
-        limit: 返回条数（默认 6，最大 20）
+        limit: 评论条数（默认 6，最大 20），只查评分和人数时填 0
 
     Returns:
         {"course_name", "teacher", "rating_avg", "rating_label", "rate_count",
@@ -2495,10 +2503,19 @@ def get_course_reviews(course_name: str, teacher: str | None = None, limit: int 
 
         row = candidates[0]
         cid = row["id"]
-        safe_limit = max(1, min(int(limit or 6), 20))
-        # 一行 courses 就是一个评课页，页内评论可能没有重复标注任课教师。
-        reviews = _top_reviews(conn, cid, limit=safe_limit, content_limit=1200)
         community_url = _icourse_url(_parse_first_icourse_id(row["icourse_ids"]))
+        if limit == 0:
+            reviews = []
+            if not community_url:
+                # 旧页面的来源可能只存在评论记录中，只读页号。
+                origin = conn.execute("SELECT icourse_id FROM reviews WHERE course_id=? ORDER BY id LIMIT 1",
+                                      (cid,)).fetchone()
+                if origin:
+                    community_url = _icourse_url(origin["icourse_id"])
+        else:
+            safe_limit = max(1, min(int(limit or 6), 20))
+            # 一行 courses 就是一个评课页，页内评论可能没有重复标注任课教师。
+            reviews = _top_reviews(conn, cid, limit=safe_limit, content_limit=1200)
         result = {
             "course_id": cid,
             "course_name": row["name"],
@@ -2512,6 +2529,8 @@ def get_course_reviews(course_name: str, teacher: str | None = None, limit: int 
         }
         if wanted - set(teachers[cid]):
             result["message"] = f"仅匹配到部分目标教师，本页实际任课教师为「{result['teacher']}」。"
+        if limit == 0:
+            result["message"] = result.get("message", "") + "本次仅查评分和人数统计，未请求评论正文。"
         other_classes = [
             {"teacher": ", ".join(teachers[p["id"]]), "rating_avg": round(p["rating_avg"] or 0, 1),
              "rate_count": p["rating_count"], "url": _icourse_url(_parse_first_icourse_id(p["icourse_ids"]))}

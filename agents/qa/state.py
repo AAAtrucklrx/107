@@ -3,7 +3,7 @@
 统一问答流程在节点间传递的状态
 """
 
-from typing import Callable, TypedDict
+from typing import Callable, Literal, NotRequired, TypedDict
 
 
 class QaState(TypedDict):
@@ -14,6 +14,10 @@ class QaState(TypedDict):
     cancel_event: object
     public_rules_only: bool
     force_web: bool
+    web_verification: NotRequired[Literal["cited", "insufficient"]]
+    model_calls: int
+    input_tokens: int | None
+    output_tokens: int | None
     unified: bool
     web_sources: list[dict]
     tool_registry: dict
@@ -43,7 +47,7 @@ class QaState(TypedDict):
     retrieval_log: list[dict]  # 检索过程记录 [{round, decision, reason}] → thought.step 上屏
     tool_calls: list[dict]  # call_tool 决策的工具调用 [{tool, args}]
     tool_results: list[dict]  # 工具执行结果 [{tool, result, status}]
-    rounds: int  # 已执行工具轮次（上限 2）
+    rounds: int  # 已执行工具轮次（上限 5）
     thought_log: list[dict]  # think 决策记录 [{round, decision, reason}]
     llm_down: bool  # P3-2 熔断标记：本轮内 LLM 已失败，后续轮次直接确定性规则
     clarify_question: str  # clarify 决策时向用户提出的追问

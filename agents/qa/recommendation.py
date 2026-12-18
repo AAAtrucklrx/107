@@ -6,7 +6,7 @@ from agents.qa.domain import active_task_text, young_tasks
 RecommendationRequest = dict
 DOMAINS = ('人工智能', '机器学习', '编程', '算法', '数学', '物理', '生物', '化学', '金融', '经管', '文学', '历史', '设计', '艺术', '音乐', '文化', '哲学', '人文', '社会科学', '体育', '英语')
 
-def parse_recommendation_request(query: str) -> dict:
+def parse_recommendation_request(query: str, *, interests: list[str] | str | None = None) -> dict:
     q = query or ''
     # Existing workload describes why the user is choosing; it is not a filter
     # for the courses being requested in a later clause.
@@ -44,7 +44,15 @@ def parse_recommendation_request(query: str) -> dict:
     elif '必修' in q: put('required_status', 'required', True)
     elif '选修' in q or '任选' in q: put('required_status', 'elective', True)
     if re.search(r'不限必修|必修选修都|不分必修|不限选修', q): put('required_status', 'any')
-    for domain in DOMAINS:
+    # Free-form interests can rank courses, but cannot define a required course scope.
+    hints = interests if isinstance(interests, list) else [interests]
+    phrase = re.search(r'对(\w{2,16}?)感兴趣|(?:推荐|换成|改成)(?:几门|一些)?[和跟与]?(\w{2,16}?)(?:相关|方向)', q)
+    if phrase:
+        hints = [phrase[1] or phrase[2]]
+    terms = [s.strip() for s in hints if isinstance(s, str) and s.strip()]
+    for domain in dict.fromkeys((*DOMAINS, *terms)):
+        if domain not in q or (domain not in DOMAINS and 'domains' in r['hard_fields']):
+            continue
         for m in re.finditer(re.escape(domain), q):
             before = q[max(0, m.start()-8):m.start()]
             if re.search(r'(?:不要|别推荐|排除|不选|不想要)[^，。；,]{0,4}$', before):
@@ -54,7 +62,9 @@ def parse_recommendation_request(query: str) -> dict:
             else:
                 r['domains'].append(domain)
                 if 'domains' not in r['explicit_fields']: r['explicit_fields'].append('domains')
-                if (re.search(r'(?:只要|必须)[^，。；,]{0,4}$', before) or re.match(r'(?:课|类)', q[m.end():])) and 'domains' not in r['hard_fields']: r['hard_fields'].append('domains')
+                scope = re.search(r'(?:只要|必须)[^，。；,]{0,4}$', before) or re.match(r'(?:课|类)', q[m.end():])
+                if domain in DOMAINS and scope and 'domains' not in r['hard_fields']:
+                    r['hard_fields'].append('domains')
     for key, pattern, value in (
         ('workload', r'轻松|水课|作业少|低负担|省时|任务少|摸鱼|工作量小', 'low'),
         ('grading', r'好拿分|给分好|冲分|保绩|提高GPA|提高绩点', 'high'),
@@ -147,7 +157,8 @@ def _refinement(text: str) -> bool:
         return False
     if re.search(r'怎么|如何|什么是|为什么|复习|定义|原理|介绍', text):
         return False
-    return bool(re.match(r'^(?:换成|改成|换|改|不用|不限|不要|别|只要|必须|再|全校|作业多)', text)
+    return bool(re.match(r'^(?:换成|改成|换|改|不用|不限|不要|别|只要|必须|再(?:推荐|来|换|给我?几门|选|挑|轻松|少一点)|全校|作业多)', text)
+                or (re.match(r'^(?:最好|希望|尽量)', text) and parse_recommendation_request(text)['preferences'])
                 or re.fullmatch(r'(?:轻松(?:一点|点)?|(?:文化)?艺术(?:类)?(?:的|课程)?|文化(?:类)?(?:的)?|音乐(?:类)?(?:的)?|通识(?:选修)?(?:课)?|随便(?:都行)?|都可以|无偏好|没有偏好)[吧。！!]*', text))
 
 
@@ -168,13 +179,16 @@ def _previous_request(state: dict) -> tuple[dict | None, bool]:
 
 
 def is_recommendation_followup(state: dict) -> bool:
+    if not _refinement(state.get('query') or state.get('effective_query') or ''):
+        return False
     _, active = _previous_request(state)
-    return active and _refinement(state.get('query') or state.get('effective_query') or '')
+    return active
 
 
-def request_from_state(state: dict) -> dict:
+def request_from_state(state: dict, *, interests: list[str] | str | None = None) -> dict:
     """Only carry requirements through an uninterrupted recommendation exchange."""
     previous, active = _previous_request(state)
     text = state.get('query') or state.get('effective_query') or ''
     continuation = active and (_recommendation_action(text) or _refinement(text))
-    return merge_recommendation_request(previous if continuation else None, parse_recommendation_request(text))
+    current = parse_recommendation_request(text, interests=interests)
+    return merge_recommendation_request(previous if continuation else None, current)

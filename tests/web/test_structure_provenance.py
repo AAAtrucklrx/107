@@ -71,6 +71,20 @@ def test_program_is_labeled_generic_without_implying_personal_or_live():
     assert "合成专业方案" in result["range_label"] and "2025" in result["range_label"]
 
 
+def test_program_card_keeps_explicit_course_nature_and_distinguishes_missing_from_zero():
+    from tools.program_tools import get_my_program
+
+    rows = [{"course": {"nameZh": name, "credits": credit}, "compulsory": flag}
+            for name, credit, flag in (("甲", 3, False), ("乙", 3, "false"),
+                                       ("丙", 0, "true"), ("丁", None, None))]
+    plan = get_my_program.invoke({"major": "合成专业", "personal_tree": {
+        "requiredCredits": 3, "children": [{"name": "方向", "planCourses": rows}]}})
+    result = card("get_my_program", plan)
+    assert [row[2] for row in result["rows"]] == ["选修", "选修", "必修", "待核实"]
+    assert result["rows"][2][3] == "0.0" and result["rows"][3][3] == "—"
+    assert "毕业要求 3" in result["range_label"] and "所列课程已知学分合计 6" in result["range_label"]
+
+
 def test_week_view_current_dto_generates_ordered_actual_events_with_range():
     payload = {"week_start": "2026-10-26", "week_end": "2026-11-01", "source": "course_cache",
                "daily": {"周二": {"date": "2026-10-27", "events": [{"title": "合成讨论", "start_time": "14:00", "end_time": "15:00", "location": "合成室"}]},

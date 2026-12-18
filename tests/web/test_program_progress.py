@@ -24,6 +24,7 @@ from pathlib import Path
 import pytest
 
 from agents.qa.nodes import _STRUCTURE_SPECS, _build_tool_summary, _tool_to_structured
+from tools.program_tools import get_my_program, get_program_progress
 
 _DB = Path(__file__).resolve().parents[2] / "data" / "course_data.db"
 
@@ -59,6 +60,62 @@ def _card(**over):
     ])
     assert tables, "卡片未生成"
     return tables[0]
+
+
+def _electives():
+    return {"name": "方向选修", "requireInfo": {"requiredCredits": 3}, "planCourses": [
+        {"course": {"nameZh": "甲", "credits": 3}, "compulsory": False},
+        {"course": {"nameZh": "乙", "credits": 3}, "compulsory": "false"},
+    ]}
+
+
+def test_leaf_module_has_its_own_quota_but_no_graduation_threshold():
+    args = {"major": "合成专业", "personal_tree": _electives()}
+    plan = get_my_program.invoke(args)
+    assert plan["totalCredits"] is None
+    assert plan["modules"][0]["required_credits"] == 3
+    assert plan["listed_credits"] == 6
+    progress = get_program_progress.invoke(args)
+    assert progress["graduation_required_credits"] is None
+    assert progress["required_total"] == 0
+
+
+@pytest.mark.parametrize("quota", [7, 0, None])
+def test_plan_with_direct_courses_preserves_module_quota_and_required_subtotal(quota):
+    tree = {"name": "合成专业方案", "requireInfo": {"requiredCredits": quota},
+            "planCourses": [{"course": {"nameZh": "丙", "credits": 4}, "compulsory": True}],
+            "subModules": [_electives(), {"name": "实践", "requiredCredits": 0}]}
+    args = {"major": "合成专业", "personal_tree": tree, "taken_courses": ["丙"]}
+    progress = get_program_progress.invoke(args)
+    assert progress["credits_required"] == 4
+    assert progress["graduation_required_credits"] == quota
+    assert progress["percent"] == 100
+    plan = get_my_program.invoke({"major": "合成专业", "personal_tree": tree})
+    assert plan["totalCredits"] == quota
+    assert plan["listed_credits"] == 10
+    modules = {m["category"]: m for m in plan["modules"]}
+    assert modules["方向选修"]["required_credits"] == 3
+    assert modules["实践"]["required_credits"] == 0
+    assert modules["实践"]["course_count"] == 0
+
+
+def test_plan_quota_survives_compact_summary_before_long_course_list():
+    from agents.qa.unified import _compact_tool_message
+
+    tree = {"requiredCredits": 3, "children": [_electives()]}
+    tree["children"][0]["planCourses"][0]["course"]["nameZh"] = "很长的课程名称" * 200
+    plan = get_my_program.invoke({"major": "合成专业", "personal_tree": tree})
+    entry = {"tool": "get_my_program", "status": "done", "result": plan}
+    summary = _compact_tool_message(entry, 350)
+    assert "毕业要求 3" in summary and "所列课程已知学分合计 6" in summary
+    assert "方向选修要求 3" in summary
+
+
+def test_unknown_transcript_summary_keeps_quotas_without_zero_progress():
+    text = _summary(taken_courses_known=False, required_taken=0, credits_taken=0, percent=0,
+                    credits_required=4, graduation_required_credits=7)
+    assert "必修学分小计 4" in text and "毕业要求 7" in text
+    assert "0%" not in text and "已修 0/" not in text and "模块进度" not in text
 
 
 # ── 工具返回值契约（需要真实评课库；tests/web 其余用例不依赖它，故缺失时跳过）──

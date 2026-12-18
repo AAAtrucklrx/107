@@ -36,6 +36,13 @@ def test_program_accepts_boolean_attachment_and_repeated_same_identifier(client,
     assert client.get_my_program_tree() == TREE
 
 
+def test_program_preserves_root_quota_when_courses_are_in_submodules(client, monkeypatch):
+    program_page(client, monkeypatch, "{'hasAttachment':null,'id':321,'logs':[]}")
+    tree = {"requireInfo": {"requiredCredits": 7}, "subModules": TREE["children"]}
+    monkeypatch.setattr(client, "get_json", lambda path: tree)
+    assert client.get_my_program_tree() == tree
+
+
 @pytest.mark.parametrize("html", [
     "{'hasAttachment':null,'id':0,'logs':[]}",
     "{'hasAttachment':null,'id':-1,'logs':[]}",

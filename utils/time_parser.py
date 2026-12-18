@@ -8,12 +8,6 @@ from datetime import date, datetime, time, timedelta, timezone
 from utils.semester_time import semester_now, semester_today, tz_offset_hours
 
 
-# 星期的中文映射
-_WEEKDAY_MAP = {
-    "周一": 0, "周二": 1, "周三": 2, "周四": 3, "周五": 4, "周六": 5, "周日": 6,
-    "星期一": 0, "星期二": 1, "星期三": 2, "星期四": 3, "星期五": 4, "星期六": 5, "星期日": 6,
-}
-
 _CLOCK_RE = re.compile(
     r"(?P<period>凌晨|早上|上午|中午|下午|傍晚|晚上|今晚|夜里)?"
     r"(?P<hour>\d{1,2})"
@@ -50,67 +44,15 @@ def parse_natural_time(text: str, reference_date: date = None) -> dict:
     """
     ref = reference_date or semester_today()
 
+    day = _calendar_day(text, ref) or ref
     result = {
-        "date": ref,
-        "day_of_week": _weekday_to_chinese(ref.weekday()),
+        "date": day,
+        "day_of_week": _weekday_to_chinese(day.weekday()),
         "period": None,
         "period_start": "08:00",
         "period_end": "18:00",
         "sections": None,
     }
-
-    # 解析 ISO 日期 (YYYY-MM-DD / YYYY/MM/DD / YYYY年M月D日)
-    m_iso = re.search(r"(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})日?", text)
-    has_explicit_date = False
-    if m_iso:
-        try:
-            result["date"] = date(int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3)))
-        except ValueError:
-            pass
-        else:
-            has_explicit_date = True
-
-    # 解析日期偏移: 今天/明天/后天/昨天
-    if not has_explicit_date and "今天" in text:
-        result["date"] = ref
-    elif not has_explicit_date and "明天" in text:
-        result["date"] = ref + timedelta(days=1)
-    elif not has_explicit_date and "后天" in text:
-        result["date"] = ref + timedelta(days=2)
-    elif not has_explicit_date and "昨天" in text:
-        result["date"] = ref + timedelta(days=-1)
-
-    # 解析 "第N周"（绝对周次：第N周周一 = SEMESTER.start_date + (N-1) 周；未写星期默认周一）
-    m_week_no = re.search(r"第(\d+)周", text)
-    has_week_no = False
-    if m_week_no and not has_explicit_date:
-        try:
-            from config import SEMESTER
-            semester_start = date.fromisoformat(SEMESTER["start_date"])
-            week_no = int(m_week_no.group(1))
-            m_wd = re.search(r"[周星期]([一二三四五六日天])", text)
-            target_wd = _WEEKDAY_MAP.get(f"周{m_wd.group(1)}", 0) if m_wd else 0
-            result["date"] = (semester_start + timedelta(weeks=week_no - 1)
-                              + timedelta(days=(target_wd - semester_start.weekday()) % 7))
-            has_week_no = True
-        except (ValueError, TypeError):
-            pass  # SEMESTER 不可解析时按相对周次兜底
-
-    # 解析 "下周X"
-    m_next_week = re.search(r"下周([一二三四五六日天])", text)
-    if m_next_week and not has_explicit_date and not has_week_no:
-        target_wd = _WEEKDAY_MAP.get(f"周{m_next_week.group(1)}", 0)
-        days_ahead = 7 - ref.weekday() + target_wd
-        result["date"] = ref + timedelta(days=days_ahead)
-
-    # 解析 "周X"
-    m_this_week = re.search(r"(?:这周)?周([一二三四五六日天])(?!期)", text)
-    if m_this_week and "下周" not in text and not has_explicit_date and not has_week_no:
-        target_wd = _WEEKDAY_MAP.get(f"周{m_this_week.group(1)}", 0)
-        days_ahead = target_wd - ref.weekday()
-        if days_ahead < 0:
-            days_ahead += 7
-        result["date"] = ref + timedelta(days=days_ahead)
 
     # 解析时段
     for names, period_start, period_end in _PERIOD_RANGES:
@@ -125,9 +67,6 @@ def parse_natural_time(text: str, reference_date: date = None) -> dict:
     m_section = re.search(r"(\d+-\d+)节", text)
     if m_section:
         result["sections"] = m_section.group(1) + "节"
-
-    # 更新星期名称
-    result["day_of_week"] = _weekday_to_chinese(result["date"].weekday())
 
     return result
 
@@ -156,11 +95,16 @@ def _clock_parts(match: re.Match, inherited_period: str = None) -> tuple[int, in
     return hour, minute, period
 
 
-def parse_event_time_range(text: str, reference_date: date = None) -> tuple[datetime, datetime]:
-    """解析事件的完整起止时间；仅给出一个时钟时默认持续一小时。"""
+def parse_event_time_range(text: str, reference_date: date = None, *,
+                           duration_minutes: int | None = None) -> tuple[datetime, datetime]:
+    """单个时钟沿用用户时长，未指定时长时默认一小时。"""
+    if duration_minutes is None:
+        duration_minutes, text = _event_duration(text)
+    if duration_minutes == 0:
+        raise ValueError("请确认日程时长")
     parsed = parse_natural_time(text, reference_date=reference_date)
     target_date = parsed["date"]
-    clocks = list(_CLOCK_RE.finditer(text))
+    clocks = list(_CLOCK_RE.finditer(_normalize_clocks(text)))
 
     if not clocks:
         start = datetime.combine(target_date, time.fromisoformat(parsed["period_start"]))
@@ -170,7 +114,7 @@ def parse_event_time_range(text: str, reference_date: date = None) -> tuple[date
     start_hour, start_minute, start_period = _clock_parts(clocks[0])
     start = datetime.combine(target_date, time(start_hour, start_minute))
     if len(clocks) == 1:
-        return start, start + timedelta(hours=1)
+        return start, start + timedelta(minutes=duration_minutes or 60)
 
     end_match = clocks[1]
     end_raw_hour = int(end_match.group("hour"))
@@ -183,15 +127,18 @@ def parse_event_time_range(text: str, reference_date: date = None) -> tuple[date
     end = datetime.combine(target_date, time(end_hour, end_minute))
     if end <= start:
         end += timedelta(days=1)
+    if duration_minutes and end - start != timedelta(minutes=duration_minutes):
+        raise ValueError("请确认日程结束时间与时长")
     return start, end
 
 
-_CLASSROOM_DATE_RE = re.compile(
-    r"(?:(\d{4})[-/年])?(\d{1,2})月(\d{1,2})[日号]|"
-    r"(\d{4})[-/](\d{1,2})[-/](\d{1,2})"
+_DATE_RE = re.compile(
+    r"(\d{4}|今|明|去)[-/年](\d{1,2})[-/月](\d{1,2})[日号]?|"
+    r"(\d{1,2})月(\d{1,2})[日号]"
 )
-_CLASSROOM_RELATIVE_DAY = re.compile(r"今天|今日|今晚|明天|明日|后天|昨天")
-_CLASSROOM_WEEKDAY = re.compile(r"(上|下|本|这)?(?:周|星期)([一二三四五六日天])")
+_DAY_OFFSETS = {"今天": 0, "今日": 0, "今晚": 0, "明天": 1, "明日": 1, "大后天": 3, "后天": 2, "昨天": -1}
+_RELATIVE_DAY = re.compile("|".join(_DAY_OFFSETS))
+_WEEKDAY = re.compile(r"(上|下|本|这)?(?:周|星期)([一二三四五六日天])")
 _CLASSROOM_NUMBER = r"[0-9零〇一二两三四五六七八九十]+"
 _CLASSROOM_SEPARATOR = r"\s*(?:到|至|[-~～—–])\s*"
 _CLASSROOM_NOW = r"现在|此刻|这会儿|当前|马上"
@@ -205,18 +152,26 @@ class ClassroomTeachingWindowError(ValueError):
     """A relative query has no overlap with the current teaching window."""
 
 
-def _classroom_date(text: str, ref: date) -> date:
-    """Resolve the classroom date without changing legacy event-date semantics."""
+def _calendar_day(text: str, ref: date, *, upcoming: bool = False) -> date | None:
+    """One explicit day, shared by timetable queries, classrooms and event writes."""
     days = []
-    for match in _CLASSROOM_DATE_RE.finditer(text):
-        year, month, day, iso_year, iso_month, iso_day = match.groups()
-        days.append(date(int(year or iso_year or ref.year), int(month or iso_month), int(day or iso_day)))
-    offsets = {"今天": 0, "今日": 0, "今晚": 0, "明天": 1, "明日": 1, "后天": 2, "昨天": -1}
-    days.extend(ref + timedelta(days=offsets[match[0]]) for match in _CLASSROOM_RELATIVE_DAY.finditer(text))
-    if re.search(r"第\d+周", text):
-        days.append(parse_natural_time(text.replace("周天", "周日"), ref)["date"])
+    for match in _DATE_RE.finditer(text):
+        year, month, day, bare_month, bare_day = match.groups()
+        month, day = int(month or bare_month), int(day or bare_day)
+        if year in ("去", "今", "明"):
+            year = ref.year + {"去": -1, "今": 0, "明": 1}[year]
+        elif not year and upcoming and (month, day) < (ref.month, ref.day):
+            year = ref.year + 1
+        days.append(date(int(year or ref.year), month, day))
+    days.extend(ref + timedelta(days=_DAY_OFFSETS[match[0]]) for match in _RELATIVE_DAY.finditer(text))
+    if week := re.search(r"第(\d{1,2})周", text):
+        from config import SEMESTER
+        start = date.fromisoformat(SEMESTER["start_date"])
+        weekday = _WEEKDAY.search(text)
+        index = "一二三四五六日".index(weekday[2].replace("天", "日")) if weekday else 0
+        days.append(start + timedelta(weeks=int(week[1]) - 1, days=(index - start.weekday()) % 7))
     anchor = days[0] if days else None
-    for match in _CLASSROOM_WEEKDAY.finditer(text):
+    for match in _WEEKDAY.finditer(text):
         prefix, weekday = match.groups()
         weekday_index = "一二三四五六日".index(weekday.replace("天", "日"))
         if anchor is not None and not prefix:
@@ -228,9 +183,9 @@ def _classroom_date(text: str, ref: date) -> date:
         else:
             delta = (weekday_index - ref.weekday()) % 7
         days.append(ref + timedelta(days=delta))
-    if len(set(days)) > 1 or re.search(r"次日|翌日|跨天|通宵", text):
-        raise ValueError("Classroom queries require one calendar day")
-    return days[0] if days else ref
+    if len(set(days)) > 1:
+        raise ValueError("请确定一个日期")
+    return days[0] if days else None
 
 
 def _classroom_number(value: str) -> int:
@@ -255,6 +210,70 @@ def _classroom_clock_text(text: str) -> str:
                   lambda match: match[1] + str(_classroom_number(match[2])), text)
     return re.sub(rf"({_CLASSROOM_NUMBER})(?=\s*(?:到|至|[-~～—–])\s*(?:凌晨|早上|上午|中午|下午|傍晚|晚上|今晚|夜里)?\s*\d{{1,2}}[:点时])",
                   lambda match: str(_classroom_number(match[0])), text)
+
+
+_PERIOD_WORDS = "|".join(name for names, _, _ in _PERIOD_RANGES for name in names)
+
+
+def _normalize_clocks(text: str) -> str:
+    text = _classroom_clock_text((text or "").replace("：", ":"))
+    text = re.sub(r"(?<=\d)\s+(?=[点时])", "", text)
+    text = re.sub(rf"({_PERIOD_WORDS})\s+(?=\d)", r"\1", text)
+    # A unit can be shared by both ends: 晚上8到10点 -> 晚上8点到10点.
+    text = re.sub(
+        rf"(?<![\d:点时])(\d{{1,2}})(?=\s*(?:到|至|[-~～—–])\s*(?:(?:{_PERIOD_WORDS})\s*)?\d{{1,2}}[:点时])",
+        r"\1点", text)
+    return text
+
+
+def has_event_time(text: str) -> bool:
+    """Recognise time mentions even when their values are ambiguous or invalid."""
+    return bool(_DATE_RE.search(text) or _RELATIVE_DAY.search(text) or _WEEKDAY.search(text)
+                or re.search(rf"{_CLASSROOM_NUMBER}\s*[:：点时]", text))
+
+
+def _event_duration(text: str) -> tuple[int | None, str]:
+    """Return None for an omitted duration and zero if it needs clarification."""
+    match = re.search(r"(?:持续|时长(?:为|是|[:：])?)\s*([^，,。；;]*)", text)
+    value = match[1].strip() if match else text.strip()
+    amount = re.fullmatch(r"(\d{1,4}|[一二两三四五六七八九十])\s*个?(小时|分钟)", value)
+    if not match and not amount:
+        return None, text
+    minutes = _classroom_number(amount[1]) * (60 if amount[2] == "小时" else 1) if amount else 0
+    return minutes, text[:match.start()] + text[match.end():] if match else ""
+
+
+def event_time_fields(text: str, previous_time: str = "", reference_date: date | None = None) -> tuple[dict, str]:
+    """Extract only the supplied parts of a pending event, leaving its title and place."""
+    try:
+        day = _calendar_day(text, reference_date or semester_today(), upcoming=True)
+        fields = {"date": day.isoformat()} if day else {}
+    except ValueError:
+        # An invalid replacement clears the date only. Keep the other supplied fields.
+        fields = {"date": ""}
+    minutes, text = _event_duration(text)
+    if minutes is not None:
+        fields["duration_minutes"] = minutes
+    text = _WEEKDAY.sub("", _DATE_RE.sub("", text))
+    text = _RELATIVE_DAY.sub("", text.replace("今晚", "晚上"))
+    text = _normalize_clocks(re.sub(r"第\d+周", "", text))
+    clocks = list(_CLOCK_RE.finditer(text))
+    if not clocks:
+        if part := re.search(_PERIOD_WORDS, text):
+            fields["period"] = part[0]
+            text = text.replace(part[0], "")
+        return fields, text
+
+    first, last = clocks[0], clocks[-1]
+    if len(clocks) > 2 or (len(clocks) == 2 and not re.fullmatch(
+            _CLASSROOM_SEPARATOR, text[first.end():last.start()])):
+        raise ValueError("请指定一个起止时间")
+    clock = text[first.start():last.end()]
+    if not first["period"] and int(first["hour"]) <= 12:
+        if period := re.match(_PERIOD_WORDS, previous_time):
+            clock = period[0] + clock
+    fields["time"] = clock
+    return fields, text[:first.start()] + text[last.end():]
 
 
 def _classroom_clock_minutes(match: re.Match, inherited_period=None, *, is_end: bool = False) -> int:
@@ -323,22 +342,17 @@ def parse_classroom_time_range(text: str, reference_date: date | None = None,
     requirement remains a range. Relative windows use the campus time clock.
     Event creation keeps its separate one-hour default in parse_event_time_range.
     """
-    text = _classroom_clock_text((text or "").replace("：", ":"))
-    period_words = "凌晨|早上|上午|中午|下午|傍晚|晚上|今晚|夜里"
-    text = re.sub(rf"({period_words})\s+(?=\d)", r"\1", text)
-    # A unit can be shared by both ends: 晚上8到10点 -> 晚上8点到10点.
-    text = re.sub(
-        rf"(?<![\d:点时])(\d{{1,2}})(?=\s*(?:到|至|[-~～—–])\s*(?:(?:{period_words})\s*)?\d{{1,2}}[:点时])",
-        r"\1点", text)
+    text = _normalize_clocks(text)
     relative = re.search(rf"{_CLASSROOM_NOW}|接下来|未来", text)
     now = reference_now or (semester_now() if relative else None)
     if now is not None and now.utcoffset() is not None:
         now = now.astimezone(timezone(timedelta(hours=tz_offset_hours())))
     ref = reference_date or (now.date() if now is not None else semester_today())
-    target_date = _classroom_date(text, ref)
+    if re.search(r"次日|翌日|跨天|通宵", text):
+        raise ValueError("Classroom queries require one calendar day")
     parsed = parse_natural_time(text, ref)
-    parsed.update(date=target_date, day_of_week=_weekday_to_chinese(target_date.weekday()), mode="range")
-    without_date = _CLASSROOM_WEEKDAY.sub("", _CLASSROOM_DATE_RE.sub("", text))
+    parsed["mode"] = "range"
+    without_date = _WEEKDAY.sub("", _DATE_RE.sub("", text))
     without_date = re.sub(r"第\d+周|今天|今日|明天|明日|后天|昨天", "", without_date).strip()
     if relative:
         return _classroom_relative_range(without_date, parsed, now)
@@ -368,7 +382,7 @@ def parse_classroom_time_range(text: str, reference_date: date | None = None,
                 r"(?:连续|全程|整段)(?:一整天|全天|整天)", text)
             return {**parsed, "period": "全天", "period_start": "00:00", "period_end": "24:00",
                     "mode": "range" if continuous else "day_overview"}
-        periods = list(re.finditer(period_words, text))
+        periods = list(re.finditer(_PERIOD_WORDS, text))
         if len(periods) > 1:
             bounds = {
                 name: (
@@ -394,8 +408,8 @@ def parse_classroom_time_range(text: str, reference_date: date | None = None,
     between = text[clocks[0].end():clocks[1].start()]
     # Repeated explicit dates are allowed only when both endpoints declare the
     # same date. A date attached only to the end must not move the start too.
-    if _CLASSROOM_DATE_RE.search(text[:clocks[0].start()]):
-        between = _CLASSROOM_DATE_RE.sub("", between)
+    if _DATE_RE.search(text[:clocks[0].start()]):
+        between = _DATE_RE.sub("", between)
     if not re.fullmatch(_CLASSROOM_SEPARATOR, between):
         raise ValueError("Classroom queries require exactly one complete time range")
     start = _classroom_clock_minutes(clocks[0])

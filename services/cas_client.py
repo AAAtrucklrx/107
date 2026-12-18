@@ -1118,7 +1118,7 @@ class CASClient:
                     and bool(item["course"]) for item in courses
                 ):
                     return tree
-                children = node.get("children")
+                children = node.get("children") or node.get("subModules")
                 if isinstance(children, list):
                     pending.extend(children)
             return {"error": "个人培养方案未返回课程，不能作为完整方案使用", "code": "JW_PROGRAM_EMPTY"}

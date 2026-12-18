@@ -52,17 +52,18 @@ def test_large_campus_and_web_results_keep_evidence_in_the_next_model_turn(monke
     messages = [json.loads(msg.content) for msg in model.seen[1] if isinstance(msg, ToolMessage)]
     assert len(messages) == 3
     expected = [
-        ("示例导师", "示例学院", "几何光学", "org_fallback", faculty_url),
+        ("示例导师", "示例学院", "几何光学", "按院系", "方向", "核实", faculty_url),
         ("光学项目申报", "科研部", "2026-11-30", "申报材料须经院系审核", notice_url),
         ("【W1】", "光学项目附件", "web_page", "附件列出申请资格", web_url),
     ]
     for message, fields in zip(messages, expected, strict=True):
+        assert "org_fallback" not in str(message)
         if overflow:
-            assert message["model_context_truncated"] is True
+            assert message["仅提供摘要"] is True
             assert len(message["summary"]) <= 64_000
             context = message["summary"]
         else:
-            assert "model_context_truncated" not in message
+            assert "仅提供摘要" not in message
             context = json.dumps(message, ensure_ascii=False)
             assert long_detail in context
         assert all(value in context for value in fields)

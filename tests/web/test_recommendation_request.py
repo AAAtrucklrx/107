@@ -86,6 +86,20 @@ def test_new_topic_does_not_inherit_old_recommendation():
     assert request['domains'] == []
     assert request['preferences'] == {}
 
+
+def test_workload_refinement_keeps_previous_subject_until_a_new_direction():
+    from agents.qa.recommendation import is_recommendation_followup, request_from_state
+    history = [{'role': 'user', 'content': '推荐几门人工智能课程'},
+               {'role': 'assistant', 'content': '这些课程可供参考。'}]
+    state = {'query': '最好作业少一点', 'chat_history': history}
+    assert is_recommendation_followup(state)
+    request = request_from_state(state)
+    assert request['domains'] == ['人工智能'] and request['preferences']['workload'] == 'low'
+    history.append({'role': 'user', 'content': state['query']})
+    request = request_from_state({'query': '我想换个方向，推荐摄影相关的课', 'chat_history': history})
+    assert request['domains'] == ['摄影'] and 'domains' not in request['hard_fields']
+    assert request['preferences']['workload'] == 'low'
+
 def test_domain_scope_and_interest_have_different_hardness():
     assert 'domains' in parse('推荐艺术课')['hard_fields']
     assert 'domains' not in parse('对艺术感兴趣，推荐几门课')['hard_fields']

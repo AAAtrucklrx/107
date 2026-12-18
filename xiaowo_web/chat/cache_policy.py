@@ -10,8 +10,9 @@ import re
 from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError
+from utils.answer_protocol import TOOL_PROTOCOL
 
-CACHE_POLICY_VERSION = 4
+CACHE_POLICY_VERSION = 5
 CAMPUS_SOURCE_TOOLS = frozenset({"search_campus_notices", "query_faculty_and_org"})
 SAFE_CACHE_TOOLS = frozenset({
     "search_faq", "get_faq_categories", *CAMPUS_SOURCE_TOOLS,
@@ -40,7 +41,7 @@ def tool_data_scope(tool: str, result: dict | None = None) -> str:
 _NON_SHAREABLE_QUERY = re.compile(
     r"我|本人|个人|自己|咱们|\b(?:my|mine|me)\b|"
     r"学号|姓名|手机号|身份证|家庭住址|邮箱地址|"
-    r"课表|课程|开课|选课|退课|补选|已修|成绩|绩点|\bGPA\b|考试|培养|学分|学期|"
+    r"几点|北京时间|课表|课程|开课|选课|退课|补选|已修|成绩|绩点|\bGPA\b|考试|培养|学分|学期|"
     r"日程|提醒|冲突|教室|自习|[一二三四五12345]教|高新[ABC]|"
     r"活动|讲座|志愿|第二课堂|报名|邮箱|邮件|webmail|教师|老师|评课|点评|"
     r"通用.{0,12}方案|最新|最近|近期|近日|今天|明天|后天|昨天|现在|当前|截至|刚刚|"
@@ -156,7 +157,7 @@ class _PublicTable(BaseModel, strict=True, extra="forbid"):
 
 def answer_allows_cache(answer, sources, structured=None) -> bool:
     if (not isinstance(answer, str) or not answer.strip() or _contains_personal_identity(answer)
-            or _FAILURE_ANSWER.search(answer[:300]) or not sources_allow_cache(sources)):
+            or TOOL_PROTOCOL.search(answer) or _FAILURE_ANSWER.search(answer[:300]) or not sources_allow_cache(sources)):
         return False
     if structured is None or structured == []:
         return True

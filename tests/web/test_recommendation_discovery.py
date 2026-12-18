@@ -1,6 +1,59 @@
 import sqlite3
 from pathlib import Path
+
+import pytest
 from tools.recommendation_catalog import classify_course, load_discovery_candidates
+
+
+@pytest.fixture
+def interest_catalog(tmp_path, monkeypatch):
+    from tools import advisor_tools
+
+    db = tmp_path / 'interests.db'
+    with sqlite3.connect(db) as conn:
+        conn.executescript((Path(__file__).resolve().parents[2] / 'database/schema_course.sql').read_text())
+        for cid, name in enumerate(('人工智能入门', '古建筑赏析', '摄影基础'), 1):
+            conn.execute("INSERT INTO courses(id,name,course_level) VALUES(?,?,'一般通识')", (cid, name))
+            conn.execute('INSERT INTO course_rates(course_id,rating_count,rating_avg) VALUES(?,20,9)', (cid,))
+    monkeypatch.setattr(advisor_tools, 'COURSE_DB', db)
+    return advisor_tools.recommend_courses
+
+
+@pytest.mark.parametrize('query,memory,args', [
+    ('我想换个方向，推荐摄影相关的课', '人工智能', {'interests': ['摄影']}),
+    ('推荐几门和摄影相关的课程', '人工智能', {'interests': ['摄影']}),
+    ('我对摄影感兴趣，推荐几门课', '人工智能', {}),
+    ('帮我推荐几门通识课', '摄影', {}),
+    ('我想学点摄影，推荐几门通识课', '人工智能', {'profile': {'interests': '摄影'}}),
+])
+def test_current_or_remembered_interest_ranks_without_filtering(interest_catalog, query, memory, args):
+    from agents.qa.nodes import _enrich_recommend_args
+
+    state = {'query': query, 'user_profile': {'assistant_memory': {'兴趣': memory}}}
+    _enrich_recommend_args(args, state, '')
+    result = interest_catalog.invoke(args)
+    assert [row['name'] for row in result['recommendations']] == ['摄影基础', '人工智能入门', '古建筑赏析']
+    assert args['request']['domains'] == ['摄影']
+    assert 'domains' not in args['request']['hard_fields']
+
+
+def test_new_interest_preserves_exclusion_of_previous_direction(interest_catalog):
+    from agents.qa.nodes import _enrich_recommend_args
+
+    state = {'query': '不要人工智能，推荐摄影相关的课', 'user_profile': {'assistant_memory': {'兴趣': '人工智能'}}}
+    args = {'interests': ['摄影']}
+    _enrich_recommend_args(args, state, '')
+    rows = interest_catalog.invoke(args)['recommendations']
+    assert [row['name'] for row in rows] == ['摄影基础', '古建筑赏析']
+
+
+def test_discovery_accepts_soft_tool_interest_without_overwriting_explicit_scope(interest_catalog):
+    request = {'mode': 'discovery'}
+    rows = interest_catalog.invoke({'request': request, 'interests': '摄影'})['recommendations']
+    assert len(rows) == 3 and rows[0]['name'] == '摄影基础'
+    request.update(domains=['人工智能'], hard_fields=['domains'])
+    rows = interest_catalog.invoke({'request': request, 'interests': ['摄影']})['recommendations']
+    assert [row['name'] for row in rows] == ['人工智能入门']
 
 
 def test_general_does_not_mean_foundation():

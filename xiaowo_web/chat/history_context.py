@@ -6,9 +6,12 @@ row (or a few entity names) enters the next turn; no full transcript is copied.
 from __future__ import annotations
 
 import asyncio
+from datetime import datetime, timedelta, timezone
 import json
 import re
 
+from utils.answer_protocol import TOOL_PROTOCOL, PROTOCOL_NOTICE
+from utils.semester_time import tz_offset_hours
 from xiaowo_web.chat.cache_policy import tool_data_scope
 from xiaowo_web.chat.continuation import is_continuation, private_answer, public_sources
 
@@ -91,7 +94,26 @@ def history_for_question(
             return [], False
         messages = messages[:target + 1]
     recent = messages[-12:]
+    # Management exchanges remain visible in the user's history. Replaying them
+    # to the model would silently restore preferences after deletion.
+    hidden = {pos for i, item in enumerate(recent) if (item.get("metadata") or {}).get("memory_command")
+              for pos in (i - 1, i)}
+    recent = [item for i, item in enumerate(recent) if i not in hidden]
     history = [{"role": item["role"], "content": str(item.get("content") or "")} for item in recent]
+    local_tz = timezone(timedelta(hours=tz_offset_hours()))
+    for item, turn in zip(recent, history, strict=True):
+        if item["role"] == "user" and item.get("created_at"):
+            sent = datetime.fromisoformat(item["created_at"])
+            turn["event_reference_date"] = sent.astimezone(local_tz).date().isoformat()
+        if item["role"] == "assistant":
+            if TOOL_PROTOCOL.search(turn["content"]):
+                turn["content"] = PROTOCOL_NOTICE
+            metadata = item.get("metadata") or {}
+            if metadata.get("memory_used"):
+                turn["memory_used"] = True
+                # The caller can omit a prior preference-based explanation while
+                # retaining the bounded, numbered table reference appended below.
+                turn["preference_text_length"] = len(turn["content"])
     referenced_private = False
     if continuing and recent and recent[-1].get("role") == "assistant":
         previous = recent[-1]
@@ -108,6 +130,11 @@ def history_for_question(
         item = recent[index]
         tables = (item.get("metadata") or {}).get("structured") or []
         if item.get("role") != "assistant" or not isinstance(tables, list) or not tables:
+            continue
+        if (re.search(r"第[一二三四五六七八九十百零〇两\d]+门", question)
+                and all(isinstance(t,dict) and t.get("source_tool") in {"get_course_reviews", "analyze_teacher"}
+                        and "课程" not in t.get("columns", []) for t in tables)):
+            # A teacher detail card does not replace the course list's indices.
             continue
         summaries = []
         for raw in tables[:3]:

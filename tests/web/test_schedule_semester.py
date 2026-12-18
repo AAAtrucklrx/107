@@ -133,10 +133,11 @@ def test_current_semester_labels_cover_all_spellings() -> None:
     parts = name.split("-")
     year, term = parts[0], parts[-1]
     term_zh = {"1": "秋季", "2": "春季", "3": "夏季"}[term]
+    calendar_year = year if term == "1" else parts[1]
     assert {
-        name, name.replace("-", ""), f"{year}年{term_zh}学期", f"{year}{term}",
+        name, name.replace("-", ""), f"{calendar_year}年{term_zh}学期", f"{year}{term}",
     } <= _current_semester_labels()
-    assert _current_semester_zh() == f"{year}年{term_zh}学期"
+    assert _current_semester_zh() == f"{calendar_year}年{term_zh}学期"
 
 
 # ---------- 2. 本地兜底只认当前学期 ----------
@@ -371,6 +372,7 @@ def test_jw_current_semester_falls_back_to_catalog_when_grade_semesters_empty(mo
     monkeypatch.setattr(course_tools, "_catalog", lambda: _FakeCatalog())
     current = course_tools._get_current_semester()
     assert current is not None and current["id"] == 461
+    assert current["semester_source"] == "public_catalog"
 
 
 def test_fetch_real_schedule_skips_malformed_lesson_instead_of_failing_all() -> None:

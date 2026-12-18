@@ -39,3 +39,10 @@ async def delete_cache(request: Request, principal: Annotated[Principal, Depends
 async def delete_preferences(request: Request, principal: Annotated[Principal, Depends(require_mutation)]) -> dict:
     cache = _cache(request)
     return cache.delete_owner(_owner(principal), preferences_only=True) if cache else {"deleted": 0, "generation": 0}
+
+
+@router.delete("/memory")
+async def delete_memory(request: Request, principal: Annotated[Principal, Depends(require_mutation)]) -> dict:
+    owner = _owner(principal)
+    cache = _cache(request)
+    return {"deleted": cache.forget_memory(owner) if cache else 0}

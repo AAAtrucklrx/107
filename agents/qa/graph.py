@@ -1,6 +1,6 @@
 """
 小蜗 — QA LangGraph 装配与入口
-流程：原问题和历史 → 统一模型 → 最多两轮工具 → 最终回答。
+流程：原问题和历史 → 统一模型 → 按任务动态分配工具轮次 → 最终回答。
 旧节点函数保留用于离线对照，生产图不再连接旧路由。
 """
 
@@ -192,7 +192,12 @@ def run_qa(query: str, module_signal: str = "自动判断",
         # 错误文案脱敏：answer 面向用户必须用固定文案，原始异常只进 error 诊断字段
         # 与日志（str(e) 可能含 pydantic schema/SQL/内部路径，不得透出）
         log.error("QA 流程执行失败 (%s)", type(e).__name__)
+        previous = (chat_history or [{}])[-1]
+        continuing = previous.get("role") == "assistant" and previous.get("continuation") is True
+        failed_recheck = force_web and public_search is not None and not continuing
+        note = "本次联网核实未能完成，请稍后重试。"
         return {
+            **({"web_verification": "insufficient", "limitations": [note]} if failed_recheck else {}),
             "query": query,
             "module_signal": module_signal or "自动判断",
             "intent": "",
@@ -214,7 +219,7 @@ def run_qa(query: str, module_signal: str = "自动判断",
             "rounds": 0,
             "thought_log": [],
             "clarify_question": "",
-            "answer": "抱歉，处理您的问题时出现了临时故障，请稍后重试或换个说法。",
+            "answer": note if failed_recheck else "抱歉，处理您的问题时出现了临时故障，请稍后重试或换个说法。",
             "truncated": False,
             "error": type(e).__name__,
         }

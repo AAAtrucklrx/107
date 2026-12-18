@@ -464,15 +464,38 @@ def _with_citations(
     return sources, evidence
 
 
+def _merge_web_windows(pages):
+    """Each query selected its own windows around matches in the same document."""
+    separator = "\n…\n"
+    windows = dict.fromkeys(part for page in pages for part in page["excerpt"].split(separator) if part)
+    text = separator.join(windows)
+    truncated = any(page.get("excerpt_truncated") for page in pages)
+    if len(text) > 10_000:
+        # Keep the middle of each matching window instead of cutting off late queries.
+        width = max(1, (10_000 + len(separator)) // len(windows) - len(separator))
+        selected = []
+        for part in windows:
+            start = max(0, (len(part) - width) // 2)
+            selected.append(part[start:start + width])
+        text = separator.join(selected)[:10_000]
+        truncated = True
+    return {**pages[0], "excerpt": text, "excerpt_truncated": truncated}
+
+
 def _web_records(web_sources):
     cited_pages = {}
     for source in web_sources:
-        source_id = source["source_id"]
-        previous = cited_pages.get(source_id)
-        if previous is None or web_excerpt_rank(source) < web_excerpt_rank(previous):
-            cited_pages[source_id] = source
+        pages = cited_pages.setdefault(source["source_id"], [])
+        if not pages or web_excerpt_rank(source) < web_excerpt_rank(pages[0]):
+            pages[:] = [source]
+        elif (source.get("excerpt_kind") == pages[0].get("excerpt_kind") == "web_page"
+              and source.get("level") == pages[0].get("level")
+              and source.get("display_url") == pages[0].get("display_url")
+              and source.get("excerpt") and pages[0].get("excerpt")):
+            pages.append(source)
     records = []
-    for source in cited_pages.values():
+    for pages in cited_pages.values():
+        source = _merge_web_windows(pages) if len(pages) > 1 else pages[0]
         kind = "web"
         if source.get("excerpt_kind") == "local_chunk":
             kind = "local"
@@ -614,11 +637,16 @@ class LegacyQaRunner:
             )
         runner = self._resolve_runner()
         profile = dict(request.principal.profile) if request.principal.is_authenticated else {}
+        if request.preferences and request.principal.is_authenticated:
+            profile["assistant_memory"] = request.preferences
         student_id = request.principal.principal_id if request.principal.is_authenticated else None
         approved_limitations: list[str] = []
         cancel_event = threading.Event()
         loop = asyncio.get_running_loop()
+        from xiaowo_web.evidence.pipeline import EvidencePipeline
+        fetches = self.public_pipeline.new_fetch_session() if isinstance(self.public_pipeline, EvidencePipeline) else None
         web_futures = set()
+        web_attempted = threading.Event()
         future_lock = threading.Lock()
 
         def knowledge_search(query: str) -> dict:
@@ -637,7 +665,7 @@ class LegacyQaRunner:
         from agents.qa.domain import young_tasks
         public_rules_only = is_personal_query(request.question) and "rules" in young_tasks(request.question)
         from xiaowo_web.evidence.privacy import contains_personal_identity, contains_sensitive_text
-        private_history = any(is_personal_query(str(item.get("content") or ""))
+        private_history = any(item.get("memory_used") or is_personal_query(str(item.get("content") or ""))
                               or contains_sensitive_text(str(item.get("content") or ""))
                               or _LINK_WITH_DATA.search(str(item.get("content") or ""))
                               or '"scope": "account"' in str(item.get("content") or "")
@@ -692,8 +720,13 @@ class LegacyQaRunner:
             with future_lock:
                 check_cancelled({"cancel_event": cancel_event})
                 options = {"requested_url": requested_url} if requested_url else {}
+                if fetches is not None:
+                    options["fetches"] = fetches
                 if requested_page is not None:
                     options["requested_page"] = requested_page
+                if not web_attempted.is_set() and request.emit_stage is not None:
+                    request.emit_stage("web_search", "正在联网搜索")
+                web_attempted.set()
                 future = asyncio.run_coroutine_threadsafe(self.public_pipeline.retrieve(public, **options), loop)
                 web_futures.add(future)
             try:
@@ -703,7 +736,8 @@ class LegacyQaRunner:
                     web_futures.discard(future)
 
         allow_web = (self.public_pipeline is not None and request.effective_mode != "local"
-                     and not request.history_context_private and (not is_personal_query(request.question) or public_rules_only))
+                     and not request.history_context_private and not request.preferences
+                     and (not is_personal_query(request.question) or public_rules_only))
 
         call_args: dict[str, Any] = {
             "module_signal": "智能问答",
@@ -816,6 +850,7 @@ class LegacyQaRunner:
         candidate_supports = candidate_records if result.get("candidates_found") else []
         # 结构信号（见 AnswerBundle.retrieval 的说明）：只把**可靠**的判据往外传，
         # 相关度分数一并带上仅供排查，切勿用于判定。
+        verification_failed = result.get("web_verification") == "insufficient"
         retrieval_signal: dict[str, Any] = {
             "effective_query": str(result.get("effective_query") or request.question),
             "public_query": str(result.get("public_query") or ""),
@@ -837,7 +872,7 @@ class LegacyQaRunner:
             "fallback_reason": "local_tool_outcome" if any((entry.get("result") or {}).get("outcome") for entry in tool_results) else "local_answer",
             # Failed tools may have no source record. Keep the safety decision
             # when EvidenceAwareRunner owns the final cache write.
-            "cache_eligible": cache_eligible and tools_allow_cache(result.get("tool_results")),
+            "cache_eligible": cache_eligible and not verification_failed and tools_allow_cache(result.get("tool_results")),
         }
         tasks = set(result.get("young_tasks") or [])
         if "rules" in tasks and not result.get("candidates_found") and not any(
@@ -864,8 +899,9 @@ class LegacyQaRunner:
         if result.get("unified"):
             answer = _format_citation_markers(answer, [*candidates, *(result.get("web_sources") or [])],
                                               sources, self._trust_store)
+            retrieval_signal.update({key: result.get(key) for key in ("model_calls", "input_tokens", "output_tokens")})
             retrieval_signal.update({"completion_reason": "unified_answer", "tool_rounds": result.get("rounds", 0),
-                                     "web_attempted": any(entry.get("tool") == "search_web" for entry in tool_results)})
+                                     "web_attempted": web_attempted.is_set()})
         supporting_ids = {
             relation["source_id"]
             for _, relation in (tool_records + candidate_supports)
@@ -892,7 +928,7 @@ class LegacyQaRunner:
             else "insufficient"
         )
         if result.get("unified"):
-            claim_status = "generated"  # Provenance is not whole-answer verification.
+            claim_status = "insufficient" if verification_failed else "generated"
         claim = {
             "claim_id": "c1",
             "verification_scope": "answer",
@@ -910,7 +946,7 @@ class LegacyQaRunner:
         if result.get("error"):
             limitations.append("本地问答链路发生降级，回答可能不完整。")
         limitations.extend(value for value in approved_limitations if value not in limitations)
-        if claim_status == "insufficient" and claim["kind"] == "factual":
+        if claim_status == "insufficient" and claim["kind"] == "factual" and not verification_failed:
             limitations.append("当前本地结果未暴露足够的结构化证据元数据。")
         if claim_status == "confirmed" and not _INLINE_CITATION.search(answer):
             citations = "".join(f"[{source['citation']}]" for source in sources[:3])
@@ -965,7 +1001,7 @@ class LegacyQaRunner:
             rewrite_ms=result.get("rewrite_ms"),
             rewrite_fallback=result.get("rewrite_fallback"),
             cache_source_hashes=source_hashes,
-            terminal_reason="local_answer",
+            terminal_reason="EVIDENCE_INSUFFICIENT" if verification_failed else "local_answer",
             thoughts=thoughts,
             truncated=bool(result.get("truncated")),
             ingestion_urls=[source["display_url"] for source in fresh_pages],

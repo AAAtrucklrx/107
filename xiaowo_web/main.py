@@ -140,6 +140,7 @@ def create_app(
         store,
         resolved_runner,
         ingestion_sink=ingestion_sink,
+        personal_cache=personal_cache,
         page_fetcher=(evidence_pipeline.fetch_candidates_for_ingestion
                       if evidence_pipeline is not None else None),
     )

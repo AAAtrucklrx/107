@@ -354,7 +354,7 @@ class AcademicService:
         from services.personal_resource_cache import current_cache, connection_generation
         cache = current_cache()
         if cache:
-            value = cache.fetch(principal.principal_id, connection_generation(), "program", "grades-v2",
+            value = cache.fetch(principal.principal_id, connection_generation(), "program", "grades-v2-requirements-v1",
                                 lambda: self._program_uncached(principal), freshness=86400)
             if value is not None:
                 from datetime import datetime, timezone
@@ -370,9 +370,14 @@ class AcademicService:
     def _program_uncached(self, principal: Principal) -> dict[str, Any]:
         profile = self._identity(principal)
         if principal.auth_mode == "demo":
+            from tools.program_tools import plan_credit_summary
+            plan = dict(self._load_demo().get("program") or {})
+            # The demo export has course rows but no retained school quota fields.
+            plan.pop("total_credits", None)
             return {
                 "grade_contract_version": 2,
-                "program": self._load_demo().get("program") or {},
+                "program_contract_version": 1,
+                "program": {**plan, **plan_credit_summary(plan.get("courses") or [])},
                 "progress": None,
                 "source": self._demo_source(),
                 "banner": "演示数据：合成个人培养方案",
@@ -416,6 +421,7 @@ class AcademicService:
             limitations.append("暂未找到与当前已验证专业和年级匹配的培养方案。")
         return {
             "grade_contract_version": 2,
+            "program_contract_version": 1,
             "program": program,
             "progress": progress,
             "source": {

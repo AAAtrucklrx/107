@@ -279,3 +279,56 @@ def test_bad_finish_after_prose_flushes_only_safe_tool_marker_tail(monkeypatch, 
         AIMessageChunk(content="有用尾句<tool_call>内部参数", response_metadata={"finish_reason": reason})]]), events)
     assert result.get("truncated") and result["answer"] == PREFIX + "有用尾句"
     assert "".join(deltas(events)) == result["answer"]
+
+
+@pytest.mark.parametrize(("mode", "sources", "model_answer", "terminal", "claim"), [
+    ("web", None, "", "EVIDENCE_INSUFFICIENT", "insufficient"),
+    ("web", [], "没有检索依据的答复。", "EVIDENCE_INSUFFICIENT", "insufficient"),
+    ("web", [("notice", "search_snippet")], "没有引用返回的公开资料。", "EVIDENCE_INSUFFICIENT", "insufficient"),
+    ("web", [("notice", "link_only")], "只有标题的答复。【W1】", "EVIDENCE_INSUFFICIENT", "insufficient"),
+    ("web", [("notice", "search_snippet")], "合成通知的服务时间是八点。【W1】", "local_answer", "generated"),
+    ("auto", [], "这是一般性说明。", "local_answer", "generated"),
+])
+def test_explicit_web_verification_terminal_through_production_graph(
+    tmp_path, monkeypatch, mode, sources, model_answer, terminal, claim
+):
+    from agents.qa import graph
+    from tests.web.test_chat_delivery_contract import PRINCIPAL, setup
+    from xiaowo_web.chat.runner import LegacyQaRunner
+
+    class Pipeline:
+        async def retrieve(self, query):
+            return {"outcome": "ok" if sources else "empty", "sources": [
+                {"source_id": sid, "title": "合成公告", "display_url": "https://example.org/notice",
+                 "level": "general", "excerpt_kind": kind, "excerpt": "合成通知的服务时间是八点。"}
+                for sid, kind in sources
+            ]}
+
+    turns = [[AIMessageChunk(content="模型忽略工具要求。")], [AIMessageChunk(content=model_answer)]]
+    install_model(monkeypatch, iter(turns if mode == "web" else turns[1:]))
+    def prepare_graph():
+        if sources is None:
+            raise RuntimeError("synthetic graph preparation failure")
+
+    monkeypatch.setattr(graph, "_ensure_database", prepare_graph)
+
+    async def scenario():
+        manager, store = setup(tmp_path, LegacyQaRunner(public_pipeline=Pipeline()),
+                               XIAOWO_WEB_SEARCH_ENABLED="true")
+        try:
+            created = await manager.create_run(principal=PRINCIPAL, question="合成公告的服务时间",
+                                               mode=mode, conversation_id=None)
+            await asyncio.gather(*list(manager._tasks.values()))
+            event = store.list_events(created["run_id"])[-1]
+            assert event["type"] == "answer.completed"
+            data = event["data"]
+            assert data["terminal_reason"] == data["diagnostics"]["terminal_reason"] == terminal
+            assert data["claims"][0]["status"] == claim
+            history = store.get_conversation(created["conversation_id"], PRINCIPAL.history_owner_key)
+            assert history["messages"][-1]["metadata"]["terminal_reason"] == terminal
+            if terminal == "EVIDENCE_INSUFFICIENT":
+                assert data["markdown"] in data["limitations"] and not data["sources"]
+        finally:
+            await manager.close()
+
+    asyncio.run(scenario())

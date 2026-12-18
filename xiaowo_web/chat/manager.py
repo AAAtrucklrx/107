@@ -13,10 +13,12 @@ from typing import Any
 from xiaowo_web.auth.models import Principal
 from xiaowo_web.chat.models import AnswerBundle, QaRunRequest, StreamProgress
 from xiaowo_web.chat.diagnostics import run_diagnostics
+from xiaowo_web.chat import memory
 from xiaowo_web.chat.continuation import is_continuation, open_public_continuation, sign_public_continuation
 from xiaowo_web.chat.history_context import history_for_request, is_public_recheck, normalize_table, public_question_eligible
 from xiaowo_web.chat.privacy import is_personal_query
 from agents.qa.domain import young_tasks
+from agents.qa.tasks import event_task
 from xiaowo_web.chat.runner import QaRunner
 from xiaowo_web.errors import ApiError
 from xiaowo_web.settings import WebSettings
@@ -57,10 +59,12 @@ class ChatManager:
         runner: QaRunner,
         ingestion_sink: Any | None = None,
         page_fetcher: Any | None = None,
+        personal_cache=None,
     ) -> None:
         self.settings = settings
         self.store = store
         self.runner = runner
+        self.personal_cache = personal_cache
         self._continuation_key = settings.session_secret.encode() or secrets.token_bytes(32)
         self.ingestion_sink = ingestion_sink
         # 联网引用 → 整页候选 的抓取器（EvidencePipeline.fetch_candidates_for_ingestion）
@@ -84,7 +88,8 @@ class ChatManager:
     ) -> dict[str, Any]:
         if len(self._tasks) >= self.settings.max_concurrent_runs + self.settings.max_queued_runs:
             raise ApiError(503, "RUN_BUSY", "当前回答队列已满，请稍后重试。")
-        personal = is_personal_query(question)
+        memory_command = memory.command(question)
+        personal = bool(memory_command) or is_personal_query(question)
         if personal and not principal.is_authenticated:
             raise ApiError(401, "AUTH_REQUIRED", "个人学业问题需要先登录。")
 
@@ -94,7 +99,7 @@ class ChatManager:
             # Only a deterministic public rules subtask may be supplemented.
             # EvidenceAwareRunner constructs the public query itself; this
             # never sends the original personal question to its pipeline.
-            if "rules" in young_tasks(question):
+            if not memory_command and "rules" in young_tasks(question):
                 effective_mode = "auto"
             else:
                 effective_mode = "local"
@@ -133,6 +138,22 @@ class ChatManager:
               and previous_public_question and public_question_eligible(previous_public_question)):
             history = [{"role": "user", "content": previous_public_question}]
 
+        if history and principal.is_authenticated and event_task({"query": question, "chat_history": history}):
+            history_context_private = True
+            effective_mode = "local"
+        preferences = {}
+        if not memory_command and self.personal_cache and principal.auth_mode == "cas":
+            advisory = mode != "web" and await asyncio.to_thread(memory.relevant, question, history)
+            if advisory:
+                preferences = await asyncio.to_thread(self.personal_cache.read_memory, principal.principal_id)
+                if preferences:
+                    history_context_private = True
+                    effective_mode = "local"
+            if (advisory and not preferences) or memory.ignores_memory(question):
+                for turn in history:
+                    if turn.get("memory_used"):
+                        reference = turn["content"][turn["preference_text_length"]:]
+                        turn["content"] = "上一轮曾参考个人偏好，本轮不沿用。" + reference
         requested_target = continue_from_run_id or (not principal.is_authenticated and previous_public_continuation)
         if (requested_target and is_continuation(question)
                 and not (history and history[-1].get("continuation"))):
@@ -155,6 +176,7 @@ class ChatManager:
             emitted_keys.add(key)
             try:
                 self.store.append_event(run.run_id, "data.table", table)
+                progress.first_content_at = progress.first_content_at or time.monotonic()
             except KeyError:
                 return  # A cancelled/timed-out worker may finish after the run.
 
@@ -164,6 +186,8 @@ class ChatManager:
             progress.text += delta
             try:
                 self.store.append_event(run.run_id, "answer.delta", {"delta": delta})
+                if delta.strip():
+                    progress.first_content_at = progress.first_content_at or time.monotonic()
             except KeyError:
                 return
 
@@ -171,6 +195,8 @@ class ChatManager:
             if self._cancel_requested(run.run_id):
                 return
             progress.text = ""
+            if not tables:
+                progress.first_content_at = None
             try:
                 self.store.append_event(run.run_id, "answer.segment", {
                     "segment_id": "__placeholder__",
@@ -189,6 +215,7 @@ class ChatManager:
             principal=principal,
             conversation_id=conversation_id,
             chat_history=history,
+            preferences=preferences,
             history_context_private=history_context_private,
             emit_stage=lambda stage, message: self._stage(run.run_id, stage, message),
             emit_table=_emit_table,
@@ -235,14 +262,24 @@ class ChatManager:
                         return
 
                     if request.effective_mode == "web":
-                        self._stage(request.run_id, "web_search", "正在联网搜索")
+                        self._stage(request.run_id, "action", "准备联网核实")
                     else:
                         self._stage(request.run_id, "local_retrieval", "正在理解问题")
                     request.emit_reset()
-                    if request.effective_mode == "web" and not self.settings.web_search_enabled:
+                    web_blocked = ""
+                    if request.effective_mode == "web":
+                        if not self.settings.web_search_enabled:
+                            web_blocked = "联网检索当前未启用。"
+                        elif request.history_context_private and not (
+                            request.chat_history and request.chat_history[-1].get("continuation")
+                        ):
+                            web_blocked = "本题引用了账号内的数据，未发送到公开网络核实。"
+                    if cmd := memory.command(request.question):
+                        bundle = memory.respond(self.personal_cache, request.principal, cmd)
+                    elif web_blocked:
                         self._stage(request.run_id, "evidence_check", "正在核验证据")
                         bundle = AnswerBundle(
-                            markdown="暂未找到足够可靠的联网证据。联网检索当前未启用。",
+                            markdown="暂未找到足够可靠的联网证据。" + web_blocked,
                             claims=[{
                                 "claim_id": "c1",
                                 "text": "暂未找到足够可靠的联网证据。",
@@ -251,7 +288,7 @@ class ChatManager:
                                 "evidence": [],
                             }],
                             sources=[],
-                            limitations=["联网检索当前未启用。"],
+                            limitations=[web_blocked],
                             terminal_reason="EVIDENCE_INSUFFICIENT",
                         )
                     else:
@@ -351,6 +388,8 @@ class ChatManager:
             if _table_key(table) in emitted_keys:
                 continue
             self.store.append_event(request.run_id, "data.table", table)
+        first_content = request.progress.first_content_at or time.monotonic()
+        bundle.retrieval["first_content_ms"] = (first_content - job.started_at) * 1000
         segment_id = secrets.token_urlsafe(10)
         self.store.append_event(
             request.run_id,
@@ -382,6 +421,8 @@ class ChatManager:
                         "structured": bundle.structured,
                         "terminal_reason": bundle.terminal_reason,
                         "truncated": bundle.truncated,
+                        "memory_command": bool(memory.command(request.question)),
+                        "memory_used": bool(request.preferences),
                         "continuation_private": request.history_context_private or is_personal_query(request.question),
                     },
                 )

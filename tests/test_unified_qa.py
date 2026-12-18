@@ -1,4 +1,5 @@
 """Behavioral contract for the report §9, using synthetic tools and model messages."""
+import json
 import threading
 
 import pytest
@@ -448,7 +449,7 @@ def test_large_result_keeps_data_but_bounds_model_context(monkeypatch):
     result = run(monkeypatch, model, {"lookup": lookup})
     assert len(result["tool_results"][0]["result"]["items"]) == 100
     message = model.seen[-1][-1].content
-    assert len(message) <= 18000 and "model_context_truncated" in message
+    assert len(message) <= 18000 and json.loads(message)["仅提供摘要"] is True
 
 
 @pytest.mark.parametrize("tool_name", ["get_day_view", "get_week_view", "query_schedule", "check_course_conflict"])
@@ -787,3 +788,71 @@ def test_complete_today_weather_compares_two_dated_station_snippets(monkeypatch,
         assert "明天多云" not in separate[1]
     else:
         assert result["answer"] == answer
+
+
+def test_web_recheck_executes_ignored_tool_choice_without_showing_unchecked_draft(monkeypatch):
+    queries, deltas = [], []
+
+    def search(query: str):
+        queries.append(query)
+        return {"outcome": "empty", "sources": []}
+
+    def record(event, payload=None):
+        if event == "answer_delta":
+            deltas.append(payload["delta"])
+
+    model = Model([reply("未经查证的断言。"), reply("假定已经核实。")])
+    result = run(monkeypatch, model, {}, query="校园图书馆最新通知", force_web=True,
+                 public_search=search, action_sink=record)
+    assert queries == ["校园图书馆最新通知"]
+    assert result["answer"] == "本次未取得可用于联网核实的公开来源。"
+    assert result["answer"] in result["limitations"]
+    assert not deltas
+
+
+@pytest.mark.parametrize("sources,answer", [
+    ([{"excerpt_kind": "link_only", "excerpt": "示例通知标题"}], "我已核实，服务台到十点。【W1】"),
+    ([{"excerpt_kind": "page_excerpt", "excerpt": "  "}], "我已核实，服务台到十点。【W1】"),
+    ([{"excerpt_kind": "page_excerpt", "excerpt": "示例服务台开放至八点。"}], "我已核实，服务台到十点。"),
+    ([{"excerpt_kind": "link_only", "excerpt": "通知"},
+      {"excerpt_kind": "search_snippet", "excerpt": "示例服务台开放至八点。"}], "我已核实，服务台到十点。【W1】"),
+])
+def test_web_recheck_requires_explicit_citation_to_a_usable_excerpt(monkeypatch, sources, answer):
+    deltas = []
+    model = Model([reply("", ("search_web", {"query": "示例服务时间"})), reply(answer)])
+    result = run(monkeypatch, model, {}, query="示例服务时间", force_web=True,
+                 public_search=lambda query: {"outcome": "partial", "sources": sources},
+                 action_sink=lambda event, payload=None: deltas.append(payload["delta"]) if event == "answer_delta" else None)
+    assert "联网核实" in result["answer"] and result["answer"] in result["limitations"]
+    assert "十点" not in result["answer"] and result["web_sources"] == []
+    assert result["web_verification"] == "insufficient"
+    assert not deltas
+
+
+def test_continuation_without_prior_sources_keeps_streaming_and_can_suggest_fresh_references(monkeypatch):
+    events = []
+    model = Model([reply("", ("search_web", {"query": "示例服务时间"})), reply("服务台开放至八点。")])
+    result = run(monkeypatch, model, {}, query="继续", force_web=True, chat_history=[
+        {"role": "assistant", "content": "先介绍服务台。", "continuation": True}],
+        public_search=lambda query: {"outcome": "ok", "sources": [
+            {"source_id": "notice", "excerpt_kind": "search_snippet", "excerpt": "服务台开放至八点。"}]},
+        action_sink=lambda event, payload=None: events.append((event, payload)))
+    assert [row["source_id"] for row in result["web_sources"]] == ["notice"]
+    assert "检索参考：【W1】" in result["answer"]
+    assert "web_verification" not in result
+    assert ("answer_delta", {"delta": "服务台开放至八点。"}) in events
+
+
+def test_web_recheck_delivers_answer_with_an_explicitly_cited_fresh_excerpt(monkeypatch):
+    events = []
+    model = Model([reply("", ("search_web", {"query": "示例服务时间"})), reply("服务台开放至八点。【W2】")])
+    result = run(monkeypatch, model, {}, query="示例服务时间", force_web=True,
+                 public_search=lambda query: {"outcome": "partial", "sources": [
+                     {"source_id": "link", "excerpt_kind": "link_only", "excerpt": ""},
+                     {"source_id": "notice", "excerpt_kind": "search_snippet", "excerpt": "服务台开放至八点。"}]},
+                 action_sink=lambda event, payload=None: events.append((event, payload)))
+    assert result["answer"] == "服务台开放至八点。【W2】"
+    assert result["web_verification"] == "cited"
+    assert [row["source_id"] for row in result["web_sources"]] == ["notice"]
+    assert not result.get("limitations")
+    assert "".join(payload["delta"] for event, payload in events if event == "answer_delta") == result["answer"]

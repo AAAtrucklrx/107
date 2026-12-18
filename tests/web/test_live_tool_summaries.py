@@ -72,7 +72,8 @@ def test_oversized_faculty_summary_keeps_all_entity_types_and_links():
     result["scholars"][0]["research_areas"] += "、光学" * 6_000
     text = summary("query_faculty_and_org", result)
     assert len(text) <= 64_000
-    for term in ("李甲", "副教授", "物理学院", "量子测量", "org_fallback", "光学检测", "赵乙",
+    assert "org_fallback" not in text
+    for term in ("李甲", "副教授", "物理学院", "量子测量", "按院系", "方向", "核实", "光学检测", "赵乙",
                  "微纳测量实验室", "school", "中国科学技术大学"):
         assert term in text
     for group in ("scholars", "org_units", "labs"):

@@ -565,3 +565,18 @@ def test_explicit_web_verification_cannot_write_to_a_replaced_release(tmp_path, 
     result = asyncio.run(runner.run(request(mode="web")))
     assert result.markdown == "公开的合成答案"
     assert cache.lookup(QUESTION, "production") is None
+
+
+def test_explicit_web_failure_with_local_context_does_not_reuse_or_seed_cache():
+    cache = Cache(hit())
+    result = {**answer(), "unified": True, "web_verification": "insufficient",
+              "answer": "本次未取得可用于联网核实的公开来源。"}
+    runner = LegacyQaRunner(lambda *_args, **_kwargs: result, semantic_cache=cache)
+    try:
+        bundle = asyncio.run(runner.run(request(mode="web")))
+        assert bundle.terminal_reason == "EVIDENCE_INSUFFICIENT"
+        assert bundle.claims[0]["status"] == "insufficient"
+        assert bundle.retrieval["cache_eligible"] is False
+        assert cache.lookups == cache.writes == []
+    finally:
+        runner.close()

@@ -85,6 +85,19 @@ def test_unconfirmed_jw_current_semester_is_not_guessed(school, values):
     assert course_tools._get_current_semester_id() is None
 
 
+@pytest.mark.parametrize("rows,expected", [
+    ([{"id": 701, "nameZh": TERM}], 701),
+    ([{"id": 701, "nameZh": TERM}, {"id": 702, "nameZh": TERM}], None),
+    ([{"id": 701, "nameZh": "另一个学期"}], None),
+    (None, None),
+])
+def test_teach_week_resolves_only_unique_school_semester(school, rows, expected):
+    school.monkeypatch.setattr(school.client, "get_grade_semesters", lambda: rows)
+    school.monkeypatch.setattr(school.client, "get_current_teach_week", lambda: {"currentSemester": TERM})
+    school.monkeypatch.setattr(course_tools, "_catalog", lambda: pytest.fail("unexpected catalog lookup"))
+    assert course_tools._get_current_semester_id() == expected
+
+
 def test_no_school_session_keeps_public_catalog_semester(monkeypatch):
     token = set_client(None)
     monkeypatch.setattr(course_tools, "_cas", lambda: None)

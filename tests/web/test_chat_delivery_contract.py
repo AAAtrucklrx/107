@@ -214,3 +214,23 @@ def test_completed_payload_has_safe_diagnostics(tmp_path, caplog):
         assert "合成课程" not in json.dumps(data, ensure_ascii=False)
         await manager.close()
     asyncio.run(scenario())
+
+
+def test_explicit_recheck_of_an_account_table_reports_unavailable(tmp_path):
+    async def scenario():
+        recorder = RecordingRunner()
+        manager, store = setup(tmp_path, recorder, XIAOWO_WEB_SEARCH_ENABLED="true")
+        try:
+            created = await ask(manager)
+            followup = await manager.create_run(principal=PRINCIPAL, question="第九门怎么样？", mode="web",
+                                                conversation_id=created["conversation_id"])
+            await asyncio.gather(*list(manager._tasks.values()))
+            event = store.list_events(followup["run_id"])[-1]["data"]
+            assert event["terminal_reason"] == "EVIDENCE_INSUFFICIENT"
+            assert event["claims"][0]["status"] == "insufficient"
+            assert "账号内" in event["limitations"][0] and not event["sources"]
+            assert len(recorder.requests) == 1
+        finally:
+            await manager.close()
+
+    asyncio.run(scenario())

@@ -68,6 +68,9 @@ class PersonalResourceCache:
         self._flights: dict[tuple, Future] = {}
         with self._connect() as conn:
             conn.executescript("""
+                CREATE TABLE IF NOT EXISTS assistant_memory (
+                    owner_hash TEXT NOT NULL, slot TEXT NOT NULL, sealed TEXT NOT NULL,
+                    PRIMARY KEY(owner_hash, slot));
                 CREATE TABLE IF NOT EXISTS personal_resource_epochs (
                     owner_hash TEXT PRIMARY KEY, generation INTEGER NOT NULL DEFAULT 0);
                 CREATE TABLE IF NOT EXISTS personal_resource_cache (
@@ -191,6 +194,23 @@ class PersonalResourceCache:
         finally:
             with self._lock:
                 self._flights.pop(key, None)
+
+    # Explicit preferences survive the school cache TTL and are individually revocable.
+    def read_memory(self, owner: str) -> dict[str, str]:
+        with self._connect() as conn:
+            rows = conn.execute("SELECT slot, sealed FROM assistant_memory WHERE owner_hash=? ORDER BY slot",
+                                (self._hash(owner),)).fetchall()
+        return {row["slot"]: self._cipher.open(row["sealed"]) for row in rows}
+
+    def save_memory(self, owner: str, slot: str, value: str) -> None:
+        with self._connect() as conn:
+            conn.execute("INSERT OR REPLACE INTO assistant_memory VALUES (?,?,?)",
+                         (self._hash(owner), slot, self._cipher.seal(value)))
+
+    def forget_memory(self, owner: str, slot: str = "") -> int:
+        with self._connect() as conn:
+            return conn.execute("DELETE FROM assistant_memory WHERE owner_hash=? AND (?='' OR slot=?)",
+                                (self._hash(owner), slot, slot)).rowcount
 
     def delete_owner(self, owner: str, *, preferences_only: bool = False) -> dict:
         with self._lock, self._connect() as conn:

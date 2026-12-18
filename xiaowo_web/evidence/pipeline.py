@@ -8,7 +8,9 @@ import re
 import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import asynccontextmanager
 from dataclasses import dataclass
+from time import monotonic
 from typing import Protocol
 from urllib.parse import parse_qsl, unquote, urlsplit
 
@@ -242,6 +244,68 @@ _CRAWLER_AGENT = "XiaowaAssistant/1.0"
 # PyMuPDF calls must run serially, including across concurrent retrievals.
 _PDF_PARSER = ThreadPoolExecutor(max_workers=1, thread_name_prefix="evidence-pdf")
 
+# Only complete, public reference pages may outlive a question. Keep the
+# original fetch timestamp and re-select reading windows for every query.
+_PAGE_TTL_SECONDS = 300
+_STABLE_PAGE = re.compile(r"指南|手册|章程|办法|细则|规定|流程|简介|概况|政策|guide|manual|policy", re.I)
+_FRESH = re.compile(r"实时|最新|最近|近期|现在|当前|今天|今日|明天|今年|本周|本月|本学期|目前|现行|临时|刚刚|还有效吗|"
+                    r"公告|通知|公示|新闻|天气|剩余|截止|截至|latest|today|current|live", re.I)
+
+
+def _official_page_suffices(sources: list[dict], query: str) -> bool:
+    """Only skip supplementary pages for a single, complete, uncontested lookup."""
+    if claim_requires_confirmation(query) or re.search(r"对比|比较|分别|核对|冲突|矛盾|区别|差异|多方", query):
+        return False
+    official = [s for s in sources if s["level"] == "official_primary"]
+    if not official or any(s["excerpt_kind"] != "web_page" or s.get("excerpt_truncated") for s in official):
+        return False
+    body = _match_text(official[0]["excerpt"])
+    topic = _match_text(query)
+    if len(topic) < 4 or topic not in body or len(body) < len(topic) + 20:
+        return False
+    # Different texts may disagree. Leave cross-checking to the model with
+    # all available evidence, including any pending reliable sources.
+    return all((s["level"] != "reliable_independent" or s["excerpt_kind"] == "web_page")
+               and s.get("excerpt", "") in official[0]["excerpt"] for s in sources)
+
+
+@dataclass
+class _Download:
+    task: asyncio.Task
+    readers: int = 0
+
+
+class _FetchSession:
+    """Owned by a single QA run. All public searches use the server event loop."""
+
+    def __init__(self):
+        self.pending: dict[str, _Download] = {}
+        self.pages: dict[str, CrawledPage] = {}
+        self.pdfs: dict[str, tuple[bytearray, str]] = {}
+
+    @asynccontextmanager
+    async def download(self, url: str, start: Callable, *, timeout=None, cached=None):
+        """A reader can join until the last excerpt has been selected."""
+        if cached is not None:
+            yield cached
+            return
+        job = self.pending.get(url)
+        if job is None:
+            job = self.pending[url] = _Download(asyncio.create_task(start()))
+        job.readers += 1
+        try:
+            # A short backfill timeout must not abort another query's main page.
+            async with asyncio.timeout(timeout):
+                document = await asyncio.shield(job.task)
+            yield document
+        finally:
+            job.readers -= 1
+            if not job.readers:
+                del self.pending[url]
+                if not job.task.done():
+                    job.task.cancel()
+                    await asyncio.gather(job.task, return_exceptions=True)
+
 
 async def _bounded_identity_body(response: httpx.Response, limit: int) -> bytearray | None:
     if response.headers.get("content-encoding", "identity").casefold() != "identity":
@@ -313,17 +377,13 @@ def _pdf_excerpt(data: bytearray, query: str | None = None, requested_page: int 
                               requested_page=requested_page, printed_page=printed_page)
 
 
-async def _download_pdf_excerpt(origin: httpx.URL, get, query: str | None = None,
-                                requested_page: int | None = None) -> dict:
+async def _download_pdf(origin: httpx.URL, get) -> bytearray | None:
     async with get(origin, "application/pdf") as response:
         media_type = response.headers.get("content-type", "").partition(";")[0].strip().casefold()
         if response.status_code != 200 or media_type != "application/pdf":
-            return {}
+            return None
         data = await _bounded_identity_body(response, _PDF_MAX_BYTES)
-    if not data or not data.startswith(b"%PDF-"):
-        return {}
-    args = (data, query) if requested_page is None else (data, query, requested_page)
-    return await asyncio.get_running_loop().run_in_executor(_PDF_PARSER, _pdf_excerpt, *args)
+    return data if data and data.startswith(b"%PDF-") else None
 
 
 # 过于宽泛的 2 字片段：几乎任何校园标题都会命中，留着就会把无关文章判成"相关"
@@ -398,8 +458,44 @@ class EvidencePipeline:
         self.extractor = extractor
         self.rewriter = rewriter or QueryRewriter()
         self.wechat = wechat
+        self._standalone = _FetchSession()
+        self._public_pages: dict[str, tuple[float, CrawledPage]] = {}
 
-    async def retrieve(self, query: str, *, requested_url: str | None = None, requested_page: int | None = None) -> dict:
+    @staticmethod
+    def new_fetch_session() -> _FetchSession:
+        return _FetchSession()
+
+    def _cached_page(self, url: str, fetches: _FetchSession, *, fresh: bool) -> CrawledPage | None:
+        if url in fetches.pages:
+            return fetches.pages[url]
+        item = self._public_pages.get(url)
+        if item is not None:
+            expires, page = item
+            if not fresh and monotonic() < expires:
+                return page
+            del self._public_pages[url]
+        return None
+
+    def _remember_page(self, record: _PageRecord, fetches: _FetchSession, *, fresh: bool) -> None:
+        # Called only after the full body passed the public excerpt scan.
+        page = record.page
+        url = record.url.normalized_url
+        if (page.truncated or len(page.markdown) > 200_000 or page.requested_url != url
+                or not page.robots_allowed or not page.peer_ip_verified or page.status_code != 200):
+            return
+        if fetches is not self._standalone and len(fetches.pages) < 12:
+            fetches.pages[url] = page
+        if (fresh or record.trust.level != "official_primary" or record.url.scheme != "https"
+                or "?" in url or not requested_campus_url(url, guard=self.url_guard)
+                or not _STABLE_PAGE.search(page.title) or _FRESH.search(page.title)
+                or not public_excerpt(page.title) or "@" in page.title or "@" in page.markdown):
+            return
+        if len(self._public_pages) >= 32:
+            del self._public_pages[next(iter(self._public_pages))]
+        self._public_pages[url] = (monotonic() + _PAGE_TTL_SECONDS, page)
+
+    async def retrieve(self, query: str, *, requested_url: str | None = None, requested_page: int | None = None,
+                       fetches: _FetchSession | None = None) -> dict:
         """A literal user-supplied campus URL can also compete for the same fetch budget."""
         target = requested_campus_url(requested_url, guard=self.url_guard)
         if isinstance(requested_url, str) and requested_url:
@@ -450,12 +546,14 @@ class EvidencePipeline:
                 pages.append(source)
 
         public_sources = {s["display_url"]: None if s["level"] == "third_party" else s for s in sources}
+        fetches = fetches or self._standalone
+        fresh = bool(target or _FRESH.search(sanitized.text))
         timeout = self._fetch_timeout()
         attempts = 0
         truncated_urls = set()
         fetched_urls = set()
 
-        waiting_for_target = bool(target)
+        waiting_for_target = bool(target and target not in fetches.pages and target not in fetches.pdfs)
 
         def reserve_fetch(url: str) -> bool:
             nonlocal attempts, waiting_for_target
@@ -484,9 +582,9 @@ class EvidencePipeline:
 
         # All third-party search links require their own DNS validation even
         # when four earlier candidates have already supplied usable pages.
-        page_urls = {source["display_url"] for source in pages}
+        pending_pages = {source["display_url"] for source in pages}
         checks = {s["display_url"]: asyncio.create_task(validate(s)) for s in sources
-                  if s["level"] == "third_party" or s["display_url"] in page_urls}
+                  if s["level"] == "third_party" or s["display_url"] in pending_pages}
         remaining = iter(pages)
 
         async def fetch_until_success():
@@ -498,31 +596,42 @@ class EvidencePipeline:
                 trust = self.trust_store.classify(validated)
                 if url == target and (not validated.ustc_domain or trust.level != "official_primary"):
                     continue
-                if not reserve_fetch(url):
+                needs_fresh = fresh or bool(_FRESH.search(source["title"]))
+                safe_url = validated.normalized_url
+                cached = self._cached_page(safe_url, fetches, fresh=needs_fresh)
+                if not cached and not reserve_fetch(url):
                     return
                 try:
                     # Let an explicitly requested page or the leading page with
                     # search evidence finish. Other slots roll over for backfill.
                     priority_page = url == target or (source is pages[0] and source.get("excerpt"))
                     attempt_timeout = timeout if priority_page or len(pages) <= _HTML_PAGE_LIMIT else timeout / 2
-                    page = await self._crawl_one(None, validated, trust, crawl_timeout=attempt_timeout)
-                    if url == target and (not requested_campus_url(page.url.normalized_url, guard=self.url_guard)
-                                          or page.trust.level != "official_primary" or page.url.host != validated.host):
-                        continue
-                    media_type = page.page.content_type.partition(";")[0].strip().lower()
-                    if media_type not in {"text/html", "text/plain"}:
-                        continue
-                    attribution = _retrieval_attribution(page.url.host, page.page.title, page.trust)
-                    if not attribution:
-                        public_sources[url] = None
-                        continue
-                    if "wechat_unverified" in attribution["tags"]:
-                        continue
-                    body = await asyncio.to_thread(self._public_source, page, page.citation, sanitized.text)
+                    async with fetches.download(safe_url, lambda: self.crawler.crawl(safe_url),
+                                                timeout=attempt_timeout, cached=cached) as crawled:
+                        page = await self._page_record(crawled)
+                        if url == target and (not requested_campus_url(page.url.normalized_url, guard=self.url_guard)
+                                              or page.trust.level != "official_primary" or page.url.host != validated.host):
+                            continue
+                        media_type = page.page.content_type.partition(";")[0].strip().lower()
+                        if media_type not in {"text/html", "text/plain"}:
+                            continue
+                        attribution = _retrieval_attribution(page.url.host, page.page.title, page.trust)
+                        if not attribution:
+                            public_sources[url] = None
+                            continue
+                        if "wechat_unverified" in attribution["tags"]:
+                            continue
+                        body = await asyncio.to_thread(self._public_source, page, page.citation, sanitized.text)
                 except (TimeoutError, httpx.HTTPError, SidecarContractError, KeyError, ValueError) as exc:
                     log.debug("Public source fetch failed (%s)", type(exc).__name__)
                     continue
+                finally:
+                    pending_pages.discard(url)
                 if body.get("excerpt"):
+                    if cached:
+                        attribution["tags"].append("cache")
+                    else:
+                        self._remember_page(page, fetches, fresh=needs_fresh)
                     source.update(body)
                     source.update(attribution)
                     final_url = body["display_url"]
@@ -535,11 +644,20 @@ class EvidencePipeline:
         workers = [asyncio.create_task(fetch_until_success()) for _ in range(min(len(pages), _HTML_PAGE_LIMIT))]
         if pdfs:
             workers.append(asyncio.create_task(self._fetch_pdf_excerpts(
-                pdfs, sanitized.text, reserve_fetch, requested_url=target, requested_page=requested_page)))
+                pdfs, sanitized.text, reserve_fetch, fetches, requested_url=target, requested_page=requested_page)))
         tasks = [*checks.values(), *workers]
         try:
             async with asyncio.timeout(timeout):
-                await asyncio.gather(*tasks)
+                for worker in asyncio.as_completed(workers):
+                    await worker
+                    if not (fresh or pdfs or batch.partial) and _official_page_suffices(sources, sanitized.text):
+                        # A deliberately skipped supplement is not missing evidence.
+                        for url in pending_pages:
+                            if public_sources[url] and public_sources[url]["excerpt_kind"] == "link_only":
+                                public_sources[url] = None
+                        break
+                else:
+                    await asyncio.gather(*checks.values())
         except TimeoutError:
             log.debug("Public source excerpt fetch timed out")
         finally:
@@ -558,6 +676,8 @@ class EvidencePipeline:
         limitations = ["引用可能来自搜索摘要或网页正文节选，尚未进行独立事实核验。"]
         if any(s["display_url"] in truncated_urls for s in sources):
             limitations.append("部分大型网页体积较大，已截取可用正文进行分析。")
+        if any("cache" in s["tags"] for s in sources):
+            limitations.append("部分公开网页复用了已抓取的正文，获取时间见来源。")
         links_only = any(s["excerpt_kind"] == "link_only" for s in sources)
         if any(s["display_url"] in elided_tables and s["excerpt_kind"] == "link_only" for s in sources):
             limitations.append("部分表格搜索摘要省略了行或列，仅保留文档链接。无法据此判定人员角色、项目状态或字段对应关系。")
@@ -1039,8 +1159,29 @@ class EvidencePipeline:
                 else max(0.1, self.settings.evidence_timeout_seconds - self.settings.search_timeout_seconds))
 
     async def _fetch_pdf_excerpts(self, sources: list[dict], query: str, reserve_fetch: Callable[[str], bool],
+                                  fetches: _FetchSession,
                                   *, requested_url: str | None = None, requested_page: int | None = None) -> None:
         downloads = 0
+
+        async def download(validated: ValidatedUrl):
+            nonlocal downloads
+            origin = httpx.URL(validated.normalized_url)
+            headers = {"Host": origin.netloc.decode("ascii"), "User-Agent": _CRAWLER_AGENT,
+                       "Accept-Encoding": "identity"}
+            async with httpx.AsyncClient(headers=headers, timeout=self._fetch_timeout(),
+                                         follow_redirects=False, trust_env=False) as client:
+                # Both requests connect to the approved IP with the origin's Host and TLS name.
+                def get(url, accept):
+                    client.cookies.clear()
+                    return client.stream("GET", url.copy_with(host=validated.approved_ips[0]),
+                                         headers={"Accept": accept}, extensions={"sni_hostname": validated.host})
+
+                if not await self._robots_allow_pdf(origin, get) or not reserve_fetch(validated.normalized_url):
+                    return None
+                downloads += 1
+                data = await _download_pdf(origin, get)
+                return (data, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())) if data else None
+
         for source in sources:
             try:
                 validated = await asyncio.to_thread(self.url_guard.validate, source["display_url"])
@@ -1048,27 +1189,22 @@ class EvidencePipeline:
                 if (not validated.ustc_domain or trust.level != "official_primary"
                         or not unquote(validated.path).casefold().endswith(".pdf")):
                     continue
-                origin = httpx.URL(validated.normalized_url)
-                headers = {"Host": origin.netloc.decode("ascii"), "User-Agent": _CRAWLER_AGENT,
-                           "Accept-Encoding": "identity"}
-                async with httpx.AsyncClient(headers=headers, timeout=self._fetch_timeout(),
-                                             follow_redirects=False, trust_env=False) as client:
-                    # Both requests connect to the approved IP with the origin's Host and TLS name.
-                    def get(url, accept):
-                        client.cookies.clear()
-                        return client.stream("GET", url.copy_with(host=validated.approved_ips[0]),
-                                             headers={"Accept": accept}, extensions={"sni_hostname": validated.host})
-
-                    if not await self._robots_allow_pdf(origin, get):
-                        continue
-                    if not reserve_fetch(source["display_url"]):
-                        return
-                    downloads += 1
-                    page_number = requested_page if source["display_url"] == requested_url else None
-                    excerpt = await _download_pdf_excerpt(origin, get, query, page_number)
-                    if excerpt:
-                        source.update(excerpt, excerpt_kind="web_page", display_url=validated.normalized_url,
-                                      institution=trust.institution)
+                url = validated.normalized_url
+                cached = fetches.pdfs.get(url)
+                async with fetches.download(url, lambda: download(validated), cached=cached) as pdf:
+                    if pdf:
+                        data, fetched_at = pdf
+                        page_number = requested_page if source["display_url"] == requested_url else None
+                        excerpt = await asyncio.get_running_loop().run_in_executor(
+                            _PDF_PARSER, _pdf_excerpt, data, query, page_number)
+                        if excerpt:
+                            source.update(excerpt, excerpt_kind="web_page", display_url=url,
+                                          institution=trust.institution, fetched_at=fetched_at)
+                            if cached:
+                                source["tags"].append("cache")
+                            elif (fetches is not self._standalone and
+                                  len(data) + sum(len(body) for body, _ in fetches.pdfs.values()) <= _PDF_MAX_BYTES):
+                                fetches.pdfs[url] = pdf
             except UrlSafetyError as exc:
                 # A known blocked address cannot supply evidence. Keep the
                 # existing official link-only attachment display contract.
@@ -1114,12 +1250,11 @@ class EvidencePipeline:
         _hit: SearchHit,
         validated: ValidatedUrl,
         _trust: TrustDecision,
-        *, crawl_timeout: float | None = None,
     ) -> _PageRecord:
-        # A completed download still needs final DNS validation and extraction.
-        # Both remain within the caller's shared wall-clock deadline.
-        async with asyncio.timeout(crawl_timeout):
-            page = await self.crawler.crawl(validated.normalized_url)
+        return await self._page_record(await self.crawler.crawl(validated.normalized_url))
+
+    async def _page_record(self, page: CrawledPage) -> _PageRecord:
+        # Re-check the final destination and trust rules even on a cache hit.
         final = await asyncio.to_thread(self.url_guard.validate, page.final_url)
         trust = self.trust_store.classify(final)
         source_id = "s-" + hashlib.sha256(final.normalized_url.encode("utf-8")).hexdigest()[:12]

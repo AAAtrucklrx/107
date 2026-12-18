@@ -68,6 +68,12 @@ def _settings(client) -> dict:
     type_id = _identifier(first.get("id")) if isinstance(first, dict) else None
     if type_id is None:
         raise GradeSheetError("GRADE_SHEET_UNAVAILABLE", "教务未返回有效的默认成绩单类型。")
+    return {"grade_contract_version": VERSION,
+            "transcript": {"id": type_id, "name": str(first.get("nameZh") or "教务成绩单")},
+            "semesters": normalize_semesters(semesters)}
+
+
+def normalize_semesters(semesters: list[dict]) -> list[dict]:
     normalized = []
     for item in semesters:
         sid = _identifier(item.get("id")) if isinstance(item, dict) else None
@@ -75,26 +81,30 @@ def _settings(client) -> dict:
             raise GradeSheetError("GRADE_SHEET_UNAVAILABLE", "教务成绩学期列表格式异常。")
         normalized.append({"id": sid, "name": str(item.get("nameZh") or sid),
                            "school_year": str(item.get("schoolYear") or "")})
-    return {"grade_contract_version": VERSION,
-            "transcript": {"id": type_id, "name": str(first.get("nameZh") or "教务成绩单")},
-            "semesters": normalized}
+    return normalized
+
+
+def match_semester(rows: list[dict], semester: str) -> dict | None:
+    """Resolve a single official semester by label, ID or academic term code."""
+    text = str(semester).strip()
+    matched = [row for row in rows if text in {str(row["id"]), row["name"]}]
+    academic = re.fullmatch(r"(\d{4})-(\d{4})-([123])", text)
+    if not matched and academic and int(academic[2]) == int(academic[1]) + 1:
+        season = {"1": "秋", "2": "春", "3": "夏"}[academic[3]]
+        year = academic[1] if season == "秋" else academic[2]
+        name = f"{year}年{season}季学期"
+        matched = [row for row in rows if row["name"] == name]
+    return matched[0] if len({row["id"] for row in matched}) == 1 else None
 
 
 def _selection(settings: dict, semester: str | None) -> list[int]:
     rows = settings["semesters"]
     if not semester or semester in {"全部", "全部学期", "所有学期"}:
         return sorted({row["id"] for row in rows})
-    text = str(semester).strip()
-    matched = [row["id"] for row in rows if text in {str(row["id"]), row["name"]}]
-    academic = re.fullmatch(r"(\d{4})-(\d{4})-([123])", text)
-    if not matched and academic and int(academic[2]) == int(academic[1]) + 1:
-        season = {"1": "秋", "2": "春", "3": "夏"}[academic[3]]
-        year = academic[1] if season == "秋" else academic[2]
-        name = f"{year}年{season}季学期"
-        matched = [row["id"] for row in rows if row["name"] == name]
-    if len(set(matched)) != 1:
+    match = match_semester(rows, semester)
+    if match is None:
         raise GradeSheetError("GRADE_SEMESTER_UNKNOWN", "无法确认所选成绩学期，请使用教务学期名称或编号。")
-    return matched
+    return [match["id"]]
 
 
 def _key(settings: dict, ids: list[int]) -> str:

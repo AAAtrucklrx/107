@@ -12,6 +12,7 @@ from xiaowo_web.auth.models import Principal
 @dataclass(slots=True)
 class StreamProgress:
     text: str = ""
+    first_content_at: float | None = None
     resolve_citations: Callable[[str], tuple[str, list[dict]]] | None = None
 
 
@@ -34,6 +35,7 @@ class QaRunRequest:
     history_context_private: bool = False
     emit_reset: Callable[[], None] | None = None
     progress: StreamProgress = field(default_factory=StreamProgress, compare=False, repr=False)
+    preferences: dict[str, str] = field(default_factory=dict, repr=False)
 
 
 @dataclass(slots=True)

@@ -100,6 +100,7 @@ def create_llm(temperature: float = None, model: str | None = None) -> ChatOpenA
         api_key=LLM_CONFIG["api_key"],
         model=model or LLM_CONFIG["model"],
         temperature=temp,
+        stream_usage=True,
         max_tokens=None if deepseek else LLM_CONFIG["max_tokens"],
         # connect 单独 5s：防火墙丢包型故障快速失败；读超时保持全局配置
         timeout=httpx.Timeout(LLM_CONFIG["timeout"], connect=5.0),

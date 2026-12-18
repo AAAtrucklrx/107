@@ -19,6 +19,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from agents.tool_registry import _build_tool_registry
 from services.session_ctx import QaCancelled
 from tools.campus_kb_tools import faculty_items
+from tools.program_tools import program_course_nature
 from agents.qa.intents import intent_hint
 from agents.qa.state import QaState
 from agents.qa.domain import (young_tasks, is_pure_greeting, requests_academic_misconduct,
@@ -83,11 +84,25 @@ def _enrich_recommend_args(args: dict, state: QaState, sid: str) -> None:
     LLM 决策常只传兴趣漏传身份，导致方案定位失败退化成全量评分乱推；
     此处以原始问题中的明确需求覆盖自动画像，再从登录上下文补专业、年级、
     已修课程、GPA、学年号和个人培养方案。"""
-    request = request_from_state(state)
+    interests = args.get("interests") or (args.get("profile") or {}).get("interests")
+    request = request_from_state(state, interests=interests)
+    saved = (state.get("user_profile") or {}).get("assistant_memory")
+    if saved:
+        # A remembered preference is never a hard filter or proof of academic scope.
+        defaults = parse_recommendation_request(
+            "，".join(saved.get(k, "") for k in ("兴趣", "选课偏好")),
+            interests=re.split(r"[、，,；;]", saved.get("兴趣", "")),
+        )
+        if not request["domains"] and not request["excluded_domains"]:
+            request["domains"] = defaults["domains"]
+        request["preferences"] = {**defaults["preferences"], **request["preferences"]}
+        if request["mode"] == "unspecified" and (request["domains"] or request["preferences"]):
+            request["mode"] = "discovery"
     # Validate original language before accepting any model-generated constraints.
     request["course_names"] = [k for k in _extract_course_keywords(state.get("query") or _effective_query(state)) if k not in DOMAINS] or request.get("course_names", [])
     args["request"] = request
     if request["mode"] == "discovery":
+        args.pop("interests", None)
         args["profile"] = _extract_profile(state.get("query") or _effective_query(state), state.get("user_profile") or {})
         args.pop("personal_tree", None)
         return
@@ -338,8 +353,8 @@ _TOOL_ENTRIES = (
     "get_semester_list(学期列表)",
     "query_course_selection(选课情况)",
     "query_program(培养方案)",
-    "get_my_program(培养方案-我的方案, 参数 major/grade, 个人方案树自动注入)",
-    "get_program_progress(培养进度, 参数 major/grade, 已修课程自动注入)",
+    "get_my_program(培养方案课程与学分要求, 参数 major/grade, 个人方案树自动注入)",
+    "get_program_progress(必修进度与毕业学分要求, 参数 major/grade, 已修课程自动注入)",
     "plan_semester(学期规划, 参数 major/grade/year_index, 个人方案树自动注入)",
     "compare_programs(方案级差异对比, 参数 major_a/major_b/grade, 不含个人已修数据)",
     "collect_preferences(收集选课偏好)",
@@ -3180,7 +3195,7 @@ _STRUCTURE_SPECS: dict[str, dict] = {
         "columns": ["课程码", "课程", "性质", "学分", "学期"],
         "row": lambda r: [
             str(r.get("code", "") or ""), str(r.get("name", "") or ""),
-            ("必修" if r.get("required") else "选修"), str(r.get("credit", 0) or 0),
+            program_course_nature(r.get("required")), str(r["credit"]) if r.get("credit") is not None else "—",
             str(r.get("term", "") or ""),
         ],
     },
@@ -3192,7 +3207,7 @@ _STRUCTURE_SPECS: dict[str, dict] = {
         "columns": ["课程码", "课程", "学分", "学期"],
         "row": lambda r: [
             str(r.get("code", "") or ""), str(r.get("name", "") or ""),
-            str(r.get("credit", 0) or 0), str(r.get("term", "") or ""),
+            str(r["credit"]) if r.get("credit") is not None else "—", str(r.get("term", "") or ""),
         ],
     },
     "plan_semester": {
@@ -3327,6 +3342,24 @@ def _course_row_question(course: str, teachers: list[str]) -> str | None:
     return f"{course} {'、'.join(names)} 这个班怎么样？"
 
 
+def _program_credit_labels(tool: str, payload: dict) -> list[str]:
+    """卡片和压缩后的工具摘要使用相同的学分口径。"""
+    if tool == "get_my_program":
+        quota, subtotal, label = "totalCredits", "listed_credits", "所列课程已知学分合计"
+    else:
+        quota, subtotal, label = "graduation_required_credits", "credits_required", "必修学分小计"
+    labels = [f"毕业要求 {payload[quota]} 学分" if payload.get(quota) is not None else "未提供毕业学分要求"]
+    if payload.get(subtotal) is not None:
+        labels.append(f"{label} {payload[subtotal]} 学分")
+    return labels
+
+
+_EXAM_SOURCES = {
+    "jw_personal": "教务个人考试安排",
+    "real": "全校考试目录与课表匹配，需核对教学班和考场",
+}
+
+
 def _structured_provenance(tool: str, payload: dict) -> dict:
     """Describe only scope/source timestamps actually supplied by the tool DTO."""
     def text(value):
@@ -3345,6 +3378,7 @@ def _structured_provenance(tool: str, payload: dict) -> dict:
     elif not label:
         label = {
             "campus_kb_official": "校内官方知识库",
+            "jw_lesson_search": "教务全校开课查询",
             "unavailable": "数据来源暂不可用", "locked": "需登录后读取",
             "personal": "教务个人培养方案", "generic": "专业通用培养方案（非个人方案）",
             "local": "本地培养方案资料" if tool in {"get_my_program", "get_program_progress", "plan_semester"} else "本地资料",
@@ -3355,8 +3389,10 @@ def _structured_provenance(tool: str, payload: dict) -> dict:
         }.get(source, source)
         if source == "real":
             label = ("教务公开教学资源系统" if tool == "find_empty_room" else
-                     "教务系统（本次读取）" if tool in {"query_daily_schedule", "query_exam", "query_course_selection"} else
+                     "教务系统（本次读取）" if tool in {"query_daily_schedule", "query_course_selection"} else
                      "工具本次读取结果")
+        if tool == "query_exam":
+            label = _EXAM_SOURCES.get(source, label)
         if tool in {"get_day_view", "get_week_view"}:
             label = {"real": "教务课表与日程记录", "course_cache": "课表缓存与日程记录",
                      "personal_cache": "教务缓存与日程记录"}.get(source, label)
@@ -3381,6 +3417,8 @@ def _structured_provenance(tool: str, payload: dict) -> dict:
         parts.extend(text(payload.get(key)) for key in ("building", "time") if text(payload.get(key)))
     elif tool in {"get_my_program", "get_program_progress", "plan_semester"}:
         parts.extend(text(payload.get(key)) for key in ("name", "grade", "target_term") if text(payload.get(key)))
+        if tool != "plan_semester":
+            parts.extend(_program_credit_labels(tool, payload))
     elif tool == "analyze_teacher":
         parts.extend(f"{kind}：{text(payload[key])}" for key, kind in (("course", "课程"), ("teacher", "教师")) if text(payload.get(key)))
 
@@ -3523,14 +3561,28 @@ def _official_grade_summary(result: dict, statistics: dict) -> list[str]:
 
 
 _TOOL_SUMMARY_CHAR_LIMIT = 64_000
+_FACULTY_SCOPE = "按院系列出已收录的部分师资，研究方向和招生情况仍需核实。"
+_EVIDENCE_LABELS = {
+    "name_zh": "姓名", "title": "标题", "org_unit": "单位", "faculty_url": "教师主页",
+    "source_url": "出处", "canonical_name": "正式名称", "unit_type": "类别", "parent": "上级单位",
+    "admissions_code": "招生代码", "name": "名称", "leader_name": "负责人", "lab_url": "实验室主页",
+    "published_at": "发布时间", "department": "发布单位", "deadline_at": "截止时间",
+    "source": "来源", "display_url": "链接", "excerpt_kind": "摘录类型", "level": "来源级别",
+}
 
 
-def _evidence_tool_summary(tool: str, result: dict, char_limit: int) -> str:
+def _evidence_tool_summary(tool: str, result: dict, char_limit: int, query: str = "") -> str:
     """Reserve space for whole source links and identities before sharing space among excerpts."""
     rows: list[tuple[str, str]] = []
 
     def add(row: dict, fields: tuple[str, ...], excerpt: str) -> None:
-        facts = " | ".join(f"{key}={row[key]}" for key in fields if row.get(key))
+        def label(key):
+            if key == "title" and "name_zh" in row:
+                return "职称"
+            return _EVIDENCE_LABELS[key]
+
+        facts = " | ".join(str(row[key]) if key == "citation_marker" else f"{label(key)}：{row[key]}"
+                           for key in fields if row.get(key))
         rows.append((facts, excerpt))
 
     if tool == "query_faculty_and_org":
@@ -3552,24 +3604,39 @@ def _evidence_tool_summary(tool: str, result: dict, char_limit: int) -> str:
         for row in result.get("sources") or ():
             add(row, ("citation_marker", "title", "display_url", "excerpt_kind", "level"), row.get("excerpt") or "")
 
-    lines = [f"[{tool}] 本次返回 {len(rows)} 条。"]
+    lines = [f"{_tool_action_name(tool)}本次返回 {len(rows)} 条。"]
     if mode := result.get("match_mode"):
-        lines.append(f"match_mode={mode}" + ("：按院系列出已收录师资，研究方向匹配仍需核实。"
-                                              if mode == "org_fallback" else ""))
+        lines.append(_FACULTY_SCOPE if mode == "org_fallback" else f"匹配方式：{mode}")
     if message := result.get("message"):
         lines.append(message)
     lines.extend(result.get("limitations") or ())
     omitted = "其余条目的完整数据见工具结果。"
     remaining = char_limit - len("\n".join(lines)) - len(omitted) - 1
-    # Upstream returns up to 50 campus records per group. Shorten descriptive
-    # text across rows so a long first biography cannot displace later sources.
-    facts_size = sum(len(facts) + 1 for facts, _ in rows)
-    excerpts = sum(bool(detail) for _, detail in rows)
-    detail_limit = min(6_000, max(64, (remaining - facts_size) // max(1, excerpts) - 3))
+    # Short excerpts give unused space back to longer ones. Keep source order.
+    sizes = sorted(len(detail) for _, detail in rows if detail)
+    space = remaining - sum(len(facts) + 1 for facts, _ in rows) - 3 * len(sizes)
+    detail_limit = 0
+    for i, size in enumerate(sizes):
+        detail_limit = max(0, space // (len(sizes) - i))
+        if size > detail_limit:
+            break
+        space -= size
+    gap = "\n…（中段省略）…\n"
     skipped = False
     for facts, detail in rows:
         if len(detail) > detail_limit:
-            detail = detail[:detail_limit - 1] + "…"
+            # Preserve the previous 6k prefix when possible, plus the closing lines.
+            usable = detail_limit - len(gap)
+            tail = min(usable // 3, max(128, usable - 6_000))
+            if tail > 0:
+                prefix = detail[:usable - tail]
+                if query and tool in {"search_faq", "search_web"}:
+                    from xiaowo_web.evidence.excerpts import public_excerpt
+                    focused = public_excerpt(detail[:-tail], query=query, max_chars=usable - tail)
+                    prefix = focused.get("excerpt", prefix)
+                detail = prefix + gap + detail[-tail:]
+            else:
+                detail = ""
         line = facts + (" | " + detail if detail else "")
         if len(line) + 1 <= remaining:
             lines.append(line)
@@ -3599,14 +3666,18 @@ def _build_tool_summary(results: list[dict], *, char_limit: int = _TOOL_SUMMARY_
             if res.get("message"):
                 label += f"；{res['message']}"
             return label
+        if tool == "query_exam" and res.get("source") in _EXAM_SOURCES:
+            scope = _EXAM_SOURCES[res["source"]]
+            return scope + ("（数据可能已过期）" if res.get("stale") else "")
         return {
-            "real": "数据来源：教务系统实时数据",
+            "real": "上次读取的教务数据，可能已过期" if res.get("stale") else "数据来源：教务系统实时数据",
             "fallback": "数据来源：本地缓存/模拟数据，仅供参考",
             "local": "数据来源：本地培养方案数据（非教务实时），以综合教务系统为准",
             "personal": "数据来源：教务系统个人培养方案",
             "generic": "数据来源：专业通用参考，不是个人培养方案",
             "unavailable": "数据来源暂不可用",
             "calendar": "数据来源：已有日历记录，目标日期课程未核验",
+            "jw_lesson_search": "教务全校开课查询",
             "locked": "需登录教务系统后获取",
             # 2026-09-18：课表来源必须说清是"哪一份"，否则模型无从判断时效
             "course_cache": "数据来源：服务器课表缓存，请结合获取时间核对",
@@ -3634,7 +3705,7 @@ def _build_tool_summary(results: list[dict], *, char_limit: int = _TOOL_SUMMARY_
         elif tool in {"query_faculty_and_org", "search_campus_notices", "search_web"} or (
             tool == "search_faq" and res.get("found") and any(row.get("citation_marker") for row in res.get("results") or ())
         ):
-            lines.append(_evidence_tool_summary(tool, res, char_limit))
+            lines.append(_evidence_tool_summary(tool, res, char_limit, (r.get("args") or {}).get("query", "")))
         elif isinstance(res.get("results"), list) and "found" in res and not res.get("found"):
             # 无命中不倾倒：未达阈值时明确告知 LLM，避免无关候选被拼进回答
             lines.append(f"[{tool}] 未找到与问题相关的知识（未达匹配阈值）。")
@@ -3706,9 +3777,9 @@ def _build_tool_summary(results: list[dict], *, char_limit: int = _TOOL_SUMMARY_
             context = res.get("program_context") or {}
             if context:
                 lines.append(
-                    f"培养方案上下文: matched={context.get('matched')} source={context.get('source')} "
-                    f"name={context.get('name')} taken_courses_known={context.get('taken_courses_known')} "
-                    f"target_term={context.get('target_term')}"
+                    f"培养方案：{context.get('name') or '未指定'}，匹配情况：{context.get('matched')}，"
+                    f"来源：{_src(context)}，已修记录：{'已取得' if context.get('taken_courses_known') else '未知'}，"
+                    f"目标学期：{context.get('target_term') or '未指定'}"
                 )
             note = res.get("profile_note") or {}
             if note:
@@ -3838,21 +3909,24 @@ def _build_tool_summary(results: list[dict], *, char_limit: int = _TOOL_SUMMARY_
             for g in details[:60]:
                 lines.append(f"- {g.get('semester', '')} {g.get('course_name', '?')} "
                              f"{g.get('credits', '')}学分 成绩{_grade_display(g)} 绩点{_grade_display(g, point=True)}")
-        elif tool == "get_week_view" and isinstance(res.get("daily"), dict):
-            # 周视图逐日列出。**不能**落进通用 json[:800] 兜底：实测第 3 周被截在周二，
-            # 模型只好在回答里说"数据在周二处被截断"（2026-09-18）。
-            daily = res["daily"]
-            uncertain = bool(res.get("message")) or res.get("source") not in {"real", "course_cache", "demo_fixture"}
-            free = "、".join(res.get("free_days") or []) or "无"
-            availability = "课程尚未完整核验，不能据此断言空闲" if uncertain else f"无安排 {free}"
-            lines.append(
-                f"[{tool}] {res.get('week_start', '')} ~ {res.get('week_end', '')} 本周共 "
-                f"{res.get('total_events', 0)} 项已知安排（{_src(res)}，最忙 {res.get('busiest_day', '')}，{availability}）:"
-            )
+        elif (tool == "get_week_view" and isinstance(res.get("daily"), dict)
+              or tool == "get_day_view" and isinstance(res.get("events"), list)):
+            uncertain = (res.get("message") or res.get("stale") or res.get("complete") is False
+                         or res.get("source") not in {"real", "course_cache", "demo_fixture"})
+            if tool == "get_week_view":
+                daily = res["daily"]
+                free = "、".join(res.get("free_days") or []) or "无"
+                availability = "课程尚未完整核验，不能据此断言空闲" if uncertain else f"无安排 {free}"
+                lines.append(
+                    f"[{tool}] {res.get('week_start', '')} ~ {res.get('week_end', '')} 本周共 "
+                    f"{res.get('total_events', 0)} 项已知安排（{_src(res)}，最忙 {res.get('busiest_day', '')}，{availability}）:"
+                )
+            else:
+                daily = {res.get("day_of_week", ""): res}
+                lines.append(f"[{tool}] 共 {len(res['events'])} 项已知安排（{_src(res)}）:")
             if res.get("message"):
                 lines.append(f"限制（回答必须说明）：{res['message']}")
-            for day in ("周一", "周二", "周三", "周四", "周五", "周六", "周日"):
-                info = daily.get(day)
+            for day, info in daily.items():
                 if not isinstance(info, dict):
                     continue
                 events = info.get("events") or []
@@ -3861,15 +3935,16 @@ def _build_tool_summary(results: list[dict], *, char_limit: int = _TOOL_SUMMARY_
                     lines.append(f"- {day}（{info.get('date', '')}）: {label}")
                     continue
                 lines.append(f"- {day}（{info.get('date', '')}）:")
-                for e in events[:20]:
+                for e in events:
                     lines.append(
                         f"  · {e.get('start_time', '')}~{e.get('end_time', '')} "
                         f"{e.get('title', '?')} {e.get('location', '')} [{e.get('type', '')}]"
                     )
-            lines.append(
-                "  （本周视图**已按教学周过滤**：只列本周实际生效的课程与日程；"
-                "整学期课表是另一个工具的结果，不得把非本周的课写进本周安排）"
-            )
+            if tool == "get_week_view":
+                lines.append(
+                    "  （本周视图**已按教学周过滤**：只列本周实际生效的课程与日程；"
+                    "整学期课表是另一个工具的结果，不得把非本周的课写进本周安排）"
+                )
         elif tool == "search_courses" and isinstance(res.get("courses"), list):
             courses = res["courses"]
             source = "本地课程数据，仅供参考" if res.get("source") == "fallback" else _src(res)
@@ -3980,33 +4055,37 @@ def _build_tool_summary(results: list[dict], *, char_limit: int = _TOOL_SUMMARY_
         elif tool == "get_program_progress":
             # 缺省占位与「真的没修」必须区分；未取得已修记录时不得称「缺口」（与 advisor_tools 同口径）
             known = bool(res.get("taken_courses_known"))
-            lines.append(f"[{tool}] {res.get('name', '')} 必修已修 {res.get('required_taken')}/"
-                         f"{res.get('required_total')} 门，学分 {res.get('credits_taken')}/"
-                         f"{res.get('credits_required')}（{res.get('percent')}%，{_src(res)}）")
+            lines.append(f"[{tool}] {res.get('name', '')}（{_src(res)}）")
+            lines.append("，".join(_program_credit_labels(tool, res)))
             nature = _program_nature_note(res.get("name"))
             if nature:
                 lines.append(nature)
             if known:
+                lines.append(f"必修已修 {res.get('required_taken')}/{res.get('required_total')} 门，"
+                             f"已修必修学分 {res.get('credits_taken')}，必修完成度 {res.get('percent')}%")
                 lines.append("  已修判定依据：本地成绩表已修课程名与方案课程名匹配（已取得已修记录）")
                 hit = res.get("required_taken_list") or []
                 if hit:
                     lines.append(f"  已对应上的方案必修 {len(hit)} 门: "
                                  + "、".join(str(c.get("name", "")) for c in hit[:30]))
             else:
-                lines.append("  ⚠️ 未取得已修记录：上面的「已修 0」是缺省占位，不代表实际未修；"
-                             "不得据此断言完成度为 0，也不得称下列课程为「缺口」")
+                lines.append("  未取得已修记录，进度数据为缺省占位，无法判断完成度或缺口。")
             rem = res.get("required_remaining") or []
             lines.append(f"  {'必修缺口' if known else '必修待确认（未取得已修记录，不等于未修）'} {len(rem)} 门:")
             for c in rem[:80]:
                 lines.append(f"- {c.get('name', '?')} {c.get('credit', '')}学分 "
                              f"{c.get('term', '')} [{c.get('category', '')}]")
             mp = res.get("modules_progress") or []
-            if mp:
+            if known and mp:
                 lines.append("  模块进度: " + "、".join(
                     f"{m['category']} {m['taken']}/{m['total']}" for m in mp))
         elif tool == "get_my_program" and isinstance(res.get("courses"), list):
             courses = res["courses"]
             lines.append(f"[{tool}] {res.get('name', '')}（{res.get('grade', '')}）共 {len(courses)} 门课程（{_src(res)}）:")
+            lines.append("，".join(_program_credit_labels(tool, res)))
+            for module in res.get("modules") or []:
+                if module.get("required_credits") is not None:
+                    lines.append(f"{module['category']}要求 {module['required_credits']} 学分")
             nature = _program_nature_note(res.get("name"))
             if nature:
                 lines.append(nature)

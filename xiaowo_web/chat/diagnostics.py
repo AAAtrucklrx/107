@@ -27,7 +27,12 @@ def run_diagnostics(bundle: AnswerBundle, total_ms: float) -> dict:
     tool_timings = [{"tool": t["tool"], "elapsed_ms": _number(t.get("elapsed_ms"))}
                     for t in (signal.get("tool_timings_ms") or [])[:24]
                     if isinstance(t, dict) and t.get("tool") in TOOLS]
-    return {"schema_version": 1,
+    usage = {key: signal[key] if type(signal.get(key)) is int and signal[key] >= 0 else None
+             for key in ("model_calls", "input_tokens", "output_tokens")}
+    if bundle.cache_kind:
+        usage = dict.fromkeys(usage, 0)
+    return {"schema_version": 1, **usage,
+            "first_content_ms": _number(signal.get("first_content_ms")),
             "intent": bundle.intent if bundle.intent in INTENTS else "unknown",
             "terminal_reason": bundle.terminal_reason if bundle.terminal_reason in TERMINALS else "unknown",
             "completion_reason": signal.get("completion_reason") if signal.get("completion_reason") in COMPLETIONS else None,
@@ -41,7 +46,7 @@ def run_diagnostics(bundle: AnswerBundle, total_ms: float) -> dict:
             "tools": tools, "tool_timings_ms": tool_timings,
             "phase_timings_ms": {key: _number(value) for key, value in timings.items()
                                  if key in PHASES and _number(value) is not None},
-            "tool_rounds": signal.get("tool_rounds") if type(signal.get("tool_rounds")) is int and 0 <= signal["tool_rounds"] <= 2 else None,
+            "tool_rounds": signal.get("tool_rounds") if type(signal.get("tool_rounds")) is int and 0 <= signal["tool_rounds"] <= 5 else None,
             "total_ms": _number(total_ms), "answer_chars": len(bundle.markdown),
             "card_count": len(bundle.structured),
             "row_count": sum(len(t.get("rows") or []) for t in bundle.structured if isinstance(t, dict)),
